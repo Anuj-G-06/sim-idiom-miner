@@ -1,0 +1,122 @@
+[
+  {
+    "field": "repository",
+    "value": "psf/requests"
+  },
+  {
+    "field": "url",
+    "value": "https://github.com/psf/requests.git"
+  },
+  {
+    "field": "ref requested",
+    "value": "(default branch)"
+  },
+  {
+    "field": "ref resolved",
+    "value": "origin/main"
+  },
+  {
+    "field": "PINNED COMMIT",
+    "value": "5460f467b02e49471c0fd6cfc9ca0adab6351f98"
+  },
+  {
+    "field": "commit date",
+    "value": "2026-08-24T18:45:57-06:00"
+  },
+  {
+    "field": "first commit date",
+    "value": "2011-02-13T13:41:18-05:00"
+  },
+  {
+    "field": "commits in history",
+    "value": 6493
+  },
+  {
+    "field": "clone path",
+    "value": "C:\\Cosmi\\CMU\\Courses\\Fall26\\11-632-635\\idiom-analysis\\work\\psf__requests-2534ec45"
+  },
+  {
+    "field": "clone notes",
+    "value": "reused cached clone (fetched latest refs)"
+  },
+  {
+    "field": "",
+    "value": ""
+  },
+  {
+    "field": "project name",
+    "value": "requests"
+  },
+  {
+    "field": "importable package",
+    "value": "requests"
+  },
+  {
+    "field": "trees analysed",
+    "value": "src/requests, tests"
+  },
+  {
+    "field": "requires-python",
+    "value": ">=3.10"
+  },
+  {
+    "field": "python floor used",
+    "value": "3.10"
+  },
+  {
+    "field": "floor source",
+    "value": "parsed from requires-python = '>=3.10'"
+  },
+  {
+    "field": "ruff config in repo",
+    "value": "yes"
+  },
+  {
+    "field": "ruff target-version",
+    "value": "py310"
+  },
+  {
+    "field": "discovery notes",
+    "value": "none"
+  },
+  {
+    "field": "",
+    "value": ""
+  },
+  {
+    "field": "analysis python",
+    "value": "3.13.5"
+  },
+  {
+    "field": "ruff version",
+    "value": "ruff 0.15.7"
+  },
+  {
+    "field": "idioms in taxonomy",
+    "value": "54 (43 static / 11 dynamic)"
+  },
+  {
+    "field": "PEPs in registry",
+    "value": 75
+  },
+  {
+    "field": "PEPs classified",
+    "value": 738
+  },
+  {
+    "field": "age-fair threshold",
+    "value": "Python 3.1 and below predate all repo history"
+  },
+  {
+    "field": "history stage",
+    "value": "ran"
+  },
+  {
+    "field": "dynamic stage",
+    "value": "skipped"
+  },
+  {
+    "field": "generated (UTC)",
+    "value": "2026-08-28 20:35:52"
+  }
+]

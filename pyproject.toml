@@ -1,0 +1,47 @@
+[project]
+name = "sim-idiom-miner"
+version = "0.1.0"
+description = "SIM - static and dynamic audit of Python idiom adoption in a GitHub repo, scored per PEP, exported to Excel."
+readme = "README.md"
+authors = [{ name = "Anuj Gupta" }]
+
+# analyzers/discover.py gates `import tomllib` on sys.version_info >= (3, 11) and
+# degrades SILENTLY below it (tomllib = None), which loses requires-python
+# discovery and therefore the `usable_at_floor` column. 3.11 is a hard floor,
+# not a preference.
+requires-python = ">=3.11"
+
+dependencies = [
+    "pandas>=2.2",
+    "openpyxl>=3.1",
+    # ruff is a RUNTIME dependency, not a dev tool. analyzers/static_ruff.py is
+    #     RUFF = [sys.executable, "-m", "ruff"]
+    # so ruff must be importable by the SAME interpreter that runs pipeline.py.
+    #
+    # The version is PINNED, not floored, because it is part of the measurement:
+    # taxonomy/idioms.py maps idioms onto specific ruff rule codes, and a ruff
+    # minor bump can rename, stabilise, remove or retune any of them -- moving
+    # adoption percentages with no code change and no warning. Every run records
+    # its ruff version in raw/provenance.json; this pin is what makes that field
+    # reproducible rather than merely descriptive.
+    "ruff==0.15.7",
+]
+
+[dependency-groups]
+dev = []
+
+[tool.uv]
+# An application, not a distributable library: there is no importable top-level
+# package, only sibling modules plus three local packages (analyzers, taxonomy,
+# report) that pipeline.py puts on sys.path itself.
+package = false
+
+# ── DO NOT ADD A [tool.ruff] SECTION TO THIS FILE ─────────────────────────────
+# Ruff discovers configuration by walking UP from each linted file until it finds
+# a ruff.toml / .ruff.toml, or a pyproject.toml CONTAINING [tool.ruff]. A
+# [tool.ruff] section here would therefore leak into static_ruff.py's
+# "ruff-as-configured" compliance pass for any target repo that has no ruff
+# config of its own -- silently changing the 11_Enforcement_Gaps sheet. A
+# pyproject.toml with no [tool.ruff] section is skipped by that walk, which is
+# what keeps this file safe. To lint SIM itself, put the config in a separate
+# ruff.toml and pass --config explicitly.

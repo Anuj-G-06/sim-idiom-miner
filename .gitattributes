@@ -1,0 +1,9 @@
+# Normalise to LF in the repository regardless of the platform committing.
+# Without this, a Windows checkout commits CRLF and every teammate on Linux or
+# macOS sees whole-file diffs on files nobody edited.
+* text=auto eol=lf
+
+# Binary: never touch line endings, never try to diff as text.
+*.xlsx binary
+*.pdf  binary
+*.png  binary

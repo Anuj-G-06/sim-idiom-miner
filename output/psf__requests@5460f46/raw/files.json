@@ -1,0 +1,342 @@
+[
+  {
+    "file": "tests/test_adapters.py",
+    "tree": "tests",
+    "loc": 8,
+    "idiomatic_n": 0,
+    "legacy_n": 1,
+    "adoption_pct": 0.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_utils.py",
+    "tree": "tests",
+    "loc": 1013,
+    "idiomatic_n": 31,
+    "legacy_n": 11,
+    "adoption_pct": 73.8,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/adapters.py",
+    "tree": "src",
+    "loc": 748,
+    "idiomatic_n": 76,
+    "legacy_n": 22,
+    "adoption_pct": 77.6,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/_internal_utils.py",
+    "tree": "src",
+    "loc": 51,
+    "idiomatic_n": 4,
+    "legacy_n": 1,
+    "adoption_pct": 80.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_requests.py",
+    "tree": "tests",
+    "loc": 3094,
+    "idiomatic_n": 151,
+    "legacy_n": 35,
+    "adoption_pct": 81.2,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/status_codes.py",
+    "tree": "src",
+    "loc": 128,
+    "idiomatic_n": 6,
+    "legacy_n": 1,
+    "adoption_pct": 85.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/testserver/server.py",
+    "tree": "tests",
+    "loc": 176,
+    "idiomatic_n": 6,
+    "legacy_n": 1,
+    "adoption_pct": 85.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/compat.py",
+    "tree": "src",
+    "loc": 115,
+    "idiomatic_n": 7,
+    "legacy_n": 1,
+    "adoption_pct": 87.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/utils.py",
+    "tree": "src",
+    "loc": 1155,
+    "idiomatic_n": 152,
+    "legacy_n": 15,
+    "adoption_pct": 91.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/models.py",
+    "tree": "src",
+    "loc": 1184,
+    "idiomatic_n": 212,
+    "legacy_n": 20,
+    "adoption_pct": 91.4,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/__init__.py",
+    "tree": "src",
+    "loc": 219,
+    "idiomatic_n": 11,
+    "legacy_n": 1,
+    "adoption_pct": 91.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_lowlevel.py",
+    "tree": "tests",
+    "loc": 428,
+    "idiomatic_n": 40,
+    "legacy_n": 3,
+    "adoption_pct": 93.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/test_testserver.py",
+    "tree": "tests",
+    "loc": 165,
+    "idiomatic_n": 17,
+    "legacy_n": 1,
+    "adoption_pct": 94.4,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/cookies.py",
+    "tree": "src",
+    "loc": 625,
+    "idiomatic_n": 109,
+    "legacy_n": 6,
+    "adoption_pct": 94.8,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/structures.py",
+    "tree": "src",
+    "loc": 130,
+    "idiomatic_n": 23,
+    "legacy_n": 1,
+    "adoption_pct": 95.8,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/auth.py",
+    "tree": "src",
+    "loc": 354,
+    "idiomatic_n": 63,
+    "legacy_n": 2,
+    "adoption_pct": 96.9,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/sessions.py",
+    "tree": "src",
+    "loc": 920,
+    "idiomatic_n": 71,
+    "legacy_n": 2,
+    "adoption_pct": 97.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/_types.py",
+    "tree": "src",
+    "loc": 188,
+    "idiomatic_n": 65,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/api.py",
+    "tree": "src",
+    "loc": 180,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/exceptions.py",
+    "tree": "src",
+    "loc": 162,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/help.py",
+    "tree": "src",
+    "loc": 132,
+    "idiomatic_n": 20,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/hooks.py",
+    "tree": "src",
+    "loc": 48,
+    "idiomatic_n": 12,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/packages.py",
+    "tree": "src",
+    "loc": 23,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/__init__.py",
+    "tree": "tests",
+    "loc": 14,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/compat.py",
+    "tree": "tests",
+    "loc": 23,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/conftest.py",
+    "tree": "tests",
+    "loc": 67,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_help.py",
+    "tree": "tests",
+    "loc": 27,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_structures.py",
+    "tree": "tests",
+    "loc": 91,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils.py",
+    "tree": "tests",
+    "loc": 17,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/__version__.py",
+    "tree": "src",
+    "loc": 14,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "src/requests/certs.py",
+    "tree": "src",
+    "loc": 18,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_hooks.py",
+    "tree": "tests",
+    "loc": 22,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_packages.py",
+    "tree": "tests",
+    "loc": 13,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/testserver/__init__.py",
+    "tree": "tests",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  }
+]

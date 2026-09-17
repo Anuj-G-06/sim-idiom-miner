@@ -1,0 +1,48 @@
+# ── Clone cache ────────────────────────────────────────────────────────────────
+# Regenerable by analyzers/acquire.py, and it holds FOREIGN .git trees that are
+# NOT submodules -- if they were ever staged, git would record them as bare
+# gitlinks with no .gitmodules. The cache now lives OUTSIDE this repo, at
+# ../_cache/sim-work, so that `git clean -xdf` cannot reach 224 MB of clones.
+# Pass --workdir or set SIM_WORKDIR. Ignored here belt-and-braces.
+work/
+
+# ── Run output ─────────────────────────────────────────────────────────────────
+# Exactly ONE reference run is tracked, so `python verify.py` works on a fresh
+# clone without a 200 MB re-clone (verify.py exits early on an empty output/).
+# Everything else is a local artifact: output/*/raw/instances.json reaches
+# 6.1 MB on a repo the size of dspy, and .xlsx files diff badly.
+output/*
+!output/psf__requests@*/
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ── Tool caches ────────────────────────────────────────────────────────────────
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# ── Environments ───────────────────────────────────────────────────────────────
+.venv/
+venv/
+# NOTE: uv.lock IS committed. It anchors the pinned ruff version, and that
+# version is part of the measurement -- see pyproject.toml.
+
+# ── Editors / OS ───────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── Secrets ────────────────────────────────────────────────────────────────────
+# This tool needs no credentials at all: refresh_reference_data.py hits
+# peps.python.org and endoflife.date unauthenticated, and clones over anonymous
+# HTTPS. Never let one leak anyway.
+.env
+.env.*
+*.pem
+id_rsa*
