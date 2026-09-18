@@ -46,3 +46,4 @@ Thumbs.db
 .env.*
 *.pem
 id_rsa*
+benchmark/sources/
