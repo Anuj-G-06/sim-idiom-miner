@@ -5,8 +5,30 @@ SIM audits one repository at a time. Any claim about *Python* rather than about
 otherwise the finding is "the idioms are adopted in the repos we happened to
 pick".
 
-Following TypyBench's approach of scoring candidate repositories rather than
-taking the top-N by stars, we select on a weighted composite:
+TypyBench (Dong et al., ICML 2025) §5.1 does exactly this, and we adopt its
+composite. **The formula below is the paper's, verified against the PDF**, not an
+invention:
+
+> "We select candidate repositories from GitHub's trending repositories and
+> frequently downloaded PyPI Packages. In the initial filtering stage, we enforce
+> the constraints of a maximum of 1.5M tokens, a minimum of 30 Python files, at
+> least 50% typed functions, and valid mypy configurations ... We then define a
+> quality score as below and rank the candidate repositories by their score"
+
+Their term definitions, which differ from the obvious guesses:
+
+| term | TypyBench's definition |
+|---|---|
+| `S_coverage` | the **percentage of typed functions** |
+| `S_popularity` | computed from **GitHub stars and PyPI downloads** |
+| `S_complexity` | the **depth and variety of type annotations** |
+
+Their hard gates, applied before scoring: **≤ 1.5M tokens**, **≥ 30 Python
+files**, **≥ 50% typed functions**, **a valid mypy configuration**. The top 50 by
+score are taken.
+
+Adapting it to SIM means re-interpreting each term for *idiom* adoption rather
+than *type* coverage — the structure carries over, the measurements do not:
 
 ```
 S(repo) = α · S_coverage + β · S_popularity + γ · S_complexity
@@ -21,8 +43,9 @@ every published corpus.
 
 ### S_coverage — does this repo produce signal?
 
-The fraction of SIM's paired idioms for which the repo contains **at least one
-site of either form**. A repo with no dict-comprehension opportunity anywhere
+TypyBench uses the percentage of typed functions. SIM's analogue is the fraction
+of paired idioms for which the repo contains **at least one site of either
+form**. A repo with no dict-comprehension opportunity anywhere
 tells you nothing about dict-comprehension adoption; including it adds a row of
 blanks and dilutes every aggregate.
 
@@ -49,6 +72,12 @@ S_popularity = percentile_rank( log10(1 + stars) )
 ```
 
 ### S_complexity — is there enough code to measure?
+
+TypyBench measures the *depth and variety of type annotations* — complexity of
+the thing being predicted, not of the repo. SIM's analogue would be the variety
+of idiom buckets exercised; the size-based reading below is a cruder proxy kept
+because SIM has no per-idiom depth notion yet. **Recorded as a deviation from
+the paper's definition, not a restatement of it.**
 
 Scale and structural depth: SLOC, file count, mean function length, maximum
 nesting depth, dependency count. Two opposing pressures:
