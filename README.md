@@ -22,7 +22,9 @@ python pipeline.py --repo https://github.com/pallets/flask --skip-dynamic
 
 python verify.py                    # structural / parity / integrity checks
 python verify_detectors.py          # do the detectors themselves still work?
+python verify_reference.py          # is the vendored release table complete and correctly built?
 python refresh_reference_data.py    # re-vendor the PEP index + release dates
+python refresh_reference_data.py --releases-only   # release dates only; leave the PEP index
 ```
 
 `--repo` takes `owner/name`, a GitHub URL, or a path to an existing clone.
@@ -63,6 +65,7 @@ sheets.py                   stage output -> workbook sheets (incl. the limitatio
 verify.py                   checks EVERY workbook under output/, not just the newest
 verify_detectors.py         contract tests for the detectors: verify.py checks the
                             output, this checks that the detectors are still right
+verify_reference.py         contract checks for the vendored release table and its builder
 refresh_reference_data.py   the only networked script; re-vendors reference data
 
 analyzers/acquire.py        clone, resolve ref, pin SHA
@@ -129,10 +132,16 @@ a mistake.
 ## Reference data
 
 PEP titles, versions and status come from `peps.python.org/api/peps.json`. Python
-release dates are parsed from the official *"Python X.Y Release Schedule"* PEPs,
-handling both the modern ISO form (`2021-10-04`) and the older prose form
-(`March 16, 2014`), then cross-checked against endoflife.date — 12 versions agreed,
-0 disagreed. Both are vendored so analysis runs offline.
+release dates come from `peps.python.org/api/python-releases.json`: each version's
+`X.Y.0 final` stage, tagged `actual` or `expected`, so a scheduled release is never
+mistaken for a shipped one. Every date is cross-checked against endoflife.date and
+disagreements are recorded, never averaged. Both are vendored so analysis runs offline.
+
+An earlier version scraped the *"Python X.Y Release Schedule"* PEP pages instead. It
+silently missed PEP 361 (*"Python 2.6 and 3.0 Release Schedule"*) and the prose-dated
+2.0–2.5 schedules, which left a third of all shipped Standards Track PEPs undated,
+including every Python 3.0 PEP in the registry. `verify_reference.py` now fails if any
+version the registry depends on has no date.
 
 This is deliberate: an earlier hand-written registry had PEP 3119 at Python 2.6
 (actually 3.0) and PEP 594 at 3.13 (actually 3.11) — the latter lands in the wrong

@@ -6,13 +6,17 @@ Both datasets are VENDORED so the pipeline runs offline and deterministically;
 this script is the only part that touches the network, and it is run
 deliberately rather than on every analysis.
 
-Python release dates are parsed from the official "Python X.Y Release Schedule"
-PEPs on peps.python.org. Two date formats occur:
+Python release dates come from peps.python.org/api/python-releases.json, the
+structured release data published with the release-schedule PEPs. A feature
+release's date is its "X.Y.0 final" stage, and each stage says whether it is
+"actual" or "expected", so a scheduled release is never mistaken for a shipped
+one.
 
-    3.10.0 final: Monday, 2021-10-04      (modern, ISO)
-    3.4.0 final: March 16, 2014           (older, prose)
+This replaced scraping the "Python X.Y Release Schedule" PEP pages, which
+silently missed PEP 361 ("Python 2.6 and 3.0 Release Schedule") and the
+prose-dated 2.0-2.5 schedules. verify_reference.py guards against a repeat.
 
-Every parsed date is independently cross-checked against endoflife.date. A
+Every date is independently cross-checked against endoflife.date. A
 disagreement is reported and the entry is marked, never silently averaged or
 preferred - if two sources disagree about a fact, that is exactly the kind of
 thing that should be visible.
@@ -20,9 +24,8 @@ thing that should be visible.
 
 from __future__ import annotations
 
+import argparse
 import json
-import re
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -30,13 +33,8 @@ HERE = Path(__file__).resolve().parent
 TAXONOMY = HERE / "taxonomy"
 
 PEPS_API = "https://peps.python.org/api/peps.json"
+RELEASES_API = "https://peps.python.org/api/python-releases.json"
 EOL_API = "https://endoflife.date/api/python.json"
-
-MONTHS = {m.lower(): i for i, m in enumerate(
-    ["January", "February", "March", "April", "May", "June",
-     "July", "August", "September", "October", "November", "December"], start=1)}
-
-ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def _get(url: str, timeout: int = 60) -> bytes:
@@ -44,76 +42,54 @@ def _get(url: str, timeout: int = 60) -> bytes:
         return r.read()
 
 
-def _text(html: bytes) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.decode("utf-8", "replace")))
-
-
-def _parse_date(raw: str) -> str | None:
-    """Accept '2021-10-04' or 'March 16, 2014'; return ISO or None."""
-    raw = raw.strip().rstrip(",")
-    if ISO.match(raw):
-        return raw
-    m = re.match(r"^([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})$", raw)
-    if m and m.group(1).lower() in MONTHS:
-        return f"{int(m.group(3)):04d}-{MONTHS[m.group(1).lower()]:02d}-{int(m.group(2)):02d}"
-    return None
-
-
 def fetch_pep_index() -> dict:
     return json.loads(_get(PEPS_API).decode("utf-8", "replace"))
 
 
-def fetch_release_dates(index: dict) -> dict:
-    schedules: dict[str, int] = {}
-    for key, rec in index.items():
-        m = re.match(r"^Python (\d+\.\d+) Release Schedule$", rec.get("title", ""))
-        if m:
-            schedules[m.group(1)] = int(key)
+def releases_from_official(data: dict) -> dict[str, dict]:
+    """version -> release record, from the python-releases.json document.
 
+    The "X.Y.0 final" stage is the release date, not metadata `first_release`:
+    the two disagree for 2.3 (06-29 vs 07-29), and python.org sides with the stage.
+    A version without a final stage gets no date - unknowns are never guessed.
+    """
+    out: dict[str, dict] = {}
+    for ver, md in data["metadata"].items():
+        final = next((s for s in data["releases"].get(ver, []) if s["stage"] == f"{ver}.0 final"), None)
+        out[ver] = {
+            "release_date": final["date"] if final else None,
+            "state": final["state"] if final else None,
+            "source": RELEASES_API,
+            "source_pep": md.get("pep"),
+        }
+    return out
+
+
+def cross_check(releases: dict[str, dict], eol: dict[str, str | None]) -> dict[str, dict]:
+    """Attach the endoflife.date value and whether it agrees; the official date is kept either way."""
+    checked = {}
+    for ver, rec in releases.items():
+        cross = eol.get(ver)
+        agrees = (rec["release_date"] == cross) if rec["release_date"] and cross else None
+        checked[ver] = {**rec, "crosscheck_endoflife": cross, "crosscheck_agrees": agrees}
+    return checked
+
+
+def fetch_release_dates() -> dict[str, dict]:
+    releases = releases_from_official(json.loads(_get(RELEASES_API).decode("utf-8", "replace")))
     try:
         eol = {str(e["cycle"]): e.get("releaseDate") for e in json.loads(_get(EOL_API).decode())}
     except Exception as exc:  # cross-check is optional, never fatal
         print(f"  cross-check unavailable ({type(exc).__name__}) - proceeding without it")
         eol = {}
-
-    out: dict[str, dict] = {}
-    for ver, pep in sorted(schedules.items(), key=lambda kv: tuple(map(int, kv[0].split(".")))):
-        parsed = None
-        try:
-            txt = _text(_get(f"https://peps.python.org/pep-{pep:04d}/"))
-            m = re.search(
-                rf"{re.escape(ver)}\.0\s+final\s*:?\s*(?:\w+day,\s*)?"
-                r"(\d{4}-\d{2}-\d{2}|[A-Za-z]+\s+\d{1,2},?\s+\d{4})",
-                txt, re.I,
-            )
-            if m:
-                parsed = _parse_date(m.group(1))
-        except Exception as exc:
-            print(f"  {ver}: fetch failed ({type(exc).__name__})")
-
-        cross = eol.get(ver)
-        status = "ok"
-        if parsed is None:
-            status = "unparsed - falling back to cross-check" if cross else "unparsed - no date available"
-        agrees = None
-        if parsed and cross:
-            agrees = parsed == cross
-            if not agrees:
-                status = f"DISAGREEMENT: peps.python.org={parsed} endoflife.date={cross}"
-
-        out[ver] = {
-            "release_date": parsed or (cross if parsed is None else parsed),
-            "source": "peps.python.org" if parsed else ("endoflife.date" if cross else None),
-            "source_pep": pep,
-            "crosscheck_endoflife": cross,
-            "crosscheck_agrees": agrees,
-            "parse_status": status,
-        }
-    return out
+    return cross_check(releases, eol)
 
 
-def main() -> int:
-    TAXONOMY.mkdir(parents=True, exist_ok=True)
+def _vkey(v: str) -> tuple[int, ...]:
+    return tuple(map(int, v.split(".")))
+
+
+def write_pep_index() -> None:
     print("fetching PEP index ...")
     index = fetch_pep_index()
     slim = {k: {"title": v["title"], "python_version": v.get("python_version"),
@@ -124,19 +100,31 @@ def main() -> int:
         json.dumps(slim, indent=0, sort_keys=True), encoding="utf-8")
     print(f"  vendored {len(slim)} PEPs -> taxonomy/peps_index.json")
 
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--releases-only", action="store_true",
+                    help="refresh python_releases.json and leave the vendored PEP index untouched")
+    args = ap.parse_args(argv)
+    TAXONOMY.mkdir(parents=True, exist_ok=True)
+    if not args.releases_only:
+        write_pep_index()
+
     print("fetching Python release dates ...")
-    releases = fetch_release_dates(index)
+    releases = fetch_release_dates()
     agree = sum(1 for r in releases.values() if r["crosscheck_agrees"] is True)
     disagree = [v for v, r in releases.items() if r["crosscheck_agrees"] is False]
     missing = [v for v, r in releases.items() if not r["release_date"]]
+    expected = [v for v, r in releases.items() if r["state"] == "expected"]
 
     payload = {
         "_meta": {
-            "description": "Python final release dates parsed from the official "
-                           "'Python X.Y Release Schedule' PEPs on peps.python.org.",
+            "description": "Python feature-release dates: the 'X.Y.0 final' stage of each version in "
+                           "peps.python.org/api/python-releases.json. state = actual | expected.",
             "crosscheck": f"Independently compared against endoflife.date: {agree} agreed, "
                           f"{len(disagree)} disagreed.",
             "disagreements": disagree,
+            "expected": expected,
             "missing": missing,
             "regenerate_with": "python refresh_reference_data.py",
         }
@@ -145,11 +133,11 @@ def main() -> int:
     (TAXONOMY / "python_releases.json").write_text(
         json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
-    for ver in sorted(releases, key=lambda v: tuple(map(int, v.split(".")))):
+    for ver in sorted(releases, key=_vkey):
         r = releases[ver]
-        flag = "ok" if r["crosscheck_agrees"] is not False else "DISAGREE"
-        print(f"  {ver:5s} {str(r['release_date']):12s} {r['source'] or '-':18s} {flag}")
-    print(f"\nagreed={agree} disagreed={len(disagree)} missing={len(missing)}")
+        flag = "DISAGREE" if r["crosscheck_agrees"] is False else "ok"
+        print(f"  {ver:5s} {str(r['release_date']):12s} {r['state'] or '-':9s} PEP {r['source_pep']!s:5s} {flag}")
+    print(f"\nagreed={agree} disagreed={len(disagree)} expected={len(expected)} missing={len(missing)}")
     return 1 if disagree else 0
 
 

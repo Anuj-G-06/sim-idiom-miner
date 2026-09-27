@@ -21,6 +21,12 @@ jobs:
       - name: verify workbooks
         run: uv run python verify.py
 
+      # Reference-data contract: the release-table builder on a fixture, and a
+      # release date for every Python version the PEP registry depends on.
+      # Offline, and blocking - a missing date silently changes age-fair scoring.
+      - name: verify reference data
+        run: uv run python verify_reference.py
+
       # Detector contract tests. NON-BLOCKING, deliberately: as of the initial
       # commit this exits 1 with 4 known false positives (see DETECTORS.md):
       #   - closing(open()) and ExitStack.enter_context(open()) flagged as

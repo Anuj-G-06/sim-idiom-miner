@@ -67,7 +67,7 @@ def _limitations(repo, proj, threshold, skip_history, skip_dynamic, blame_failur
         ),
         dict(
             id=5, area="age-fairness", limitation="Idiom availability is keyed to the Python RELEASE date",
-            deterministic="yes - dates parsed from the official release-schedule PEPs",
+            deterministic="yes - dates from the official release data on peps.python.org",
             affects="Idiom_Summary.adoption_agefair_pct",
             impact="A feature is treated as available the day its Python version shipped. In practice a "
                    "project cannot use it until it RAISES ITS FLOOR to that version, which is usually "
@@ -77,16 +77,20 @@ def _limitations(repo, proj, threshold, skip_history, skip_dynamic, blame_failur
                        "not scored at all.",
         ),
         dict(
-            id=6, area="age-fairness", limitation="Some Python release dates could not be parsed",
-            deterministic="yes - unparsed versions are recorded as null, never guessed",
+            id=6, area="age-fairness", limitation="Release dates of unreleased Python versions are schedules",
+            deterministic="yes - each date is tagged actual or expected in the official release data",
             affects="Idiom_Summary.adoption_agefair_pct",
-            impact="The schedule PEPs for Python 3.1-3.5 use prose date formats that did not parse. "
-                   f"Those versions are null rather than estimated. This is harmless here: Python {thr} "
-                   f"and below were all released before this repo's first commit "
-                   f"({(repo.first_commit_date or '?')[:10]}), so they were available for every line "
-                   "ever written.",
-            mitigation="taxonomy/python_releases.json records parse_status per version. Dates were "
-                       "cross-checked against endoflife.date: 9/9 comparable versions agreed.",
+            impact="Every Python version is dated by the 'X.Y.0 final' stage of "
+                   "peps.python.org/api/python-releases.json. For a version not yet released that date "
+                   "is the schedule, so a legacy line written before it counts as predating the idiom - "
+                   "correct while the version is unreleased, but the date moves if the release slips. "
+                   f"Python {thr} and below were released before this repo's first commit "
+                   f"({(repo.first_commit_date or '?')[:10]}), so their idioms were available for every "
+                   "line ever written.",
+            mitigation="taxonomy/python_releases.json records state (actual | expected) and an independent "
+                       "endoflife.date cross-check per version; verify_reference.py fails if a version the "
+                       "PEP registry depends on has no date. After a release, run "
+                       "`python refresh_reference_data.py --releases-only`.",
         ),
         dict(
             id=7, area="coverage", limitation="The residual PEP bucket is NOT decided automatically",
