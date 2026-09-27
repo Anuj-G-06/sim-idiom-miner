@@ -1,0 +1,11 @@
+id: pep526-legacy
+language: python
+severity: info
+message: "Legacy type comment (PEP 526)"
+metadata:
+  idiom_id: variable-annotations
+  pep: 526
+  side: legacy
+rule:
+  kind: comment
+  regex: "^# type:"

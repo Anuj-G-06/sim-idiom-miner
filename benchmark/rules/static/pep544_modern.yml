@@ -1,0 +1,25 @@
+id: pep544-modern
+language: python
+severity: info
+message: "Protocol class (PEP 544)"
+metadata:
+  idiom_id: protocol
+  pep: 544
+  side: modern
+rule:
+  all:
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: "^Protocol$"
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^typing$"
