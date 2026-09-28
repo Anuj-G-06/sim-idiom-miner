@@ -1,7 +1,7 @@
 # Vendored reference data
 
-Two tables the criterion depends on, vendored here so this repository is
-**self-contained**. Regenerate with `python scripts/refresh_reference_data.py`;
+Two tables the criterion depends on, vendored here so the mining layer does not
+reach into another layer's internals. Regenerate with `python scripts/refresh_reference_data.py`;
 verify with `python scripts/verify_reference.py` (13 checks, no network).
 
 | file | what | rows |
@@ -11,15 +11,14 @@ verify with `python scripts/verify_reference.py` (13 checks, no network).
 
 ## Why they live here
 
-They used to be read from `../sim/taxonomy/` by relative path — from outside that
-repository, and from a directory that was not under version control at all. That
-coupling broke the moment SIM restructured (PR #1 replaces `analyzers/` and
-`taxonomy/` with `sim_miner/`).
+They used to be read from `taxonomy/` by relative path, from a directory that was not
+under version control at all. That coupling breaks the moment SIM restructures — PR #1
+replaces `analyzers/` and `taxonomy/` with `sim_miner/`, deleting both files.
 
-The dependency was also one-directional in the wrong direction: SIM needs an idiom's
-Python *version* (`introduced_in`), never its release *date*. Only the mining
-criterion is temporal. So the tables belong here, and this repository now depends on
-`peps.python.org` — a public, documented source — and on nothing of SIM's.
+The dependency also pointed the wrong way: the detection layer needs an idiom's Python
+*version* (`introduced_in`), never its release *date*. Only the mining layer is temporal.
+So the tables belong here, and they are refreshed from `peps.python.org` — a public,
+documented source — rather than from another layer's working files.
 
 ## The PEP 361 bug, and why `verify_reference.py` exists
 
