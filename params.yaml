@@ -1,0 +1,407 @@
+# Mining criterion — parameter catalogue
+#
+# SOURCE OF TRUTH. docs/02-parameters.md is generated from this file; edit here,
+# then run scripts/render_params.py.
+#
+# Every knob the mining pipeline exposes gets an id here BEFORE stage 3 chooses a
+# value, so that "we never decided X" is visible rather than silent.
+#
+#   value: null   -> stage 3 must pre-register a value
+#   value: <x>    -> already settled (source says by whom)
+#
+# safety:
+#   denominator  - may be used to select. Depends only on whether the repo/file
+#                  gives the idiom a CHANCE to appear.
+#   numerator    - MUST NOT be used to select. Depends on whether the idiom is
+#                  actually used. Using one of these guarantees our own result.
+#   neutral      - bookkeeping; no selection effect.
+#
+# cost: metadata (1 API call) | clone (needs the repo) | history (needs full log)
+#       | analysis (needs AST over the tree)
+
+version: 0.2.0
+status: draft - no values are binding until stage 3 is dated and committed
+
+layers:
+
+  - id: L0
+    name: Frame - what universe are we sampling from
+    params:
+      - {id: frame.source, type: enum, value: null, safety: neutral, cost: metadata,
+         options: [seart_ghs, github_rest, github_graphql, gh_archive, software_heritage, world_of_code],
+         source: ours,
+         note: "GHTorrent is dead (domain lost). Boa is SourceForge-only. Only SEART and the GitHub APIs are live options."}
+      - {id: frame.snapshot_date, type: date, value: null, safety: neutral, cost: metadata,
+         source: "TypyBench's fatal gap - no snapshot date means the pool cannot be reconstructed",
+         note: "Trending/search results are rolling. Without this the candidate pool is gone forever."}
+      - {id: frame.query_string, type: string, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Record the literal query. Not a paraphrase."}
+      - {id: frame.candidate_cap, type: int, value: null, safety: neutral, cost: metadata, source: ours}
+      - {id: frame.seed_strategy, type: enum, value: null, safety: denominator, cost: metadata,
+         options: [census, stratified_random, top_n_ranked, greedy_coverage, pypi_top_downloads, trending],
+         source: "Nagappan FSE 2013 for greedy_coverage; TypyBench used trending+PyPI",
+         note: "A trending-heavy pool skews to recent AI apps. TypyBench's corpus is AutoGPT/gpt4free/LLaMA-Factory - not a sample of Python practice."}
+      - {id: frame.random_seed, type: int, value: null, safety: neutral, cost: metadata, source: ours}
+      - {id: frame.language, type: string, value: python, safety: denominator, cost: metadata, source: ours}
+      - {id: frame.language_detector, type: enum, value: null, safety: denominator, cost: metadata,
+         options: [github_linguist, file_extension, both_must_agree], source: ours}
+      - {id: frame.language_min_share, type: float, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Fraction of repo bytes that must be Python."}
+      - {id: frame.include_secondary_python, type: bool, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Repos where Python is real but not primary. Excluding them biases toward pure-Python projects."}
+      - {id: frame.universe_definition, type: string, value: null, safety: neutral, cost: metadata,
+         source: "Nagappan FSE 2013", note: "Coverage is meaningless unless the universe is stated. Report our sample's coverage of it."}
+
+  - id: L1
+    name: Repository gates - cheap metadata, applied before any scoring
+    params:
+      - {id: repo.stars_min, type: int, value: null, safety: denominator, cost: metadata,
+         source: "SEART MSR 2021 uses >=10; reaper EMSE 2017 Table 4 measured it",
+         note: ">=10 stars = 96% precision / 27% recall against hand labels. A precision instrument that discards ~3/4 of real projects. SEART's own paper disowns stars as a quality proxy."}
+      - {id: repo.stars_max, type: int, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Guards against one mega-repo dominating every corpus aggregate."}
+      - {id: repo.star_validation_study, type: bool, value: null, safety: neutral, cost: analysis,
+         source: "gap - reaper's Table 4 is 2015 data, 7 languages mixed, 200 repos; no Python-specific or post-2015 replication found",
+         note: "Re-measure precision/recall of the star gate on OUR Python pool. Nearly free: we need a hand-labelled sample for detector accuracy anyway, so label repo quality on the same sample."}
+      - {id: repo.star_semantics_caveat, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "Borges & Valente JSS 2018 - What's in a GitHub Star?",
+         note: "Starring is a bookmarking and social signal, not a quality judgement. Cite this whenever a star threshold is described."}
+      - {id: repo.fork_exclude, type: bool, value: true, safety: denominator, cost: metadata, source: "DejaVu OOPSLA 2017"}
+      - {id: repo.fork_detection, type: enum, value: null, safety: denominator, cost: history,
+         options: [github_flag, shared_commit_closure], source: "World of Code MSR 2019",
+         note: "The GitHub flag misses forks made by re-upload. WoC uses transitive closure over shared commits."}
+      - {id: repo.mirror_exclude, type: bool, value: true, safety: denominator, cost: metadata, source: ours}
+      - {id: repo.archived_exclude, type: bool, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Careful - archived repos are legitimate history. Excluding them biases toward the living."}
+      - {id: repo.template_exclude, type: bool, value: true, safety: denominator, cost: metadata, source: ours}
+      - {id: repo.license_required, type: bool, value: null, safety: neutral, cost: metadata,
+         source: "Gold & Krinke EMSE 2022", note: "Needed if the benchmark redistributes code."}
+      - {id: repo.license_allowlist, type: list, value: null, safety: neutral, cost: metadata, source: ours}
+      - {id: repo.license_history_check, type: bool, value: null, safety: neutral, cost: history,
+         source: "Vendome EMSE 2017", note: "Licences change. Evaluate over history, not at HEAD."}
+      - {id: repo.size_bytes_max, type: int, value: null, safety: denominator, cost: metadata, source: ours}
+      - {id: repo.py_files_min, type: int, value: null, safety: denominator, cost: clone,
+         source: "TypyBench ICML 2025 used >=30", note: "Their screener measured it with max_depth=1, so their own numbers are partial."}
+      - {id: repo.py_files_max, type: int, value: null, safety: denominator, cost: clone, source: ours}
+      - {id: repo.sloc_min, type: int, value: null, safety: denominator, cost: clone, source: ours}
+      - {id: repo.sloc_max, type: int, value: null, safety: denominator, cost: clone, source: ours}
+      - {id: repo.tokens_max, type: int, value: null, safety: denominator, cost: clone,
+         source: "TypyBench used 1.5M", note: "Their gate was about LLM context, not idioms. Ours needs its own justification."}
+      - {id: repo.first_commit_date_range, type: daterange, value: null, safety: denominator, cost: history,
+         source: ours, note: "Cohort window. Age drives both stars and adoption - stratify, do not pool."}
+      - {id: repo.last_commit_recency_months, type: int, value: null, safety: denominator, cost: history, source: ours}
+      - {id: repo.commits_min, type: int, value: null, safety: denominator, cost: history, source: ours}
+      - {id: repo.committers_min, type: int, value: 2, safety: denominator, cost: history,
+         source: "Nagappan FSE 2013 (Sands' definition of an active project)"}
+      - {id: repo.active_window_months, type: int, value: 12, safety: denominator, cost: history,
+         source: "Nagappan FSE 2013", note: ">=1 commit and >=2 committers in the last 12 months."}
+      - {id: repo.human_committers_min, type: int, value: null, safety: denominator, cost: history,
+         source: ours, note: "Applied after bot removal, not before."}
+      - {id: repo.bot_filter_method, type: enum, value: null, safety: denominator, cost: history,
+         options: [bodegha, biman, name_heuristics, none],
+         source: "BoDeGHa JSS 2021 (F1 0.98, needs >=10 comments); BIMAN MSR 2020 (AUC 0.90)"}
+      - {id: repo.bot_min_comments, type: int, value: 10, safety: neutral, cost: metadata,
+         source: "BoDeGHa", note: "Below this the bot classifier does not apply - such accounts stay unlabelled."}
+      - {id: repo.non_software_exclude, type: bool, value: true, safety: denominator, cost: clone,
+         source: "reaper EMSE 2017", note: "awesome-lists, course material, dotfiles, docs sites, config collections."}
+      - {id: repo.non_software_detector, type: enum, value: null, safety: denominator, cost: clone,
+         options: [reaper_score, heuristic_rules, manual_review, hybrid], source: ours}
+      - {id: repo.reaper_score_min, type: int, value: null, safety: denominator, cost: analysis,
+         source: "reaper: reference score 65 (organization) or 30 (utility) on a 100-point scale",
+         note: "reaper's own RF tops out at 91% precision / 41% recall. Its authors call the thresholds and weights subjective."}
+      - {id: repo.notebook_share_max, type: float, value: null, safety: denominator, cost: clone,
+         source: ours, note: "Notebook-dominant repos have different idiom conventions."}
+      - {id: repo.monorepo_exclude, type: bool, value: null, safety: denominator, cost: clone, source: ours}
+      - {id: repo.requires_tests, type: bool, value: null, safety: denominator, cost: clone, source: "reaper dimension"}
+      - {id: repo.requires_ci, type: bool, value: null, safety: denominator, cost: clone, source: "reaper dimension"}
+      - {id: repo.parses_clean, type: bool, value: null, safety: denominator, cost: analysis,
+         source: ours, note: "A partial parse silently undercounts. Decide: exclude repo, or exclude file and record."}
+      - {id: repo.parse_failure_tolerance, type: float, value: null, safety: denominator, cost: analysis, source: ours}
+      - {id: repo.duplicate_repo_max_shared, type: float, value: null, safety: denominator, cost: analysis,
+         source: "DejaVu OOPSLA 2017", note: "9-31% of projects have >=80% of their files findable elsewhere."}
+      - {id: repo.domain_strata, type: list, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "Explicit strata prevent a trending-AI-app corpus masquerading as Python practice."}
+      - {id: repo.target_corpus_size, type: int, value: null, safety: neutral, cost: metadata, source: ours}
+      - {id: repo.oversample_factor, type: float, value: null, safety: neutral, cost: metadata,
+         source: "sim/docs/repo-selection.md uses 3-5x", note: "Stage 2 over-samples because the coverage term reorders the ranking."}
+      - {id: repo.score_weights, type: object, value: null, safety: denominator, cost: analysis,
+         source: "TypyBench's S = a*coverage + b*popularity + c*complexity, weights never published",
+         note: "If we weight, the weights, formulas and normalisation go in the repo. That is the single biggest reproducibility failure we found."}
+      - {id: repo.score_coverage_uses_denominator_only, type: bool, value: true, safety: denominator, cost: analysis,
+         source: "sim/docs/repo-selection.md",
+         note: "HARD RULE. Coverage counts sites where the idiom COULD apply (either form). Never the modern form alone, never an adoption rate. Assert in code, do not trust the comment."}
+
+  - id: L2
+    name: Time - getting the clock right
+    params:
+      - {id: time.date_field, type: enum, value: author, safety: neutral, cost: history,
+         options: [author, committer], source: "Flint MSR 2021"}
+      - {id: time.timezone_policy, type: enum, value: utc, safety: neutral, cost: history, options: [utc, local, both_recorded], source: ours}
+      - {id: time.min_timestamp, type: date, value: null, safety: neutral, cost: history,
+         source: "Flint MSR 2021", note: "Drop timestamp < 1 (epoch-0)."}
+      - {id: time.max_timestamp, type: date, value: null, safety: neutral, cost: history, source: ours, note: "Drop future-dated commits."}
+      - {id: time.out_of_order_policy, type: enum, value: null, safety: neutral, cost: history,
+         options: [drop_commit, drop_repo, keep_and_flag], source: "Flint MSR 2021",
+         note: "Dropping everything <= 2013-12-31 removes 98.28% of out-of-order commits - but also most of our early-PEP evidence. This trade is ours to make explicitly."}
+      - {id: time.skew_markers, type: list, value: ["git-svn-id", "Change-Id", "rebase_source"], safety: neutral, cost: history,
+         source: "Flint MSR 2021"}
+      - {id: time.merge_policy, type: enum, value: null, safety: neutral, cost: history,
+         options: [exclude, first_parent_only, include], source: "MA-SZZ TSE 2017; PyRef SCAM 2021 both exclude merges"}
+      - {id: time.traversal, type: enum, value: null, safety: neutral, cost: history, options: [first_parent, full_dag], source: ours}
+      - {id: time.window_start, type: date, value: null, safety: denominator, cost: history, source: ours}
+      - {id: time.window_end, type: date, value: null, safety: denominator, cost: history, source: ours}
+      - {id: time.snapshot_cadence, type: enum, value: null, safety: neutral, cost: history,
+         options: [per_commit, monthly, quarterly, per_python_release], source: ours,
+         note: "per_python_release aligns the sampling grid with the thing we are measuring."}
+      - {id: time.force_push_detection, type: bool, value: null, safety: neutral, cost: history, source: ours}
+      - {id: time.squash_policy, type: enum, value: null, safety: neutral, cost: history,
+         options: [flag, exclude, accept], source: ours,
+         note: "A squashed PR collapses many author dates into one. Affects every date-based claim."}
+      - {id: time.clone_depth, type: enum, value: full, safety: neutral, cost: clone,
+         options: [full, blobless, treeless, shallow_n], note: "Shallow clones cannot answer historical questions."}
+
+  - id: L3
+    name: Eligibility - could this code have used the idiom? (our contribution)
+    params:
+      - {id: elig.idiom_registry, type: path, value: null, safety: neutral, cost: metadata,
+         source: ours, note: "The ~20 idioms, each with its PEP, version, detector and site definition. Versioned separately - this is the evolving part."}
+      - {id: elig.pep_number, type: int, value: per_idiom, safety: neutral, cost: metadata, source: ours}
+      - {id: elig.available_from_version, type: string, value: per_idiom, safety: denominator, cost: metadata, source: ours}
+      - {id: elig.available_from_date, type: date, value: per_idiom, safety: denominator, cost: metadata,
+         source: "pep-timeline/ - our own verified release dates for all 26 Python versions"}
+      - {id: elig.prerelease_availability_date, type: date, value: per_idiom, safety: denominator, cost: metadata,
+         source: "Dyer ICSE 2014 RQ1 - 'All language features were used prior to their official release, indicating anticipation of such features'",
+         note: "The alpha/beta/rc date, NOT the final release. Dyer found adoption 'is most likely driven by compiler support' - the Python analogues are pre-release CPython, __future__ imports and PyPI backports. Without this date the anticipation window is invisible."}
+      - {id: elig.anticipation_window_days, type: int, value: null, safety: denominator, cost: metadata,
+         source: ours, note: "How far before the official release a use still counts as anticipation rather than error."}
+      - {id: elig.anticipation_mechanism, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [prerelease_interpreter, future_import, pypi_backport, unknown],
+         source: "Dyer ICSE 2014 attributes Java's to compiler support",
+         note: "Record WHICH mechanism made the early use possible. This is the Python-specific part Dyer could not study."}
+      - {id: elig.future_import_name, type: string, value: per_idiom, safety: denominator, cost: analysis,
+         source: ours,
+         note: "PYTHON-SPECIFIC, unhandled by any paper we read. `from __future__ import annotations` lets a file use a feature BEFORE the release that defaults it. Java's source level has no equivalent, so Dyer ICSE 2014 never modelled it."}
+      - {id: elig.future_import_scan, type: bool, value: true, safety: denominator, cost: analysis,
+         source: ours, note: "Per file, not per repo."}
+      - {id: elig.floor_sources, type: list, value: null, safety: denominator, cost: clone,
+         source: ours, options_note: "pyproject requires-python, setup.py, setup.cfg, tox.ini, CI matrix, trove classifiers, .python-version"}
+      - {id: elig.floor_precedence, type: list, value: null, safety: denominator, cost: clone, source: ours,
+         note: "These disagree in practice. State which wins."}
+      - {id: elig.floor_trust, type: enum, value: null, safety: denominator, cost: analysis,
+         options: [declared_only, source_level_validation, both_must_agree],
+         source: "Peng ICSE 2024", note: "54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth."}
+      - {id: elig.floor_missing_policy, type: enum, value: null, safety: denominator, cost: clone,
+         options: [exclude_repo, exclude_idiom_pair, weaker_row, infer_from_syntax], source: "sim/docs/repo-selection.md"}
+      - {id: elig.floor_at_commit_time, type: bool, value: true, safety: denominator, cost: history,
+         source: ours, note: "The floor at the time the line was written, not the floor today."}
+      - {id: elig.backport_packages, type: map, value: per_idiom, safety: denominator, cost: clone,
+         source: ours,
+         note: "PYTHON-SPECIFIC. typing_extensions, the dataclasses backport, importlib_metadata. On Python 'could have used it' is a DEPENDENCY question, not only a version question."}
+      - {id: elig.dependency_sources, type: list, value: null, safety: denominator, cost: clone,
+         source: ours, options_note: "requirements*.txt, pyproject, poetry.lock, setup.py install_requires, Pipfile, environment.yml"}
+      - {id: elig.dependency_at_commit_time, type: bool, value: true, safety: denominator, cost: history, source: ours}
+      - {id: elig.site_definition, type: string, value: per_idiom, safety: denominator, cost: analysis,
+         source: "Dyer ICSE 2014 - potential-use sites", note: "THE central definition. What counts as a place the idiom could have been used."}
+      - {id: elig.site_predates_idiom_policy, type: enum, value: exclude, safety: denominator, cost: history,
+         source: "sim age-fair scoring",
+         note: "A line written before the idiom existed is not evidence of non-adoption. TENSION: 'exclude everything before the release date' also deletes every anticipation event Dyer found. Cut against elig.prerelease_availability_date, not the final release date, or we throw away the finding we are looking for."}
+      - {id: elig.vendored_paths_exclude, type: list, value: null, safety: denominator, cost: clone,
+         source: "sim/docs/repo-selection.md", note: "vendor/, third_party/, site-packages/, _vendor/. Somebody else's idiom choices."}
+      - {id: elig.generated_code_exclude, type: list, value: null, safety: denominator, cost: clone,
+         source: ours, note: "*_pb2.py, migrations/, generated parsers, ui_*.py."}
+      - {id: elig.test_code_policy, type: enum, value: null, safety: denominator, cost: clone,
+         options: [include, exclude, separate_stratum], source: ours,
+         note: "Test code has its own idiom conventions. Whichever we pick, report both."}
+      - {id: elig.feature_kind, type: enum, value: per_idiom, safety: denominator, cost: metadata,
+         options: [syntax, stdlib, typing_only, runtime_semantics],
+         source: ours, note: "Syntax features are a hard interpreter gate. Library features are a dependency gate. Different eligibility logic."}
+
+  - id: L3b
+    name: Adoption dimensions - how a rate is reported, and per what
+    params:
+      - {id: metric.adoption_dimensions, type: list, value: [projects, files, committers], safety: neutral, cost: analysis,
+         source: "Dyer ICSE 2014 reports adoption along exactly these three",
+         note: "One number hides the story. Dyer's committer curve shows the same shape as the project curve: a few users before release, a rise to a peak, then a decline."}
+      - {id: metric.files_per_project, type: derived, value: null, safety: denominator, cost: clone,
+         source: "Dyer ICSE 2014 (files as an adoption dimension); Nagappan FSE 2013 (a universe dimension)",
+         note: "Normaliser. Without it one huge repo reads as mass adoption."}
+      - {id: metric.commits_per_project, type: derived, value: null, safety: denominator, cost: history,
+         source: "Nagappan FSE 2013 - commits/12mo is one of his 7 universe dimensions",
+         note: "Paired with files_per_project this separates 'big and busy' from 'big and dead' - the two look identical on stars."}
+      - {id: metric.committers_per_project, type: derived, value: null, safety: denominator, cost: history,
+         source: "Dyer ICSE 2014; Nagappan FSE 2013 (contributors/12mo)"}
+      - {id: metric.report_per_dimension, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "Dyer ICSE 2014", note: "Every published adoption rate states which dimension it is over."}
+      - {id: metric.dyer_filtered_small_teams, type: bool, value: null, safety: denominator, cost: history,
+         source: "Dyer ICSE 2014 - 'for this research question, we filtered projects with few developers'",
+         note: "Dyer applied this only to the anticipation question. If we copy it, copy the scoping too."}
+
+  - id: L4
+    name: Instance - what counts as one mined item
+    params:
+      - {id: inst.granularity, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [file, function, ast_node, line_span, commit, pull_request], source: ours}
+      - {id: inst.detector_id, type: string, value: per_idiom, safety: neutral, cost: analysis, source: ours}
+      - {id: inst.detector_version, type: string, value: per_idiom, safety: neutral, cost: analysis,
+         source: ours, note: "A detector change invalidates prior counts. Version it or the benchmark silently drifts."}
+      - {id: inst.detector_precision, type: float, value: per_idiom, safety: neutral, cost: analysis,
+         source: "PyRef SCAM 2021 reports 89.6% precision / 76.1% recall for Python refactorings",
+         note: "MUST be measured on a hand-labelled sample per idiom. An unmeasured detector is an unknown error bar on every number."}
+      - {id: inst.detector_recall, type: float, value: per_idiom, safety: neutral, cost: analysis, source: ours}
+      - {id: inst.labelled_sample_size, type: int, value: null, safety: neutral, cost: analysis,
+         source: "reaper used 200 hand-labelled repos, two-author agreement"}
+      - {id: inst.interrater_agreement, type: float, value: null, safety: neutral, cost: analysis,
+         source: "reaper: only repos both authors agreed on were included"}
+      - {id: inst.min_file_tokens, type: int, value: null, safety: denominator, cost: analysis,
+         source: "Allamanis Onward! 2019 - files >20 identifier+literal tokens"}
+      - {id: inst.normalization, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [none, ast_normalize, format_normalize, both], source: ours}
+      - {id: inst.comment_docstring_policy, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [strip, keep, separate], source: ours}
+      - {id: inst.max_nesting_depth, type: int, value: null, safety: neutral, cost: analysis,
+         source: ours, note: "Learned the hard way - recursive AST walks blow the stack on real code. Fail the file loudly, do not crash the run."}
+      - {id: inst.syntax_error_policy, type: enum, value: null, safety: denominator, cost: analysis,
+         options: [skip_file_and_record, skip_repo, try_older_grammar], source: ours,
+         note: "Python 2 files raise SyntaxError under a 3.x parser. Silently skipping them biases the early cohort."}
+
+  - id: L5
+    name: Deduplication - before any counting or splitting
+    params:
+      - {id: dedup.enabled, type: bool, value: true, safety: neutral, cost: analysis,
+         source: "DejaVu OOPSLA 2017 - 70% of files on GitHub are clones"}
+      - {id: dedup.exact_method, type: enum, value: null, safety: neutral, cost: analysis, options: [sha256, blob_hash], source: ours}
+      - {id: dedup.near_method, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [minhash_lsh, sourcerercc, none], source: "The Stack used MinHash; DejaVu used SourcererCC"}
+      - {id: dedup.jaccard_identifiers, type: float, value: null, safety: neutral, cost: analysis, source: "Allamanis Onward! 2019 uses 0.8"}
+      - {id: dedup.jaccard_tokens, type: float, value: null, safety: neutral, cost: analysis, source: "Allamanis Onward! 2019 uses 0.7"}
+      - {id: dedup.sourcerercc_similarity, type: float, value: null, safety: neutral, cost: analysis, source: "DejaVu uses 80%"}
+      - {id: dedup.minhash_permutations, type: int, value: null, safety: neutral, cost: analysis, source: "The Stack uses 256 at Jaccard >=0.85"}
+      - {id: dedup.min_tokens, type: int, value: null, safety: neutral, cost: analysis, source: "DejaVu: files >=50 tokens"}
+      - {id: dedup.scope, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [within_repo, across_corpus, both], source: ours}
+      - {id: dedup.stage, type: enum, value: before_split, safety: neutral, cost: analysis,
+         options: [before_split, after_split], source: "Nie ACL 2022 - deduplicate before splitting"}
+      - {id: dedup.report_rate, type: bool, value: true, safety: neutral, cost: analysis,
+         source: ours, note: "Most idiom studies do not report deduplicating at all."}
+
+  - id: L6
+    name: Change events - what counts as adoption happening
+    params:
+      - {id: chg.event_definition, type: enum, value: null, safety: numerator_caution, cost: history,
+         options: [idiom_introduced, site_converted, idiom_removed, all],
+         source: ours, note: "Detecting the event is the measurement. Never let it feed selection."}
+      - {id: chg.diff_algorithm, type: enum, value: null, safety: neutral, cost: history, options: [myers, histogram, patience], source: ours}
+      - {id: chg.rename_detection, type: bool, value: true, safety: neutral, cost: history, source: "git -M"}
+      - {id: chg.copy_detection, type: bool, value: null, safety: neutral, cost: history, source: "git -C"}
+      - {id: chg.line_tracking_method, type: enum, value: null, safety: neutral, cost: history,
+         options: [git_blame, git_blame_MC, lhdiff, codeshovel, cregit],
+         source: "LHDiff ICSM 2013; CodeShovel ICSE 2021",
+         note: "Plain `git blame` is 2.1% correct on reformatting splits and 0% on renamings. CodeShovel gets 90% recall / 99% precision on method histories vs 41-63% for `git log -L`. Both measured on Java."}
+      - {id: chg.line_tracking_error_budget, type: float, value: null, safety: neutral, cost: history,
+         source: ours, note: "If we use plain blame, the measured error rate must be published as a limitation."}
+      - {id: chg.tangled_commit_policy, type: enum, value: null, safety: neutral, cost: history,
+         options: [exclude, untangle, accept_and_flag],
+         source: "Herzig & Zeller MSR 2013 - >=16.5% of files wrongly associated with a change"}
+      - {id: chg.files_changed_max, type: int, value: null, safety: neutral, cost: history, source: "Tufano TOSEM 2019 uses <=5"}
+      - {id: chg.ast_actions_max, type: int, value: null, safety: neutral, cost: history, source: "Tufano TOSEM 2019 uses <=100"}
+      - {id: chg.revert_detection, type: bool, value: null, safety: neutral, cost: history, source: ours}
+      - {id: chg.refactoring_detector, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [pyref, plain_diff, none], source: "PyRef SCAM 2021 - method-level only, Python-native"}
+      - {id: chg.pr_linkage, type: bool, value: null, safety: neutral, cost: metadata, source: "SWE-bench ICLR 2024"}
+      - {id: chg.issue_linkage, type: bool, value: null, safety: neutral, cost: metadata, source: "SWE-bench ICLR 2024"}
+      - {id: chg.commit_message_filters, type: list, value: null, safety: neutral, cost: history,
+         source: "Tufano TOSEM 2019", note: "Their chain: message matches (fix|solve) AND (bug|issue|problem|error)."}
+
+  - id: L7
+    name: Authorship and AI attribution
+    params:
+      - {id: ai.per_instance_labelling, type: bool, value: false, safety: neutral, cost: analysis,
+         source: "Xu et al. TOSEM - ~64% AUC on Python, 69.8% below 20 LOC; Suh ICSE 2025 - most detectors below 0.60 accuracy",
+         note: "HARD NO. At 1-5 lines of Python this is not defensible. Anyone proposing it must beat these numbers first."}
+      - {id: ai.positive_signals, type: list, value: null, safety: denominator, cost: history,
+         source: "Robbes MSR 2026",
+         note: "Co-authored-by trailers, agent email domains, CLAUDE.md, .cursor/, branch prefixes."}
+      - {id: ai.signal_sources, type: list, value: null, safety: denominator, cost: history,
+         options_note: "commit trailer, PR author, PR body, config file presence, branch name"}
+      - {id: ai.unlabelled_default, type: enum, value: unlabelled, safety: neutral, cost: neutral,
+         options: [unlabelled, human], source: "positive-unlabelled framing",
+         note: "Absence of an AI signal is NOT evidence of a human. ~40% of agent-using projects leave no commit-level signal and ~20% gitignore the config files."}
+      - {id: ai.pu_method, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [elkan_noto, bagging_pu, naive_positive_only], source: ours}
+      - {id: ai.exposure_cutoff_date, type: date, value: null, safety: denominator, cost: history,
+         source: ours, note: "Date-split proxy for AI exposure. Confounded with everything else that changed - state that."}
+      - {id: ai.breakpoint_date, type: date, value: 2022-11-30, safety: neutral, cost: neutral,
+         source: "ChatGPT public release; our own pre-registered breakpoint",
+         note: "PRE-REGISTERED HYPOTHESIS, not an assumption: AI-signalled authorship rises after this date. Must be falsifiable - fit the change point rather than assuming it, and report the fitted date against this prior. If the data puts the break elsewhere, that is the finding."}
+      - {id: ai.breakpoint_method, type: enum, value: null, safety: neutral, cost: analysis,
+         options: [fitted_changepoint, prespecified_split, both_reported],
+         source: ours, note: "both_reported is the honest option: fit it AND test the pre-registered date."}
+      - {id: ai.signal_is_lower_bound, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "Robbes MSR 2026 - ~40% of agent-using projects leave no commit-level signal, ~20% gitignore the config",
+         note: "Any measured AI share is a LOWER BOUND on signal prevalence, and signal prevalence is not AI prevalence. A rising curve may be rising disclosure. Say so next to the chart."}
+      - {id: ai.author_alias_merge, type: bool, value: null, safety: neutral, cost: history, source: ours}
+      - {id: ai.bot_exclusion, type: bool, value: true, safety: denominator, cost: history, source: "BoDeGHa / BIMAN"}
+
+  - id: L8
+    name: Sampling and splits
+    params:
+      - {id: split.method, type: enum, value: null, safety: neutral, cost: neutral,
+         options: [temporal, repo_disjoint, both], source: "Nie ACL 2022; Falessi EMSE 2020",
+         note: "Mixed-project evaluation is always inflated. Walk-forward beats k-fold on AUC and bias."}
+      - {id: split.cutoff_date, type: date, value: null, safety: neutral, cost: neutral,
+         source: "TypyBench split test by repo creation date - the one thing worth copying outright",
+         note: "They never stated their cutoff, so their contamination estimate cannot be repeated. State ours."}
+      - {id: split.ratios, type: object, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: split.repo_disjoint, type: bool, value: true, safety: neutral, cost: neutral, source: ours}
+      - {id: split.contamination_report, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "LiveCodeBench; Riddell ACL 2024", note: "Report contamination rather than asserting its absence."}
+      - {id: split.model_cutoff_tags, type: bool, value: null, safety: neutral, cost: neutral,
+         source: "LiveCodeBench", note: "Date-tag every item; score only on items released after a model's cutoff."}
+      - {id: split.holdout_freeze_date, type: date, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: sample.strategy, type: enum, value: null, safety: denominator, cost: neutral,
+         options: [census, stratified, greedy_coverage], source: "Nagappan FSE 2013"}
+      - {id: sample.strata, type: list, value: null, safety: denominator, cost: neutral,
+         source: ours, note: "Candidates: cohort/age, size band, domain, popularity band, AI-exposure era."}
+      - {id: sample.coverage_report, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "Nagappan FSE 2013", note: "Two years of ICSE+FSE papers covered 9.15% of their universe. Report ours."}
+
+  - id: L9
+    name: Reproducibility, evolution and ops
+    params:
+      - {id: ops.pin_sha, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "TypyBench ships no SHAs, which rules out any temporal analysis on their artifact",
+         note: "NON-NEGOTIABLE for us - our questions are temporal."}
+      - {id: ops.instance_record_fields, type: list,
+         value: [repo_url, commit_sha, file_path, line_span, author_date, idiom_id, detector_version],
+         safety: neutral, cost: neutral, source: "mining-criterion standing rule 2"}
+      - {id: ops.funnel_report, type: bool, value: true, safety: neutral, cost: neutral,
+         source: "mining-criterion standing rule 5", note: "Counts removed at every stage."}
+      - {id: ops.clone_mode, type: enum, value: null, safety: neutral, cost: clone, options: [bare, blobless, treeless, full]}
+      - {id: ops.cache_key, type: enum, value: null, safety: neutral, cost: neutral, options: [blob_hash, path_and_sha]}
+      - {id: ops.rate_limit_strategy, type: string, value: null, safety: neutral, cost: neutral}
+      - {id: ops.cost_budget, type: string, value: null, safety: neutral, cost: neutral,
+         source: ours, note: "reaper needed a 200-node cluster for a month. PHANTOM did 1.79M repos in 21.5 days on one PC. Know which we are."}
+      - {id: ops.criterion_version, type: semver, value: null, safety: neutral, cost: neutral,
+         source: ours, note: "THE evolving-benchmark parameter. Every published number cites the criterion version that produced it."}
+      - {id: ops.idiom_registry_version, type: semver, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: ops.new_idiom_admission, type: string, value: null, safety: neutral, cost: neutral,
+         source: ours, note: "How a new PEP enters the benchmark: required detector accuracy, minimum site count, back-fill policy."}
+      - {id: ops.instance_revalidation, type: enum, value: null, safety: neutral, cost: neutral,
+         options: [never, on_rerun, on_upstream_change], source: ours,
+         note: "Upstream repos disappear, rewrite history and relicense. Decide before it happens."}
+      - {id: ops.deprecation_policy, type: string, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: ops.rerun_cadence, type: enum, value: null, safety: neutral, cost: neutral,
+         options: [per_python_release, quarterly, annual, on_demand], source: ours}
+      - {id: ops.determinism_seed, type: int, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: ops.manifest_schema_version, type: semver, value: null, safety: neutral, cost: neutral, source: ours}
+
+  - id: L10
+    name: Ethics and legal
+    params:
+      - {id: eth.redistribution_basis, type: enum, value: null, safety: neutral, cost: neutral,
+         options: [licence_allowlist, links_and_shas_only, fair_use_claim], source: "Gold & Krinke EMSE 2022",
+         note: "links_and_shas_only sidesteps most of this - the benchmark ships pointers, not code."}
+      - {id: eth.personal_data_policy, type: string, value: null, safety: neutral, cost: neutral,
+         source: "Gold & Krinke EMSE 2022", note: "Commit metadata is personal data even when the code is openly licensed."}
+      - {id: eth.author_pseudonymisation, type: bool, value: null, safety: neutral, cost: neutral, source: ours}
+      - {id: eth.optout_mechanism, type: bool, value: null, safety: neutral, cost: neutral, source: ours}
