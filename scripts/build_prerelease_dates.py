@@ -24,7 +24,7 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SIM = ROOT.parent / "sim" / "taxonomy"
+DATA = ROOT / "data"          # was sim/taxonomy/ - see data/README.md
 CACHE = ROOT / ".pep-cache"
 OUT = ROOT / "prerelease-dates.json"
 
@@ -99,7 +99,7 @@ def earliest(text: str, version: str) -> dict | None:
 
 def main() -> int:
     offline = "--offline" in sys.argv
-    rels = json.loads((SIM / "python_releases.json").read_text(encoding="utf-8"))
+    rels = json.loads((DATA / "python_releases.json").read_text(encoding="utf-8"))
 
     out, missing = {}, []
     for v in WANTED:
@@ -134,7 +134,7 @@ def main() -> int:
         "what": "first X.Y.0 pre-release date per Python version, from that version's schedule PEP",
         "why": "Dyer ICSE 2014 RQ1 - eligibility must be cut at the pre-release date, not the "
                "final release, or every anticipation event is discarded",
-        "source": "peps.python.org, schedule PEP recorded as source_pep in sim/taxonomy/python_releases.json",
+        "source": "peps.python.org, schedule PEP recorded as source_pep in data/python_releases.json",
         "missing": missing, "versions": out,
     }, indent=1) + "\n", encoding="utf-8")
     print("\nresolved %d/%d; missing: %s" % (len(out), len(WANTED), missing or "none"))

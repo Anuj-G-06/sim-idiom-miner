@@ -1,8 +1,8 @@
 {
- "generated": "2026-09-26",
+ "generated": "2026-09-27",
  "what": "first X.Y.0 pre-release date per Python version, from that version's schedule PEP",
  "why": "Dyer ICSE 2014 RQ1 - eligibility must be cut at the pre-release date, not the final release, or every anticipation event is discarded",
- "source": "peps.python.org, schedule PEP recorded as source_pep in sim/taxonomy/python_releases.json",
+ "source": "peps.python.org, schedule PEP recorded as source_pep in data/python_releases.json",
  "missing": [
   [
    "3.0",

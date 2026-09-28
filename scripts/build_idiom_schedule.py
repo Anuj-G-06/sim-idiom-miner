@@ -17,7 +17,7 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SIM = ROOT.parent / "sim" / "taxonomy"
+DATA = ROOT / "data"          # was sim/taxonomy/ - see data/README.md
 OUT_JSON = ROOT / "idiom-schedule.json"
 OUT_MD = ROOT / "docs" / "idiom-schedule.md"
 
@@ -55,9 +55,9 @@ def md_cell(x: str) -> str:
 
 
 def load(name):
-    p = SIM / name
+    p = DATA / name
     if not p.exists():
-        sys.exit("missing %s - this script reads SIM's verified taxonomy" % p)
+        sys.exit("missing %s - run scripts/refresh_reference_data.py" % p)
     return json.loads(p.read_text(encoding="utf-8"))
 
 
