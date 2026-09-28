@@ -98,13 +98,13 @@ def write_pep_index() -> None:
             for k, v in index.items()}
     (TAXONOMY / "peps_index.json").write_text(
         json.dumps(slim, indent=0, sort_keys=True), encoding="utf-8")
-    print(f"  vendored {len(slim)} PEPs -> taxonomy/peps_index.json")
+    print(f"  vendored {len(slim)} PEPs -> data/peps_index.json")
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--releases-only", action="store_true",
-                    help="refresh python_releases.json and leave the vendored PEP index untouched")
+                    help="refresh data/python_releases.json and leave the vendored PEP index untouched")
     args = ap.parse_args(argv)
     TAXONOMY.mkdir(parents=True, exist_ok=True)
     if not args.releases_only:

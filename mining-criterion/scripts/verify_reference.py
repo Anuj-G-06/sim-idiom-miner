@@ -4,6 +4,7 @@ r"""Contract checks for the vendored reference data and the script that builds i
 
 verify.py checks pipeline OUTPUT and verify_detectors.py checks the detectors;
 this checks the INPUT the age-fair scoring trusts: data/python_releases.json.
+It is standalone: no imports from the detection layer, no network.
 No network: the builder runs on a fixture shaped exactly like
 peps.python.org/api/python-releases.json.
 

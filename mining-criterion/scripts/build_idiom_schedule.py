@@ -1,7 +1,7 @@
 """Build the idiom mining schedule from verified PEP and release data.
 
-Reads SIM's `taxonomy/peps_index.json` (738 PEPs, scraped from peps.python.org)
-and `taxonomy/python_releases.json` (26 versions, cross-checked) and emits the
+Reads `data/peps_index.json` (738 PEPs, from peps.python.org) and
+`data/python_releases.json` (26 versions, cross-checked) and emits the
 per-idiom mining window: release date minus one year to release date plus one.
 
 Nothing is typed by hand. If a PEP's version is wrong here, it is wrong in the
@@ -78,8 +78,8 @@ def main() -> int:
         "generated": today.isoformat(),
         "window_years": WINDOW_YEARS,
         "sources": {
-            "peps": "sim/taxonomy/peps_index.json (peps.python.org)",
-            "releases": "sim/taxonomy/python_releases.json (peps.python.org api, cross-checked)",
+            "peps": "mining-criterion/data/peps_index.json (from peps.python.org/api/peps.json)",
+            "releases": "mining-criterion/data/python_releases.json (peps.python.org api, cross-checked against endoflife.date)",
         },
         "note": "Windows are release_date -/+ %d year. A window ending after `generated` is "
                 "incomplete - the post-release half has not happened yet." % WINDOW_YEARS,
@@ -171,7 +171,8 @@ def build(pep, wave, peps, rels, today, proposed):
     }
 
 
-# From sim/taxonomy/idioms.py, read 2026-09-26.
+# From sim/taxonomy/idioms.py as it stood 2026-09-26. NOTE: PR #1 replaces that
+# module with sim_miner/taxonomy.py; re-read before relying on these.
 SIM_DETECTORS = {
     8: "15 idioms (style)", 484: "annotation-resolvability", 526: "variable-annotations",
     544: "protocol, runtime-checkable-protocol", 589: "typed-dict", 604: "union-syntax",
