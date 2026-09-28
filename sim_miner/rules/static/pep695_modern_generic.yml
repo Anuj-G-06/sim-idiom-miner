@@ -1,0 +1,16 @@
+id: pep695-modern-generic
+language: python
+severity: info
+message: "Modern generic class/function with type parameters (PEP 695)"
+metadata:
+  idiom_id: type-param-syntax
+  pep: 695
+  side: modern
+rule:
+  any:
+    - kind: class_definition
+      has:
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        kind: type_parameter
