@@ -1,0 +1,221 @@
+{
+  "1.6": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2000-09-05",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 160,
+    "state": "actual"
+  },
+  "2.0": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2000-10-16",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 200,
+    "state": "actual"
+  },
+  "2.1": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2001-04-17",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 226,
+    "state": "actual"
+  },
+  "2.2": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2001-12-21",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 251,
+    "state": "actual"
+  },
+  "2.3": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2003-07-29",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 283,
+    "state": "actual"
+  },
+  "2.4": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2004-11-30",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 320,
+    "state": "actual"
+  },
+  "2.5": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2006-09-19",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 356,
+    "state": "actual"
+  },
+  "2.6": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2008-10-01",
+    "release_date": "2008-10-01",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 361,
+    "state": "actual"
+  },
+  "2.7": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2010-07-03",
+    "release_date": "2010-07-03",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 373,
+    "state": "actual"
+  },
+  "3.0": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2008-12-03",
+    "release_date": "2008-12-03",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 361,
+    "state": "actual"
+  },
+  "3.1": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2009-06-27",
+    "release_date": "2009-06-27",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 375,
+    "state": "actual"
+  },
+  "3.10": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2021-10-04",
+    "release_date": "2021-10-04",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 619,
+    "state": "actual"
+  },
+  "3.11": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2022-10-24",
+    "release_date": "2022-10-24",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 664,
+    "state": "actual"
+  },
+  "3.12": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2023-10-02",
+    "release_date": "2023-10-02",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 693,
+    "state": "actual"
+  },
+  "3.13": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2024-10-07",
+    "release_date": "2024-10-07",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 719,
+    "state": "actual"
+  },
+  "3.14": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2025-10-07",
+    "release_date": "2025-10-07",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 745,
+    "state": "actual"
+  },
+  "3.15": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2026-10-01",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 790,
+    "state": "expected"
+  },
+  "3.16": {
+    "crosscheck_agrees": null,
+    "crosscheck_endoflife": null,
+    "release_date": "2027-10-05",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 826,
+    "state": "expected"
+  },
+  "3.2": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2011-02-20",
+    "release_date": "2011-02-20",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 392,
+    "state": "actual"
+  },
+  "3.3": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2012-09-29",
+    "release_date": "2012-09-29",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 398,
+    "state": "actual"
+  },
+  "3.4": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2014-03-16",
+    "release_date": "2014-03-16",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 429,
+    "state": "actual"
+  },
+  "3.5": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2015-09-13",
+    "release_date": "2015-09-13",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 478,
+    "state": "actual"
+  },
+  "3.6": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2016-12-23",
+    "release_date": "2016-12-23",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 494,
+    "state": "actual"
+  },
+  "3.7": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2018-06-27",
+    "release_date": "2018-06-27",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 537,
+    "state": "actual"
+  },
+  "3.8": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2019-10-14",
+    "release_date": "2019-10-14",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 569,
+    "state": "actual"
+  },
+  "3.9": {
+    "crosscheck_agrees": true,
+    "crosscheck_endoflife": "2020-10-05",
+    "release_date": "2020-10-05",
+    "source": "https://peps.python.org/api/python-releases.json",
+    "source_pep": 596,
+    "state": "actual"
+  },
+  "_meta": {
+    "crosscheck": "Independently compared against endoflife.date: 17 agreed, 0 disagreed.",
+    "description": "Python feature-release dates: the 'X.Y.0 final' stage of each version in peps.python.org/api/python-releases.json. state = actual | expected.",
+    "disagreements": [],
+    "expected": [
+      "3.15",
+      "3.16"
+    ],
+    "missing": [],
+    "regenerate_with": "python refresh_reference_data.py"
+  }
+}

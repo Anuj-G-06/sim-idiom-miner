@@ -1,0 +1,114 @@
+{
+ "generated": "2026-09-27",
+ "what": "first X.Y.0 pre-release date per Python version, from that version's schedule PEP",
+ "why": "Dyer ICSE 2014 RQ1 - eligibility must be cut at the pre-release date, not the final release, or every anticipation event is discarded",
+ "source": "peps.python.org, schedule PEP recorded as source_pep in data/python_releases.json",
+ "missing": [
+  [
+   "3.0",
+   "no X.0 alpha/beta/rc date found in PEP 361"
+  ]
+ ],
+ "versions": {
+  "3.5": {
+   "version": "3.5",
+   "schedule_pep": 478,
+   "source_url": "https://peps.python.org/pep-0478/",
+   "first_prerelease": "2015-02-08",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.5.0 alpha 1: February 8, 2015",
+   "final_release": "2015-09-13",
+   "anticipation_window_days": 217
+  },
+  "3.6": {
+   "version": "3.6",
+   "schedule_pep": 494,
+   "source_url": "https://peps.python.org/pep-0494/",
+   "first_prerelease": "2016-05-17",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.6.0 alpha 1: 2016-05-17",
+   "final_release": "2016-12-23",
+   "anticipation_window_days": 220
+  },
+  "3.7": {
+   "version": "3.7",
+   "schedule_pep": 537,
+   "source_url": "https://peps.python.org/pep-0537/",
+   "first_prerelease": "2017-09-19",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.7.0 alpha 1: 2017-09-19",
+   "final_release": "2018-06-27",
+   "anticipation_window_days": 281
+  },
+  "3.8": {
+   "version": "3.8",
+   "schedule_pep": 569,
+   "source_url": "https://peps.python.org/pep-0569/",
+   "first_prerelease": "2019-02-03",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.8.0 alpha 1: Sunday, 2019-02-03",
+   "final_release": "2019-10-14",
+   "anticipation_window_days": 253
+  },
+  "3.9": {
+   "version": "3.9",
+   "schedule_pep": 596,
+   "source_url": "https://peps.python.org/pep-0596/",
+   "first_prerelease": "2019-11-19",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.9.0 alpha 1: Tuesday, 2019-11-19",
+   "final_release": "2020-10-05",
+   "anticipation_window_days": 321
+  },
+  "3.10": {
+   "version": "3.10",
+   "schedule_pep": 619,
+   "source_url": "https://peps.python.org/pep-0619/",
+   "first_prerelease": "2020-10-05",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.10.0 alpha 1: Monday, 2020-10-05",
+   "final_release": "2021-10-04",
+   "anticipation_window_days": 364
+  },
+  "3.11": {
+   "version": "3.11",
+   "schedule_pep": 664,
+   "source_url": "https://peps.python.org/pep-0664/",
+   "first_prerelease": "2021-10-05",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.11.0 alpha 1: Tuesday, 2021-10-05",
+   "final_release": "2022-10-24",
+   "anticipation_window_days": 384
+  },
+  "3.12": {
+   "version": "3.12",
+   "schedule_pep": 693,
+   "source_url": "https://peps.python.org/pep-0693/",
+   "first_prerelease": "2022-10-24",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.12.0 alpha 1: Monday, 2022-10-24",
+   "final_release": "2023-10-02",
+   "anticipation_window_days": 343
+  },
+  "3.13": {
+   "version": "3.13",
+   "schedule_pep": 719,
+   "source_url": "https://peps.python.org/pep-0719/",
+   "first_prerelease": "2023-10-13",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.13.0 alpha 1: Friday, 2023-10-13",
+   "final_release": "2024-10-07",
+   "anticipation_window_days": 360
+  },
+  "3.14": {
+   "version": "3.14",
+   "schedule_pep": 745,
+   "source_url": "https://peps.python.org/pep-0745/",
+   "first_prerelease": "2024-10-15",
+   "first_prerelease_kind": "alpha",
+   "quote": "3.14.0 alpha 1: Tuesday, 2024-10-15",
+   "final_release": "2025-10-07",
+   "anticipation_window_days": 357
+  }
+ }
+}
