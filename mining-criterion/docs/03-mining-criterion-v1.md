@@ -256,8 +256,11 @@ measured.
 
 ## Part 4 — The funnel
 
-Cheap gates first, because `S_coverage` cannot be computed without a clone
-(sim/docs/repo-selection.md). Counts are recorded at every arrow.
+Cheap gates first, because the clone is the expensive step. All five ranking terms
+come from metadata and commit history, so the ranking itself needs no clone — that
+is a change from the earlier design, which scored a coverage term requiring a full
+SIM run per candidate ([`../../docs/repo-selection.md`](../../docs/repo-selection.md)).
+Counts are recorded at every arrow.
 
 | stage | cost/repo | inputs | keeps |
 |---|---|---|---|
