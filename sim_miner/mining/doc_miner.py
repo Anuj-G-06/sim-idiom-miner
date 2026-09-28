@@ -4,8 +4,8 @@ Mines the authoritative source repos — the PEPs (github.com/python/peps) and
 the CPython library docs (github.com/python/cpython, Doc/library) — and emits
 exactly one file per idiom:
 
-    benchmark/fixtures/<idiom_id>/pep_example.py
-    benchmark/fixtures/<idiom_id>/manifest.json     # provenance + runner-up count
+    sim_miner/fixtures/<idiom_id>/pep_example.py
+    sim_miner/fixtures/<idiom_id>/manifest.json     # provenance + runner-up count
 
 Selection, not concatenation: every code block in the sources is a candidate;
 a candidate qualifies only if it EXECUTES as-is (exit 0) — either standalone
@@ -15,10 +15,10 @@ candidates the best one wins: modern side preferred, then the most substantial
 example that still reads as one example (<= MAX_EXAMPLE_LINES).
 
 PEPs whose docs never show a runnable whole yield no file and are reported;
-those go to the curated suite (benchmark/examples/) during PEP intake.
+those go to the curated suite (sim_miner/examples/) during PEP intake.
 
-    python -m benchmark.doc_miner --kind static
-    python -m benchmark.doc_miner --idiom union-syntax
+    python -m sim_miner.doc_miner --kind static
+    python -m sim_miner.doc_miner --idiom union-syntax
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 
-from benchmark.taxonomy import ALL_IDIOMS, IdiomSpec
+from sim_miner.mining.taxonomy import ALL_IDIOMS, IdiomSpec
 
 HERE = Path(__file__).resolve().parent
 FIXTURES = HERE / "fixtures"

@@ -27,4 +27,4 @@ Thumbs.db
 id_rsa*
 
 # ── Benchmark: regenerable artifacts ──────────────────────────────────────────
-benchmark/sources/
+sim_miner/sources/

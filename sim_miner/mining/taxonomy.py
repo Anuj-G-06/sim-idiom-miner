@@ -24,7 +24,7 @@ Field semantics that matter:
                 (e.g. TypeAlias -> PEP 695). The supersession chain is itself
                 a finding: an idiom can be both modern and outdated.
 
-Run `python -m benchmark.taxonomy` to validate and print the summary table.
+Run `python -m sim_miner.taxonomy` to validate and print the summary table.
 """
 
 from __future__ import annotations

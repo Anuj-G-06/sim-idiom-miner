@@ -7,7 +7,7 @@ Two cuts:
   * paired   — legacy + modern file both present -> migration tasks
   * unpaired — modern file only                  -> detection / generation tasks
 
-Export the JSON Schema with:  python -m benchmark.schema
+Export the JSON Schema with:  python -m sim_miner.schema
 """
 
 from __future__ import annotations

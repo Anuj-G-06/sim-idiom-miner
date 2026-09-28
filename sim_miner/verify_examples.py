@@ -1,11 +1,11 @@
-"""Execute every curated example under benchmark/examples/; all must exit 0.
+"""Execute every curated example under sim_miner/examples/; all must exit 0.
 
 Also cross-checks the directory against the taxonomy: every minable static
 idiom must have a modern.py, and a legacy.py iff the taxonomy defines a legacy
 form. (py-typed is exempt: it is a repo-level marker, not expressible as a
 script; inlined-comprehensions is exempt: no surface syntax.)
 
-    python -m benchmark.verify_examples
+    python -m sim_miner.verify_examples
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from benchmark.taxonomy import ALL_IDIOMS
+from sim_miner.mining.taxonomy import ALL_IDIOMS
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
 NOT_SCRIPTABLE = {"py-typed", "inlined-comprehensions"}
