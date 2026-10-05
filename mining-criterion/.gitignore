@@ -13,3 +13,10 @@
 .venv/
 __pycache__/
 *.pyc
+
+# Checkout of github.com/python/peps, used to BUILD the registry.
+#
+# Not committed: 39 MB, and it is upstream's history, not ours. What we commit
+# is the derived registry (data/pep_registry.json) plus the upstream SHA it was
+# built from, so a clone reproduces every number without needing this.
+.peps-checkout/

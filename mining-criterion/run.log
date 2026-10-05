@@ -20,3 +20,12 @@
     gated 375/440
     gated 400/440
     gated 425/440
+  survived gates: 142
+
+  wrote corpus.jsonl (50 repos) and funnel.json
+    -py_files_min                 121
+    -require_license              61
+    -license_allowlist            45
+    -require_packaging_manifest   41
+    -committers_min               28
+    -exclude_templates            2
