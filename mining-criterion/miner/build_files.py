@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from .filetable import build_file_row
+from .filetable import build_file_row, parse_commit_chain
 from .floor import FloorChange, build_timeline, floor_at
 
 MANIFESTS = ("pyproject.toml", "setup.py", "setup.cfg")
@@ -75,9 +75,22 @@ def floor_history(repo: Path) -> list[FloorChange]:
     return changes
 
 
-def py_files(repo: Path, limit: int) -> list[Path]:
+def py_files(repo: Path, limit: int) -> list[str]:
     out = git(repo, "ls-files", "*.py").splitlines()
-    return [repo / p for p in out[:limit]]
+    return out[:limit]
+
+
+def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
+    """Every commit touching every file, newest first — one subprocess.
+
+    `--no-merges` because a merge touches paths it did not change (MA-SZZ and
+    PyRef both exclude them), and first-parent so a long-lived branch does not
+    replay its whole history into the chain.
+    """
+    log = git(repo, "log", "--first-parent", "--no-merges",
+              "--max-count=%d" % max_commits,
+              "--format=@@@%H%x09%aI", "--name-only")
+    return parse_commit_chain(log)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -88,7 +101,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     ap.add_argument("--max-files", type=int, default=4000,
-                    help="cap per repo; home-assistant alone has 19,170")
+                    help="cap files per repo; home-assistant alone has 19,170")
+    ap.add_argument("--max-chain", type=int, default=20,
+                    help="cap commits kept per FILE (default 20, newest first)")
+    ap.add_argument("--max-commits", type=int, default=20000,
+                    help="cap commits walked per repo")
     args = ap.parse_args(argv)
 
     rows = [json.loads(l) for l in Path(args.corpus).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -110,25 +127,34 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         timeline = build_timeline(floor_history(dest))
-        paths = py_files(dest, args.max_files)
+        chain = commit_chain(dest, args.max_commits)
+        tracked = set(py_files(dest, args.max_files))
+
         n = 0
-        for p in paths:
+        for rel in sorted(tracked):
+            entries = chain.get(rel) or []
+            if not entries:
+                continue                     # never touched in the window we walked
+            # Content is read at HEAD. Each row still carries its OWN commit and
+            # date, so the floor is resolved at that moment rather than today.
+            # Reading each historical blob would be exact and costs one git call
+            # per row; recorded as a limitation in the manifest instead.
             try:
-                content = p.read_text(encoding="utf-8", errors="replace")
+                content = (dest / rel).read_text(encoding="utf-8", errors="replace")
             except OSError:
                 continue
-            rel = p.relative_to(dest).as_posix()
-            when = dt.date.fromisoformat(r["last_commit_date"])
-            out.write(json.dumps(build_file_row(
-                repo_url=r["repo_url"], full_name=name, commit_sha=sha,
-                author_date=when, file_path=rel, content=content,
-                floor_at_commit=floor_at(timeline, when))) + "\n")
-            n += 1
+            for sha_c, when in entries[: args.max_chain]:
+                out.write(json.dumps(build_file_row(
+                    repo_url=r["repo_url"], full_name=name, commit_sha=sha_c,
+                    author_date=when, file_path=rel, content=content,
+                    floor_at_commit=floor_at(timeline, when))) + "\n")
+                n += 1
         total += n
-        manifest.append({"full_name": name, "commit_sha": sha, "files": n,
-                         "floor_periods": len(timeline)})
-        print("  %2d/%d  %-34s %s  %4d files  %d floor periods"
-              % (i, len(rows), name[:34], sha[:8], n, len(timeline)), flush=True)
+        manifest.append({"full_name": name, "head_sha": sha, "file_rows": n,
+                         "files": len(tracked), "floor_periods": len(timeline)})
+        print("  %2d/%d  %-32s %s  %5d rows from %4d files, %d floor periods"
+              % (i, len(rows), name[:32], sha[:8], n, len(tracked), len(timeline)),
+              flush=True)
 
     out.close()
     Path(args.out).with_suffix(".manifest.json").write_text(

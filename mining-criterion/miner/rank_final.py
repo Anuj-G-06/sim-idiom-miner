@@ -1,0 +1,115 @@
+"""Stage 8 — the real ranking, over the file table, after dedup.
+
+The order matters and is the point:
+
+    filter -> columns -> dedup -> RANK -> cut
+
+The prefilter in stage 2 only gated. It never ranked, because before the files
+are measured the only available numbers are what the API happened to know —
+stars, a file count — which describe a repository's reputation rather than its
+code. Ranking on those and cutting to N would fix the corpus before a single
+real metric existed.
+
+These terms are measured from the code, after duplicates are removed, and every
+one is still denominator-safe: none can see whether an idiom is present.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+from dataclasses import dataclass, field
+
+from .score import percentile_rank, target_band
+
+FINAL_TERMS = ("volume", "density", "documentation", "survival", "health")
+
+
+@dataclass(frozen=True)
+class RankedRepo:
+    full_name: str
+    total: float
+    subscores: dict[str, float] = field(default_factory=dict)
+    profile: dict = field(default_factory=dict)
+
+
+def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
+    """Aggregate file rows into one profile per repository.
+
+    Distinct counts exclude rows dedup marked, which is why dedup runs first: a
+    repo padded with vendored copies must not out-rank one with the same amount
+    of original code.
+    """
+    agg: dict[str, dict] = defaultdict(lambda: {
+        "files": 0, "distinct_files": 0, "sloc_total": 0, "sloc_distinct": 0,
+        "comment_lines": 0, "ast_nodes": 0, "parse_failures": 0,
+        "test_files": 0, "excluded_files": 0, "commit_rows": 0,
+    })
+
+    # One row per (file, commit): collapse to one entry per file first.
+    # Summing over rows would multiply a repo's size by its commit depth, so
+    # the longest-lived repositories -- the ones a temporal study most wants --
+    # would score highest for entirely the wrong reason.
+    per_file: dict[tuple[str, str], dict] = {}
+    rows_per_repo: dict[str, int] = defaultdict(int)
+    for r in file_rows:
+        rows_per_repo[r["full_name"]] += 1
+        key = (r["full_name"], r.get("file_path", ""))
+        if key not in per_file:
+            per_file[key] = r
+
+    for (name, _path), r in per_file.items():
+        a = agg[name]
+        a["files"] += 1
+        a["sloc_total"] += r.get("sloc", 0)
+        a["comment_lines"] += r.get("comment_lines", 0)
+        a["ast_nodes"] += r.get("ast_nodes", 0)
+        if not r.get("parses", True):
+            a["parse_failures"] += 1
+        if r.get("is_test"):
+            a["test_files"] += 1
+        if r.get("is_vendored") or r.get("is_generated"):
+            a["excluded_files"] += 1
+        if not r.get("is_duplicate"):
+            a["distinct_files"] += 1
+            a["sloc_distinct"] += r.get("sloc", 0)
+    for name, n in rows_per_repo.items():
+        agg[name]["commit_rows"] = n
+
+    for a in agg.values():
+        n = max(a["files"], 1)
+        a["parse_failure_rate"] = round(a["parse_failures"] / n, 4)
+        a["comment_ratio"] = round(
+            a["comment_lines"] / max(a["sloc_total"] + a["comment_lines"], 1), 4)
+        a["ast_per_sloc"] = round(a["ast_nodes"] / max(a["sloc_distinct"], 1), 3)
+        a["duplicate_rate"] = round(1 - a["distinct_files"] / n, 4)
+    return dict(agg)
+
+
+def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
+    """Five equally-weighted percentile terms over the measured profiles."""
+    profiles = repo_profiles(file_rows)
+    if not profiles:
+        return []
+    names = sorted(profiles)
+
+    raw = {
+        # how much original code there is to find idioms in
+        "volume": [profiles[n]["sloc_distinct"] for n in names],
+        # structure per line: dense code has more to detect than config-like code
+        "density": [profiles[n]["ast_per_sloc"] for n in names],
+        # commented code signals maintenance; the band avoids rewarding
+        # docstring-only files at one end or uncommented dumps at the other
+        "documentation": [profiles[n]["comment_ratio"] for n in names],
+        # what fraction of the repo is NOT a duplicate of something else
+        "survival": [1 - profiles[n]["duplicate_rate"] for n in names],
+        # files we could actually parse
+        "health": [1 - profiles[n]["parse_failure_rate"] for n in names],
+    }
+    pct = {k: percentile_rank(v) for k, v in raw.items()}
+    pct["documentation"] = [target_band(p) for p in pct["documentation"]]
+
+    out = []
+    for i, n in enumerate(names):
+        subs = {t: pct[t][i] for t in FINAL_TERMS}
+        out.append(RankedRepo(n, sum(subs.values()) / len(FINAL_TERMS),
+                              subs, profiles[n]))
+    return sorted(out, key=lambda r: (-r.total, r.full_name))
