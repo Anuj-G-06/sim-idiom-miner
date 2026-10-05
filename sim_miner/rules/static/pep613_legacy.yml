@@ -1,0 +1,20 @@
+id: pep613-legacy
+language: python
+severity: info
+message: "Legacy bare-assignment type alias (PEP 613)"
+metadata:
+  idiom_id: type-alias
+  pep: 613
+  side: legacy
+  confidence: medium
+rule:
+  kind: expression_statement
+  has:
+    kind: assignment
+    not:
+      has:
+        kind: type
+    has:
+      kind: subscript
+  inside:
+    kind: module

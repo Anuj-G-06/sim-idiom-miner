@@ -1,0 +1,16 @@
+id: pep560-modern
+language: python
+severity: info
+message: "__class_getitem__ / __mro_entries__ (PEP 560)"
+metadata:
+  idiom_id: class-getitem
+  pep: 560
+  side: modern
+rule:
+  kind: function_definition
+  has:
+    kind: identifier
+    regex: "^(__class_getitem__|__mro_entries__)$"
+  inside:
+    kind: class_definition
+    stopBy: end
