@@ -76,6 +76,40 @@ It also carries each idiom PEP's own commit history, which is the only
 machine-readable source of acceptance dates — the `Resolution` header is usually a
 mailing-list link. PEP 604 was marked Final on 2024-02-16.
 
+## Current behaviour: always the latest upstream
+
+`scripts/build_pep_registry.py` fetches `python/peps` HEAD and records the SHA it
+landed on. Every build is therefore grounded in upstream as it stands at build
+time, and `upstream_sha` in the output says exactly which "now" that was.
+
+## Idea, not yet built: sample the registry as of a past date
+
+Because the registry comes from git rather than a scrape, we could reconstruct it
+**as it stood at any earlier point** — letting a user ask what the idiom set looked
+like in, say, 2023, and build a corpus against the knowledge available then.
+
+Why it is worth doing eventually: this is a temporal study, and a registry pinned
+to today quietly imports hindsight. A PEP that was `Draft` in 2023 and is `Final`
+now would be treated as settled for the whole period. Sampling as-of removes that,
+and makes a 2023 slice reproducible by someone who was not there.
+
+**Half of it already exists.** `clone_or_update(dest, pin=SHA)` and
+`build_pep_registry.py --pin SHA` both take an upstream commit, so building at an
+old point works today if you know the SHA. What is missing is the convenience of
+resolving a date to one:
+
+```
+git -C .peps-checkout rev-list -1 --before=2023-01-01 main
+```
+
+So the work is roughly: add `--as-of DATE`, resolve it that way, and record both
+the date and the resolved SHA in the output. Status changes and new PEPs would
+then both roll back correctly, since each is just a commit.
+
+One caveat to handle if it is built: PEP *files* move. PEPs migrated from the repo
+root into `peps/` in September 2023 (commit `08d688fd`), so a checkout older than
+that needs the pre-move path. `read_all()` currently globs `peps/pep-*.rst` only.
+
 ## Related gotcha: never compare versions as floats
 
 `3.10` as a float is `3.1`, which sorts **below** `3.5`. Use tuples. This produced a
