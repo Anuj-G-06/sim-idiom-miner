@@ -21,12 +21,19 @@ idiom_set: data/idiom_set.json   # THE ALLOWLIST. 744 PEPs exist upstream; only
 # Not every stage is parameterised by the idiom set, and keeping that straight
 # is what lets one corpus serve many PEP selections.
 #
-#   PEP-INDEPENDENT -- ask "is this a real Python project, and what is in it?"
-#     1 frame      2 gates      5 acquire     6 files
-#     3 rank_prefilter          3b rank_final
+# THE STAGES, in execution order. One numbering; it is used everywhere.
 #
-#   PEP-DEPENDENT -- ask "could THIS idiom have been used here, then?"
-#     0 derive (floor + window)    8 floor comparison    9 eligibility
+#   0  derive       PEPs -> required floor + date window      PEP-DEPENDENT
+#   1  frame        GitHub search -> candidate pool
+#   2  gates        hard pass/fail, with reasons              -> candidates.jsonl
+#   3  acquire      blobless clone at a pinned SHA
+#   4  columns      one row per (file, commit)                -> files.jsonl
+#   5  rank         four terms, measured from the table
+#   6  cut          the top N                                 -> corpus.jsonl
+#   7  eligibility  per (repo, idiom, file, commit)           PEP-DEPENDENT
+#
+#   PEP-INDEPENDENT -- "is this a real Python project, and what is in it?"  1-6
+#   PEP-DEPENDENT   -- "could THIS idiom have been used here, then?"        0, 7
 #
 # The consequence worth building on: stages 1-6 produce a corpus and a file
 # table that are reusable across different PEP selections. Change the idiom set
@@ -129,63 +136,24 @@ gates:
   notebook_share_max: 0.5
 
 # ---------------------------------------------------------------------------
-# STAGE 3 — rank, then cut to 200.  Cost: free, uses stage-2 data.
-#
-# THE ONE RULE: every term below is a DENOMINATOR term. None of them can see
-# whether the repo uses any idiom. A numerator term here would guarantee our
-# own result and would be invisible in the output.
+# RETIRED — the prefilter rank.  Kept as a record, not as a stage.
 # ---------------------------------------------------------------------------
-# Ranking happens TWICE, and neither pass looks at a PEP. Both are pure
-# repo-quality questions answered from measured metrics.
+# This criterion used to rank gated survivors on GitHub API metadata (five
+# terms: popularity, activity, collaboration, size, longevity) and cut to 200
+# BEFORE cloning anything. That ordering fixed the corpus on reputation --
+# stars and a file count -- before one property of the code had been measured.
 #
-#   rank_prefilter  cheap metadata, before cloning. Its only job is deciding
-#                   WHAT TO CLONE, so it over-samples.
-#   rank_final      the real ranking, over the file table. Richer metrics --
-#                   sloc, comment ratio, AST density -- and it is
-#                   what picks the N that ship.
-#
-# Splitting them is why the expensive stage runs on a few hundred repos rather
-# than twenty thousand.
-rank_final:
-  runs_on: files.jsonl            # the table, not the API response
-  needs_peps: false
-  terms_from_table: [sloc_original, ast_per_sloc, comment_ratio,
-                     parse_failure_rate]
-  status: IMPLEMENTED -- miner/rank_final.py
-
-rank:                             # = rank_prefilter
-  needs_peps: false
-  target_corpus_size: null      # NOT a fixed number. Read the cut off the
-                                # distribution (docs/05-worked-example.md); the
-                                # runner takes --target, default 50.
-  method: mean_of_percentiles   # each term -> percentile rank in [0,1], then averaged
-  weights_equal: true           # stated rather than tuned; publish if ever changed
-  terms:
-    - id: popularity
-      measure: log10(1 + stars)
-      shape: monotonic
-      why: "heavy-tailed over four orders of magnitude; log keeps mega-repos from saturating it"
-    - id: activity
-      measure: log10(1 + commits_total)
-      shape: monotonic
-      why: "separates 'big and busy' from 'big and dead' - identical on stars alone"
-    - id: collaboration
-      measure: log10(1 + committers_total)
-      shape: monotonic
-      why: "Dyer reports adoption per committer as well as per project and per file"
-    - id: size
-      measure: py_files_total
-      shape: target_band        # peaks at the median, falls off at both tails
-      why: "too small and counts are noise; too large and one repo dominates every aggregate"
-    - id: longevity
-      measure: days(first_commit .. last_commit)
-      shape: monotonic
-      why: "a long history is what makes a temporal claim possible at all"
-  ties_broken_by: first_commit_date_ascending
-  record_all_subscores: true
+# The pipeline was reordered to `filter -> columns -> rank -> cut`. Stage 2 now
+# gates only; every survivor is cloned and measured, and the single ranking
+# happens at stage 5 on the file table. Code removed from miner/score.py,
+# which now holds only the two scoring primitives.
+rank_prefilter:
+  performed_here: false
+  rationale: ranked reputation, not code; cut before any column existed
+  replaced_by: stage 5 (rank_final), which runs on files.jsonl
 
 # ---------------------------------------------------------------------------
-# STAGE 4 — acquire.  Cost: minutes and disk per repo.
+# STAGE 3 — acquire.  Cost: minutes and disk per repo.
 # ---------------------------------------------------------------------------
 acquire:
   clone: full_history           # shallow clones cannot answer historical questions
@@ -224,7 +192,59 @@ dedup:
   publish_rate: deferred_to_matching     # no Python-specific figure exists; theirs will measure it
 
 # ---------------------------------------------------------------------------
-# STAGE 6 — time.  Dates ANNOTATE observations. They do not filter them.
+# STAGES 5-6 — rank, then cut.  Cost: free, uses the file table.
+#
+# THE ONE RULE: every term below is a DENOMINATOR term. None of them can see
+# whether the repo uses any idiom. A numerator term here would guarantee our
+# own result and would be invisible in the output. Enforced by a test, not by
+# this comment: tests/test_rank_final.py.
+#
+# Ranking happens ONCE, and it does not look at a PEP -- it is a pure
+# repo-quality question answered from metrics measured off the code. That is
+# what lets one corpus serve many PEP selections.
+# ---------------------------------------------------------------------------
+rank_final:
+  runs_on: files.jsonl            # the table, not the API response
+  needs_peps: false
+  method: mean_of_percentiles     # each term -> percentile rank in [0,1], then averaged
+  weights_equal: true             # stated rather than tuned; publish if ever changed
+  terms:
+    - id: volume
+      measure: sloc_original      # sloc_total minus vendored and generated
+      shape: monotonic
+      why: "how much of the repo's OWN code there is for an idiom to appear in"
+    - id: density
+      measure: ast_nodes / sloc_total
+      shape: monotonic
+      why: "dense code has more to detect than config-like or constant-table code"
+    - id: documentation
+      measure: comment_lines / (sloc + comment_lines)
+      shape: target_band          # peaks at the median, falls off at both tails
+      why: "commented code signals maintenance; the band avoids rewarding
+            docstring-only files at one end or uncommented dumps at the other"
+    - id: health
+      measure: 1 - parse_failure_rate
+      shape: monotonic
+      why: "a file that will not parse is invisible to every AST count downstream"
+  grain_warning: |
+    files.jsonl is one row per (file, commit). Aggregate DISTINCT FILES, never
+    rows -- summing over rows multiplies a repo's size by its commit depth and
+    hands the top ranks to the longest-lived repos for entirely the wrong
+    reason. Measured once at 224,851 SLOC for a 199-file repo.
+  ties_broken_by: full_name_ascending
+  record_all_subscores: true
+  status: IMPLEMENTED -- miner/rank_final.py
+
+cut:
+  target_corpus_size: null        # NOT a fixed number. Read the cut off the
+                                  # distribution (docs/05-worked-example.md);
+                                  # the runner takes --target, default 50.
+  happens: last                   # after every column exists, never before
+  status: IMPLEMENTED -- miner/finalise.py
+
+# ---------------------------------------------------------------------------
+# TIME — a policy, not a stage.  Dates ANNOTATE observations; they do not
+# filter them.  Applies wherever a date is read.
 # ---------------------------------------------------------------------------
 time:
   date_field: author
@@ -271,7 +291,7 @@ time:
                   eligible-site count per period alongside every pre/post figure"
 
 # ---------------------------------------------------------------------------
-# STAGE 7 — eligibility, per (repo, idiom, file, commit).
+# STAGE 7 — eligibility, per (repo, idiom, file, commit).  PEP-DEPENDENT.
 # This is the denominator. It is the only place a date is allowed to exclude.
 # ---------------------------------------------------------------------------
 eligibility:
@@ -356,7 +376,7 @@ eligibility:
                    before enabling."
 
 # ---------------------------------------------------------------------------
-# STAGE 8 — output.  Three files; detection owns the third.
+# OUTPUT — the deliverables.  Three files; detection owns the third.
 # ---------------------------------------------------------------------------
 output:
   corpus: corpus.jsonl

@@ -45,37 +45,3 @@ def test_target_band_falls_to_zero_at_both_tails():
 
 def test_target_band_is_symmetric_either_side_of_the_median():
     assert target_band(0.25) == target_band(0.75)
-
-
-import datetime as dt
-from miner.score import RepoMetrics, score_repos, TERMS
-
-
-def _repo(name, stars=1000, commits=500, committers=20, py_files=200,
-          first="2018-01-01", last="2026-01-01"):
-    return RepoMetrics(full_name=name, stars=stars, commits_total=commits,
-                       committers_total=committers, py_files_total=py_files,
-                       first_commit=dt.date.fromisoformat(first),
-                       last_commit=dt.date.fromisoformat(last))
-
-
-def test_more_stars_ranks_higher_when_all_else_is_equal():
-    ranked = score_repos([_repo("quiet", stars=600), _repo("famous", stars=90000)])
-    assert [r.full_name for r in ranked] == ["famous", "quiet"]
-
-
-def test_total_is_the_mean_of_the_five_subscores():
-    ranked = score_repos([_repo("a", stars=600), _repo("b", stars=90000)])
-    for r in ranked:
-        assert len(r.subscores) == 5
-        assert r.total == sum(r.subscores.values()) / 5
-
-
-def test_every_term_is_a_denominator_term():
-    # Standing rule 3, enforced mechanically rather than by comment. A term that
-    # could see whether an idiom is PRESENT would guarantee our own result.
-    forbidden = {"idiom", "adoption", "modern", "legacy", "coverage", "typed", "annotated"}
-    for name in TERMS:
-        assert not any(f in name.lower() for f in forbidden), name
-    for field in RepoMetrics.__dataclass_fields__:
-        assert not any(f in field.lower() for f in forbidden), field

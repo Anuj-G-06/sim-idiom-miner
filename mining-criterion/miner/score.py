@@ -1,10 +1,15 @@
-"""Stage 3 — rank the survivors of the hard gates, then cut to the corpus.
+"""Scoring primitives, shared by whatever ranks.
 
-Every term is a DENOMINATOR term: it may depend on whether a repository gives an
-idiom a chance to appear, never on whether it did. A numerator term here would
-guarantee the study's own conclusion and would be invisible in the output.
+Two functions, no policy. The terms they are applied to live in
+`rank_final.py`; keeping them separate is what lets the ranking change without
+touching the arithmetic.
 
-See ../criterion-v1.yaml `rank` and ../../docs/repo-selection.md.
+This module once also held a PREFILTER ranking -- five terms over GitHub API
+metadata (popularity, activity, collaboration, size, longevity), used to cut
+to 200 before cloning. It was removed when the pipeline was reordered to
+`filter -> columns -> rank -> cut`: ranking on stars and file counts and then
+cutting fixes the corpus on reputation before a single property of the code
+has been measured. Stage 2 now gates only, and every survivor goes forward.
 """
 from __future__ import annotations
 
@@ -43,56 +48,3 @@ def target_band(pct: float) -> float:
     at the median and falls to zero at both tails.
     """
     return 1.0 - abs(pct - 0.5) * 2
-
-
-import datetime as dt
-import math
-from dataclasses import dataclass, field
-
-# The five ranking terms, from criterion-v1.yaml `rank.terms`. Equal weights,
-# stated rather than tuned. Every one is a denominator term.
-TERMS = ("popularity", "activity", "collaboration", "size", "longevity")
-
-
-@dataclass(frozen=True)
-class RepoMetrics:
-    """What stage 2 measured. Nothing here can see whether an idiom is present."""
-    full_name: str
-    stars: int
-    commits_total: int
-    committers_total: int
-    py_files_total: int
-    first_commit: dt.date
-    last_commit: dt.date
-
-    def longevity_days(self) -> int:
-        return (self.last_commit - self.first_commit).days
-
-
-@dataclass(frozen=True)
-class ScoredRepo:
-    full_name: str
-    total: float
-    subscores: dict[str, float] = field(default_factory=dict)
-
-
-def score_repos(repos: list[RepoMetrics]) -> list[ScoredRepo]:
-    """Rank by the mean of five equally-weighted percentile terms, best first."""
-    if not repos:
-        return []
-
-    raw = {
-        "popularity": [math.log10(1 + r.stars) for r in repos],
-        "activity": [math.log10(1 + r.commits_total) for r in repos],
-        "collaboration": [math.log10(1 + r.committers_total) for r in repos],
-        "size": [float(r.py_files_total) for r in repos],
-        "longevity": [float(r.longevity_days()) for r in repos],
-    }
-    pct = {name: percentile_rank(vals) for name, vals in raw.items()}
-    pct["size"] = [target_band(p) for p in pct["size"]]
-
-    out = []
-    for i, r in enumerate(repos):
-        subs = {name: pct[name][i] for name in TERMS}
-        out.append(ScoredRepo(r.full_name, sum(subs.values()) / len(TERMS), subs))
-    return sorted(out, key=lambda s: (-s.total, s.full_name))

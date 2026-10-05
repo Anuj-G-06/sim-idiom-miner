@@ -3,9 +3,9 @@
 Four commands. Parameters in, target repositories out.
 
 ```bash
-python -m miner.run          --per-band 110 --out candidates.jsonl   # 1-2  frame + gates
-python -m miner.build_files  --corpus candidates.jsonl --out files.jsonl   # 5-6  acquire + columns
-python -m miner.finalise     --files files.jsonl --target 50         # 7-8  rank + cut
+python -m miner.run          --per-band 110 --out candidates.jsonl        # 1-2  frame + gates
+python -m miner.build_files  --corpus candidates.jsonl --out files.jsonl  # 3-4  acquire + columns
+python -m miner.finalise     --files files.jsonl --target 50              # 5-6  rank + cut
 ```
 
 ## The order, and why it is this order
@@ -24,16 +24,35 @@ the same amount of its own code — but that is settled by **path**
 (`is_vendored`, `is_generated` → excluded from `sloc_original`), not by
 comparing contents. See *Why dedup is not here* below.
 
-| stage | module | reads | writes |
-|---|---|---|---|
-| 0 derive | `peps.py` | `data/pep_registry.json` | floor + window |
-| 1 frame | `run.py` | GitHub search, 4 star bands | — |
-| 2 gates | `gates.py` | ~2 API calls/candidate | — |
-| — emit | `run.py` | | `candidates.jsonl` |
-| 5 acquire | `build_files.py` | blobless clone | pinned SHA |
-| 6 columns | `filetable.py` · `files.py` · `floor.py` | the clone | `files.jsonl` |
-| 7 rank | `rank_final.py` | the measured columns | — |
-| 8 cut | `finalise.py` | | `corpus.jsonl` |
+One numbering, used in `criterion-v1.yaml` and here. It is execution order and
+it has no gaps — an earlier version had two schemes that disagreed, so "stage
+7" meant *eligibility* in the spec and *rank* in this file.
+
+| stage | module | reads | writes | PEPs? |
+|---|---|---|---|---|
+| 0 derive | `peps.py` | `data/pep_registry.json` | floor + window | **yes** |
+| 1 frame | `run.py` | GitHub search, 4 star bands | — | no |
+| 2 gates | `gates.py` | ~2 API calls/candidate | `candidates.jsonl` | no |
+| 3 acquire | `build_files.py` | blobless clone | pinned SHA | no |
+| 4 columns | `filetable.py` · `files.py` · `floor.py` | the clone | `files.jsonl` | no |
+| 5 rank | `rank_final.py` | the measured columns | — | no |
+| 6 cut | `finalise.py` | | `corpus.jsonl` | no |
+| 7 eligibility | *not built* | files.jsonl + registry | `eligible.jsonl` | **yes** |
+
+Stages 1–6 touch no PEP at all. That is deliberate and it is the load-bearing
+property of the design: **one corpus serves many PEP selections.** Change the
+idiom set and only stages 0 and 7 re-run.
+
+### Two stages were removed, and the spec says so rather than going quiet
+
+| removed | was | why |
+|---|---|---|
+| prefilter rank | 5 API-metadata terms, cut to 200 before cloning | ranked reputation, not code, and cut before any column existed |
+| dedup | MinHash-LSH + a `survival` term | equivalence is AST-level; matching owns it |
+
+Both survive in `criterion-v1.yaml` as blocks with `performed_here: false` and
+a rationale, and `tests/test_criterion_matches_code.py` fails if either ever
+claims to run again.
 
 ## Two grain traps, both hit and both fixed
 
