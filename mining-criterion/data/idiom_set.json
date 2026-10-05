@@ -1,0 +1,52 @@
+{
+ "version": "1.0.0",
+ "what": "The allowlist. Only these PEPs may be scraped, mined or processed.",
+ "why": "744 PEPs exist upstream in python/peps. Without a declared scope the corpus stops being about anything in particular, and scope creep is invisible. Adding a PEP here is a reviewable diff, which is the mechanism by which this benchmark evolves.",
+ "source": "supplied 2026-09-26; see docs/idiom-table.md",
+ "waves": {
+  "1": "mined first, end to end, before the set is widened",
+  "0": "in scope, not yet scheduled"
+ },
+ "peps": [
+  {"pep": 8,   "wave": 0, "name": "Documentation / Formatting Guidelines", "level": "file"},
+  {"pep": 484, "wave": 1, "name": "Type Hints", "level": "file"},
+  {"pep": 526, "wave": 1, "name": "Syntax for Variable Annotations", "level": "file"},
+  {"pep": 544, "wave": 0, "name": "Protocols (structural subtyping)", "level": "cross-file"},
+  {"pep": 560, "wave": 0, "name": "Core support for typing module and generic types", "level": "file"},
+  {"pep": 561, "wave": 0, "name": "Distributing and Packaging Type Information", "level": "package"},
+  {"pep": 589, "wave": 0, "name": "TypedDict", "level": "file"},
+  {"pep": 591, "wave": 0, "name": "Final qualifier (typing.final)", "level": "file"},
+  {"pep": 593, "wave": 0, "name": "Annotated / flexible annotations", "level": "file"},
+  {"pep": 604, "wave": 1, "name": "Union types as X | Y", "level": "file"},
+  {"pep": 612, "wave": 0, "name": "Parameter Specification Variables (ParamSpec)", "level": "file"},
+  {"pep": 613, "wave": 0, "name": "Explicit Type Aliases", "level": "file"},
+  {"pep": 646, "wave": 0, "name": "Variadic Generics", "level": "file"},
+  {"pep": 647, "wave": 0, "name": "User-Defined Type Guards", "level": "file"},
+  {"pep": 655, "wave": 0, "name": "Required / NotRequired TypedDict items", "level": "file"},
+  {"pep": 673, "wave": 1, "name": "Self Type", "level": "file"},
+  {"pep": 675, "wave": 0, "name": "Arbitrary Literal String Type", "level": "file"},
+  {"pep": 681, "wave": 0, "name": "Data Class Transforms", "level": "file"},
+  {"pep": 688, "wave": 0, "name": "Buffer protocol accessible in Python", "level": "file"},
+  {"pep": 692, "wave": 0, "name": "TypedDict for more precise kwargs typing", "level": "file"},
+  {"pep": 695, "wave": 1, "name": "Type Parameter Syntax", "level": "file"},
+  {"pep": 696, "wave": 0, "name": "Type Defaults for Type Parameters", "level": "file"},
+  {"pep": 698, "wave": 0, "name": "Override Decorator", "level": "cross-file"},
+  {"pep": 702, "wave": 0, "name": "Marking deprecations using the type system", "level": "file"},
+  {"pep": 705, "wave": 0, "name": "TypedDict: Read-only items", "level": "file"},
+  {"pep": 742, "wave": 0, "name": "Narrowing types with TypeIs", "level": "file"},
+  {"pep": 749, "wave": 0, "name": "Implementing PEP 649", "level": "interpreter"}
+ ],
+ "candidates": [
+  {"pep": 585,  "why": "List[int] -> list[int]; the most-used typing modernisation, and SIM already detects it. The strongest case of the five."},
+  {"pep": 563,  "why": "`from __future__ import annotations` itself. Superseded by 649, so adoption-then-retreat is a shape nothing else has -- but PEP 749 defers the deprecation until after 3.13 EOL, so there is no data window yet."},
+  {"pep": 649,  "why": "the set has PEP 749 (which implements it) but not 649. Both are interpreter-level and undetectable in source, so the honest option may be dropping both."},
+  {"pep": 3107, "why": "function annotations, Python 3.0 (2008). Only needed for a pre-2015 baseline."},
+  {"pep": 586,  "why": "Literal types; completes the 3.8 cohort. Weakest case -- symmetry, not a gap."}
+ ],
+ "level_meaning": {
+  "file": "everything needed is inside one .py file",
+  "cross-file": "visible in one file, but scoring it needs the class hierarchy",
+  "package": "not a .py construct at all (PEP 561 is a py.typed marker)",
+  "interpreter": "no user-written source surface exists"
+ }
+}

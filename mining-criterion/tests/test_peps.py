@@ -36,9 +36,13 @@ def test_versions_for_groups_the_selection_by_python_version():
 
 
 def test_an_unknown_pep_is_rejected_rather_than_silently_dropped():
+    # The scope check runs BEFORE the registry lookup, so a nonexistent PEP and
+    # an out-of-scope one fail the same way. That ordering is deliberate: scope
+    # is ours to declare, existence is upstream's to decide.
+    from miner.peps import NotAllowed
     try:
         required_floor([99999])
-    except KeyError as e:
+    except NotAllowed as e:
         assert "99999" in str(e)
     else:
         raise AssertionError("should have raised")
@@ -61,3 +65,36 @@ def test_the_index_is_keyed_by_string_like_the_file_it_replaces():
     idx = load_index()
     assert all(isinstance(k, str) for k in idx)
     assert len(idx) > 740
+
+
+from miner.peps import load_allowlist, NotAllowed
+
+
+def test_the_allowlist_is_the_scope_of_the_benchmark():
+    allow = load_allowlist()
+    assert 604 in allow and 484 in allow
+    assert len(allow) == 27                      # the supplied set
+    assert allow[604].wave == 1                  # wave 1 is mined first
+
+
+def test_a_pep_in_the_registry_but_not_allowed_is_refused():
+    # 744 PEPs exist upstream. Only the allowlisted ones may be scraped or
+    # processed -- otherwise scope creeps silently and the corpus stops being
+    # about a declared idiom set.
+    try:
+        required_floor([1])                      # PEP 1 is real, and out of scope
+    except NotAllowed as e:
+        assert "1" in str(e)
+    else:
+        raise AssertionError("out-of-scope PEP should be refused")
+
+
+def test_allowed_peps_still_resolve_normally():
+    assert required_floor([604]) == (3, 10)
+
+
+def test_every_allowlisted_pep_exists_upstream():
+    # Catches a typo in the allowlist rather than letting it fail at mine time.
+    reg = load_registry()
+    missing = [p for p in load_allowlist() if p not in reg]
+    assert not missing, missing

@@ -9,7 +9,30 @@
 
 criterion_version: 1.0.0-draft
 preregistered: null            # set to the date when signed off; blocks mining until then
-idiom_set: 27                  # docs/idiom-table.md — the supplied set, candidates excluded
+idiom_set: data/idiom_set.json   # THE ALLOWLIST. 744 PEPs exist upstream; only
+                                 # these 27 may be scraped, mined or processed.
+                                 # Adding one is a reviewable diff -- that is how
+                                 # this benchmark is meant to grow. Enforced in
+                                 # miner/peps.py, which raises NotAllowed.
+
+# ---------------------------------------------------------------------------
+# WHICH STAGES NEED THE PEPs, AND WHICH DO NOT
+#
+# Not every stage is parameterised by the idiom set, and keeping that straight
+# is what lets one corpus serve many PEP selections.
+#
+#   PEP-INDEPENDENT -- ask "is this a real Python project, and what is in it?"
+#     1 frame      2 gates      5 acquire     6 files      7 dedup
+#     3 rank_prefilter          3b rank_final
+#
+#   PEP-DEPENDENT -- ask "could THIS idiom have been used here, then?"
+#     0 derive (floor + window)    8 floor comparison    9 eligibility
+#
+# The consequence worth building on: stages 1-7 produce a corpus and a file
+# table that are reusable across different PEP selections. Change the idiom set
+# and only stages 0, 8 and 9 re-run -- no re-mining, which is the property an
+# evolving benchmark needs.
+# ---------------------------------------------------------------------------
 produces: a 200-repository corpus for SIM, plus per-idiom eligibility
 
 # ---------------------------------------------------------------------------
@@ -112,7 +135,27 @@ gates:
 # whether the repo uses any idiom. A numerator term here would guarantee our
 # own result and would be invisible in the output.
 # ---------------------------------------------------------------------------
-rank:
+# Ranking happens TWICE, and neither pass looks at a PEP. Both are pure
+# repo-quality questions answered from measured metrics.
+#
+#   rank_prefilter  cheap metadata, before cloning. Its only job is deciding
+#                   WHAT TO CLONE, so it over-samples.
+#   rank_final      the real ranking, over the file table. Richer metrics --
+#                   sloc, comment ratio, AST density, duplication -- and it is
+#                   what picks the N that ship.
+#
+# Splitting them is why the expensive stage runs on a few hundred repos rather
+# than twenty thousand.
+rank_final:
+  runs_on: files.jsonl            # the table, not the API response
+  needs_peps: false
+  terms_from_table: [sloc_total, sloc_per_file_median, comment_ratio,
+                     ast_nodes_total, distinct_files_after_dedup,
+                     parse_failure_rate]
+  status: NOT IMPLEMENTED -- needs stage 6
+
+rank:                             # = rank_prefilter
+  needs_peps: false
   target_corpus_size: null      # NOT a fixed number. Read the cut off the
                                 # distribution (docs/05-worked-example.md); the
                                 # runner takes --target, default 50.

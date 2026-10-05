@@ -60,6 +60,7 @@ def load_registry(path: Path | None = None) -> dict[int, Pep]:
 
 
 def _select(peps: list[int], registry: dict[int, Pep] | None = None) -> list[Pep]:
+    check_allowed(peps)
     reg = registry or load_registry()
     missing = [p for p in peps if p not in reg]
     if missing:
@@ -107,3 +108,39 @@ def load_index(path: Path | None = None) -> dict[str, dict]:
     """
     data = json.loads((path or REGISTRY).read_text(encoding="utf-8"))
     return data["peps"]
+
+
+ALLOWLIST = ROOT / "data" / "idiom_set.json"
+
+
+class NotAllowed(Exception):
+    """A PEP that exists upstream but is outside the declared scope."""
+
+
+@dataclass(frozen=True)
+class AllowEntry:
+    pep: int
+    wave: int
+    name: str
+    level: str
+
+
+def load_allowlist(path: Path | None = None) -> dict[int, AllowEntry]:
+    """The declared scope: only these PEPs may be scraped, mined or processed.
+
+    744 PEPs exist upstream. Without a declared set the corpus stops being about
+    anything in particular and scope creep is invisible. Adding one here is a
+    reviewable diff, which is how the benchmark is meant to grow.
+    """
+    data = json.loads((path or ALLOWLIST).read_text(encoding="utf-8"))
+    return {e["pep"]: AllowEntry(e["pep"], e["wave"], e["name"], e["level"])
+            for e in data["peps"]}
+
+
+def check_allowed(peps: list[int]) -> None:
+    allow = load_allowlist()
+    out = [p for p in peps if p not in allow]
+    if out:
+        raise NotAllowed(
+            "outside the declared idiom set: %s. Add to data/idiom_set.json "
+            "if in scope." % ", ".join(map(str, out)))
