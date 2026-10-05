@@ -1,0 +1,129 @@
+"""One row per file — the grain layer 1 hands to detection.
+
+Detection enriches each row into code-block rows, so every column here must be
+computable without knowing whether an idiom is present.
+"""
+import sys, pathlib, datetime as dt
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+from miner.filetable import build_file_row, FILE_COLUMNS
+
+SRC = '''\
+from __future__ import annotations
+
+def greet(name: str) -> str:
+    # say hello
+    return f"hi {name}"
+'''
+
+
+def _row(path="src/pkg/greet.py", content=SRC, floor=(3, 10)):
+    return build_file_row(
+        repo_url="https://github.com/o/r", full_name="o/r",
+        commit_sha="abc1234", author_date=dt.date(2024, 5, 1),
+        file_path=path, content=content, floor_at_commit=floor)
+
+
+def test_the_row_identifies_the_file_within_its_repo():
+    r = _row()
+    assert r["repo_url"] == "https://github.com/o/r"
+    assert r["file_path"] == "src/pkg/greet.py"   # relative, no leading slash
+    assert r["commit_sha"] == "abc1234"
+    assert r["author_date"] == "2024-05-01"
+
+
+def test_the_row_carries_the_size_and_shape_metrics():
+    r = _row()
+    assert r["loc"] == 5 and r["sloc"] == 3 and r["comment_lines"] == 1
+    assert r["chars"] > 0
+    assert r["parses"] and r["functions"] == 1
+
+
+def test_the_row_carries_what_dedup_and_eligibility_need():
+    r = _row()
+    assert r["identifier_literal_tokens"] > 0
+    assert r["future_imports"] == ["annotations"]
+    assert r["content_sha256"]                      # exact-dedup key
+    assert r["python_floor_at_commit"] == "3.10"
+
+
+def test_the_row_marks_code_that_is_not_the_project_s_own():
+    assert _row(path="tests/test_x.py")["is_test"]
+    assert _row(path="src/_vendor/req/api.py")["is_vendored"]
+    assert _row(path="gen/thing_pb2.py")["is_generated"]
+
+
+def test_every_declared_column_is_present_on_every_row():
+    # The schema is the contract with detection; a missing key breaks the join
+    # silently rather than loudly.
+    assert set(_row()) == set(FILE_COLUMNS)
+
+
+def test_an_unparseable_file_still_produces_a_row():
+    # Python 2 under a 3.x parser. Dropping the row would make the oldest
+    # cohort silently thinner; parses=False keeps it visible.
+    r = _row(content="print 'hello'\n")
+    assert not r["parses"]
+    assert r["loc"] == 1
+
+
+from miner.filetable import parse_last_touch
+
+# `git log --format=@@@%H%x09%aI --name-only`, newest first
+GIT_LOG = """\
+@@@aaaa111\t2026-03-02T10:00:00+00:00
+src/pkg/core.py
+README.md
+
+@@@bbbb222\t2024-07-15T09:30:00+00:00
+src/pkg/core.py
+src/pkg/old.py
+
+@@@cccc333\t2019-01-08T12:00:00+00:00
+src/pkg/old.py
+"""
+
+
+def test_each_file_gets_the_date_of_the_commit_that_last_touched_it():
+    # A repo is a timeseries. Stamping every file with the repo's last commit
+    # date collapses it, and then the interpreter floor is looked up at the
+    # wrong moment for every file except the most recently edited one.
+    touch = parse_last_touch(GIT_LOG)
+    assert touch["src/pkg/core.py"][1] == dt.date(2026, 3, 2)
+    assert touch["src/pkg/old.py"][1] == dt.date(2024, 7, 15)   # newest wins
+
+
+def test_the_commit_sha_travels_with_the_date():
+    touch = parse_last_touch(GIT_LOG)
+    assert touch["src/pkg/core.py"][0] == "aaaa111"
+    assert touch["src/pkg/old.py"][0] == "bbbb222"
+
+
+def test_files_never_touched_are_simply_absent_rather_than_guessed():
+    assert "does/not/exist.py" not in parse_last_touch(GIT_LOG)
+
+
+from miner.filetable import parse_commit_chain
+
+
+def test_the_full_chain_keeps_every_commit_that_touched_a_file():
+    # The chain IS the timeseries. Keeping only the newest touch answers "what
+    # is this file now"; keeping the chain answers "when did this change, and
+    # what was the interpreter floor at that moment" -- which is the only way
+    # to date a first use or spot one that predates the release.
+    chain = parse_commit_chain(GIT_LOG)
+    assert [d.isoformat() for _, d in chain["src/pkg/old.py"]] == \
+        ["2024-07-15", "2019-01-08"]
+    assert [s for s, _ in chain["src/pkg/old.py"]] == ["bbbb222", "cccc333"]
+
+
+def test_the_chain_is_newest_first_so_the_head_is_the_current_state():
+    chain = parse_commit_chain(GIT_LOG)
+    assert chain["src/pkg/core.py"][0] == ("aaaa111", dt.date(2026, 3, 2))
+
+
+def test_last_touch_is_just_the_head_of_each_chain():
+    chain = parse_commit_chain(GIT_LOG)
+    touch = parse_last_touch(GIT_LOG)
+    for path, entries in chain.items():
+        assert touch[path] == entries[0]
