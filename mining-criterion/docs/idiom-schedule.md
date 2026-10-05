@@ -1,6 +1,6 @@
 # Idiom mining schedule
 
-**Generated 2026-09-27 from [`scripts/build_idiom_schedule.py`](../scripts/build_idiom_schedule.py).** Do not edit by hand.
+**Generated 2026-10-05 from [`scripts/build_idiom_schedule.py`](../scripts/build_idiom_schedule.py).** Do not edit by hand.
 
 Windows are **release date ± 1 year**, per the stage-3 decision. Versions and dates come from SIM's verified PEP index and release table, not from transcription.
 

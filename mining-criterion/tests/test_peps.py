@@ -42,3 +42,22 @@ def test_an_unknown_pep_is_rejected_rather_than_silently_dropped():
         assert "99999" in str(e)
     else:
         raise AssertionError("should have raised")
+
+
+from miner.peps import load_index
+
+
+def test_load_index_gives_the_flat_shape_the_scripts_expect():
+    # Replaces data/peps_index.json, which was scraped and had already drifted
+    # (PEP 619 Active->Final, 818 3.15->3.16, 825 Draft->Provisional, 7 missing).
+    idx = load_index()
+    assert idx["604"]["python_version"] == "3.10"
+    assert idx["604"]["status"] == "Final"
+    assert idx["604"]["title"] == "Allow writing union types as ``X | Y``"
+    assert idx["8"]["status"] == "Active"
+
+
+def test_the_index_is_keyed_by_string_like_the_file_it_replaces():
+    idx = load_index()
+    assert all(isinstance(k, str) for k in idx)
+    assert len(idx) > 740

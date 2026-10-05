@@ -1,12 +1,13 @@
 # Vendored reference data
 
 Two tables the criterion depends on, vendored here so the mining layer does not
-reach into another layer's internals. Regenerate with `python scripts/refresh_reference_data.py`;
+reach into another layer's internals. Regenerate with `python scripts/refresh_reference_data.py` (releases) and
+`python scripts/build_pep_registry.py` (PEPs);
 verify with `python scripts/verify_reference.py` (13 checks, no network).
 
 | file | what | rows |
 |---|---|---|
-| `peps_index.json` | PEP metadata, slimmed from `peps.python.org/api/peps.json` | 738 PEPs, 522 with a Python version |
+| `pep_registry.json` | PEP metadata + per-idiom git history, from the official **github.com/python/peps** repo, pinned to an upstream SHA | 744 PEPs, 528 with a Python version |
 | `python_releases.json` | version → release date, from `peps.python.org/api/python-releases.json`, cross-checked against endoflife.date | 26 versions, 1.6 – 3.16 |
 
 ## Why they live here
@@ -48,6 +49,32 @@ names, 7 are not `X.Y` keys:
 Split on commas before lookup, and expect misses that are upstream's shape rather
 than a defect. None of the 27 idioms under study is affected — all name a single
 `X.Y` version — but the schedule builder would silently drop any that did.
+
+## Why the PEP registry comes from the repo, not the website
+
+`peps_index.json` used to be scraped from `peps.python.org/api/peps.json`. It was
+replaced because the scrape had **already drifted**, with no way to notice:
+
+| PEP | scraped said | upstream says |
+|---|---|---|
+| 619 | Active | **Final** — and it is Python 3.10's own release-schedule PEP |
+| 818 | 3.15 | **3.16** |
+| 825 | Draft | **Provisional** |
+| 401 | Rejected | `April Fool!` — the scrape had normalised it |
+
+plus seven PEPs missing entirely (823, 824, 845–849). None touched the 27 idioms
+under study, but that was luck.
+
+The registry is now built from the official `.rst` sources, which are RFC-822 and
+have been stable for twenty years, where the rendered HTML changed twice during a
+single working session. Because it is git, the build pins an upstream SHA, and
+advancing the benchmark is `git diff data/pep_registry.json` — a reviewable change
+rather than a silent re-scrape. The 62 MB checkout is gitignored; only the 350 KB
+derived file is committed, so nobody needs a clone to use it.
+
+It also carries each idiom PEP's own commit history, which is the only
+machine-readable source of acceptance dates — the `Resolution` header is usually a
+mailing-list link. PEP 604 was marked Final on 2024-02-16.
 
 ## Related gotcha: never compare versions as floats
 

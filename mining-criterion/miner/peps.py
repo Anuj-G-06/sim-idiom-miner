@@ -91,3 +91,19 @@ def versions_for(peps: list[int],
         if p.python_version:
             out.setdefault(p.python_version, []).append(p.number)
     return {v: sorted(ns) for v, ns in sorted(out.items())}
+
+
+REGISTRY = ROOT / "data" / "pep_registry.json"
+
+
+def load_index(path: Path | None = None) -> dict[str, dict]:
+    """Flat `{"604": {...}}` view of the registry.
+
+    Replaces the scraped `data/peps_index.json`, which carried the same field
+    names but had already drifted from upstream: PEP 619 still read Active when
+    it is Final, 818 said 3.15 rather than 3.16, 825 Draft rather than
+    Provisional, and seven PEPs were missing. Built from python/peps now, so a
+    rebuild is a reviewable diff instead of a silent re-scrape.
+    """
+    data = json.loads((path or REGISTRY).read_text(encoding="utf-8"))
+    return data["peps"]

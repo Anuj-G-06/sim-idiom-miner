@@ -92,13 +92,8 @@ def _vkey(v: str) -> tuple[int, ...]:
 def write_pep_index() -> None:
     print("fetching PEP index ...")
     index = fetch_pep_index()
-    slim = {k: {"title": v["title"], "python_version": v.get("python_version"),
-                "status": v.get("status"), "type": v.get("type"),
-                "created": v.get("created")}
-            for k, v in index.items()}
-    (TAXONOMY / "peps_index.json").write_text(
-        json.dumps(slim, indent=0, sort_keys=True), encoding="utf-8")
-    print(f"  vendored {len(slim)} PEPs -> data/peps_index.json")
+    # The PEP index is no longer vendored here. It is built from the official
+    # python/peps repository by scripts/build_pep_registry.py -- see data/README.md.
 
 
 def main(argv: list[str] | None = None) -> int:

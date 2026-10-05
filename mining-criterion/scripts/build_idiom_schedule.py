@@ -1,6 +1,6 @@
 """Build the idiom mining schedule from verified PEP and release data.
 
-Reads `data/peps_index.json` (738 PEPs, from peps.python.org) and
+Reads `data/pep_registry.json` (744 PEPs, from the official python/peps repo) and
 `data/python_releases.json` (26 versions, cross-checked) and emits the
 per-idiom mining window: release date minus one year to release date plus one.
 
@@ -15,6 +15,9 @@ import datetime as dt
 import json
 import pathlib
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from miner.peps import load_index  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"          # was sim/taxonomy/ - see data/README.md
@@ -62,7 +65,7 @@ def load(name):
 
 
 def main() -> int:
-    peps = load("peps_index.json")
+    peps = load_index()        # official python/peps, not the old scrape
     rels = load("python_releases.json")
     today = dt.date.today()
 
@@ -78,7 +81,7 @@ def main() -> int:
         "generated": today.isoformat(),
         "window_years": WINDOW_YEARS,
         "sources": {
-            "peps": "mining-criterion/data/peps_index.json (from peps.python.org/api/peps.json)",
+            "peps": "mining-criterion/data/pep_registry.json (from github.com/python/peps)",
             "releases": "mining-criterion/data/python_releases.json (peps.python.org api, cross-checked against endoflife.date)",
         },
         "note": "Windows are release_date -/+ %d year. A window ending after `generated` is "

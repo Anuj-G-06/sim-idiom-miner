@@ -22,6 +22,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "data"
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))   # so `miner` is importable
 
 results: list[tuple[bool, str, str]] = []
 
@@ -101,7 +102,8 @@ def check_vendored() -> None:
     """
     import json
 
-    peps = json.loads((DATA / "peps_index.json").read_text(encoding="utf-8"))
+    from miner.peps import load_index
+    peps = load_index()
     rels = json.loads((DATA / "python_releases.json").read_text(encoding="utf-8"))
     dated = {v for v, r in rels.items() if v != "_meta" and r.get("release_date")}
 

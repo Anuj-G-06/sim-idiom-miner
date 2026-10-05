@@ -191,7 +191,7 @@ def write_md(recs, missing):
     warn = [r for r in recs if not r["version_matches_our_index"]]
     if warn:
         md.append("\n> **Version mismatch against our stored index** for PEP(s) %s — the official page is "
-                  "authoritative; fix `data/peps_index.json`.\n"
+                  "authoritative; rebuild with scripts/build_pep_registry.py.\n"
                   % ", ".join(str(r["pep"]) for r in warn))
     if missing:
         md.append("\n> Could not fetch: %s\n" % ", ".join(map(str, missing)))

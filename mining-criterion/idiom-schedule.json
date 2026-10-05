@@ -1,8 +1,8 @@
 {
- "generated": "2026-09-27",
+ "generated": "2026-10-05",
  "window_years": 1,
  "sources": {
-  "peps": "mining-criterion/data/peps_index.json (from peps.python.org/api/peps.json)",
+  "peps": "mining-criterion/data/pep_registry.json (from github.com/python/peps)",
   "releases": "mining-criterion/data/python_releases.json (peps.python.org api, cross-checked against endoflife.date)"
  },
  "note": "Windows are release_date -/+ 1 year. A window ending after `generated` is incomplete - the post-release half has not happened yet.",
