@@ -1,4 +1,4 @@
-"""Stage 7 — the real ranking, over the file table.
+"""Stage 5 — the real ranking, over the file table.
 
 The order matters and is the point:
 

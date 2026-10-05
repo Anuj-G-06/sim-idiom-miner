@@ -1,4 +1,9 @@
-"""`files.jsonl` — one row per file. The grain layer 1 hands to detection.
+"""`files.jsonl` — one row per (file, commit). The grain layer 1 hands on.
+
+A file appears once per commit that touched it. That is the finest granularity
+git offers without reading historical blobs, and it is what lets a first use be
+dated and compared against its PEP's release. It also breaks anything that
+assumes one row per file: aggregate DISTINCT FILES, never rows.
 
 Detection enriches each row into code-block rows (line spans, idiom, form), so
 nothing here may depend on whether an idiom is present. These columns describe
@@ -9,8 +14,8 @@ Why each group is here:
 
   identity      the join key detection writes back against
   size/shape    "412 uses" means nothing unnormalised; rates are per 1,000 SLOC
-  identity      content hash and token count -- emitted for the matching
-                layer, which decides equivalence; layer 1 does not
+  content       hash and token count -- emitted for the matching layer, which
+                decides equivalence; layer 1 does not
   eligibility   floor at the commit, plus __future__ imports, which decide what
                 the file COULD have used
   exclusions    test / vendored / generated, recorded rather than silently dropped
@@ -29,7 +34,7 @@ FILE_COLUMNS = (
     # size and shape
     "loc", "sloc", "blank_lines", "comment_lines", "chars",
     "ast_nodes", "functions", "classes", "max_nesting", "parses",
-    # identity, for downstream equivalence judgements
+    # content, for downstream equivalence judgements
     "content_sha256", "identifier_literal_tokens",
     # eligibility inputs
     "python_floor_at_commit", "future_imports",

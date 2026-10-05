@@ -1,4 +1,4 @@
-"""Stage 7 — the real ranking, over the file table.
+"""Stage 5 — the real ranking, over the file table.
 
 Not the API metadata the prefilter saw. These are measured properties of the
 code: how much of it there is, how structured it is, whether it parses. Every

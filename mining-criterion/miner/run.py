@@ -97,8 +97,8 @@ def main(argv: list[str] | None = None) -> int:
     funnel.survived(len(survivors))
     print("  survived gates: %d" % len(survivors))
 
-    # ---- stage 3: emit every survivor -------------------------------
-    # NO ranking and NO cut here. Until stage 6 has run there are no columns
+    # ---- emit every survivor (NOT a stage: no decision is taken) -------------------------------
+    # NO ranking and NO cut here. Until stage 4 has run there are no columns
     # worth ranking on: stars and file counts are what the API happened to
     # know, not what the code is. Ranking on them and cutting to N would fix
     # the corpus before a single real metric existed.

@@ -1,8 +1,8 @@
-"""Stages 7-8: rank on the measured columns, then cut to N.
+"""Stages 5-6: rank on the measured columns, then cut to N.
 
     python -m miner.finalise --files files.jsonl --target 50
 
-The last three stages of layer 1, in the order that matters:
+The last two stages of layer 1, in the order that matters:
 
     filter -> columns -> RANK -> CUT
 
@@ -41,11 +41,11 @@ def main(argv: list[str] | None = None) -> int:
     rows = load_rows(Path(args.files))
     print("  loaded %d file rows" % len(rows))
 
-    # ---- stage 7: rank --------------------------------------------------
+    # ---- stage 5: rank --------------------------------------------------
     ranked = rank_repos(rows)
     print("  ranked %d repos on %d measured terms" % (len(ranked), 4))
 
-    # ---- stage 8: cut ---------------------------------------------------
+    # ---- stage 6: cut ---------------------------------------------------
     chosen = ranked[: args.target]
     print("  cut to %d" % len(chosen))
 

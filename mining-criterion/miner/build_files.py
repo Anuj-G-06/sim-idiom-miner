@@ -1,10 +1,13 @@
-"""Stages 5-6: clone the corpus, emit one row per file.
+"""Stages 3-4: acquire the gated survivors, then measure them.
 
-    python -m miner.build_files --corpus corpus.jsonl --out files.jsonl
+    python -m miner.build_files --corpus candidates.jsonl --out files.jsonl
 
-Reads corpus.jsonl (stage 4), clones each repo at its default branch, pins the
-SHA, reconstructs the interpreter-floor step function from the packaging files'
-own history, and writes one row per .py file.
+Reads candidates.jsonl (stage 2), clones each repo at its default branch, pins
+the SHA, reconstructs the interpreter-floor step function from the packaging
+files' own history, and writes ONE ROW PER (FILE, COMMIT).
+
+It reads candidates, not corpus: the cut happens at stage 6, after these
+columns exist. corpus.jsonl is this pipeline's OUTPUT, not its input.
 
 Blobless clones (`--filter=blob:none`): full history metadata, blobs fetched on
 demand. The alternative, a shallow clone, cannot answer historical questions at
@@ -96,7 +99,7 @@ def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="miner.build_files", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--corpus", default="corpus.jsonl")
+    ap.add_argument("--corpus", default="candidates.jsonl")
     ap.add_argument("--out", default="files.jsonl")
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
