@@ -26,9 +26,8 @@ This is the **top-50 list** your peers get. One row per target repo.
 | `files_per_project`, `commits_per_project`, `committers_per_project` | Dyer reports adoption along all three; also the ranking terms |
 | `license` | SPDX |
 | `python_floor`, `floor_source`, `floor_confidence` | the declared floor, which file it came from, and how much to trust it |
-| `dedup_group_id` | repos sharing this id are near-duplicates of each other |
 | `funnel_stage_admitted` | which stage let it in |
-| `rank_total` + five sub-scores | popularity, activity, collaboration, size, longevity |
+| `rank_total` + four sub-scores | volume, density, documentation, health — measured from the file table, not from the API |
 
 ## Table 2 — `eligible.jsonl`, one row per (repo × idiom × file × commit)
 
@@ -43,7 +42,7 @@ counts, not adoption rates.
 | ★ `author_date` | author date, UTC — **not** committer date, which a rebase rewrites |
 | ★ `idiom_id`, `pep` | which idiom this row is about |
 | **`eligible`** | bool — could this idiom have been used here, at this commit? |
-| **`reason`** | why not: `floor_too_low`, `predates_prerelease`, `vendored`, `generated`, `duplicate`, `parse_error` |
+| **`reason`** | why not: `floor_too_low`, `predates_prerelease`, `vendored`, `generated`, `parse_error`. No `duplicate` — equivalence is AST-level, so matching owns it; mining supplies `content_sha256` |
 | **`interpreter_floor_at_commit`** | the floor **at this commit**, not at HEAD. It is a step function: `requests` went 3.3 → 3.10 across the window |
 | **`future_imports[]`** | `from __future__ import annotations` makes `X \| Y` legal years before 3.10 |
 | **`backport_deps[]`** | `typing_extensions` and friends — named by 10 of the 32 PEPs |

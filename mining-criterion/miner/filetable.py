@@ -9,7 +9,8 @@ Why each group is here:
 
   identity      the join key detection writes back against
   size/shape    "412 uses" means nothing unnormalised; rates are per 1,000 SLOC
-  dedup         content hash and token count, the inputs stage 7 needs
+  identity      content hash and token count -- emitted for the matching
+                layer, which decides equivalence; layer 1 does not
   eligibility   floor at the commit, plus __future__ imports, which decide what
                 the file COULD have used
   exclusions    test / vendored / generated, recorded rather than silently dropped
@@ -28,7 +29,7 @@ FILE_COLUMNS = (
     # size and shape
     "loc", "sloc", "blank_lines", "comment_lines", "chars",
     "ast_nodes", "functions", "classes", "max_nesting", "parses",
-    # dedup inputs
+    # identity, for downstream equivalence judgements
     "content_sha256", "identifier_literal_tokens",
     # eligibility inputs
     "python_floor_at_commit", "future_imports",

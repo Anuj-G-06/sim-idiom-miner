@@ -8,7 +8,7 @@ They earn their place three ways:
 
   normalisation   "412 uses" means nothing without a denominator. Rates are per
                   1,000 SLOC, not per repo.
-  deduplication   Allamanis excludes files under 20 identifier+literal tokens
+  triviality      Allamanis excludes files under 20 identifier+literal tokens
                   and compares on token sets; that count comes from here.
   honesty         a file that does not parse is silently absent from every AST
                   count. Python 2 files under a 3.x parser are the common case,
@@ -106,10 +106,10 @@ def ast_metrics(source: str) -> AstMetrics:
 
 
 def identifier_literal_tokens(source: str) -> int:
-    """Count identifier and literal tokens — the input to the dedup threshold.
+    """Count identifier and literal tokens — Allamanis's triviality threshold.
 
     Allamanis (Onward! 2019) excludes files under 20 of these before comparing
-    token sets, so trivial files cannot look like duplicates of one another.
+    token sets, so trivial files cannot look alike to whatever compares them.
     """
     count = 0
     try:

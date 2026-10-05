@@ -1,9 +1,12 @@
-"""Stage 8 — the real ranking, over the file table, after dedup.
+"""Stage 7 — the real ranking, over the file table.
 
 Not the API metadata the prefilter saw. These are measured properties of the
-code: how much of it there is, how much survives deduplication, whether it
-parses. Every term is still denominator-safe -- none can see whether an idiom
-is present.
+code: how much of it there is, how structured it is, whether it parses. Every
+term is still denominator-safe -- none can see whether an idiom is present.
+
+No term depends on deduplication. Judging two files "the same" needs AST-level
+comparison and belongs to the matching layer; what layer 1 can honestly say is
+where a file sits, which is what `is_vendored` and `is_generated` record.
 """
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -11,11 +14,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from miner.rank_final import FINAL_TERMS, repo_profiles, rank_repos
 
 
-def _f(name, path, sloc=100, comments=10, ast=400, parses=True, dup=False, test=False):
+def _f(name, path, sloc=100, comments=10, ast=400, parses=True,
+       vendored=False, test=False):
     return {"full_name": name, "file_path": path, "sloc": sloc,
             "comment_lines": comments, "ast_nodes": ast, "parses": parses,
-            "is_duplicate": dup, "is_test": test, "is_vendored": False,
-            "is_generated": False}
+            "is_test": test, "is_vendored": vendored, "is_generated": False}
 
 
 def test_a_profile_aggregates_the_file_rows_of_one_repo():
@@ -26,13 +29,17 @@ def test_a_profile_aggregates_the_file_rows_of_one_repo():
     assert p["o/b"]["files"] == 1
 
 
-def test_duplicate_rows_do_not_inflate_a_repo_s_size():
-    # The whole reason dedup runs before ranking. A repo padded with vendored
-    # copies must not out-rank one with the same amount of original code.
-    rows = [_f("o/a", "x.py"), _f("o/a", "vendor/x.py", dup=True)]
+def test_vendored_copies_do_not_inflate_the_volume_a_repo_is_ranked_on():
+    # A repo padded with a vendored copy of someone else's library must not
+    # out-rank one holding the same amount of its own code. Layer 1 decides
+    # this by PATH, which it can see; not by comparing content, which needs
+    # AST-level judgement and belongs to the matching layer.
+    rows = [_f("o/a", "x.py"), _f("o/a", "vendor/six.py", vendored=True)]
     p = repo_profiles(rows)
-    assert p["o/a"]["distinct_files"] == 1
-    assert p["o/a"]["sloc_distinct"] == 100
+    assert p["o/a"]["files"] == 2            # both are real files
+    assert p["o/a"]["sloc_total"] == 200     # and both are real lines
+    assert p["o/a"]["excluded_files"] == 1
+    assert p["o/a"]["sloc_original"] == 100  # but only one is this repo's work
 
 
 def test_parse_failures_are_surfaced_as_a_rate():
@@ -66,7 +73,6 @@ def test_a_file_appearing_at_many_commits_is_counted_once():
     p = repo_profiles(rows)
     assert p["o/a"]["files"] == 1
     assert p["o/a"]["sloc_total"] == 100
-    assert p["o/a"]["distinct_files"] == 1
 
 
 def test_two_real_files_still_both_count():
@@ -75,3 +81,10 @@ def test_two_real_files_still_both_count():
         r["commit_sha"] = "c%d" % i
     p = repo_profiles(rows)
     assert p["o/a"]["files"] == 2 and p["o/a"]["sloc_total"] == 140
+
+
+def test_no_profile_field_claims_a_duplicate_judgement():
+    # Layer 1 emits content_sha256 and stops there. A field called
+    # duplicate_rate would assert an equivalence it never actually tested.
+    p = repo_profiles([_f("o/a", "x.py")])["o/a"]
+    assert not [k for k in p if "duplicate" in k or "distinct" in k], sorted(p)

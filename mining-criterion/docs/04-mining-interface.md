@@ -56,7 +56,7 @@ repo_url, commit_sha, default_branch, snapshot_date,
 stars, forks, first_commit_date, last_commit_date,
 files_per_project, commits_per_project, committers_per_project,
 license, python_floor, floor_source, floor_confidence,
-dedup_group_id, funnel_stage_admitted
+funnel_stage_admitted
 ```
 
 ### 2. `eligible.jsonl` — one row per `(repo, idiom, file, commit)` *(mining owns)*
@@ -69,7 +69,11 @@ anticipation: bool          # commit predates the official release
 ```
 
 `reason` is why a row is ineligible — `floor_too_low`, `predates_prerelease`, `vendored`,
-`generated`, `duplicate`, `parse_error` — so the funnel is reconstructable from the data.
+`generated`, `parse_error` — so the funnel is reconstructable from the data.
+
+There is no `duplicate` reason. Mining does not judge two files equivalent;
+that needs AST comparison and belongs to matching. Layer 1 hands over
+`content_sha256` per `(file, commit)` and lets matching decide.
 
 ### 3. `instances.jsonl` — one row per detected site *(detection owns)*
 

@@ -76,7 +76,7 @@ def test_a_file_that_does_not_parse_says_so_instead_of_reporting_zero():
     assert m.functions == 0
 
 
-def test_identifier_and_literal_tokens_drive_the_dedup_threshold():
+def test_identifier_and_literal_tokens_drive_the_triviality_threshold():
     # Allamanis excludes files under 20 identifier+literal tokens.
     assert identifier_literal_tokens("x = 1\ny = 'two'\n") == 4   # x, 1, y, 'two'
 

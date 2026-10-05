@@ -39,11 +39,11 @@ def test_the_row_carries_the_size_and_shape_metrics():
     assert r["parses"] and r["functions"] == 1
 
 
-def test_the_row_carries_what_dedup_and_eligibility_need():
+def test_the_row_carries_what_matching_and_eligibility_need():
     r = _row()
     assert r["identifier_literal_tokens"] > 0
     assert r["future_imports"] == ["annotations"]
-    assert r["content_sha256"]                      # exact-dedup key
+    assert r["content_sha256"]                      # identity, for the matching layer
     assert r["python_floor_at_commit"] == "3.10"
 
 

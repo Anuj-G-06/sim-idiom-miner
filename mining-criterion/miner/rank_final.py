@@ -1,8 +1,8 @@
-"""Stage 8 — the real ranking, over the file table, after dedup.
+"""Stage 7 — the real ranking, over the file table.
 
 The order matters and is the point:
 
-    filter -> columns -> dedup -> RANK -> cut
+    filter -> columns -> RANK -> cut
 
 The prefilter in stage 2 only gated. It never ranked, because before the files
 are measured the only available numbers are what the API happened to know —
@@ -10,8 +10,8 @@ stars, a file count — which describe a repository's reputation rather than its
 code. Ranking on those and cutting to N would fix the corpus before a single
 real metric existed.
 
-These terms are measured from the code, after duplicates are removed, and every
-one is still denominator-safe: none can see whether an idiom is present.
+These terms are measured from the code itself, and every one is still
+denominator-safe: none can see whether an idiom is present.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 
 from .score import percentile_rank, target_band
 
-FINAL_TERMS = ("volume", "density", "documentation", "survival", "health")
+FINAL_TERMS = ("volume", "density", "documentation", "health")
 
 
 @dataclass(frozen=True)
@@ -34,12 +34,17 @@ class RankedRepo:
 def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
     """Aggregate file rows into one profile per repository.
 
-    Distinct counts exclude rows dedup marked, which is why dedup runs first: a
-    repo padded with vendored copies must not out-rank one with the same amount
-    of original code.
+    Deduplication is NOT done here. Deciding that two files are "the same"
+    needs AST-level comparison -- renaming every identifier leaves no shared
+    token, so text methods score a clone at zero similarity -- and that is the
+    matching layer's job. Layer 1 emits `content_sha256` per file and lets
+    matching decide equivalence.
+
+    Path-based exclusions stay, because `is_vendored` and `is_generated` are
+    facts about where a file sits, not judgements about what it means.
     """
     agg: dict[str, dict] = defaultdict(lambda: {
-        "files": 0, "distinct_files": 0, "sloc_total": 0, "sloc_distinct": 0,
+        "files": 0, "sloc_total": 0, "sloc_original": 0,
         "comment_lines": 0, "ast_nodes": 0, "parse_failures": 0,
         "test_files": 0, "excluded_files": 0, "commit_rows": 0,
     })
@@ -66,11 +71,13 @@ def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
             a["parse_failures"] += 1
         if r.get("is_test"):
             a["test_files"] += 1
+        # Vendored and generated code is real code, and it is counted in the
+        # totals -- but it is not THIS repository's work, so it is not what
+        # the repository is ranked on.
         if r.get("is_vendored") or r.get("is_generated"):
             a["excluded_files"] += 1
-        if not r.get("is_duplicate"):
-            a["distinct_files"] += 1
-            a["sloc_distinct"] += r.get("sloc", 0)
+        else:
+            a["sloc_original"] += r.get("sloc", 0)
     for name, n in rows_per_repo.items():
         agg[name]["commit_rows"] = n
 
@@ -79,13 +86,12 @@ def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
         a["parse_failure_rate"] = round(a["parse_failures"] / n, 4)
         a["comment_ratio"] = round(
             a["comment_lines"] / max(a["sloc_total"] + a["comment_lines"], 1), 4)
-        a["ast_per_sloc"] = round(a["ast_nodes"] / max(a["sloc_distinct"], 1), 3)
-        a["duplicate_rate"] = round(1 - a["distinct_files"] / n, 4)
+        a["ast_per_sloc"] = round(a["ast_nodes"] / max(a["sloc_total"], 1), 3)
     return dict(agg)
 
 
 def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
-    """Five equally-weighted percentile terms over the measured profiles."""
+    """Four equally-weighted percentile terms over the measured profiles."""
     profiles = repo_profiles(file_rows)
     if not profiles:
         return []
@@ -93,14 +99,12 @@ def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
 
     raw = {
         # how much original code there is to find idioms in
-        "volume": [profiles[n]["sloc_distinct"] for n in names],
+        "volume": [profiles[n]["sloc_original"] for n in names],
         # structure per line: dense code has more to detect than config-like code
         "density": [profiles[n]["ast_per_sloc"] for n in names],
         # commented code signals maintenance; the band avoids rewarding
         # docstring-only files at one end or uncommented dumps at the other
         "documentation": [profiles[n]["comment_ratio"] for n in names],
-        # what fraction of the repo is NOT a duplicate of something else
-        "survival": [1 - profiles[n]["duplicate_rate"] for n in names],
         # files we could actually parse
         "health": [1 - profiles[n]["parse_failure_rate"] for n in names],
     }

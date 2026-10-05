@@ -98,15 +98,15 @@ def main(argv: list[str] | None = None) -> int:
     print("  survived gates: %d" % len(survivors))
 
     # ---- stage 3: emit every survivor -------------------------------
-    # NO ranking and NO cut here. Until dedup has run there are no columns
+    # NO ranking and NO cut here. Until stage 6 has run there are no columns
     # worth ranking on: stars and file counts are what the API happened to
     # know, not what the code is. Ranking on them and cutting to N would fix
     # the corpus before a single real metric existed.
     #
-    #   filter -> columns -> dedup -> rank -> cut
+    #   filter -> columns -> rank -> cut
     #
     # So this stage writes ALL gated survivors. miner.build_files clones them,
-    # miner.dedup removes duplicates, miner.rank_final ranks on the resulting
+    # miner.build_files measures the columns, miner.rank_final ranks on the
     # columns, and the cut happens there.
     rows = []
     for item, cand in survivors:

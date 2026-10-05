@@ -22,13 +22,13 @@ idiom_set: data/idiom_set.json   # THE ALLOWLIST. 744 PEPs exist upstream; only
 # is what lets one corpus serve many PEP selections.
 #
 #   PEP-INDEPENDENT -- ask "is this a real Python project, and what is in it?"
-#     1 frame      2 gates      5 acquire     6 files      7 dedup
+#     1 frame      2 gates      5 acquire     6 files
 #     3 rank_prefilter          3b rank_final
 #
 #   PEP-DEPENDENT -- ask "could THIS idiom have been used here, then?"
 #     0 derive (floor + window)    8 floor comparison    9 eligibility
 #
-# The consequence worth building on: stages 1-7 produce a corpus and a file
+# The consequence worth building on: stages 1-6 produce a corpus and a file
 # table that are reusable across different PEP selections. Change the idiom set
 # and only stages 0, 8 and 9 re-run -- no re-mining, which is the property an
 # evolving benchmark needs.
@@ -141,7 +141,7 @@ gates:
 #   rank_prefilter  cheap metadata, before cloning. Its only job is deciding
 #                   WHAT TO CLONE, so it over-samples.
 #   rank_final      the real ranking, over the file table. Richer metrics --
-#                   sloc, comment ratio, AST density, duplication -- and it is
+#                   sloc, comment ratio, AST density -- and it is
 #                   what picks the N that ship.
 #
 # Splitting them is why the expensive stage runs on a few hundred repos rather
@@ -149,10 +149,9 @@ gates:
 rank_final:
   runs_on: files.jsonl            # the table, not the API response
   needs_peps: false
-  terms_from_table: [sloc_total, sloc_per_file_median, comment_ratio,
-                     ast_nodes_total, distinct_files_after_dedup,
+  terms_from_table: [sloc_original, ast_per_sloc, comment_ratio,
                      parse_failure_rate]
-  status: NOT IMPLEMENTED -- needs stage 6
+  status: IMPLEMENTED -- miner/rank_final.py
 
 rank:                             # = rank_prefilter
   needs_peps: false
@@ -196,20 +195,33 @@ acquire:
   parse_failures: skip_file_and_record   # Python 2 files raise SyntaxError under a 3.x parser
 
 # ---------------------------------------------------------------------------
-# STAGE 5 — deduplicate.  BEFORE any count or split.  The silent-failure stage.
+# DEDUPLICATION — NOT DONE IN LAYER 1.  Removed deliberately; this records why.
 # ---------------------------------------------------------------------------
+# An earlier version of this criterion ran MinHash-LSH over token shingles here
+# and fed a `survival` term into the ranking. Both are gone, for one reason:
+#
+#   Layer 1 cannot honestly decide that two files are "the same".
+#
+# Text methods catch only the easy case. Our own test measured it: rename every
+# identifier in a function and the token shingles share nothing, so a clone
+# scores 0.0 similarity. Anything past byte-identity needs AST normalisation --
+# which is exactly what the MATCHING layer is built to do, on the code blocks
+# detection hands it, with the structure already parsed. Doing a weaker version
+# of that job here would delete files on a judgement layer 1 cannot defend, and
+# would do it before detection has even seen them.
+#
+# What layer 1 does instead is publish the evidence and stop:
 dedup:
-  exact: sha256_normalised
-  near:
-    method: minhash_lsh
-    permutations: 256
-    jaccard_identifiers: 0.8
-    jaccard_tokens: 0.7
-  min_tokens: 50
-  min_file_identifier_literal_tokens: 20
-  scope: [within_repo, across_corpus]
-  repo_level_drop_if_shared_files_over: 0.8
-  publish_rate: true            # we have no Python-specific duplication figure; ours gets measured
+  performed_here: false
+  rationale: requires AST-level equivalence; belongs to the matching layer
+  emitted_for_downstream:
+    - content_sha256                     # exact identity, per (file, commit)
+    - identifier_literal_tokens          # Allamanis's >=20 triviality threshold
+  applied_here_instead:
+    is_vendored: path-based              # vendor/, third_party/, site-packages/
+    is_generated: path-based             # *_pb2.py, migrations/
+    effect: excluded from `sloc_original`, the volume term -- counted, not deleted
+  publish_rate: deferred_to_matching     # no Python-specific figure exists; theirs will measure it
 
 # ---------------------------------------------------------------------------
 # STAGE 6 — time.  Dates ANNOTATE observations. They do not filter them.
@@ -379,6 +391,8 @@ preflight:
   - id: duplication_rate
     why: "DejaVu measured 6% distinct files in JS vs 60% in Java. No Python figure exists."
     report: exact and near-duplicate rates for the corpus
+    owner: matching layer -- needs AST equivalence, not text similarity
+    layer_1_supplies: content_sha256 per (file, commit)
 
 # ---------------------------------------------------------------------------
 # WHAT THIS CRITERION COSTS — stated so it is not discovered later
