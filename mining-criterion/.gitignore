@@ -28,6 +28,7 @@ __pycache__/
 # else here is an intermediate: large, cheap to rebuild, and noise in a diff.
 candidates.jsonl
 files.jsonl
+repos.jsonl
 files.deduped.jsonl
 files.manifest.json
 dedup-report.json
