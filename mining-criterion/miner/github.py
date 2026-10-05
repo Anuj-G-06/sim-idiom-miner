@@ -10,6 +10,7 @@ plain dataclasses and are tested without a network.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import time
 
@@ -68,13 +69,35 @@ def _count_py_files(full_name: str, sha: str) -> tuple[int, int, bool]:
     return py, nb, manifest
 
 
+def committers_from_link_header(link: str, fallback: int) -> int:
+    """True contributor count, read off the Link header's last page.
+
+    Asking for per_page=1 and reading rel="last" gives the exact total in one
+    call. Counting len(page 1) instead reports exactly 100 for every repo with
+    100 or more, which saturates the collaboration term.
+    """
+    m = re.search(r'[?&]page=(\d+)>;\s*rel="last"', link or "")
+    return int(m.group(1)) if m else fallback
+
+
 def _count_committers(full_name: str) -> int:
-    """Contributor count. The API pages at 100; we only need to compare to a floor."""
-    try:
-        data = gh_api("repos/%s/contributors?per_page=100&anon=false" % full_name)
-    except GhError:
+    path = "repos/%s/contributors?per_page=1&anon=false" % full_name
+    p = subprocess.run(["gh", "api", "-i", path], capture_output=True, text=True,
+                       encoding="utf-8", errors="replace")
+    if p.returncode != 0:
         return 0
-    return len(data or [])
+    raw = p.stdout or ""
+    sep = "\r\n\r\n" if "\r\n\r\n" in raw else "\n\n"
+    head, _, body = raw.partition(sep)
+    link = ""
+    for line in head.splitlines():
+        if line.lower().startswith("link:"):
+            link = line.split(":", 1)[1].strip()
+    try:
+        page1 = json.loads(body) if body.strip() else []
+    except json.JSONDecodeError:
+        page1 = []
+    return committers_from_link_header(link, fallback=len(page1))
 
 
 def to_candidate(item: dict) -> Candidate | None:

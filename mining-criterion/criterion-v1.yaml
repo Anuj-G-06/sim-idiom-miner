@@ -113,7 +113,9 @@ gates:
 # own result and would be invisible in the output.
 # ---------------------------------------------------------------------------
 rank:
-  target_corpus_size: 200
+  target_corpus_size: null      # NOT a fixed number. Read the cut off the
+                                # distribution (docs/05-worked-example.md); the
+                                # runner takes --target, default 50.
   method: mean_of_percentiles   # each term -> percentile rank in [0,1], then averaged
   weights_equal: true           # stated rather than tuned; publish if ever changed
   terms:

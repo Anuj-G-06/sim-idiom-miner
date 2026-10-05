@@ -1,0 +1,22 @@
+  frame  language:Python fork:false stars:500..999      110
+  frame  language:Python fork:false stars:1000..2499    110
+  frame  language:Python fork:false stars:2500..9999    110
+  frame  language:Python fork:false stars:>=10000       110
+  framed: 440 unique candidates
+    gated 25/440
+    gated 50/440
+    gated 75/440
+    gated 100/440
+    gated 125/440
+    gated 150/440
+    gated 175/440
+    gated 200/440
+    gated 225/440
+    gated 250/440
+    gated 275/440
+    gated 300/440
+    gated 325/440
+    gated 350/440
+    gated 375/440
+    gated 400/440
+    gated 425/440
