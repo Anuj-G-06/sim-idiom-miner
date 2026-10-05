@@ -33,6 +33,7 @@ files.manifest.json
 dedup-report.json
 funnel.json
 run.log
+build.log
 *-smoke*.json
 *-smoke*.jsonl
 *.saturated.json*
