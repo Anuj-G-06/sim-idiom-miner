@@ -4,7 +4,7 @@ Four commands. Parameters in, target repositories out.
 
 ```bash
 python -m miner.run          --per-band 110 --out candidates.jsonl        # 1-2  frame + gates
-python -m miner.build_files  --corpus candidates.jsonl --out files.jsonl  # 3-4  acquire + columns
+python -m miner.build_files  --corpus candidates.jsonl                    # 3-4  acquire + columns
 python -m miner.finalise     --files files.jsonl --target 50              # 5-6  rank + cut
 ```
 
@@ -34,7 +34,7 @@ it has no gaps — an earlier version had two schemes that disagreed, so "stage
 | 1 frame | `run.py` | GitHub search, 4 star bands | — | no |
 | 2 gates | `gates.py` | ~2 API calls/candidate | `candidates.jsonl` | no |
 | 3 acquire | `build_files.py` | blobless clone | pinned SHA | no |
-| 4 columns | `filetable.py` · `files.py` · `floor.py` | the clone | `files.jsonl` | no |
+| 4 columns | `filetable.py` · `files.py` · `floor.py` · `repotable.py` | the clone | `files.jsonl` + `repos.jsonl` | no |
 | 5 rank | `rank_final.py` | the measured columns | — | no |
 | 6 cut | `finalise.py` | | `corpus.jsonl` | no |
 | 7 eligibility | *not built* | files.jsonl + registry | `eligible.jsonl` | **yes** |
@@ -105,15 +105,21 @@ than a claim about what it means: `vendor/`, `third_party/`, `site-packages/`,
 
 ## Ranking terms
 
-Four, equally weighted, each a percentile over the pool, none able to see
-whether an idiom is present:
+Equally weighted, each a percentile over the pool, none able to see whether
+an idiom is present:
 
 | term | measure | why |
 |---|---|---|
 | volume | `sloc_original` | how much of the repo's own code there is to find idioms in |
 | density | AST nodes per SLOC | dense code has more to detect than config-like code |
 | documentation | comment ratio, **target band** | rewards maintained code without rewarding docstring-only files |
-| health | 1 − parse-failure rate | a file that will not parse is invisible to every AST count |
+
+Three, not four. `health` (`1 − parse_failure_rate`) was removed after the
+5 October audit measured it: 16,148 of 16,151 rows parsed, so **18 of 20
+repos tied** at a failure rate of 0 and shared one percentile. For 90% of the
+pool it contributed a constant, diluting the real terms by 25% while ranking
+nothing. Parse health is now a **guard** — `max_parse_failure_rate = 0.10`,
+applied before ranking, with every dropped repo named.
 
 ## What is still missing
 
@@ -131,7 +137,43 @@ whether an idiom is present:
 
 ## Outputs
 
-`candidates.jsonl` · `files.jsonl` · `funnel.json` · `corpus.jsonl`
+`candidates.jsonl` · **`repos.jsonl`** · **`files.jsonl`** · `funnel.json` · `corpus.jsonl`
+
+## Two tables, joined on `full_name`
+
+```
+repos.jsonl   one row per repo              PK  full_name
+   ^
+   |  full_name
+   |
+files.jsonl   one row per (file, commit)    PK  full_name + file_path + commit_sha
+```
+
+The split is not only tidiness. Three things the pipeline already computed had
+nowhere to live and were being thrown away:
+
+- **the floor chain.** `build_files` reconstructs the whole step function to
+  resolve each commit's floor, then discards it. The chain is the gate-lag
+  signal, and it cannot be rebuilt from the per-commit column — that column
+  only reports the floor on days a file happened to change.
+- **`floor_source` and `floor_confidence`.** `FloorPeriod` has carried both all
+  along and nothing ever wrote them, so a floor inferred from trove classifiers
+  was indistinguishable from one the project declared.
+- **the profile of every gated repo.** `corpus.jsonl` holds only what survived
+  the cut, so the rest were cloned, measured, and forgotten.
+
+Dropping `repo_url` from the file table — it is a function of `full_name` —
+saved 0.88 MB of 10.4 MB, 8.5%, spent saying the same thing 16,151 times.
+
+### Why not three tables
+
+19 of the file table's 22 columns are currently **constant across a file's
+commits** — only `commit_sha`, `author_date` and the floor vary. That looks
+like a third table waiting to happen, and it is not: the constancy is an
+artefact of **reading content at HEAD**, which is a recorded limitation. Read
+historical blobs and `loc`, `sloc`, `ast_nodes` and `content_sha256` all start
+varying per commit, and the third table would have to be undone. Normalising
+around a limitation bakes it into the schema.
 
 All gitignored. A corpus meant to be shared is committed deliberately, by hand —
 one that differs per machine makes everyone's results incomparable.

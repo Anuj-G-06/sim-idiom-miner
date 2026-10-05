@@ -11,12 +11,16 @@ compute a rate from.
 
 ---
 
-## Table 1 — `corpus.jsonl`, one row per repository
+## Table 1 — `repos.jsonl`, one row per repository
 
-This is the **top-50 list** your peers get. One row per target repo.
+One row per **gated** repository, measured. `corpus.jsonl` is this table cut
+to the top N; everything below describes both.
+
+`full_name` is the primary key, and the foreign key `files.jsonl` joins on.
 
 | column | what it is |
 |---|---|
+| `full_name` | `owner/name` — the **primary key** |
 | ★ `repo_url` | `https://github.com/owner/name` |
 | `commit_sha` | pinned HEAD at the snapshot. Without it the corpus is not reproducible — SIM's own reference run moved SHA in three weeks |
 | `default_branch` | |
@@ -25,9 +29,36 @@ This is the **top-50 list** your peers get. One row per target repo.
 | `first_commit_date`, `last_commit_date` | cohort and longevity |
 | `files_per_project`, `commits_per_project`, `committers_per_project` | Dyer reports adoption along all three; also the ranking terms |
 | `license` | SPDX |
-| `python_floor`, `floor_source`, `floor_confidence` | the declared floor, which file it came from, and how much to trust it |
+| `files`, `commit_rows` | distinct files, and rows in the file table |
+| `sloc_total`, `sloc_original` | all SLOC, and all minus vendored/generated. `sloc_original` is what `volume` ranks on |
+| `comment_ratio`, `ast_per_sloc` | the other two ranking inputs |
+| `parse_failures`, `parse_failure_rate` | the evidence for the parse guard — **not** a ranking term, see below |
+| `test_files`, `excluded_files` | counted, never silently dropped |
+| **`floor_chain`** | the interpreter floor as a **step function**: one entry per period, each with `from`, `to`, `version`, `key`, `source`, `confidence` |
+| `floor_first`, `floor_last` | the ends of that chain, for a quick scan |
+| `floor_first_key`, `floor_last_key` | the same, as **order-preserving integers** — sort on these |
+| `n_floor_changes` | how many times the project moved its floor |
+| **`eligibility_testable`** | false when the project declares no floor anywhere. 8 of 20 in the 5 Oct 2026 sample. Those repos contribute files but no denominator |
+| `first_commit_observed`, `last_commit_observed` | the window this run actually walked, which `--max-commits` can cut short. Not the API's dates |
 | `funnel_stage_admitted` | which stage let it in |
-| `rank_total` + four sub-scores | volume, density, documentation, health — measured from the file table, not from the API |
+| `rank_total` + three sub-scores | volume, density, documentation — measured from the file table, not from the API. Present in `corpus.jsonl` |
+
+### Why `health` is not a ranking term
+
+It was, as `1 − parse_failure_rate`. The 5 October 2026 audit measured what it
+actually did: 16,148 of 16,151 rows parsed, so **18 of 20 repos tied** at a
+failure rate of exactly 0 and shared one percentile. For 90% of the pool the
+term contributed a constant — diluting the three terms that discriminate by
+25% while ranking nothing. It is now a threshold, which is the right shape for
+the fact: repos above `max_parse_failure_rate` (0.10) are dropped and named.
+
+### Why the floor ships twice
+
+`"3.10" < "3.5"` is **true** when compared as strings, and `3.10 < 3.5` is true
+as a float. Both wrong forms have shipped in this project once each. Every
+version in both tables therefore carries a readable string *and* an
+order-preserving integer key, where `pack(a) < pack(b) ⟺ a < b`. Read the
+string, sort the key. See [`../miner/version.py`](../miner/version.py).
 
 ## Table 2 — `eligible.jsonl`, one row per (repo × idiom × file × commit)
 
@@ -42,7 +73,7 @@ counts, not adoption rates.
 | ★ `author_date` | author date, UTC — **not** committer date, which a rebase rewrites |
 | ★ `idiom_id`, `pep` | which idiom this row is about |
 | **`eligible`** | bool — could this idiom have been used here, at this commit? |
-| **`reason`** | why not: `floor_too_low`, `predates_prerelease`, `vendored`, `generated`, `parse_error`. No `duplicate` — equivalence is AST-level, so matching owns it; mining supplies `content_sha256` |
+| **`reason`** | why not: `floor_too_low`, `predates_prerelease`, `vendored`, `generated`, `parse_error`, `floor_undeclared`. No `duplicate` — equivalence is AST-level, so matching owns it; mining supplies `content_sha256` |
 | **`interpreter_floor_at_commit`** | the floor **at this commit**, not at HEAD. It is a step function: `requests` went 3.3 → 3.10 across the window |
 | **`future_imports[]`** | `from __future__ import annotations` makes `X \| Y` legal years before 3.10 |
 | **`backport_deps[]`** | `typing_extensions` and friends — named by 10 of the 32 PEPs |

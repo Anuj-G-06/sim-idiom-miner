@@ -20,7 +20,34 @@ from dataclasses import dataclass, field
 
 from .score import percentile_rank, target_band
 
-FINAL_TERMS = ("volume", "density", "documentation", "health")
+FINAL_TERMS = ("volume", "density", "documentation")
+
+
+# Above this share of unparseable files a repository is not really Python 3,
+# and every AST count taken from it is measuring the fraction that happened to
+# parse. It is a GUARD, not a ranking term: on the 5 Oct 2026 sample the worst
+# repo sat at 0.0185, so it fires rarely by design. The threshold is stated
+# rather than tuned, and is unvalidated -- no labelled set exists for it.
+MAX_PARSE_FAILURE_RATE = 0.10
+
+
+def exclude_unparseable(file_rows: list[dict],
+                        max_rate: float = MAX_PARSE_FAILURE_RATE
+                        ) -> tuple[list[dict], dict[str, float]]:
+    """Drop repos whose files mostly will not parse. Returns (kept, dropped).
+
+    Parse health used to be a ranking term, `1 - parse_failure_rate`. It was
+    removed because it ranked nothing: nearly every modern repo parses, so
+    nearly every repo tied at the same percentile and the term contributed a
+    constant -- diluting the terms that do discriminate while measuring
+    nothing. The underlying fact still matters, so it is applied here, where a
+    threshold belongs, and reported rather than applied silently.
+    """
+    profiles = repo_profiles(file_rows)
+    dropped = {n: p["parse_failure_rate"] for n, p in profiles.items()
+               if p["parse_failure_rate"] > max_rate}
+    kept = [r for r in file_rows if r["full_name"] not in dropped]
+    return kept, dropped
 
 
 @dataclass(frozen=True)
@@ -91,7 +118,7 @@ def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
 
 
 def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
-    """Four equally-weighted percentile terms over the measured profiles."""
+    """Three equally-weighted percentile terms over the measured profiles."""
     profiles = repo_profiles(file_rows)
     if not profiles:
         return []
@@ -105,8 +132,6 @@ def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
         # commented code signals maintenance; the band avoids rewarding
         # docstring-only files at one end or uncommented dumps at the other
         "documentation": [profiles[n]["comment_ratio"] for n in names],
-        # files we could actually parse
-        "health": [1 - profiles[n]["parse_failure_rate"] for n in names],
     }
     pct = {k: percentile_rank(v) for k, v in raw.items()}
     pct["documentation"] = [target_band(p) for p in pct["documentation"]]

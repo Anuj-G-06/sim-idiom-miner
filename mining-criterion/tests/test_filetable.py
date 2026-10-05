@@ -19,14 +19,13 @@ def greet(name: str) -> str:
 
 def _row(path="src/pkg/greet.py", content=SRC, floor=(3, 10)):
     return build_file_row(
-        repo_url="https://github.com/o/r", full_name="o/r",
-        commit_sha="abc1234", author_date=dt.date(2024, 5, 1),
+        full_name="o/r", commit_sha="abc1234", author_date=dt.date(2024, 5, 1),
         file_path=path, content=content, floor_at_commit=floor)
 
 
 def test_the_row_identifies_the_file_within_its_repo():
     r = _row()
-    assert r["repo_url"] == "https://github.com/o/r"
+    assert r["full_name"] == "o/r"
     assert r["file_path"] == "src/pkg/greet.py"   # relative, no leading slash
     assert r["commit_sha"] == "abc1234"
     assert r["author_date"] == "2024-05-01"
@@ -44,7 +43,24 @@ def test_the_row_carries_what_matching_and_eligibility_need():
     assert r["identifier_literal_tokens"] > 0
     assert r["future_imports"] == ["annotations"]
     assert r["content_sha256"]                      # identity, for the matching layer
-    assert r["python_floor_at_commit"] == "3.10"
+    assert r["python_floor_at_commit"] == "3.10"    # for humans reading the table
+    assert r["python_floor_key"] == 3010            # for anything that COMPARES
+
+
+def test_the_floor_key_orders_correctly_where_the_string_does_not():
+    # The 5 Oct 2026 audit bug. The string column is kept because it is what a
+    # person reads, but it must never be what a consumer sorts on.
+    lo = _row(floor=(3, 5))
+    hi = _row(floor=(3, 10))
+    assert lo["python_floor_at_commit"] > hi["python_floor_at_commit"]   # WRONG, as strings
+    assert lo["python_floor_key"] < hi["python_floor_key"]               # right, as keys
+
+
+def test_an_undeclared_floor_is_null_in_both_columns_not_zero():
+    # Absent is not permissive. A floor of 0 would make every idiom eligible.
+    r = _row(floor=None)
+    assert r["python_floor_at_commit"] is None
+    assert r["python_floor_key"] is None
 
 
 def test_the_row_marks_code_that_is_not_the_project_s_own():
@@ -127,3 +143,12 @@ def test_last_touch_is_just_the_head_of_each_chain():
     touch = parse_last_touch(GIT_LOG)
     for path, entries in chain.items():
         assert touch[path] == entries[0]
+
+
+def test_the_file_table_does_not_repeat_what_the_repo_table_holds():
+    # full_name is the foreign key into repos.jsonl and carries the join on
+    # its own. repo_url is a function of it, and repeating it cost 0.88 MB of
+    # a 10.4 MB table -- 8.5% -- to say the same thing 16,151 times.
+    r = _row()
+    assert "repo_url" not in r
+    assert "stars" not in r and "license" not in r

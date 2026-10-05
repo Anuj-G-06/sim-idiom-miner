@@ -12,12 +12,16 @@ it is the project's own, and what the interpreter would have allowed.
 
 Why each group is here:
 
-  identity      the join key detection writes back against
+  identity      the join key detection writes back against. full_name is the
+                foreign key into repos.jsonl, which holds everything that is
+                constant per repository.
   size/shape    "412 uses" means nothing unnormalised; rates are per 1,000 SLOC
   content       hash and token count -- emitted for the matching layer, which
                 decides equivalence; layer 1 does not
   eligibility   floor at the commit, plus __future__ imports, which decide what
-                the file COULD have used
+                the file COULD have used. The floor ships twice: a readable
+                string and `python_floor_key`, an order-preserving integer.
+                Sort and compare on the KEY -- "3.10" < "3.5" as a string.
   exclusions    test / vendored / generated, recorded rather than silently dropped
 """
 from __future__ import annotations
@@ -27,30 +31,32 @@ import hashlib
 
 from .files import (ast_metrics, classify_path, future_imports,
                     identifier_literal_tokens, line_metrics)
+from .version import fmt as fmt_version, pack_or_none
 
 FILE_COLUMNS = (
-    # identity
-    "repo_url", "full_name", "commit_sha", "file_path", "author_date",
+    # identity. full_name is the FOREIGN KEY into repos.jsonl, and it carries
+    # the join on its own -- repo_url is a function of it, and repeating it
+    # cost 8.5% of the table to say the same thing on every row.
+    "full_name", "commit_sha", "file_path", "author_date",
     # size and shape
     "loc", "sloc", "blank_lines", "comment_lines", "chars",
     "ast_nodes", "functions", "classes", "max_nesting", "parses",
     # content, for downstream equivalence judgements
     "content_sha256", "identifier_literal_tokens",
     # eligibility inputs
-    "python_floor_at_commit", "future_imports",
+    "python_floor_at_commit", "python_floor_key", "future_imports",
     # exclusions
     "is_test", "is_vendored", "is_generated",
 )
 
 
-def build_file_row(*, repo_url: str, full_name: str, commit_sha: str,
+def build_file_row(*, full_name: str, commit_sha: str,
                    author_date: dt.date, file_path: str, content: str,
                    floor_at_commit: tuple[int, int] | None) -> dict:
     lm = line_metrics(content)
     am = ast_metrics(content)
     kind = classify_path(file_path)
     return {
-        "repo_url": repo_url,
         "full_name": full_name,
         "commit_sha": commit_sha,
         "file_path": file_path.replace("\\", "/").lstrip("/"),
@@ -70,8 +76,12 @@ def build_file_row(*, repo_url: str, full_name: str, commit_sha: str,
         "content_sha256": hashlib.sha256(content.encode("utf-8", "replace")).hexdigest(),
         "identifier_literal_tokens": identifier_literal_tokens(content),
 
-        "python_floor_at_commit": (".".join(map(str, floor_at_commit))
+        # Two columns for one fact, deliberately. The string is what a person
+        # reads; the key is what anything COMPARES, because "3.10" < "3.5" is
+        # true as a string and false as a version. See miner/version.py.
+        "python_floor_at_commit": (fmt_version(floor_at_commit)
                                    if floor_at_commit else None),
+        "python_floor_key": pack_or_none(floor_at_commit),
         "future_imports": future_imports(content),
 
         "is_test": kind.is_test,

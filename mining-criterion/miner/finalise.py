@@ -23,7 +23,8 @@ import json
 import sys
 from pathlib import Path
 
-from .rank_final import rank_repos
+from .rank_final import (FINAL_TERMS, MAX_PARSE_FAILURE_RATE,
+                         exclude_unparseable, rank_repos)
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -35,15 +36,31 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--files", default="files.jsonl")
     ap.add_argument("--target", type=int, default=50, help="corpus size (default: 50)")
+    ap.add_argument("--max-parse-failure", type=float, default=MAX_PARSE_FAILURE_RATE,
+                    help="drop repos above this unparseable share (default: %.2f)"
+                         % MAX_PARSE_FAILURE_RATE)
     ap.add_argument("--out", default="corpus.jsonl")
     args = ap.parse_args(argv)
 
     rows = load_rows(Path(args.files))
     print("  loaded %d file rows" % len(rows))
 
+    # ---- guard: repos that will not parse -------------------------------
+    # Reported, never silent. See rank_final.exclude_unparseable for why this
+    # is a threshold and not the ranking term it used to be.
+    rows, unparseable = exclude_unparseable(rows, args.max_parse_failure)
+    if unparseable:
+        print("  dropped %d repo(s) over %.0f%% unparseable:"
+              % (len(unparseable), args.max_parse_failure * 100))
+        for n, rate in sorted(unparseable.items(), key=lambda kv: -kv[1]):
+            print("    %-40s %.1f%%" % (n, rate * 100))
+    else:
+        print("  parse guard: no repo over %.0f%% unparseable"
+              % (args.max_parse_failure * 100))
+
     # ---- stage 5: rank --------------------------------------------------
     ranked = rank_repos(rows)
-    print("  ranked %d repos on %d measured terms" % (len(ranked), 4))
+    print("  ranked %d repos on %d measured terms" % (len(ranked), len(FINAL_TERMS)))
 
     # ---- stage 6: cut ---------------------------------------------------
     chosen = ranked[: args.target]

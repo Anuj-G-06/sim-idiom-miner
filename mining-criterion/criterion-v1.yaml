@@ -222,10 +222,19 @@ rank_final:
       shape: target_band          # peaks at the median, falls off at both tails
       why: "commented code signals maintenance; the band avoids rewarding
             docstring-only files at one end or uncommented dumps at the other"
-    - id: health
-      measure: 1 - parse_failure_rate
-      shape: monotonic
-      why: "a file that will not parse is invisible to every AST count downstream"
+  guard:
+    # NOT a ranking term. It was one -- `health`, 1 - parse_failure_rate --
+    # and the 5 Oct 2026 audit measured what it actually did: 16,148 of 16,151
+    # rows parsed, so 18 of 20 repos tied at rate 0.0 and shared one
+    # percentile. For 90% of the pool it contributed a constant, diluting the
+    # three terms that discriminate by 25% while ranking nothing.
+    # A threshold is the right shape for this fact, so it is applied as one.
+    max_parse_failure_rate: 0.10
+    applied_at: stage 5, before ranking
+    reported: true                # named repos and their rates, never a silent drop
+    validated: false              # no labelled set; worst observed repo was 0.0185
+    status: IMPLEMENTED -- miner/rank_final.exclude_unparseable
+
   grain_warning: |
     files.jsonl is one row per (file, commit). Aggregate DISTINCT FILES, never
     rows -- summing over rows multiplies a repo's size by its commit depth and
@@ -379,10 +388,27 @@ eligibility:
 # OUTPUT — the deliverables.  Three files; detection owns the third.
 # ---------------------------------------------------------------------------
 output:
-  corpus: corpus.jsonl
+  # TWO tables, joined on full_name. The split exists because three things
+  # the pipeline already computed had nowhere to live and were discarded:
+  # the floor STEP FUNCTION (rebuilt every run to resolve per-commit floors,
+  # then thrown away), the floor's SOURCE and CONFIDENCE (FloorPeriod has
+  # carried both all along and nothing wrote them), and the measured profile
+  # of every GATED repo rather than only the ones surviving the cut.
+  repos: repos.jsonl            # one row per repo           key: full_name
+  files: files.jsonl            # one row per (file, commit) key: full_name+file_path+commit_sha
+  corpus: corpus.jsonl          # the cut: repos.jsonl filtered and ranked
   eligibility: eligible.jsonl
   instances: instances.jsonl    # written by detection, not by mining
-  join_key: [repo_url, commit_sha, file_path]
+  foreign_key: files.full_name -> repos.full_name
+  join_key: [full_name, commit_sha, file_path]
+
+  # NOT normalised further, deliberately. 19 of the file table's 22 columns
+  # are currently constant across a file's commits, which looks like a third
+  # table waiting to happen. It is not: that constancy is an artefact of
+  # reading content at HEAD, a recorded limitation. Read historical blobs and
+  # loc, sloc, ast_nodes and content_sha256 all start varying per commit, and
+  # the third table would have to be undone.
+  grain_is_deliberate: true
   funnel_report: required       # counts removed at every stage above
   manifest_records: [repo_url, commit_sha, file_path, line_span, author_date,
                      idiom_id, detector_version]

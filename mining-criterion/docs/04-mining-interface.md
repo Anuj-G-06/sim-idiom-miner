@@ -49,14 +49,21 @@ mining output. It is not a reason to run mining more than once.
 Mining produces two frozen artifacts. Detection consumes them and writes a third. Neither side
 reads the other's internals.
 
-### 1. `corpus.jsonl` — one row per repository *(mining owns)*
+### 1. `repos.jsonl` — one row per repository *(mining owns)*
+
+`corpus.jsonl` is this table cut to the top N. `full_name` is the primary key
+and the foreign key `files.jsonl` joins on.
 
 ```
-repo_url, commit_sha, default_branch, snapshot_date,
-stars, forks, first_commit_date, last_commit_date,
-files_per_project, commits_per_project, committers_per_project,
-license, python_floor, floor_source, floor_confidence,
-funnel_stage_admitted
+full_name, repo_url, commit_sha, default_branch, snapshot_date,
+stars, forks, license, first_commit_date, last_commit_date,
+files_per_project, committers_per_project, funnel_stage_admitted,
+files, commit_rows, sloc_total, sloc_original, comment_lines, ast_nodes,
+comment_ratio, ast_per_sloc, parse_failures, parse_failure_rate,
+test_files, excluded_files,
+floor_chain[], floor_first, floor_first_key, floor_last, floor_last_key,
+n_floor_changes, eligibility_testable,
+first_commit_observed, last_commit_observed
 ```
 
 ### 2. `eligible.jsonl` — one row per `(repo, idiom, file, commit)` *(mining owns)*
