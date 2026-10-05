@@ -118,11 +118,21 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
     changes: list[FloorChange] = []
     for manifest in MANIFESTS:
         try:
-            log = git(repo, "log", "--date=short", "--format=%H %ad",
-                      "--", manifest)
+            # --reverse so commits arrive OLDEST FIRST. The date is recorded
+            # to the day, so several commits in one day tie, and the stable
+            # sort in build_timeline then preserves whatever order they came
+            # in. Left as git's default -- newest first -- the floor appeared
+            # to flip back and forth within a single day: django-baton read
+            # 3.10 on 2026-07-01, 3.5 on 07-02, 3.10 again on 07-02.
+            log = git(repo, "log", "--reverse", "--date=short",
+                      "--format=%H %ad", "--", manifest)
         except RuntimeError:
             continue
-        for line in log.splitlines()[:max_states]:
+        # The LAST max_states, not the first: the log is --reverse (oldest
+        # first), so slicing from the front would drop the most recent floor
+        # changes, which are the ones the window being analysed depends on.
+        # Largest manifest history in the 20-repo sample is flask at 221.
+        for line in log.splitlines()[-max_states:]:
             sha, _, date_s = line.partition(" ")
             try:
                 when = dt.date.fromisoformat(date_s.strip()[:10])
@@ -241,7 +251,9 @@ def main(argv: list[str] | None = None) -> int:
     Path(args.out).with_suffix(".manifest.json").write_text(
         json.dumps({"corpus": args.corpus, "repos": len(rows), "file_rows": total,
                     "repos_done": manifest}, indent=1) + "\n", encoding="utf-8")
-    print("\n  wrote %s — %d file rows from %d repos" % (args.out, total, len(rows)))
+    print("\n  wrote %s   %d rows (one per repo)" % (args.repos_out, len(manifest)))
+    print("  wrote %s   %d rows (one per file x commit)" % (args.out, total))
+    print("  joined on full_name")
     return 0
 
 
