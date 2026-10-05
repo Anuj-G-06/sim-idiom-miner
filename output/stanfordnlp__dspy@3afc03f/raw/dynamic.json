@@ -1,0 +1,646 @@
+[
+  {
+    "probe": "module-importability",
+    "target": "dspy.retrievers.databricks_rm",
+    "result": "legacy",
+    "detail": "ModuleNotFoundError: No module named 'databricks'",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "module-importability",
+    "target": "dspy.retrievers.weaviate_rm",
+    "result": "legacy",
+    "detail": "ImportError: The 'weaviate' extra is required to use WeaviateRM. Install it with `pip install dspy-ai[weaviate]`",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.chain_of_thought.ChainOfThought.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.predict.Predict.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.predict.Predict.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.react.ReAct.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.react.ReAct._async_call_with_potential_trajectory_truncation",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.predict.rlm.RLM",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.rlm.RLM._aextract_fallback",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.rlm.RLM._aexecute_iteration",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.predict.rlm.RLM.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.types.tool.Tool.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "runtime-checkable-protocol",
+    "target": "dspy.primitives.code_interpreter.CodeInterpreter",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 544"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.primitives.code_interpreter.CodeInterpreter",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.primitives.example.Example",
+    "result": "idiomatic",
+    "detail": "__eq__ with a usable __hash__",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.primitives.code_interpreter.FinalOutput",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.primitives.module.Module.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.primitives.prediction.Prediction",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "context-manager-protocol",
+    "target": "dspy.primitives.python_interpreter.PythonInterpreter",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 343"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.signatures.field.OldField",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.signatures.signature.SignatureMeta",
+    "result": "idiomatic",
+    "detail": "5 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.predict.flex.flex.Flex",
+    "result": "idiomatic",
+    "detail": "2 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.clients.base_lm.BaseLM",
+    "result": "idiomatic",
+    "detail": "4 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.base_lm.BaseLM.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.base_lm.BaseLM._legacy_acall_direct",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.base_lm.BaseLM._legacy_aforward_as_lm_response",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.base_lm.BaseLM.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.clients.lm.LM",
+    "result": "idiomatic",
+    "detail": "5 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.lm.LM.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.embedding.Embedder.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.base.Adapter._acall_lm",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.base.Adapter.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.chat_adapter.ChatAdapter.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.json_adapter.JSONAdapter.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.two_step_adapter.TwoStepAdapter.acall",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.adapters.types.reasoning.Reasoning",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.core.types.LMMessage",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.core.types.LMResponse",
+    "result": "idiomatic",
+    "detail": "11 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.asyncify.asyncify",
+    "result": "legacy",
+    "detail": "NameError: name 'Module' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.syncify.syncify",
+    "result": "legacy",
+    "detail": "NameError: name 'Module' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.saving.load",
+    "result": "legacy",
+    "detail": "NameError: name 'Module' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.streaming.streamify.streamify",
+    "result": "legacy",
+    "detail": "NameError: name 'Module' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.adapters.utils.apply_output_field_defaults",
+    "result": "legacy",
+    "detail": "NameError: name 'Signature' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "slots-adoption",
+    "target": "dspy.adapters.chat_adapter.FieldInfoWithName",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.adapters.types.tool._MCPToolClient.call_tool",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.core.types.LMHistoryEntry",
+    "result": "idiomatic",
+    "detail": "8 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.clients.databricks._get_workspace_client",
+    "result": "legacy",
+    "detail": "NameError: name 'WorkspaceClient' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.clients.databricks._create_directory_in_databricks_unity_catalog",
+    "result": "legacy",
+    "detail": "NameError: name 'WorkspaceClient' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.embedding._acompute_embeddings",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.embedding._cached_acompute_embeddings",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.lm.alitellm_completion",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.lm.alitellm_text_completion",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.clients.lm.alitellm_responses_completion",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.core.types.LMOutput",
+    "result": "idiomatic",
+    "detail": "10 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.clients.utils_finetune.infer_data_format",
+    "result": "legacy",
+    "detail": "NameError: name 'Adapter' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.core.types.LMRequestPatch",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.datasets.dataset.Dataset",
+    "result": "idiomatic",
+    "detail": "3 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "context-manager-protocol",
+    "target": "dspy.datasets.alfworld.alfworld._EnvSession",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 343"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.dsp.utils.settings.Settings",
+    "result": "idiomatic",
+    "detail": "2 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "context-manager-protocol",
+    "target": "dspy.dsp.utils.utils.NullContextManager",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 343"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.evaluate.evaluate.stylize_metric_name",
+    "result": "legacy",
+    "detail": "NameError: name 'pd' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.evaluate.evaluate.display_dataframe",
+    "result": "legacy",
+    "detail": "NameError: name 'pd' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.evaluate.evaluate.configure_dataframe_for_ipython_notebook_display",
+    "result": "legacy",
+    "detail": "NameError: name 'pd' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.predict.flex.ctx.FlexContext",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.primitives.sandbox_serializable.build_repl_variable",
+    "result": "legacy",
+    "detail": "NameError: name 'FieldInfo' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "context-manager-protocol",
+    "target": "dspy.utils.unbatchify.Unbatchify",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 343"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.streaming.messages.StatusMessage",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.streaming.messages.StreamResponse",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.streaming.streaming_listener.StreamListener",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.streaming.streaming_listener.find_predictor_for_stream_listeners",
+    "result": "legacy",
+    "detail": "NameError: name 'Module' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.teleprompt.bootstrap_trace.FailedPrediction",
+    "result": "legacy",
+    "detail": "__eq__ defined, __hash__ set to None",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "eq-hash-contract",
+    "target": "dspy.teleprompt.gepa.gepa.DspyGEPAResult",
+    "result": "idiomatic",
+    "detail": "__eq__ with a usable __hash__",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.teleprompt.gepa.gepa.DspyGEPAResult",
+    "result": "idiomatic",
+    "detail": "3 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "coroutine-functions",
+    "target": "dspy.utils.dummies.DummyLM.aforward",
+    "result": "idiomatic",
+    "detail": "",
+    "pep": "PEP 492"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.langchain_tool.convert_langchain_tool",
+    "result": "legacy",
+    "detail": "NameError: name 'BaseTool' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "descriptor-properties",
+    "target": "dspy.utils.logging_utils.DSPyLoggingStream",
+    "result": "idiomatic",
+    "detail": "1 property",
+    "pep": "PEP 8"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.mcp._convert_mcp_tool_result",
+    "result": "legacy",
+    "detail": "NameError: name 'mcp' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "annotation-resolvability",
+    "target": "dspy.utils.mcp.convert_mcp_tool",
+    "result": "legacy",
+    "detail": "NameError: name 'mcp' is not defined",
+    "pep": "PEP 484"
+  },
+  {
+    "probe": "COUNTER",
+    "target": "all_names",
+    "result": "",
+    "detail": "199",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "cm_complete",
+    "result": "",
+    "detail": "4",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "coroutines",
+    "result": "",
+    "detail": "28",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "eq_defined",
+    "result": "",
+    "detail": "10",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "eq_hashable",
+    "result": "",
+    "detail": "2",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "eq_unhashable",
+    "result": "",
+    "detail": "8",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "fn_hints_ok",
+    "result": "",
+    "detail": "437",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "fn_hints_unresolvable",
+    "result": "",
+    "detail": "16",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "hints_ok",
+    "result": "",
+    "detail": "240",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "modules_failed",
+    "result": "",
+    "detail": "2",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "modules_ok",
+    "result": "",
+    "detail": "154",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "properties",
+    "result": "",
+    "detail": "59",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "runtime_protocols",
+    "result": "",
+    "detail": "1",
+    "pep": ""
+  },
+  {
+    "probe": "COUNTER",
+    "target": "slots",
+    "result": "",
+    "detail": "1",
+    "pep": ""
+  }
+]
