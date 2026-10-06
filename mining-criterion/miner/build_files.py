@@ -134,8 +134,11 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
             # in. Left as git's default -- newest first -- the floor appeared
             # to flip back and forth within a single day: django-baton read
             # 3.10 on 2026-07-01, 3.5 on 07-02, 3.10 again on 07-02.
-            log = git(repo, "log", "--reverse", "--date=short",
-                      "--format=%H %ad", "--", manifest)
+            # %aI, not --date=short: the timeline's boundaries are moments,
+            # so a commit made before a same-day manifest edit keeps the
+            # floor that was actually in force when it was written.
+            log = git(repo, "log", "--reverse",
+                      "--format=%H %aI", "--", manifest)
         except RuntimeError:
             continue
         # The LAST max_states, not the first: the log is --reverse (oldest
@@ -145,7 +148,7 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
         for line in log.splitlines()[-max_states:]:
             sha, _, date_s = line.partition(" ")
             try:
-                when = dt.date.fromisoformat(date_s.strip()[:10])
+                when = dt.datetime.fromisoformat(date_s.strip())
             except ValueError:
                 continue
             try:
@@ -283,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         log_rows = parse_commit_log(
             git(dest, "log", *LOG_ARGS, "-n", str(args.max_commits)))
         crows = build_commit_rows(
-            name, mine, lambda d: floor_at(timeline, d), sha, log_rows)
+            name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows)
         for cr in crows:
             commits_out.write(json.dumps(cr) + "\n")
         total_commits += len(crows)

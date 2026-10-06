@@ -204,8 +204,9 @@ def build_commit_rows(full_name: str, file_rows: list[dict],
     that simply touched no Python is never mistaken for one we did not look
     at.
 
-    `floor_fn` resolves a date to the floor in effect then; `log_rows` is
-    parse_commit_log output, which already carries the churn and the order.
+    `floor_fn` resolves a TIMESTAMP to the floor in effect at that moment;
+    `log_rows` is parse_commit_log output, which already carries the churn
+    and the order.
     """
     seen: dict[str, dict] = defaultdict(lambda: {
         "py_files_touched": 0, "sloc_touched": 0, "comment_lines_touched": 0,
@@ -225,7 +226,10 @@ def build_commit_rows(full_name: str, file_rows: list[dict],
     out = []
     for lr in log_rows:
         sha = lr["commit_sha"]
-        floor = floor_fn(dt.date.fromisoformat(lr["author_date"]))
+        # The commit's own moment, not its day. Two commits on the day a
+        # manifest was edited sit either side of it and must not both take
+        # the new floor.
+        floor = floor_fn(dt.datetime.fromtimestamp(lr["author_timestamp"], dt.timezone.utc))
         row = dict(lr)
         row["full_name"] = full_name
         row["is_head"] = sha == head_sha

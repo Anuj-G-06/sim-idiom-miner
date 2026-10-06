@@ -105,8 +105,8 @@ def test_each_file_gets_the_date_of_the_commit_that_last_touched_it():
     # date collapses it, and then the interpreter floor is looked up at the
     # wrong moment for every file except the most recently edited one.
     touch = parse_last_touch(GIT_LOG)
-    assert touch["src/pkg/core.py"][1] == dt.date(2026, 3, 2)
-    assert touch["src/pkg/old.py"][1] == dt.date(2024, 7, 15)   # newest wins
+    assert touch["src/pkg/core.py"][1].date() == dt.date(2026, 3, 2)
+    assert touch["src/pkg/old.py"][1].date() == dt.date(2024, 7, 15)   # newest wins
 
 
 def test_the_commit_sha_travels_with_the_date():
@@ -128,14 +128,17 @@ def test_the_full_chain_keeps_every_commit_that_touched_a_file():
     # what was the interpreter floor at that moment" -- which is the only way
     # to date a first use or spot one that predates the release.
     chain = parse_commit_chain(GIT_LOG)
+    # Full timestamps, not dates: two commits can share a day, and the floor
+    # in force can differ between them.
     assert [d.isoformat() for _, d in chain["src/pkg/old.py"]] == \
-        ["2024-07-15", "2019-01-08"]
+        ["2024-07-15T09:30:00+00:00", "2019-01-08T12:00:00+00:00"]
     assert [s for s, _ in chain["src/pkg/old.py"]] == ["bbbb222", "cccc333"]
 
 
 def test_the_chain_is_newest_first_so_the_head_is_the_current_state():
     chain = parse_commit_chain(GIT_LOG)
-    assert chain["src/pkg/core.py"][0] == ("aaaa111", dt.date(2026, 3, 2))
+    sha, when = chain["src/pkg/core.py"][0]
+    assert sha == "aaaa111" and when.date() == dt.date(2026, 3, 2)
 
 
 def test_last_touch_is_just_the_head_of_each_chain():
@@ -152,3 +155,20 @@ def test_the_file_table_does_not_repeat_what_the_repo_table_holds():
     r = _row()
     assert "repo_url" not in r
     assert "stars" not in r and "license" not in r
+
+
+def test_the_commit_chain_keeps_the_TIME_not_just_the_date():
+    # git is asked for %aI, a full ISO timestamp, and it was being truncated
+    # to 10 characters. The floor is resolved from this value, so throwing
+    # the time away made every commit sharing a day with a manifest edit
+    # take the new floor -- including the ones made hours before it.
+    log = ("@@@abc1234\t2023-06-15T09:30:00+02:00\n"
+           "pkg/a.py\n"
+           "@@@def5678\t2023-06-15T16:00:00+02:00\n"
+           "pkg/a.py\n")
+    chain = parse_commit_chain(log)
+    whens = [w for _sha, w in chain["pkg/a.py"]]
+    assert all(isinstance(w, dt.datetime) for w in whens), whens
+    assert whens[0] != whens[1]                    # same day, different moments
+    assert whens[0].hour == 9 and whens[1].hour == 16
+    assert all(w.tzinfo is not None for w in whens)

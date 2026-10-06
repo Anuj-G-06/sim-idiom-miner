@@ -62,10 +62,11 @@ def test_counts_functions_and_classes():
     assert m.functions == 2
 
 
-def test_measures_how_deeply_nested_the_logic_gets():
-    # Depth is the "logic per file" signal, and it is also a safety limit: a
-    # recursive AST walk blew the stack on real code during the PEP analysis.
-    assert ast_metrics(NESTED).max_nesting >= 4
+def test_a_deeply_nested_file_does_not_blow_the_stack():
+    # A recursive AST walk blew the stack on real code during the PEP
+    # analysis, which is why the walk is iterative. Depth itself is no
+    # longer reported: no idiom-adoption rate uses nesting as a denominator.
+    assert ast_metrics(NESTED).parses
 
 
 def test_a_file_that_does_not_parse_says_so_instead_of_reporting_zero():

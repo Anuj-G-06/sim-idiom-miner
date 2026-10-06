@@ -40,7 +40,7 @@ FILE_COLUMNS = (
     "full_name", "commit_sha", "file_path", "author_date",
     # size and shape
     "loc", "sloc", "blank_lines", "comment_lines", "chars",
-    "ast_nodes", "functions", "classes", "max_nesting", "parses",
+    "ast_nodes", "functions", "classes", "parses",
     # content, for downstream equivalence judgements
     "content_sha256", "identifier_literal_tokens",
     # eligibility inputs
@@ -70,7 +70,6 @@ def build_file_row(*, full_name: str, commit_sha: str,
         "ast_nodes": am.nodes,
         "functions": am.functions,
         "classes": am.classes,
-        "max_nesting": am.max_nesting,
         "parses": am.parses,
 
         "content_sha256": hashlib.sha256(content.encode("utf-8", "replace")).hexdigest(),
@@ -102,14 +101,18 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple[str, dt.date]]]:
     Parsed from a single `git log --format=@@@%H%x09%aI --name-only` walk, so
     it costs one subprocess per repository rather than one per file.
     """
-    out: dict[str, list[tuple[str, dt.date]]] = {}
+    out: dict[str, list[tuple[str, dt.datetime]]] = {}
     sha: str | None = None
-    when: dt.date | None = None
+    when: dt.datetime | None = None
     for line in git_log.splitlines():
         if line.startswith("@@@"):
             sha, _, iso = line[3:].partition("	")
             try:
-                when = dt.date.fromisoformat(iso.strip()[:10])
+                # The FULL timestamp, not iso[:10]. The floor is resolved
+                # from this, and truncating to the day made every commit
+                # sharing a date with a manifest edit take the new floor --
+                # including ones made hours before it.
+                when = dt.datetime.fromisoformat(iso.strip())
             except ValueError:
                 sha, when = None, None
             continue

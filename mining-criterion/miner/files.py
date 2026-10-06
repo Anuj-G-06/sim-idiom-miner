@@ -70,39 +70,36 @@ class AstMetrics:
     nodes: int
     functions: int
     classes: int
-    max_nesting: int
-
-
-_NESTING = (ast.If, ast.For, ast.While, ast.With, ast.Try,
-            ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
 
 
 def ast_metrics(source: str) -> AstMetrics:
     """Structural size. `parses=False` is recorded, never reported as zero.
 
-    Depth is computed iteratively. A recursive walk is the obvious
-    implementation and it blows the stack on real files.
+    `nodes` is the density signal; `functions` and `classes` are denominators
+    for the idiom counts detection will add. Most of the idiom set attaches
+    to a signature or a class body -- PEP 484, 604, 612, 695 annotations,
+    PEP 557 dataclasses -- so "what share of functions carry an annotation"
+    is the natural adoption rate, and it needs the function count to exist.
+
+    The walk is iterative. A recursive one is the obvious implementation and
+    it blows the stack on real files.
     """
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return AstMetrics(False, 0, 0, 0, 0)
+        return AstMetrics(False, 0, 0, 0)
 
     nodes = functions = classes = 0
-    deepest = 0
-    stack = [(tree, 0)]
+    stack = [tree]
     while stack:
-        node, depth = stack.pop()
+        node = stack.pop()
         nodes += 1
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             functions += 1
         elif isinstance(node, ast.ClassDef):
             classes += 1
-        child_depth = depth + 1 if isinstance(node, _NESTING) else depth
-        deepest = max(deepest, child_depth)
-        for child in ast.iter_child_nodes(node):
-            stack.append((child, child_depth))
-    return AstMetrics(True, nodes, functions, classes, deepest)
+        stack.extend(ast.iter_child_nodes(node))
+    return AstMetrics(True, nodes, functions, classes)
 
 
 def identifier_literal_tokens(source: str) -> int:

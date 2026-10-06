@@ -45,8 +45,9 @@ ROWS = [
 FLOORS = {"2021-01-05": (3, 6), "2022-06-01": (3, 8), "2023-03-09": (3, 11)}
 
 
-def _floor_fn(d):
-    return FLOORS.get(d.isoformat())
+def _floor_fn(ts):
+    # Receives a timezone-aware datetime now, not a date.
+    return FLOORS.get(ts.date().isoformat())
 
 
 def _rows(file_rows=ROWS, head="c3", log=LOG, floor_fn=_floor_fn):
