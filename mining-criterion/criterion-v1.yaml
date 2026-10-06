@@ -4,11 +4,14 @@
 # A run reads this file and nothing else; if a value is not here, the run must
 # fail rather than pick a default.
 #
-# STATUS: draft. Standing rule 1 — this file is dated and committed BEFORE any
-# repository is mined. `preregistered: null` means mining has not been authorised.
+# STATUS: draft, and mining is NOT gated on sign-off. The criterion is still
+# dated and committed, so what was decided and when stays reviewable, but it
+# no longer blocks a run: the pipeline is being exercised to find its failure
+# modes, and refusing to run until the method is final would prevent exactly
+# the evidence that finalises it.
 
 criterion_version: 1.0.0-draft
-preregistered: null            # set to the date when signed off; blocks mining until then
+preregistered: null            # date when signed off. Does NOT block mining.
 idiom_set: data/idiom_set.json   # THE ALLOWLIST. 744 PEPs exist upstream; only
                                  # these 27 may be scraped, mined or processed.
                                  # Adding one is a reviewable diff -- that is how
@@ -300,10 +303,25 @@ time:
                   eligible-site count per period alongside every pre/post figure"
 
 # ---------------------------------------------------------------------------
-# STAGE 7 — eligibility, per (repo, idiom, file, commit).  PEP-DEPENDENT.
-# This is the denominator. It is the only place a date is allowed to exclude.
+# ELIGIBILITY — NOT A STAGE HERE.  Removed from layer 1; this records why.
 # ---------------------------------------------------------------------------
+# Eligibility is a JOIN, not a pipeline stage:
+#
+#     files.python_floor_key >= required_version_for(pep)
+#
+# Layer 1 already emits both sides -- the floor at every (file, commit), and
+# each PEP's required version from the registry. Materialising the product
+# here would be ~435,000 rows for 16k files x 27 PEPs, all of it derivable
+# with a WHERE clause, and it would bake ONE idiom selection into a corpus
+# whose whole value is being idiom-independent.
+#
+# Same boundary as deduplication: layer 1 publishes the evidence and stops.
+# What stays below is the FLOOR MODEL -- how the floor is read and resolved,
+# which is layer 1's job and feeds the join.
 eligibility:
+  performed_here: false
+  rationale: a join on python_floor_key, not a stage; derivable downstream
+  layer_1_supplies: [python_floor_key, floor_chain, eligibility_testable]
   floor_sources: [pyproject.requires-python, setup.cfg, setup.py, tox.ini, ci_matrix,
                   trove_classifiers, .python-version]
   floor_precedence: as_listed
@@ -398,8 +416,8 @@ output:
   repo_commits: repo_commits.jsonl  # one row per (repo, commit)  key: full_name+commit_sha
   files: files.jsonl            # one row per (file, commit)   key: full_name+file_path+commit_sha
   corpus: corpus.jsonl          # the cut: repos.jsonl filtered and ranked
-  eligibility: eligible.jsonl
   instances: instances.jsonl    # written by detection, not by mining
+  # eligible.jsonl is NOT produced here -- see the eligibility block above.
   foreign_key: files.full_name -> repos.full_name
   moment_key: [full_name, commit_sha]   # addresses one point in time, both levels
   join_key: [full_name, commit_sha, file_path]
@@ -465,7 +483,7 @@ known_costs:
                 splits and 0% on renamings. The error rate is published, not hidden."
 
 # ---------------------------------------------------------------------------
-# STILL OPEN — must be resolved before `preregistered` can be set
+# STILL OPEN — known gaps, recorded. These do not block a run.
 # ---------------------------------------------------------------------------
 open:
   - "frame.snapshot_date - set at run time"

@@ -2,7 +2,7 @@
 
 Consolidated from [`04-mining-interface.md`](04-mining-interface.md),
 [`../criterion-v1.yaml`](../criterion-v1.yaml) and `sim_miner/mining/schema.py`.
-Layer 1 produces the first three tables; detection produces the fourth.
+Layer 1 produces the repo, commit and file tables. Eligibility is a join on `python_floor_key`, not a table produced here; detection produces `instances.jsonl`.
 
 You named six columns: repo URL, file path, presence of PEPs, commit, human/AI,
 datetime. Those are all here — **marked ★** — along with eleven more we specified

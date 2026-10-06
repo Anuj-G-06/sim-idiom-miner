@@ -66,7 +66,38 @@ n_floor_changes, eligibility_testable,
 first_commit_observed, last_commit_observed
 ```
 
-### 2. `eligible.jsonl` — one row per `(repo, idiom, file, commit)` *(mining owns)*
+### 2. `repo_commits.jsonl` — one row per `(repo, commit)` *(mining owns)*
+
+```
+full_name, commit_sha, commit_order, is_head, is_merge,
+author_date, author_timestamp, committer_date, committer_timestamp,
+author_name, author_email, committer_name, committer_email,
+subject, message, coauthors[],
+python_floor, python_floor_key,
+files_added, files_modified, files_deleted, files_renamed,
+lines_added, lines_deleted,
+py_files_added, py_files_modified, py_files_deleted, py_files_renamed,
+py_lines_added, py_lines_deleted,
+py_files_total, py_lines_net_total,
+measured, py_files_touched, sloc_touched, comment_lines_touched,
+ast_nodes_touched, parse_failures, test_files_touched
+```
+
+### Eligibility is a join, not a table *(mining does not produce it)*
+
+```
+eligible  <=>  files.python_floor_key >= required_version_for(pep)
+```
+
+Mining emits both sides. Materialising the product would be ~435,000 rows
+for 16k files x 27 PEPs, derivable with a `WHERE` clause, and it would bake
+one idiom selection into a corpus whose value is being idiom-independent.
+
+`eligibility_testable` is false where the project declares no floor at all —
+those repositories contribute files but cannot enter the denominator, and
+the count is published rather than silently defaulted.
+
+<details><summary>The shape it would have had</summary>
 
 ```
 repo_url, commit_sha, file_path, author_date,

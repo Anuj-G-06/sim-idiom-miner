@@ -37,11 +37,21 @@ it has no gaps — an earlier version had two schemes that disagreed, so "stage
 | 4 columns | `filetable.py` · `files.py` · `floor.py` · `repotable.py` · `commits.py` · `blobs.py` | the clone, at each commit | `files.jsonl` + `repo_commits.jsonl` + `repos.jsonl` | no |
 | 5 rank | `rank_final.py` | the measured columns | — | no |
 | 6 cut | `finalise.py` | | `corpus.jsonl` | no |
-| 7 eligibility | *not built* | files.jsonl + registry | `eligible.jsonl` | **yes** |
+
 
 Stages 1–6 touch no PEP at all. That is deliberate and it is the load-bearing
-property of the design: **one corpus serves many PEP selections.** Change the
-idiom set and only stages 0 and 7 re-run.
+property of the design: **one corpus serves many PEP selections.**
+
+Eligibility is not a stage. It is a join —
+`files.python_floor_key >= required_version_for(pep)` — and layer 1 emits both
+sides. Materialising it would be ~435,000 rows for 16k files × 27 PEPs, all
+derivable with a `WHERE` clause, and it would bake one idiom selection into a
+corpus whose value is being idiom-independent.
+
+`miner.finalise --peps 604 695` does use the floor, but only to **select the
+corpus for the question**: it drops repositories whose declared floor never
+reaches the version those PEPs need, so an empty result means "no adoption"
+rather than "no opportunity". Default is no filter.
 
 ### Two stages were removed, and the spec says so rather than going quiet
 
@@ -123,11 +133,6 @@ applied before ranking, with every dropped repo named.
 
 ## What is still missing
 
-- **`eligible.jsonl`** — the per-idiom table. `floor.py` resolves the floor at
-  any commit and `peps.py` gives each PEP's requirement; joining them is the
-  remaining work.
-- **`--peps` is not wired into `run.py`**, so the corpus is still selected
-  without reference to the idiom set.
 - **File content is read at HEAD**, not at each row's commit. Dates, SHAs and
   the resolved floor are per-commit and correct; the text is current. Reading
   historical blobs costs one git call per row.
