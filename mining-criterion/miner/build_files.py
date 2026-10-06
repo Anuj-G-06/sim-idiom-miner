@@ -35,9 +35,10 @@ import json
 import re
 import subprocess
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from .blobs import backfill, read_many
+from .ci import CI_PATHS, ci_python_versions
 from .commits import LOG_ARGS, build_commit_rows, parse_commit_log
 from .filetable import build_file_row, parse_commit_chain
 from .floor import FloorChange, build_timeline, floor_at
@@ -93,10 +94,20 @@ def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:
 
 
 def clone(full_name: str, dest: Path) -> str:
-    """Blobless clone (or reuse), returning the pinned SHA."""
+    """Blobless, working-tree-less clone (or reuse), returning the pinned SHA.
+
+    `--no-checkout` because nothing here reads the working tree: file lists
+    come from `git ls-files` (the index) and every byte of content comes
+    from `git cat-file` (the object store). Checking out is pure cost, and
+    on Windows it is also a failure: fportantier/habu carries a file named
+    `pull_request_template.md.` and NTFS cannot create a trailing-dot name,
+    so the clone aborted and the whole repository was lost from the corpus.
+    Not checking out sidesteps every filesystem-specific path restriction --
+    reserved names, case collisions, path length -- for all of them at once.
+    """
     if not (dest / ".git").exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        git(None, "clone", "--quiet", "--filter=blob:none",
+        git(None, "clone", "--quiet", "--no-checkout", "--filter=blob:none",
             "https://github.com/%s.git" % full_name, str(dest))
     return git(dest, "rev-parse", "HEAD").strip()
 
@@ -158,6 +169,67 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
             state = floor_state_at(text, when, manifest)
             if state is not None:
                 changes.append(state)
+
+    changes.extend(ci_floor_history(repo, max_states))
+    return changes
+
+
+def ci_tracked_paths(repo: Path) -> list[str]:
+    """CI config files this repo has ever tracked, as git paths.
+
+    PurePosixPath, not Path: these are paths INSIDE git, which uses forward
+    slashes on every platform. Building them with the OS separator would
+    produce `.github\\workflows` on Windows and match nothing.
+    """
+    out: list[str] = []
+    for spec in CI_PATHS:
+        pattern = (str(PurePosixPath(spec) / "*.yml"), str(PurePosixPath(spec) / "*.yaml")) \
+            if "/" in spec and not spec.endswith((".yml", ".yaml", ".ini", ".py")) \
+            else (spec,)
+        for pat in pattern:
+            try:
+                out.extend(git(repo, "log", "--all", "--pretty=format:",
+                               "--name-only", "--diff-filter=A", "--", pat
+                               ).split())
+            except RuntimeError:
+                continue
+    return sorted({p for p in out if p})
+
+
+def ci_floor_history(repo: Path, max_states: int) -> list[FloorChange]:
+    """The floor as CI configuration declared it, over time.
+
+    A test matrix saying "we run on 3.9 through 3.12" is a support-policy
+    DECLARATION, the same category of claim as a trove classifier, so it
+    stays on the denominator side of standing rule 3. Inferring the floor
+    from source instead -- spotting syntax that needs a version -- would
+    read the numerator and make the study circular.
+    """
+    changes: list[FloorChange] = []
+    for path in ci_tracked_paths(repo):
+        kind = PurePosixPath(path).name
+        try:
+            log = git(repo, "log", "--reverse", "--format=%H %aI", "--", path)
+        except RuntimeError:
+            continue
+        for line in log.splitlines()[-max_states:]:
+            sha, _, date_s = line.partition(" ")
+            try:
+                when = dt.datetime.fromisoformat(date_s.strip())
+            except ValueError:
+                continue
+            try:
+                text = git(repo, "show", "%s:%s" % (sha, path))
+            except RuntimeError:
+                continue
+            versions = ci_python_versions(
+                text, travis=(kind == ".travis.yml"), tox=(kind == "tox.ini"))
+            if versions:
+                # Passed as the classifier list, which effective_floor already
+                # reduces to its minimum. build_timeline labels the confidence
+                # from the source path.
+                changes.append(FloorChange(
+                    when, path, None, ["%d.%d" % v for v in versions]))
     return changes
 
 
@@ -260,12 +332,11 @@ def main(argv: list[str] | None = None) -> int:
                         # than silently backfilled with today's bytes.
                         missing += 1
                         continue
+                    # Through cat-file, not the working tree: the clone is
+                    # --no-checkout, so there is no file on disk to read.
                     if rel not in head_text:
-                        try:
-                            head_text[rel] = (dest / rel).read_text(
-                                encoding="utf-8", errors="replace")
-                        except OSError:
-                            head_text[rel] = ""
+                        got = read_many(dest, [("HEAD", rel)])
+                        head_text[rel] = got.get(("HEAD", rel), "")
                     content = head_text[rel]
                 row = build_file_row(
                     full_name=name, commit_sha=sha_c, author_date=when,

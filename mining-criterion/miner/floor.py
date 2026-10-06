@@ -115,6 +115,14 @@ class FloorPeriod:
     confidence: str                    # "declared" | "inferred_from_classifiers"
 
 
+_CI_NAMES = (".travis.yml", "tox.ini", "noxfile.py", ".python-version")
+
+
+def _is_ci(source_file: str) -> bool:
+    return (source_file.startswith(".github/workflows/")
+            or source_file.endswith(_CI_NAMES))
+
+
 def build_timeline(changes: list[FloorChange]) -> list[FloorPeriod]:
     """Collapse observed states into periods, newest bound closing the previous."""
     ordered = sorted(changes, key=lambda c: c.date)
@@ -123,7 +131,15 @@ def build_timeline(changes: list[FloorChange]) -> list[FloorPeriod]:
         floor = effective_floor(c.requires_python, c.classifiers)
         parsed = [p for p in (_parse_version(x) for x in c.classifiers) if p]
         ceiling = max(parsed) if parsed else None
-        conf = "declared" if c.requires_python else "inferred_from_classifiers"
+        if c.requires_python:
+            conf = "declared"
+        elif _is_ci(c.source_file):
+            # A test matrix is a weaker claim than requires-python and a
+            # different one from a trove classifier, so a consumer can
+            # discount it on its own terms.
+            conf = "inferred_from_ci"
+        else:
+            conf = "inferred_from_classifiers"
         end = ordered[i + 1].date if i + 1 < len(ordered) else None
         if periods and periods[-1].floor == floor and periods[-1].ceiling == ceiling:
             prev = periods.pop()

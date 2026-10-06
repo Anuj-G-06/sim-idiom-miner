@@ -322,9 +322,28 @@ eligibility:
   performed_here: false
   rationale: a join on python_floor_key, not a stage; derivable downstream
   layer_1_supplies: [python_floor_key, floor_chain, eligibility_testable]
-  floor_sources: [pyproject.requires-python, setup.cfg, setup.py, tox.ini, ci_matrix,
-                  trove_classifiers, .python-version]
+  floor_sources: [pyproject.requires-python, setup.cfg, setup.py,
+                  ci_matrix, tox.ini, trove_classifiers]
   floor_precedence: as_listed
+  confidence_levels: [declared, inferred_from_ci, inferred_from_classifiers]
+
+  # CI config is read because six of twenty measured repositories declared
+  # requires-python nowhere and carried no classifiers, leaving no floor and
+  # no place in any denominator. A test matrix saying "we run on 3.9 to
+  # 3.12" is a support-policy DECLARATION, the same category of claim as a
+  # trove classifier, so it stays on the denominator side of rule 3.
+  #
+  # Inferring the floor from SOURCE is forbidden, and the distinction is the
+  # point: a tool like vermin spots syntax that needs a version -- "this
+  # file uses match, so it needs 3.10" -- and the study then asks "could
+  # this file have used match?". That reads the numerator and would
+  # guarantee its own result.
+  #
+  # Yield, measured: 2 of the 6. OpenCue 3.7 from a workflow matrix,
+  # tensornets 2.7 from .travis.yml. The other four declare nothing
+  # anywhere and stay eligibility_testable: false.
+  source_inference_forbidden: true
+  source_inference_rationale: reads the numerator; makes the study circular
 
   # ---- A REPOSITORY IS A TIMESERIES, NOT A ROW -------------------------------
   # Its supported Python range is a step function, and the mechanism that declares
