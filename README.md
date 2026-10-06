@@ -9,14 +9,70 @@ taken at a **moment** — a file as it was at a commit, judged against the
 Python version that project supported *then* — so the dataset can answer
 when adoption happened, not just whether it did.
 
+## Setup
+
+Python and dependencies are managed with [uv](https://docs.astral.sh/uv/);
+the lockfile is committed, so everyone resolves the same versions.
+
 ```bash
-pip install -e .
-sim all --peps 484 526 589 604 702
+uv sync                 # creates .venv, installs from uv.lock
+uv run sim paths        # confirm it works: prints where data goes
+uv run pytest           # 251 tests, no network needed
 ```
+
+`uv sync` installs the pinned Python too — you do not need 3.12 already on
+your machine.
+
+### You also need
+
+|  | why | check |
+| --- | --- | --- |
+| **`gh`**, authenticated | the GitHub search and gate stages shell out to `gh api`, so they use your own token and rate limit | `gh auth status` |
+| **`git`** 2.36+ | `--diff-merges=first-parent` is used for the commit walk and was added in 2.36 | `git --version` |
+
+No `GITHUB_TOKEN` to set: auth comes from `gh`.
+
+### What a full run costs
+
+|  |  |
+| --- | --- |
+| clones | ~7 GB for 79 repositories, blobless then backfilled |
+| `data/` | ~800 MB for a 5-idiom, 69-repo run |
+| time | cloning dominates — hours for 142 repositories, minutes for ten |
+
+Clones live **outside** the repo (`../_cache/sim-corpus`) so a checkout does
+not drag them along. `SIM_CACHE` moves them, `SIM_DATA` moves `data/`.
+
+Start small:
+
+```bash
+uv run sim mine                           # frame + gate, API only, no clones
+uv run sim measure --repos 5              # clone and measure five
+uv run sim benchmark --peps 604 --csv     # detect + match, with permalinks
+```
+
+Then the whole chain:
+
+```bash
+uv run sim all --peps 484 526 589 604 702
+```
+
+### Working on it
+
+```bash
+uv run pytest                      # the suite
+uv run sim paths                   # where everything reads and writes
+SIM_DATA=/tmp/x uv run sim all     # run against a throwaway tree
+```
+
+On Windows, `uv sync` will fail with *Access is denied* on `.venv\Scripts`
+if an editor is holding the environment. Close it, or use
+`uv pip install -e .` which installs into the existing venv instead of
+recreating it.
 
 ## The three stages
 
-```
+```text
 params ──► CORPUS ──► BENCHMARK ──► dataset
            which repos,   where each idiom
            and what is    occurs, and what
@@ -24,12 +80,12 @@ params ──► CORPUS ──► BENCHMARK ──► dataset
 ```
 
 | stage | command | produces |
-|---|---|---|
+| --- | --- | --- |
 | frame + gate | `sim mine` | `data/raw/candidates.jsonl` |
 | acquire + measure | `sim measure` | `data/interim/{repos,repo_commits,files}.jsonl` |
 | rank + cut | `sim rank` | `data/processed/corpus.jsonl` |
 | detect + match | `sim benchmark` | `data/processed/benchmark.jsonl` |
-| | `sim paths` | shows where everything reads and writes |
+|  | `sim paths` | shows where everything reads and writes |
 
 `sim all` runs the chain and stops at the first failure.
 
@@ -38,7 +94,7 @@ params ──► CORPUS ──► BENCHMARK ──► dataset
 Three tables, joined on `full_name`, and a moment addressed by
 `(full_name, commit_sha)`:
 
-```
+```text
 repos.jsonl          one row per repository        what does not change
 repo_commits.jsonl   one row per (repo, commit)    the repo's state over time
 files.jsonl          one row per (file, commit)    the file's state over time
@@ -64,7 +120,7 @@ id on every run, so two runs can be compared row by row.
 
 ## Layout
 
-```
+```text
 sim_miner/
   corpus/      stage 1 — which repositories, and what is in them
     frame.py           GitHub search, then the hard gates
