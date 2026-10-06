@@ -109,6 +109,15 @@ def clone(full_name: str, dest: Path) -> str:
         dest.parent.mkdir(parents=True, exist_ok=True)
         git(None, "clone", "--quiet", "--no-checkout", "--filter=blob:none",
             "https://github.com/%s.git" % full_name, str(dest))
+        # core.bare, because --no-checkout alone leaves a repository that
+        # LOOKS catastrophically broken: HEAD points at content, the work
+        # tree is empty, so `git status` reports every tracked file as
+        # deleted. An editor that scans the cache folder sums that across
+        # every clone -- 28,592 phantom deletions across 64 repositories.
+        # Marking them bare makes status refuse outright, and every command
+        # this pipeline uses (ls-tree, cat-file, log, show, rev-parse) reads
+        # the object store and works unchanged.
+        git(dest, "config", "core.bare", "true")
     return git(dest, "rev-parse", "HEAD").strip()
 
 
