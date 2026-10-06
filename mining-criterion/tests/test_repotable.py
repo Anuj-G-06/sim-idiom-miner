@@ -53,10 +53,36 @@ TIMELINE = [
 ]
 
 
-def _row(timeline=TIMELINE, **kw):
+HISTORY = {
+    "commits_total": 900, "commits_measured": 420, "merges": 70,
+    "py_lines_added_lifetime": 80000, "py_lines_deleted_lifetime": 30000,
+    "py_files_added_lifetime": 160, "py_files_deleted_lifetime": 40,
+    "py_files_at_head": 120, "py_files_cumulative": 120, "py_files_drift": 0,
+}
+
+
+def _row(timeline=TIMELINE, history=HISTORY, **kw):
     c = dict(CAND, **kw)
     return build_repo_row(candidate=c, profile=PROFILE, timeline=timeline,
-                          pinned_sha="deadbee", observed=("2019-03-04", "2026-09-28"))
+                          pinned_sha="deadbee", observed=("2019-03-04", "2026-09-28"),
+                          history=history)
+
+
+def test_history_is_required_so_forgetting_it_cannot_yield_silent_nulls():
+    # It was optional, defaulting to {}. The call site then omitted it and
+    # every history column wrote out as null across all 20 repos, with
+    # nothing failing. A required argument turns that into a TypeError.
+    import pytest
+    with pytest.raises(TypeError):
+        build_repo_row(candidate=CAND, profile=PROFILE, timeline=TIMELINE,
+                       pinned_sha="deadbee", observed=(None, None))
+
+
+def test_the_history_summary_lands_on_the_row():
+    r = _row()
+    assert r["commits_total"] == 900 and r["merges"] == 70
+    assert r["py_lines_added_lifetime"] == 80000
+    assert r["py_files_drift"] == 0
 
 
 def test_the_row_is_keyed_by_full_name():

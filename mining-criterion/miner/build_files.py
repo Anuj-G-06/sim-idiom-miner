@@ -296,7 +296,8 @@ def main(argv: list[str] | None = None) -> int:
         repos_out.write(json.dumps(build_repo_row(
             candidate=r, profile=repo_profiles(mine).get(name, {}),
             timeline=timeline, pinned_sha=sha,
-            observed=(dates[0], dates[-1]))) + "\n")
+            observed=(dates[0], dates[-1]),
+            history=history_summary(crows, len(tracked)))) + "\n")
 
         manifest.append({"full_name": name, "head_sha": sha, "file_rows": n,
                          "commit_rows": len(crows), "files": len(tracked),

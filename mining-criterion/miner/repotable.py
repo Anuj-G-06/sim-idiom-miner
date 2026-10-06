@@ -119,7 +119,7 @@ def history_summary(commit_rows: list[dict], py_files_at_head: int) -> dict:
 def build_repo_row(*, candidate: dict, profile: dict,
                    timeline: list[FloorPeriod], pinned_sha: str,
                    observed: tuple[str | None, str | None],
-                   history: dict | None = None) -> dict:
+                   history: dict) -> dict:
     chain = floor_chain(timeline)
     first = chain[0] if chain else None
     last = chain[-1] if chain else None
@@ -141,5 +141,5 @@ def build_repo_row(*, candidate: dict, profile: dict,
         "first_commit_observed": observed[0],
         "last_commit_observed": observed[1],
     })
-    row.update(history or {})
+    row.update(history)
     return {k: row.get(k) for k in REPO_COLUMNS}
