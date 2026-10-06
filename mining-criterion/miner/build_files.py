@@ -256,14 +256,24 @@ def py_files(repo: Path, limit: int) -> list[str]:
     return out[:limit]
 
 
-def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
-    """Every commit touching every file, newest first — one subprocess.
+# Mainline only, with each merge showing everything it merged. The same
+# combination the repo timeseries uses, and for the same reason -- but here
+# getting it wrong cost coverage rather than counts.
+#
+# This walk was `--first-parent --no-merges`, excluding merges on the theory
+# that a merge touches paths it did not change. In a pull-request workflow
+# that theory deletes the project: every change lands VIA a merge, so a file
+# whose whole history is on branches has no qualifying commit at all.
+# Measured on havakv/pycox: 26 of 53 files had any row, and the file table
+# stopped in 2021 while the repository ran to 2024 -- the point where the
+# project moved to PRs. With merges carrying their first-parent diff:
+# 53 of 53.
+CHAIN_ARGS = ("--first-parent", "--diff-merges=first-parent")
 
-    `--no-merges` because a merge touches paths it did not change (MA-SZZ and
-    PyRef both exclude them), and first-parent so a long-lived branch does not
-    replay its whole history into the chain.
-    """
-    log = git(repo, "log", "--first-parent", "--no-merges",
+
+def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
+    """Every commit touching every file, newest first — one subprocess."""
+    log = git(repo, "log", *CHAIN_ARGS,
               "--max-count=%d" % max_commits,
               "--format=@@@%H%x09%aI", "--name-only")
     return parse_commit_chain(log)

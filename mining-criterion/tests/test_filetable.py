@@ -172,3 +172,16 @@ def test_the_commit_chain_keeps_the_TIME_not_just_the_date():
     assert whens[0] != whens[1]                    # same day, different moments
     assert whens[0].hour == 9 and whens[1].hour == 16
     assert all(w.tzinfo is not None for w in whens)
+
+
+def test_the_chain_walk_includes_merges_or_pr_projects_vanish():
+    # havakv/pycox: with --no-merges only 26 of 53 files had any row at all,
+    # and the file table stopped in 2021 while the repository ran to 2024 --
+    # exactly when the project moved to pull requests. In a PR workflow every
+    # change lands VIA a merge, so excluding merges excludes the project.
+    # Merges must carry their first-parent diff, which is also what makes the
+    # repo timeseries counts exact.
+    from miner.build_files import CHAIN_ARGS
+    assert "--first-parent" in CHAIN_ARGS
+    assert "--diff-merges=first-parent" in CHAIN_ARGS
+    assert "--no-merges" not in CHAIN_ARGS
