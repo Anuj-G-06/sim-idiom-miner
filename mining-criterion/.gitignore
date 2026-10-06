@@ -38,3 +38,6 @@ build.log
 *-smoke*.json
 *-smoke*.jsonl
 *.saturated.json*
+
+# CSV views of the tables, written by miner.export. Regenerated, not source.
+csv/
