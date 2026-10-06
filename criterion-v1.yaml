@@ -1,0 +1,531 @@
+# Mining criterion v1 — the executable spec
+#
+# This is the criterion. Everything else in this repo is the reasoning behind it.
+# A run reads this file and nothing else; if a value is not here, the run must
+# fail rather than pick a default.
+#
+# STATUS: draft, and mining is NOT gated on sign-off. The criterion is still
+# dated and committed, so what was decided and when stays reviewable, but it
+# no longer blocks a run: the pipeline is being exercised to find its failure
+# modes, and refusing to run until the method is final would prevent exactly
+# the evidence that finalises it.
+
+criterion_version: 1.0.0-draft
+preregistered: null            # date when signed off. Does NOT block mining.
+idiom_set: data/idiom_set.json   # THE ALLOWLIST. 744 PEPs exist upstream; only
+                                 # these 27 may be scraped, mined or processed.
+                                 # Adding one is a reviewable diff -- that is how
+                                 # this benchmark is meant to grow. Enforced in
+                                 # miner/peps.py, which raises NotAllowed.
+
+# ---------------------------------------------------------------------------
+# WHICH STAGES NEED THE PEPs, AND WHICH DO NOT
+#
+# Not every stage is parameterised by the idiom set, and keeping that straight
+# is what lets one corpus serve many PEP selections.
+#
+# THE STAGES, in execution order. One numbering; it is used everywhere.
+#
+#   0  derive       PEPs -> required floor + date window      PEP-DEPENDENT
+#   1  frame        GitHub search -> candidate pool
+#   2  gates        hard pass/fail, with reasons              -> candidates.jsonl
+#   3  acquire      blobless clone at a pinned SHA
+#   4  columns      one row per (file, commit)                -> files.jsonl
+#   5  rank         four terms, measured from the table
+#   6  cut          the top N                                 -> corpus.jsonl
+#   7  eligibility  per (repo, idiom, file, commit)           PEP-DEPENDENT
+#
+#   PEP-INDEPENDENT -- "is this a real Python project, and what is in it?"  1-6
+#   PEP-DEPENDENT   -- "could THIS idiom have been used here, then?"        0, 7
+#
+# The consequence worth building on: stages 1-6 produce a corpus and a file
+# table that are reusable across different PEP selections. Change the idiom set
+# and only stages 0, 8 and 9 re-run -- no re-mining, which is the property an
+# evolving benchmark needs.
+# ---------------------------------------------------------------------------
+produces: a 200-repository corpus for SIM, plus per-idiom eligibility
+
+# ---------------------------------------------------------------------------
+# STAGE 1 — frame.  Cost: one query.  Output: candidate pool.
+# ---------------------------------------------------------------------------
+frame:
+  source: seart_ghs             # live and indexed; GHTorrent is dead, Boa is SourceForge-only
+  topup: github_rest            # for fields SEART does not carry
+  snapshot_date: null           # RECORD AT RUN TIME. Without it the pool is unreconstructable.
+  query: "language:Python stars:>=500 fork:false"
+  query_recorded_verbatim: true
+  language: Python
+  language_detector: github_linguist   # Linguist mislabels: awesome-python reads as "Python"
+  candidate_cap: null           # was 5000. The whole frame is ~11.7k, so a cap is unnecessary -
+                                # and an undefined cap rule is a hidden second star filter.
+  random_seed: 20260927
+
+  # Measured 2026-09-27 via the GitHub search API, for sizing. Re-measure at run time.
+  observed_frame_size:
+    "stars>=100": 95379
+    "stars>=500": 22885         # <- our frame. 22,885 -> 200 is a 114:1 reduction.
+    "stars>=1000": 11741
+    "stars>=10000": 1031
+    "stars>=500, archived": 1551   # 6.8% of the frame; kept deliberately
+
+  # The star threshold lives HERE, in the frame, not in stage 2. Consequences:
+  #  - `gates.stars_min` will remove zero repositories, because the frame already did it.
+  #    Its funnel line is therefore structurally 0, not a finding.
+  #  - `fork:false` is redundant: GitHub search excludes forks by default. Verified at the
+  #    >=1000 threshold on 2026-09-27 - with and without the qualifier both returned 11741.
+  #    It is a platform default, not threshold-dependent. Fork exclusion therefore also
+  #    cannot be counted in the funnel.
+  #  - Standing rule 5 says report what a filter discards. A filter applied in the frame
+  #    discards invisibly, so it has to be measured separately:
+  # ---- LOOK-AHEAD BIAS: stars are measured TODAY, claims are about the past ----
+  # `stars >= 500` at snapshot selects repos by their 2026 popularity. We then ask
+  # "did this repo adopt PEP 484 in 2016?" - a question answered with information
+  # from the future relative to the observation. Jimenez et al. (ESEC/FSE 2019)
+  # measured exactly this class of error: later-knowable labels collapsed MCC from
+  # 0.77 to 0.08. Falessi et al. (EMSE 2020) is the same point for ordering.
+  #
+  # Stars are near-monotonic - repos almost never lose them - so
+  # {stars_2026 >= 500} is a SUPERSET of {stars_2016 >= 500}. The contamination is
+  # therefore one-directional: our 2016 sample contains repos that were hobby
+  # projects in 2016 and are famous now, and we would be describing their 2016 code
+  # as the code of a "high-quality, widely-used project".
+  #
+  # Worse, the confound probably runs WITH the hypothesis: repos that grew fastest
+  # 2016->2026 are plausibly the ones that modernised most aggressively, so early
+  # adoption would look more common than it was.
+  stars_temporal:
+    problem: look_ahead_bias
+    threshold_measured_at: snapshot        # what the frame does today
+    fix: contemporaneous_star_eligibility  # see eligibility.contemporaneous_popularity
+    data_source: "GitHub /repos/{o}/{r}/stargazers with Accept: application/vnd.github.star+json,
+                  which returns starred_at per stargazer"
+    requires_auth: true                    # verified 2026-09-27: 401 unauthenticated
+    api_ceiling: "~40,000 stargazers (100/page, pagination capped). Repos above that
+                  need GH Archive WatchEvent counts instead."
+    cost_note: "collect for the 200 SELECTED repos, not the 22,885-repo frame -
+                ~200 x 20-100 pages is hours; the whole frame would be ~92 hours"
+    residual_bias: "corpus MEMBERSHIP still uses snapshot stars, so repos that never
+                    reached 500 by 2026 are absent from every period. Fully fixing that
+                    needs a per-idiom frame, which breaks the one-corpus decision.
+                    State this; do not pretend it is solved."
+
+  star_validation_sample:
+    why: "the only way to report what >=500 stars cost us, given the frame applies it"
+    draw_from: "language:Python stars:>=100 fork:false"   # 95,379 at 2026-09-27
+    n: 200
+    method: random, seeded
+    use: "hand-label these for engineered/not, then compute precision and recall of the
+           >=500 gate on 2026 Python data. This is preflight.star_gate_validation."
+
+# ---------------------------------------------------------------------------
+# STAGE 2 — hard gates.  Cost: one API call each.  No scoring here.
+# A repository must pass EVERY gate. Counts removed are recorded per gate.
+# ---------------------------------------------------------------------------
+gates:
+  stars_min: 500                # ALREADY APPLIED IN THE FRAME. Kept here as an assertion:
+                                # its funnel count must be 0. If it is not, the frame drifted.
+  is_fork: exclude              # likewise already excluded by GitHub search default.
+                                # v1 uses the flag; World of Code's shared-commit closure,
+                                # which catches re-uploaded forks, is deferred to v2.
+  is_mirror: exclude
+  is_template: exclude
+  is_archived: keep             # a temporal study wants dead projects too
+  committers_min: 2             # Nagappan's definition, minus his 12-month recency clause
+  committers_window: ever       # DEVIATION from Nagappan, deliberate: our question is historical
+  py_files_min: 30              # measured repo-wide, not one directory level
+  license_required: true
+  license_allowlist: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, PSF-2.0]
+  non_software: exclude         # awesome-lists, course material, dotfiles, docs sites
+  notebook_share_max: 0.5
+
+# ---------------------------------------------------------------------------
+# RETIRED — the prefilter rank.  Kept as a record, not as a stage.
+# ---------------------------------------------------------------------------
+# This criterion used to rank gated survivors on GitHub API metadata (five
+# terms: popularity, activity, collaboration, size, longevity) and cut to 200
+# BEFORE cloning anything. That ordering fixed the corpus on reputation --
+# stars and a file count -- before one property of the code had been measured.
+#
+# The pipeline was reordered to `filter -> columns -> rank -> cut`. Stage 2 now
+# gates only; every survivor is cloned and measured, and the single ranking
+# happens at stage 5 on the file table. Code removed from miner/score.py,
+# which now holds only the two scoring primitives.
+rank_prefilter:
+  performed_here: false
+  rationale: ranked reputation, not code; cut before any column existed
+  replaced_by: stage 5 (rank_final), which runs on files.jsonl
+
+# ---------------------------------------------------------------------------
+# STAGE 3 — acquire.  Cost: minutes and disk per repo.
+# ---------------------------------------------------------------------------
+acquire:
+  clone: full_history           # shallow clones cannot answer historical questions
+  pin_sha: required
+  exclude_paths: [vendor/, third_party/, _vendor/, site-packages/, node_modules/,
+                  "*_pb2.py", migrations/]
+  parse_failures: skip_file_and_record   # Python 2 files raise SyntaxError under a 3.x parser
+
+# ---------------------------------------------------------------------------
+# DEDUPLICATION — NOT DONE IN LAYER 1.  Removed deliberately; this records why.
+# ---------------------------------------------------------------------------
+# An earlier version of this criterion ran MinHash-LSH over token shingles here
+# and fed a `survival` term into the ranking. Both are gone, for one reason:
+#
+#   Layer 1 cannot honestly decide that two files are "the same".
+#
+# Text methods catch only the easy case. Our own test measured it: rename every
+# identifier in a function and the token shingles share nothing, so a clone
+# scores 0.0 similarity. Anything past byte-identity needs AST normalisation --
+# which is exactly what the MATCHING layer is built to do, on the code blocks
+# detection hands it, with the structure already parsed. Doing a weaker version
+# of that job here would delete files on a judgement layer 1 cannot defend, and
+# would do it before detection has even seen them.
+#
+# What layer 1 does instead is publish the evidence and stop:
+dedup:
+  performed_here: false
+  rationale: requires AST-level equivalence; belongs to the matching layer
+  emitted_for_downstream:
+    - content_sha256                     # exact identity, per (file, commit)
+    - identifier_literal_tokens          # Allamanis's >=20 triviality threshold
+  applied_here_instead:
+    is_vendored: path-based              # vendor/, third_party/, site-packages/
+    is_generated: path-based             # *_pb2.py, migrations/
+    effect: excluded from `sloc_original`, the volume term -- counted, not deleted
+  publish_rate: deferred_to_matching     # no Python-specific figure exists; theirs will measure it
+
+# ---------------------------------------------------------------------------
+# STAGES 5-6 — rank, then cut.  Cost: free, uses the file table.
+#
+# THE ONE RULE: every term below is a DENOMINATOR term. None of them can see
+# whether the repo uses any idiom. A numerator term here would guarantee our
+# own result and would be invisible in the output. Enforced by a test, not by
+# this comment: tests/test_rank_final.py.
+#
+# Ranking happens ONCE, and it does not look at a PEP -- it is a pure
+# repo-quality question answered from metrics measured off the code. That is
+# what lets one corpus serve many PEP selections.
+# ---------------------------------------------------------------------------
+rank_final:
+  runs_on: files.jsonl            # the table, not the API response
+  needs_peps: false
+  method: mean_of_percentiles     # each term -> percentile rank in [0,1], then averaged
+  weights_equal: true             # stated rather than tuned; publish if ever changed
+  terms:
+    - id: volume
+      measure: sloc_original      # sloc_total minus vendored and generated
+      shape: monotonic
+      why: "how much of the repo's OWN code there is for an idiom to appear in"
+    - id: density
+      measure: ast_nodes / sloc_total
+      shape: monotonic
+      why: "dense code has more to detect than config-like or constant-table code"
+    - id: documentation
+      measure: comment_lines / (sloc + comment_lines)
+      shape: target_band          # peaks at the median, falls off at both tails
+      why: "commented code signals maintenance; the band avoids rewarding
+            docstring-only files at one end or uncommented dumps at the other"
+  guard:
+    # NOT a ranking term. It was one -- `health`, 1 - parse_failure_rate --
+    # and the 5 Oct 2026 audit measured what it actually did: 16,148 of 16,151
+    # rows parsed, so 18 of 20 repos tied at rate 0.0 and shared one
+    # percentile. For 90% of the pool it contributed a constant, diluting the
+    # three terms that discriminate by 25% while ranking nothing.
+    # A threshold is the right shape for this fact, so it is applied as one.
+    max_parse_failure_rate: 0.10
+    applied_at: stage 5, before ranking
+    reported: true                # named repos and their rates, never a silent drop
+    validated: false              # no labelled set; worst observed repo was 0.0185
+    status: IMPLEMENTED -- miner/rank_final.exclude_unparseable
+
+  grain_warning: |
+    files.jsonl is one row per (file, commit). Aggregate DISTINCT FILES, never
+    rows -- summing over rows multiplies a repo's size by its commit depth and
+    hands the top ranks to the longest-lived repos for entirely the wrong
+    reason. Measured once at 224,851 SLOC for a 199-file repo.
+  ties_broken_by: full_name_ascending
+  record_all_subscores: true
+  status: IMPLEMENTED -- miner/rank_final.py
+
+cut:
+  target_corpus_size: null        # NOT a fixed number. Read the cut off the
+                                  # distribution (docs/05-worked-example.md);
+                                  # the runner takes --target, default 50.
+  happens: last                   # after every column exists, never before
+  status: IMPLEMENTED -- miner/finalise.py
+
+# ---------------------------------------------------------------------------
+# TIME — a policy, not a stage.  Dates ANNOTATE observations; they do not
+# filter them.  Applies wherever a date is read.
+# ---------------------------------------------------------------------------
+time:
+  date_field: author
+  timezone: utc
+  drop_epoch_zero: true
+  drop_future_dated: true
+  out_of_order: flag_and_keep   # DEVIATION from Flint: his <=2013 cut would delete early-PEP evidence
+  skew_markers: [git-svn-id, Change-Id, rebase_source]
+  merges: exclude
+  traversal: first_parent
+  window: none                  # mine all history; every window below is applied at ANALYSIS time
+
+  # Two named windows over ONE corpus. Neither is a mining filter.
+  analysis_windows:
+    adoption:
+      window: per_idiom_release_plus_minus_1y
+      applies_to: all 26 dated PEPs
+      why: "the adoption curve has to be centred on the thing whose adoption it measures"
+    ai_era:
+      start: 2021-01-01         # ~23 months of pre-period, not 12: ChatGPT shipped 2022-11-30
+      end: snapshot
+      breakpoint: 2022-11-30
+      applies_to: "ONLY the 12 PEPs with >=1 year of availability before the breakpoint"
+      why: "a pre/post comparison needs a pre period in which the idiom already existed"
+
+  # WHY 2021-01-01 IS NOT A MINING FLOOR ---------------------------------------
+  # Measured against the 26 dated PEPs (scripts/build_idiom_schedule.py):
+  #   7 PEPs have their WHOLE +/-1y window before 2021-01-01 - 484, 526, 544, 560,
+  #     561, 589, 591. Two of those (484, 526) are wave 1. A 2021 floor deletes them.
+  #   9 PEPs were released AFTER 2022-11-30, so no pre-AI period exists for them at all.
+  #   5 more (the 3.11 cohort: 646, 655, 673, 675, 681) shipped 37 DAYS before ChatGPT.
+  #  12 PEPs have >=1 year of pre-breakpoint runway. Those are the only viable subjects.
+  #
+  # The bind: the 7 PEPs a 2021 floor would cut have the LONGEST pre-AI runway
+  # (1,143-2,635 days). They are the best pre/post subjects, not the worst.
+  ai_era_confound:
+    problem: availability_coincides_with_the_breakpoint
+    detail: "Python 3.10 (2021-10), 3.11 (2022-10), 3.12 (2023-10) and 3.13 (2024-10) all land
+             at or after the breakpoint. Most of this idiom set BECAME AVAILABLE as ChatGPT
+             arrived, so 'more typing idioms after Nov 2022' is mostly an availability effect."
+    correction: "eligibility denominators - but they only correct where eligible sites exist on
+                 BOTH sides. For a 2023 idiom there is no pre side to correct against."
+    consequence: "restrict the pre/post claim to the 12 idioms with real runway, and report the
+                  eligible-site count per period alongside every pre/post figure"
+
+# ---------------------------------------------------------------------------
+# ELIGIBILITY — NOT A STAGE HERE.  Removed from layer 1; this records why.
+# ---------------------------------------------------------------------------
+# Eligibility is a JOIN, not a pipeline stage:
+#
+#     files.python_floor_key >= required_version_for(pep)
+#
+# Layer 1 already emits both sides -- the floor at every (file, commit), and
+# each PEP's required version from the registry. Materialising the product
+# here would be ~435,000 rows for 16k files x 27 PEPs, all of it derivable
+# with a WHERE clause, and it would bake ONE idiom selection into a corpus
+# whose whole value is being idiom-independent.
+#
+# Same boundary as deduplication: layer 1 publishes the evidence and stops.
+# What stays below is the FLOOR MODEL -- how the floor is read and resolved,
+# which is layer 1's job and feeds the join.
+eligibility:
+  performed_here: false
+  rationale: a join on python_floor_key, not a stage; derivable downstream
+  layer_1_supplies: [python_floor_key, floor_chain, eligibility_testable]
+  floor_sources: [pyproject.requires-python, setup.cfg, setup.py,
+                  ci_matrix, tox.ini, trove_classifiers]
+  floor_precedence: as_listed
+  confidence_levels: [declared, inferred_from_ci, inferred_from_classifiers]
+
+  # CI config is read because six of twenty measured repositories declared
+  # requires-python nowhere and carried no classifiers, leaving no floor and
+  # no place in any denominator. A test matrix saying "we run on 3.9 to
+  # 3.12" is a support-policy DECLARATION, the same category of claim as a
+  # trove classifier, so it stays on the denominator side of rule 3.
+  #
+  # Inferring the floor from SOURCE is forbidden, and the distinction is the
+  # point: a tool like vermin spots syntax that needs a version -- "this
+  # file uses match, so it needs 3.10" -- and the study then asks "could
+  # this file have used match?". That reads the numerator and would
+  # guarantee its own result.
+  #
+  # Yield, measured: 2 of the 6. OpenCue 3.7 from a workflow matrix,
+  # tensornets 2.7 from .travis.yml. The other four declare nothing
+  # anywhere and stay eligibility_testable: false.
+  source_inference_forbidden: true
+  source_inference_rationale: reads the numerator; makes the study circular
+
+  # ---- A REPOSITORY IS A TIMESERIES, NOT A ROW -------------------------------
+  # Its supported Python range is a step function, and the mechanism that declares
+  # it changes underneath us. Verified on psf/requests:
+  #   2014-09  setup.py         no python_requires at all   classifiers 2.6,2.7,3.3,3.4
+  #   2025-07  setup.py         >=3.9                       classifiers 3.9 .. 3.14
+  #   2026-01  pyproject.toml   >=3.10   (PEP 517 migration) classifiers 3.10 .. 3.14
+  #   today    pyproject.toml   >=3.10                      classifiers 3.10 .. 3.15
+  #
+  # Three things follow, and none of them is optional:
+  #   1. Coverage is an INTERVAL [floor, ceiling] at time t, not a scalar.
+  #   2. `python_requires` did not exist before ~2015. For early history the trove
+  #      classifiers are the ONLY declared signal, and they give a set, not a floor.
+  #   3. The declaring FILE moves (setup.py -> setup.cfg -> pyproject.toml), so the
+  #      extractor follows all of them through history, not one path.
+  version_coverage:
+    model: step_function_per_repo
+    extract_by: "git log -p over the packaging paths only - cheap, no full checkout:
+                 pyproject.toml, setup.py, setup.cfg, tox.ini, .python-version, CI configs"
+    emit: "(repo, effective_from, effective_to, floor, ceiling, source_file, confidence)"
+    floor_before_python_requires_existed: infer_from_classifiers
+    ceiling_source: trove_classifiers
+    ceiling_caveat: "classifiers can claim versions that are not out yet - requests lists 3.15
+                     today. A ceiling is an intention, not a capability."
+    ci_matrix_cross_check: true    # what is actually TESTED, vs what is declared
+
+  # ---- WHAT THE TIMESERIES BUYS: separating 'could not' from 'did not' --------
+  # For each (repo, idiom) we get three timestamps and two lags:
+  #   t_release   idiom available in CPython
+  #   t_eligible  repo's floor first crosses the required version
+  #   t_firstuse  idiom first appears in the repo
+  #
+  #   gate_lag     = t_eligible - t_release   the project's SUPPORT POLICY decision
+  #   adoption_lag = t_firstuse - t_eligible  the project's IDIOM decision
+  #
+  # Worked example, psf/requests and PEP 604 (X | Y, needs 3.10, shipped 2021-10-04):
+  # its floor only reached 3.10 on 2026-01-31, so gate_lag is about 4 years 4 months.
+  # Unqualified adoption was impossible for that whole period. Reporting one blended
+  # "adoption rate" would score four years of impossibility as four years of refusal.
+  #
+  # t_firstuse < t_eligible is not an error - it is the anticipation signal, reached
+  # through `from __future__ import annotations` or a typing_extensions backport.
+  lag_decomposition:
+    required: true
+    emit: [t_release, t_eligible, t_firstuse, gate_lag, adoption_lag, early_use_mechanism]
+    report_separately: true
+    why: "for widely-used libraries the gate lag dominates. Without the split, 'did not
+           adopt' and 'could not adopt' are the same number, and the finding is wrong."
+  floor_trust: declared_plus_source_validation   # Peng ICSE 2024: 68% of issues invisible to version checks
+  floor_missing: weaker_row     # record it, do not silently drop the repo
+  floor_evaluated_at: commit_time
+  future_import_scan: true      # per file; makes X | Y reachable before 3.10
+  backport_scan: true           # typing_extensions et al; named by 10 of the PEPs
+  date_markers_recorded:        # annotations on every row, NOT gates
+    - pep_created
+    - first_prerelease          # prerelease-dates.json, from each version's schedule PEP
+    - final_release
+  level_aware: true             # 23 file, 2 cross-file, 1 package, 1 interpreter - see docs/idiom-table.md
+  package_level_rows_allowed: true   # PEP 561 has no line span
+
+  # The look-ahead fix from frame.stars_temporal lands HERE, not in repo selection.
+  # Corpus membership stays fixed (one corpus, all idioms); what changes is WHEN each
+  # repo starts contributing observations.
+  contemporaneous_popularity:
+    enabled: null               # DECIDE: filter, or record-and-stratify?
+    condition: "stars_at(commit.author_date) >= frame.gates.stars_min"
+    record_always: true         # store stars_at_commit on every row either way
+    rationale: "the data collection is identical whether we filter on it or stratify by
+                it, so collect first and decide after seeing the sensitivity analysis"
+    sensitivity_check_required: true
+    sensitivity: "report adoption computed both ways - snapshot-stars vs
+                  contemporaneous-stars. If they differ materially, that difference is
+                  itself a result about how popularity-selected corpora mislead."
+    cost_warning: "gating on this shrinks the early years hard - few Python repos had
+                   500 stars in 2015. Measure the per-year eligible count in preflight
+                   before enabling."
+
+# ---------------------------------------------------------------------------
+# OUTPUT — the deliverables.  Three files; detection owns the third.
+# ---------------------------------------------------------------------------
+output:
+  # TWO tables, joined on full_name. The split exists because three things
+  # the pipeline already computed had nowhere to live and were discarded:
+  # the floor STEP FUNCTION (rebuilt every run to resolve per-commit floors,
+  # then thrown away), the floor's SOURCE and CONFIDENCE (FloorPeriod has
+  # carried both all along and nothing wrote them), and the measured profile
+  # of every GATED repo rather than only the ones surviving the cut.
+  repos: repos.jsonl            # one row per repo             key: full_name
+  repo_commits: repo_commits.jsonl  # one row per (repo, commit)  key: full_name+commit_sha
+  files: files.jsonl            # one row per (file, commit)   key: full_name+file_path+commit_sha
+  corpus: corpus.jsonl          # the cut: repos.jsonl filtered and ranked
+  instances: instances.jsonl    # written by detection, not by mining
+  # eligible.jsonl is NOT produced here -- see the eligibility block above.
+  foreign_key: files.full_name -> repos.full_name
+  moment_key: [full_name, commit_sha]   # addresses one point in time, both levels
+  join_key: [full_name, commit_sha, file_path]
+
+  # The grain is the point. Everything in this study is time-dependent, so
+  # every level has to be addressable at a moment, not only at HEAD.
+  #
+  # This was briefly untrue in a defensible-looking way. Content was read at
+  # HEAD, so only 3 of the file table's 22 columns varied across a file's
+  # commits: the row knew its own commit and date, the floor resolved
+  # correctly, and loc / sloc / ast_nodes / content_sha256 all silently
+  # described TODAY's file. The measurement was not of the moment it claimed.
+  # Reading each blob at its own commit took that from 3 of 22 columns to
+  # 17 of 22. The 5 that stay fixed -- full_name, file_path, is_test,
+  # is_vendored, is_generated -- are genuinely per-file facts.
+  content_read_at: commit         # NOT head. --at-head exists and is recorded
+                                  # per repo in the manifest when used.
+  grain_is_deliberate: true
+  funnel_report: required       # counts removed at every stage above
+  manifest_records: [repo_url, commit_sha, file_path, line_span, author_date,
+                     idiom_id, detector_version]
+
+# ---------------------------------------------------------------------------
+# PRE-FLIGHT — run before mining, report, then decide. Costs one metadata pass.
+# ---------------------------------------------------------------------------
+preflight:
+  - id: version_coverage_timeseries
+    why: "the floor is a step function and python_requires did not exist before ~2015;
+          we need to know how far back the declared signal actually reaches"
+    report: "per repo, the floor/ceiling step function over the window, plus the share of
+             repo-years where NO declared floor exists and classifiers are the only signal"
+    action_if_thin: "fall back to source-level inference, and report its coverage"
+  - id: interpreter_floor_distribution
+    why: "10 of the 27 idioms need Python 3.12+, and a >=500-star gate selects older projects
+          with conservative floors. If an idiom has a handful of eligible repos it cannot
+          support a claim."
+    report: eligible repo count per idiom
+    action_if_thin: "report it as a finding first; stratify second; lower the gate last"
+  - id: star_gate_validation
+    why: "reaper's 96%/27% is 2015, seven languages pooled, n=200. No Python-specific or
+          post-2015 replication exists."
+    method: hand-label the 200-repo corpus; measure precision/recall of the star gate on it
+    note: "the same labelling pass also gives detector accuracy - do it once"
+  - id: duplication_rate
+    why: "DejaVu measured 6% distinct files in JS vs 60% in Java. No Python figure exists."
+    report: exact and near-duplicate rates for the corpus
+    owner: matching layer -- needs AST equivalence, not text similarity
+    layer_1_supplies: content_sha256 per (file, commit)
+
+# ---------------------------------------------------------------------------
+# WHAT THIS CRITERION COSTS — stated so it is not discovered later
+# ---------------------------------------------------------------------------
+known_costs:
+  recall: "Very low by design. reaper measured >=50 stars at 100% precision / 11% recall;
+           >=500 is still well beyond it. Most engineered Python projects are not in this corpus."
+  age_bias: "Stars accumulate with age, and age depresses adoption of recent PEPs. Stratify by
+             cohort and report per era. Never pool."
+  population: "This is a popularity sample. Findings read 'among widely-used Python projects',
+               never 'in Python'."
+  fork_detection: "GitHub's flag misses re-uploaded forks (World of Code's shared-commit closure
+                   would catch them). Deferred to v2."
+  line_dating: "git blame -M -C. LHDiff measured plain blame at 2.1% correct on reformatting
+                splits and 0% on renamings. The error rate is published, not hidden."
+  platform_paths: "Git permits filenames Windows refuses -- a trailing dot
+                   (fportantier/habu `pull_request_template.md.`) or a colon
+                   (google/tunix `docs/images/agentic_agent:env.png`). With a
+                   working tree the clone ABORTS and the repository vanishes
+                   from the corpus, which reads as nothing at all. Clones are
+                   --no-checkout, so no filename is ever written to disk and
+                   the whole class is gone. Any future step that reaches for
+                   the working tree brings it straight back."
+  empty_index: "Corollary of the above, and worse because it is silent: an
+                index is only populated by a checkout, so `git ls-files`
+                returns nothing on these clones. Four repositories produced
+                ZERO file rows beside a healthy commit count -- habu has 124
+                .py files, tunix 516 -- and the output was indistinguishable
+                from a repository containing no Python. File listings use
+                `git ls-tree -r HEAD`, which reads the commit tree and needs
+                neither index nor working tree. A zero-row repository is now
+                watched for explicitly rather than assumed to be empty."
+
+# ---------------------------------------------------------------------------
+# STILL OPEN — known gaps, recorded. These do not block a run.
+# ---------------------------------------------------------------------------
+open:
+  - "frame.snapshot_date - set at run time"
+  - "detector accuracy unmeasured for every idiom; no idiom is admitted without it"
+  - "PEP 484's only SIM detector is dynamic (imports the module); a static one is needed"
+  - "candidate PEP 585 proposed, not accepted"
+  - "eligibility.contemporaneous_popularity.enabled - filter or stratify? needs the
+     preflight per-year eligible count first"
+  - "GitHub token required for star history; unauthenticated stargazers returns 401"

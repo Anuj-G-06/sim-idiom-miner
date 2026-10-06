@@ -1,0 +1,15 @@
+id: pep526-modern
+language: python
+severity: info
+message: "Variable annotation (PEP 526)"
+metadata:
+  idiom_id: variable-annotations
+  pep: 526
+  side: modern
+rule:
+  any:
+    - kind: type
+      inside:
+        kind: assignment
+        stopBy: end
+    - kind: typed_default_parameter

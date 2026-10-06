@@ -1,0 +1,122 @@
+[
+  {
+    "field": "repository",
+    "value": "stanfordnlp/dspy"
+  },
+  {
+    "field": "url",
+    "value": "https://github.com/stanfordnlp/dspy.git"
+  },
+  {
+    "field": "ref requested",
+    "value": "3afc03f2d041a28ba5f50a963a328c3926b40acd"
+  },
+  {
+    "field": "ref resolved",
+    "value": "3afc03f2d041a28ba5f50a963a328c3926b40acd"
+  },
+  {
+    "field": "PINNED COMMIT",
+    "value": "3afc03f2d041a28ba5f50a963a328c3926b40acd"
+  },
+  {
+    "field": "commit date",
+    "value": "2026-08-27T13:46:33-04:00"
+  },
+  {
+    "field": "first commit date",
+    "value": "2023-01-22T11:22:22-08:00"
+  },
+  {
+    "field": "commits in history",
+    "value": 4676
+  },
+  {
+    "field": "clone path",
+    "value": "C:\\Cosmi\\CMU\\Courses\\Fall26\\11-632-635\\idiom-analysis\\work\\stanfordnlp__dspy-aa0583ab"
+  },
+  {
+    "field": "clone notes",
+    "value": "reused cached clone (fetched latest refs)"
+  },
+  {
+    "field": "",
+    "value": ""
+  },
+  {
+    "field": "project name",
+    "value": "dspy"
+  },
+  {
+    "field": "importable package",
+    "value": "dspy"
+  },
+  {
+    "field": "trees analysed",
+    "value": "dspy, tests"
+  },
+  {
+    "field": "requires-python",
+    "value": ">=3.10, <3.15"
+  },
+  {
+    "field": "python floor used",
+    "value": "3.10"
+  },
+  {
+    "field": "floor source",
+    "value": "parsed from requires-python = '>=3.10, <3.15'"
+  },
+  {
+    "field": "ruff config in repo",
+    "value": "yes"
+  },
+  {
+    "field": "ruff target-version",
+    "value": "py310"
+  },
+  {
+    "field": "discovery notes",
+    "value": "none"
+  },
+  {
+    "field": "",
+    "value": ""
+  },
+  {
+    "field": "analysis python",
+    "value": "3.13.5"
+  },
+  {
+    "field": "ruff version",
+    "value": "ruff 0.15.7"
+  },
+  {
+    "field": "idioms in taxonomy",
+    "value": "54 (43 static / 11 dynamic)"
+  },
+  {
+    "field": "PEPs in registry",
+    "value": 75
+  },
+  {
+    "field": "PEPs classified",
+    "value": 738
+  },
+  {
+    "field": "age-fair threshold",
+    "value": "Python 3.11 and below predate all repo history"
+  },
+  {
+    "field": "history stage",
+    "value": "ran"
+  },
+  {
+    "field": "dynamic stage",
+    "value": "ran"
+  },
+  {
+    "field": "generated (UTC)",
+    "value": "2026-08-28 20:36:14"
+  }
+]

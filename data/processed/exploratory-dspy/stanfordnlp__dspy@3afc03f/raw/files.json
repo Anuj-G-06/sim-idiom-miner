@@ -1,0 +1,2732 @@
+[
+  {
+    "file": "dspy/utils/caching.py",
+    "tree": "dspy",
+    "loc": 13,
+    "idiomatic_n": 0,
+    "legacy_n": 4,
+    "adoption_pct": 0.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/callback_context.py",
+    "tree": "dspy",
+    "loc": 21,
+    "idiomatic_n": 0,
+    "legacy_n": 1,
+    "adoption_pct": 0.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/test_generated.py",
+    "tree": "tests",
+    "loc": 17,
+    "idiomatic_n": 0,
+    "legacy_n": 3,
+    "adoption_pct": 0.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/generate/__init__.py",
+    "tree": "tests",
+    "loc": 38,
+    "idiomatic_n": 3,
+    "legacy_n": 7,
+    "adoption_pct": 30.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/syncify.py",
+    "tree": "dspy",
+    "loc": 60,
+    "idiomatic_n": 1,
+    "legacy_n": 2,
+    "adoption_pct": 33.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/docs/test_mkdocs_links.py",
+    "tree": "tests",
+    "loc": 38,
+    "idiomatic_n": 4,
+    "legacy_n": 8,
+    "adoption_pct": 33.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/__init__.py",
+    "tree": "dspy",
+    "loc": 38,
+    "idiomatic_n": 5,
+    "legacy_n": 6,
+    "adoption_pct": 45.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/asyncify.py",
+    "tree": "dspy",
+    "loc": 65,
+    "idiomatic_n": 2,
+    "legacy_n": 2,
+    "adoption_pct": 50.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/alfworld/alfworld.py",
+    "tree": "dspy",
+    "loc": 155,
+    "idiomatic_n": 9,
+    "legacy_n": 8,
+    "adoption_pct": 52.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/retrievers/test_embeddings.py",
+    "tree": "tests",
+    "loc": 169,
+    "idiomatic_n": 11,
+    "legacy_n": 9,
+    "adoption_pct": 55.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/reliability/conftest.py",
+    "tree": "tests",
+    "loc": 81,
+    "idiomatic_n": 4,
+    "legacy_n": 3,
+    "adoption_pct": 57.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/best_of_n.py",
+    "tree": "dspy",
+    "loc": 83,
+    "idiomatic_n": 5,
+    "legacy_n": 3,
+    "adoption_pct": 62.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_utils/server/__init__.py",
+    "tree": "tests",
+    "loc": 99,
+    "idiomatic_n": 20,
+    "legacy_n": 11,
+    "adoption_pct": 64.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/generate/utils.py",
+    "tree": "tests",
+    "loc": 712,
+    "idiomatic_n": 93,
+    "legacy_n": 48,
+    "adoption_pct": 66.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/math.py",
+    "tree": "dspy",
+    "loc": 64,
+    "idiomatic_n": 2,
+    "legacy_n": 1,
+    "adoption_pct": 66.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/magicattr.py",
+    "tree": "dspy",
+    "loc": 127,
+    "idiomatic_n": 20,
+    "legacy_n": 10,
+    "adoption_pct": 66.7,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/conftest.py",
+    "tree": "tests",
+    "loc": 55,
+    "idiomatic_n": 2,
+    "legacy_n": 1,
+    "adoption_pct": 66.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_best_of_n.py",
+    "tree": "tests",
+    "loc": 80,
+    "idiomatic_n": 4,
+    "legacy_n": 2,
+    "adoption_pct": 66.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_refine.py",
+    "tree": "tests",
+    "loc": 80,
+    "idiomatic_n": 4,
+    "legacy_n": 2,
+    "adoption_pct": 66.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/retrievers/embeddings.py",
+    "tree": "dspy",
+    "loc": 261,
+    "idiomatic_n": 30,
+    "legacy_n": 14,
+    "adoption_pct": 68.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/signatures/test_signature.py",
+    "tree": "tests",
+    "loc": 640,
+    "idiomatic_n": 56,
+    "legacy_n": 25,
+    "adoption_pct": 69.1,
+    "ruff_violations": 7,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/utils.py",
+    "tree": "dspy",
+    "loc": 463,
+    "idiomatic_n": 24,
+    "legacy_n": 10,
+    "adoption_pct": 70.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/dsp/utils/dpr.py",
+    "tree": "dspy",
+    "loc": 249,
+    "idiomatic_n": 10,
+    "legacy_n": 4,
+    "adoption_pct": 71.4,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_utils/server/litellm_server.py",
+    "tree": "tests",
+    "loc": 89,
+    "idiomatic_n": 8,
+    "legacy_n": 3,
+    "adoption_pct": 72.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/retrievers/test_colbertv2.py",
+    "tree": "tests",
+    "loc": 41,
+    "idiomatic_n": 6,
+    "legacy_n": 2,
+    "adoption_pct": 75.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/evaluate/test_evaluate.py",
+    "tree": "tests",
+    "loc": 474,
+    "idiomatic_n": 19,
+    "legacy_n": 6,
+    "adoption_pct": 76.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/dsp/utils/settings.py",
+    "tree": "dspy",
+    "loc": 323,
+    "idiomatic_n": 23,
+    "legacy_n": 7,
+    "adoption_pct": 76.7,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/unbatchify.py",
+    "tree": "dspy",
+    "loc": 113,
+    "idiomatic_n": 7,
+    "legacy_n": 2,
+    "adoption_pct": 77.8,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/lm_local.py",
+    "tree": "dspy",
+    "loc": 436,
+    "idiomatic_n": 37,
+    "legacy_n": 10,
+    "adoption_pct": 78.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/utils.py",
+    "tree": "tests",
+    "loc": 152,
+    "idiomatic_n": 26,
+    "legacy_n": 7,
+    "adoption_pct": 78.8,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/__init__.py",
+    "tree": "dspy",
+    "loc": 123,
+    "idiomatic_n": 8,
+    "legacy_n": 2,
+    "adoption_pct": 80.0,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/teleprompt/test_bootstrap_finetune.py",
+    "tree": "tests",
+    "loc": 124,
+    "idiomatic_n": 4,
+    "legacy_n": 1,
+    "adoption_pct": 80.0,
+    "ruff_violations": 2,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/dsp/utils/utils.py",
+    "tree": "dspy",
+    "loc": 262,
+    "idiomatic_n": 30,
+    "legacy_n": 7,
+    "adoption_pct": 81.1,
+    "ruff_violations": 6,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_adapter_utils.py",
+    "tree": "tests",
+    "loc": 117,
+    "idiomatic_n": 13,
+    "legacy_n": 3,
+    "adoption_pct": 81.2,
+    "ruff_violations": 5,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/saving.py",
+    "tree": "dspy",
+    "loc": 61,
+    "idiomatic_n": 9,
+    "legacy_n": 2,
+    "adoption_pct": 81.8,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/databricks.py",
+    "tree": "dspy",
+    "loc": 356,
+    "idiomatic_n": 59,
+    "legacy_n": 12,
+    "adoption_pct": 83.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/openai.py",
+    "tree": "dspy",
+    "loc": 227,
+    "idiomatic_n": 25,
+    "legacy_n": 5,
+    "adoption_pct": 83.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/embedding.py",
+    "tree": "dspy",
+    "loc": 186,
+    "idiomatic_n": 26,
+    "legacy_n": 5,
+    "adoption_pct": 83.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/primitives/prediction.py",
+    "tree": "dspy",
+    "loc": 173,
+    "idiomatic_n": 42,
+    "legacy_n": 8,
+    "adoption_pct": 84.0,
+    "ruff_violations": 3,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/avatar/avatar.py",
+    "tree": "dspy",
+    "loc": 163,
+    "idiomatic_n": 22,
+    "legacy_n": 4,
+    "adoption_pct": 84.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/primitives/base_module.py",
+    "tree": "dspy",
+    "loc": 292,
+    "idiomatic_n": 53,
+    "legacy_n": 9,
+    "adoption_pct": 85.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/image.py",
+    "tree": "dspy",
+    "loc": 296,
+    "idiomatic_n": 48,
+    "legacy_n": 8,
+    "adoption_pct": 85.7,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/langchain_tool.py",
+    "tree": "dspy",
+    "loc": 47,
+    "idiomatic_n": 6,
+    "legacy_n": 1,
+    "adoption_pct": 85.7,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/utils_finetune.py",
+    "tree": "dspy",
+    "loc": 178,
+    "idiomatic_n": 67,
+    "legacy_n": 11,
+    "adoption_pct": 85.9,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/audio.py",
+    "tree": "dspy",
+    "loc": 212,
+    "idiomatic_n": 31,
+    "legacy_n": 5,
+    "adoption_pct": 86.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_bettertogether.py",
+    "tree": "tests",
+    "loc": 744,
+    "idiomatic_n": 81,
+    "legacy_n": 13,
+    "adoption_pct": 86.2,
+    "ruff_violations": 10,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/annotation.py",
+    "tree": "dspy",
+    "loc": 88,
+    "idiomatic_n": 13,
+    "legacy_n": 2,
+    "adoption_pct": 86.7,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/code_act.py",
+    "tree": "dspy",
+    "loc": 154,
+    "idiomatic_n": 27,
+    "legacy_n": 4,
+    "adoption_pct": 87.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/types/base_type.py",
+    "tree": "dspy",
+    "loc": 217,
+    "idiomatic_n": 21,
+    "legacy_n": 3,
+    "adoption_pct": 87.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/multi_chain_comparison.py",
+    "tree": "dspy",
+    "loc": 53,
+    "idiomatic_n": 7,
+    "legacy_n": 1,
+    "adoption_pct": 87.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/propose/utils.py",
+    "tree": "dspy",
+    "loc": 189,
+    "idiomatic_n": 14,
+    "legacy_n": 2,
+    "adoption_pct": 87.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/cache.py",
+    "tree": "dspy",
+    "loc": 313,
+    "idiomatic_n": 57,
+    "legacy_n": 8,
+    "adoption_pct": 87.7,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/streaming/test_streaming.py",
+    "tree": "tests",
+    "loc": 2063,
+    "idiomatic_n": 303,
+    "legacy_n": 40,
+    "adoption_pct": 88.3,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/signatures/test_adapter_file.py",
+    "tree": "tests",
+    "loc": 289,
+    "idiomatic_n": 31,
+    "legacy_n": 4,
+    "adoption_pct": 88.6,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/aggregation.py",
+    "tree": "dspy",
+    "loc": 54,
+    "idiomatic_n": 8,
+    "legacy_n": 1,
+    "adoption_pct": 88.9,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/complex_types/generated/test_many_types_1/program.py",
+    "tree": "tests",
+    "loc": 120,
+    "idiomatic_n": 32,
+    "legacy_n": 4,
+    "adoption_pct": 88.9,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/bootstrap_trace.py",
+    "tree": "dspy",
+    "loc": 153,
+    "idiomatic_n": 33,
+    "legacy_n": 4,
+    "adoption_pct": 89.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/citation.py",
+    "tree": "dspy",
+    "loc": 221,
+    "idiomatic_n": 34,
+    "legacy_n": 4,
+    "adoption_pct": 89.5,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_resource_loading.py",
+    "tree": "tests",
+    "loc": 233,
+    "idiomatic_n": 17,
+    "legacy_n": 2,
+    "adoption_pct": 89.5,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/types/file.py",
+    "tree": "dspy",
+    "loc": 201,
+    "idiomatic_n": 45,
+    "legacy_n": 5,
+    "adoption_pct": 90.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/parallel.py",
+    "tree": "dspy",
+    "loc": 127,
+    "idiomatic_n": 18,
+    "legacy_n": 2,
+    "adoption_pct": 90.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/utils.py",
+    "tree": "dspy",
+    "loc": 337,
+    "idiomatic_n": 56,
+    "legacy_n": 6,
+    "adoption_pct": 90.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/retrievers/weaviate_rm.py",
+    "tree": "dspy",
+    "loc": 138,
+    "idiomatic_n": 19,
+    "legacy_n": 2,
+    "adoption_pct": 90.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/avatar_optimizer.py",
+    "tree": "dspy",
+    "loc": 217,
+    "idiomatic_n": 38,
+    "legacy_n": 4,
+    "adoption_pct": 90.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/teleprompt/test_gepa.py",
+    "tree": "tests",
+    "loc": 797,
+    "idiomatic_n": 77,
+    "legacy_n": 8,
+    "adoption_pct": 90.6,
+    "ruff_violations": 8,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/refine.py",
+    "tree": "dspy",
+    "loc": 219,
+    "idiomatic_n": 39,
+    "legacy_n": 4,
+    "adoption_pct": 90.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/callback.py",
+    "tree": "dspy",
+    "loc": 455,
+    "idiomatic_n": 62,
+    "legacy_n": 6,
+    "adoption_pct": 91.2,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/primitives/test_base_module.py",
+    "tree": "tests",
+    "loc": 544,
+    "idiomatic_n": 31,
+    "legacy_n": 3,
+    "adoption_pct": 91.2,
+    "ruff_violations": 2,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/evaluate/metrics.py",
+    "tree": "dspy",
+    "loc": 348,
+    "idiomatic_n": 21,
+    "legacy_n": 2,
+    "adoption_pct": 91.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/primitives/example.py",
+    "tree": "dspy",
+    "loc": 358,
+    "idiomatic_n": 21,
+    "legacy_n": 2,
+    "adoption_pct": 91.3,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/two_step_adapter.py",
+    "tree": "dspy",
+    "loc": 244,
+    "idiomatic_n": 44,
+    "legacy_n": 4,
+    "adoption_pct": 91.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/predict.py",
+    "tree": "dspy",
+    "loc": 405,
+    "idiomatic_n": 66,
+    "legacy_n": 6,
+    "adoption_pct": 91.7,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/react.py",
+    "tree": "dspy",
+    "loc": 239,
+    "idiomatic_n": 45,
+    "legacy_n": 4,
+    "adoption_pct": 91.8,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/streaming/streamify.py",
+    "tree": "dspy",
+    "loc": 288,
+    "idiomatic_n": 23,
+    "legacy_n": 2,
+    "adoption_pct": 92.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/primitives/python_interpreter.py",
+    "tree": "dspy",
+    "loc": 896,
+    "idiomatic_n": 186,
+    "legacy_n": 16,
+    "adoption_pct": 92.1,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/datasets/dataloader.py",
+    "tree": "dspy",
+    "loc": 198,
+    "idiomatic_n": 74,
+    "legacy_n": 6,
+    "adoption_pct": 92.5,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/baml_adapter.py",
+    "tree": "dspy",
+    "loc": 281,
+    "idiomatic_n": 38,
+    "legacy_n": 3,
+    "adoption_pct": 92.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/primitives/code_interpreter.py",
+    "tree": "dspy",
+    "loc": 179,
+    "idiomatic_n": 13,
+    "legacy_n": 1,
+    "adoption_pct": 92.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/streaming/streaming_listener.py",
+    "tree": "dspy",
+    "loc": 415,
+    "idiomatic_n": 39,
+    "legacy_n": 3,
+    "adoption_pct": 92.9,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/dummies.py",
+    "tree": "dspy",
+    "loc": 214,
+    "idiomatic_n": 26,
+    "legacy_n": 2,
+    "adoption_pct": 92.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/predict/test_predict.py",
+    "tree": "tests",
+    "loc": 1782,
+    "idiomatic_n": 208,
+    "legacy_n": 16,
+    "adoption_pct": 92.9,
+    "ruff_violations": 4,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/bootstrap.py",
+    "tree": "dspy",
+    "loc": 272,
+    "idiomatic_n": 27,
+    "legacy_n": 2,
+    "adoption_pct": 93.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/gepa/gepa.py",
+    "tree": "dspy",
+    "loc": 670,
+    "idiomatic_n": 110,
+    "legacy_n": 8,
+    "adoption_pct": 93.2,
+    "ruff_violations": 6,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/disk_serialization.py",
+    "tree": "dspy",
+    "loc": 88,
+    "idiomatic_n": 28,
+    "legacy_n": 2,
+    "adoption_pct": 93.3,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/parallelizer.py",
+    "tree": "dspy",
+    "loc": 261,
+    "idiomatic_n": 28,
+    "legacy_n": 2,
+    "adoption_pct": 93.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_code_act.py",
+    "tree": "tests",
+    "loc": 287,
+    "idiomatic_n": 14,
+    "legacy_n": 1,
+    "adoption_pct": 93.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_lm.py",
+    "tree": "tests",
+    "loc": 2174,
+    "idiomatic_n": 161,
+    "legacy_n": 11,
+    "adoption_pct": 93.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/signatures/test_adapter_image.py",
+    "tree": "tests",
+    "loc": 568,
+    "idiomatic_n": 61,
+    "legacy_n": 4,
+    "adoption_pct": 93.8,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/signatures/signature.py",
+    "tree": "dspy",
+    "loc": 865,
+    "idiomatic_n": 124,
+    "legacy_n": 8,
+    "adoption_pct": 93.9,
+    "ruff_violations": 8,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/document.py",
+    "tree": "dspy",
+    "loc": 116,
+    "idiomatic_n": 16,
+    "legacy_n": 1,
+    "adoption_pct": 94.1,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/utils/test_mcp.py",
+    "tree": "tests",
+    "loc": 222,
+    "idiomatic_n": 16,
+    "legacy_n": 1,
+    "adoption_pct": 94.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/test_flex_interpreter.py",
+    "tree": "tests",
+    "loc": 891,
+    "idiomatic_n": 66,
+    "legacy_n": 4,
+    "adoption_pct": 94.3,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/propose/grounded_proposer.py",
+    "tree": "dspy",
+    "loc": 417,
+    "idiomatic_n": 17,
+    "legacy_n": 1,
+    "adoption_pct": 94.4,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/primitives/test_python_interpreter.py",
+    "tree": "tests",
+    "loc": 1633,
+    "idiomatic_n": 138,
+    "legacy_n": 8,
+    "adoption_pct": 94.5,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/tool.py",
+    "tree": "dspy",
+    "loc": 578,
+    "idiomatic_n": 140,
+    "legacy_n": 8,
+    "adoption_pct": 94.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/primitives/repl_types.py",
+    "tree": "dspy",
+    "loc": 160,
+    "idiomatic_n": 35,
+    "legacy_n": 2,
+    "adoption_pct": 94.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/callback/test_interpreter_callback.py",
+    "tree": "tests",
+    "loc": 264,
+    "idiomatic_n": 35,
+    "legacy_n": 2,
+    "adoption_pct": 94.6,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/usage_tracker.py",
+    "tree": "dspy",
+    "loc": 74,
+    "idiomatic_n": 18,
+    "legacy_n": 1,
+    "adoption_pct": 94.7,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/gepa/gepa_utils.py",
+    "tree": "dspy",
+    "loc": 460,
+    "idiomatic_n": 74,
+    "legacy_n": 4,
+    "adoption_pct": 94.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/evaluate/evaluate.py",
+    "tree": "dspy",
+    "loc": 402,
+    "idiomatic_n": 78,
+    "legacy_n": 4,
+    "adoption_pct": 95.1,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/copro_optimizer.py",
+    "tree": "dspy",
+    "loc": 356,
+    "idiomatic_n": 22,
+    "legacy_n": 1,
+    "adoption_pct": 95.7,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/grpo.py",
+    "tree": "dspy",
+    "loc": 635,
+    "idiomatic_n": 114,
+    "legacy_n": 5,
+    "adoption_pct": 95.8,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/retrievers/databricks_rm.py",
+    "tree": "dspy",
+    "loc": 452,
+    "idiomatic_n": 71,
+    "legacy_n": 3,
+    "adoption_pct": 95.9,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_tool.py",
+    "tree": "tests",
+    "loc": 776,
+    "idiomatic_n": 70,
+    "legacy_n": 3,
+    "adoption_pct": 95.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/types/reasoning.py",
+    "tree": "dspy",
+    "loc": 170,
+    "idiomatic_n": 25,
+    "legacy_n": 1,
+    "adoption_pct": 96.2,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/simba_utils.py",
+    "tree": "dspy",
+    "loc": 253,
+    "idiomatic_n": 50,
+    "legacy_n": 2,
+    "adoption_pct": 96.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/mock_interpreter.py",
+    "tree": "tests",
+    "loc": 150,
+    "idiomatic_n": 26,
+    "legacy_n": 1,
+    "adoption_pct": 96.3,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/flex/ctx.py",
+    "tree": "dspy",
+    "loc": 176,
+    "idiomatic_n": 54,
+    "legacy_n": 2,
+    "adoption_pct": 96.4,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/simba.py",
+    "tree": "dspy",
+    "loc": 377,
+    "idiomatic_n": 54,
+    "legacy_n": 2,
+    "adoption_pct": 96.4,
+    "ruff_violations": 7,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/predict/test_react.py",
+    "tree": "tests",
+    "loc": 536,
+    "idiomatic_n": 53,
+    "legacy_n": 2,
+    "adoption_pct": 96.4,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/utils/test_settings.py",
+    "tree": "tests",
+    "loc": 264,
+    "idiomatic_n": 27,
+    "legacy_n": 1,
+    "adoption_pct": 96.4,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/clients/test_cache.py",
+    "tree": "tests",
+    "loc": 556,
+    "idiomatic_n": 61,
+    "legacy_n": 2,
+    "adoption_pct": 96.8,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/json_adapter.py",
+    "tree": "dspy",
+    "loc": 311,
+    "idiomatic_n": 64,
+    "legacy_n": 2,
+    "adoption_pct": 97.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/primitives/module.py",
+    "tree": "dspy",
+    "loc": 354,
+    "idiomatic_n": 32,
+    "legacy_n": 1,
+    "adoption_pct": 97.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/chat_adapter.py",
+    "tree": "dspy",
+    "loc": 299,
+    "idiomatic_n": 67,
+    "legacy_n": 2,
+    "adoption_pct": 97.1,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_chat_adapter.py",
+    "tree": "tests",
+    "loc": 2948,
+    "idiomatic_n": 303,
+    "legacy_n": 9,
+    "adoption_pct": 97.1,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/base_lm.py",
+    "tree": "dspy",
+    "loc": 882,
+    "idiomatic_n": 141,
+    "legacy_n": 4,
+    "adoption_pct": 97.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/flex/flex.py",
+    "tree": "dspy",
+    "loc": 168,
+    "idiomatic_n": 35,
+    "legacy_n": 1,
+    "adoption_pct": 97.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/bootstrap_finetune.py",
+    "tree": "dspy",
+    "loc": 324,
+    "idiomatic_n": 71,
+    "legacy_n": 2,
+    "adoption_pct": 97.3,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/gepa/instruction_proposal.py",
+    "tree": "dspy",
+    "loc": 315,
+    "idiomatic_n": 41,
+    "legacy_n": 1,
+    "adoption_pct": 97.6,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/openai_format.py",
+    "tree": "dspy",
+    "loc": 1032,
+    "idiomatic_n": 267,
+    "legacy_n": 6,
+    "adoption_pct": 97.8,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/mipro_optimizer_v2.py",
+    "tree": "dspy",
+    "loc": 866,
+    "idiomatic_n": 135,
+    "legacy_n": 3,
+    "adoption_pct": 97.8,
+    "ruff_violations": 3,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/clients/lm.py",
+    "tree": "dspy",
+    "loc": 842,
+    "idiomatic_n": 163,
+    "legacy_n": 3,
+    "adoption_pct": 98.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/react_v2.py",
+    "tree": "dspy",
+    "loc": 259,
+    "idiomatic_n": 56,
+    "legacy_n": 1,
+    "adoption_pct": 98.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/flex/test_flex_output_types.py",
+    "tree": "tests",
+    "loc": 462,
+    "idiomatic_n": 55,
+    "legacy_n": 1,
+    "adoption_pct": 98.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/bettertogether.py",
+    "tree": "dspy",
+    "loc": 631,
+    "idiomatic_n": 133,
+    "legacy_n": 2,
+    "adoption_pct": 98.5,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/rlm.py",
+    "tree": "dspy",
+    "loc": 825,
+    "idiomatic_n": 148,
+    "legacy_n": 2,
+    "adoption_pct": 98.7,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/predict/flex/bridge.py",
+    "tree": "dspy",
+    "loc": 365,
+    "idiomatic_n": 94,
+    "legacy_n": 1,
+    "adoption_pct": 98.9,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_json_adapter.py",
+    "tree": "tests",
+    "loc": 1718,
+    "idiomatic_n": 215,
+    "legacy_n": 2,
+    "adoption_pct": 99.1,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/core/types.py",
+    "tree": "dspy",
+    "loc": 2063,
+    "idiomatic_n": 718,
+    "legacy_n": 6,
+    "adoption_pct": 99.2,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/predict/test_rlm.py",
+    "tree": "tests",
+    "loc": 1766,
+    "idiomatic_n": 117,
+    "legacy_n": 1,
+    "adoption_pct": 99.2,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/_legacy_type_markers.py",
+    "tree": "dspy",
+    "loc": 145,
+    "idiomatic_n": 38,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/adapters/base.py",
+    "tree": "dspy",
+    "loc": 778,
+    "idiomatic_n": 139,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/types/code.py",
+    "tree": "dspy",
+    "loc": 131,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/types/history.py",
+    "tree": "dspy",
+    "loc": 68,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/xml_adapter.py",
+    "tree": "dspy",
+    "loc": 240,
+    "idiomatic_n": 75,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/_litellm.py",
+    "tree": "dspy",
+    "loc": 42,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/clients/provider.py",
+    "tree": "dspy",
+    "loc": 292,
+    "idiomatic_n": 24,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/colors.py",
+    "tree": "dspy",
+    "loc": 174,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/dataset.py",
+    "tree": "dspy",
+    "loc": 139,
+    "idiomatic_n": 41,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/gsm8k.py",
+    "tree": "dspy",
+    "loc": 80,
+    "idiomatic_n": 7,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/hotpotqa.py",
+    "tree": "dspy",
+    "loc": 93,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/dsp/colbertv2.py",
+    "tree": "dspy",
+    "loc": 232,
+    "idiomatic_n": 39,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/evaluate/auto_evaluation.py",
+    "tree": "dspy",
+    "loc": 123,
+    "idiomatic_n": 31,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/avatar/models.py",
+    "tree": "dspy",
+    "loc": 27,
+    "idiomatic_n": 14,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/avatar/signatures.py",
+    "tree": "dspy",
+    "loc": 20,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/chain_of_thought.py",
+    "tree": "dspy",
+    "loc": 55,
+    "idiomatic_n": 8,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/flex/_sandbox_shim.py",
+    "tree": "dspy",
+    "loc": 127,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/flex/primitives_doc.py",
+    "tree": "dspy",
+    "loc": 245,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/knn.py",
+    "tree": "dspy",
+    "loc": 53,
+    "idiomatic_n": 7,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/program_of_thought.py",
+    "tree": "dspy",
+    "loc": 230,
+    "idiomatic_n": 27,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/primitives/sandbox_serializable.py",
+    "tree": "dspy",
+    "loc": 127,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/propose/dataset_summary_generator.py",
+    "tree": "dspy",
+    "loc": 99,
+    "idiomatic_n": 13,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/retrievers/retrieve.py",
+    "tree": "dspy",
+    "loc": 67,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/signatures/field.py",
+    "tree": "dspy",
+    "loc": 127,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/signatures/utils.py",
+    "tree": "dspy",
+    "loc": 10,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/streaming/messages.py",
+    "tree": "dspy",
+    "loc": 184,
+    "idiomatic_n": 33,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/ensemble.py",
+    "tree": "dspy",
+    "loc": 40,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/gepa/gepa_flex_utils.py",
+    "tree": "dspy",
+    "loc": 267,
+    "idiomatic_n": 69,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/infer_rules.py",
+    "tree": "dspy",
+    "loc": 152,
+    "idiomatic_n": 28,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/knn_fewshot.py",
+    "tree": "dspy",
+    "loc": 69,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/random_search.py",
+    "tree": "dspy",
+    "loc": 168,
+    "idiomatic_n": 14,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/signature_opt.py",
+    "tree": "dspy",
+    "loc": 52,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/teleprompt.py",
+    "tree": "dspy",
+    "loc": 86,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/teleprompt_optuna.py",
+    "tree": "dspy",
+    "loc": 89,
+    "idiomatic_n": 8,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/teleprompt/vanilla.py",
+    "tree": "dspy",
+    "loc": 30,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/exceptions.py",
+    "tree": "dspy",
+    "loc": 283,
+    "idiomatic_n": 35,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/hasher.py",
+    "tree": "dspy",
+    "loc": 65,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/inspect_history.py",
+    "tree": "dspy",
+    "loc": 107,
+    "idiomatic_n": 27,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/lazy_import.py",
+    "tree": "dspy",
+    "loc": 190,
+    "idiomatic_n": 26,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/utils/mcp.py",
+    "tree": "dspy",
+    "loc": 86,
+    "idiomatic_n": 10,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_baml_adapter.py",
+    "tree": "tests",
+    "loc": 668,
+    "idiomatic_n": 128,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_base_type.py",
+    "tree": "tests",
+    "loc": 51,
+    "idiomatic_n": 23,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_citation.py",
+    "tree": "tests",
+    "loc": 194,
+    "idiomatic_n": 8,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_code.py",
+    "tree": "tests",
+    "loc": 63,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_document.py",
+    "tree": "tests",
+    "loc": 71,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_reasoning.py",
+    "tree": "tests",
+    "loc": 129,
+    "idiomatic_n": 9,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 2,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_two_step_adapter.py",
+    "tree": "tests",
+    "loc": 235,
+    "idiomatic_n": 20,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/adapters/test_xml_adapter.py",
+    "tree": "tests",
+    "loc": 1020,
+    "idiomatic_n": 165,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/callback/test_callback.py",
+    "tree": "tests",
+    "loc": 372,
+    "idiomatic_n": 19,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/callback/test_optimizer_callback.py",
+    "tree": "tests",
+    "loc": 350,
+    "idiomatic_n": 54,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/clients/test_databricks.py",
+    "tree": "tests",
+    "loc": 94,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_disk_serialization.py",
+    "tree": "tests",
+    "loc": 404,
+    "idiomatic_n": 22,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/clients/test_embedding.py",
+    "tree": "tests",
+    "loc": 199,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_inspect_global_history.py",
+    "tree": "tests",
+    "loc": 139,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_lazy_litellm_import.py",
+    "tree": "tests",
+    "loc": 86,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_lm_direct_live.py",
+    "tree": "tests",
+    "loc": 482,
+    "idiomatic_n": 25,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/clients/test_lm_local.py",
+    "tree": "tests",
+    "loc": 97,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/conftest.py",
+    "tree": "tests",
+    "loc": 156,
+    "idiomatic_n": 20,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/core/test_types.py",
+    "tree": "tests",
+    "loc": 496,
+    "idiomatic_n": 30,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/datasets/test_dataset.py",
+    "tree": "tests",
+    "loc": 74,
+    "idiomatic_n": 6,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/evaluate/test_auto_evaluation.py",
+    "tree": "tests",
+    "loc": 191,
+    "idiomatic_n": 11,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/examples/test_baleen.py",
+    "tree": "tests",
+    "loc": 120,
+    "idiomatic_n": 8,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/_offstack_types.py",
+    "tree": "tests",
+    "loc": 26,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/test_flex_binding.py",
+    "tree": "tests",
+    "loc": 323,
+    "idiomatic_n": 25,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/test_flex_gepa.py",
+    "tree": "tests",
+    "loc": 541,
+    "idiomatic_n": 40,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/test_flex_gepa_seed.py",
+    "tree": "tests",
+    "loc": 61,
+    "idiomatic_n": 7,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/flex/test_tools.py",
+    "tree": "tests",
+    "loc": 303,
+    "idiomatic_n": 14,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_chain_of_thought.py",
+    "tree": "tests",
+    "loc": 85,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 2,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_knn.py",
+    "tree": "tests",
+    "loc": 51,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_parallel.py",
+    "tree": "tests",
+    "loc": 261,
+    "idiomatic_n": 26,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_program_of_thought.py",
+    "tree": "tests",
+    "loc": 297,
+    "idiomatic_n": 19,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_react_v2.py",
+    "tree": "tests",
+    "loc": 334,
+    "idiomatic_n": 28,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/primitives/test_code_interpreter.py",
+    "tree": "tests",
+    "loc": 21,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/primitives/test_example.py",
+    "tree": "tests",
+    "loc": 186,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/primitives/test_module.py",
+    "tree": "tests",
+    "loc": 245,
+    "idiomatic_n": 27,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/primitives/test_sandbox_serializable.py",
+    "tree": "tests",
+    "loc": 149,
+    "idiomatic_n": 13,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/propose/test_grounded_proposer.py",
+    "tree": "tests",
+    "loc": 65,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/complex_types/generated/test_nesting_1/program.py",
+    "tree": "tests",
+    "loc": 90,
+    "idiomatic_n": 15,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/complex_types/generated/test_nesting_2/program.py",
+    "tree": "tests",
+    "loc": 96,
+    "idiomatic_n": 24,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/input_formats/generated/test_markdown_1/program.py",
+    "tree": "tests",
+    "loc": 49,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/test_pydantic_models.py",
+    "tree": "tests",
+    "loc": 190,
+    "idiomatic_n": 23,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/signatures/test_custom_types.py",
+    "tree": "tests",
+    "loc": 146,
+    "idiomatic_n": 12,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 4,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/teleprompt/test_bootstrap.py",
+    "tree": "tests",
+    "loc": 170,
+    "idiomatic_n": 13,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_bootstrap_trace.py",
+    "tree": "tests",
+    "loc": 180,
+    "idiomatic_n": 14,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/teleprompt/test_copro_optimizer.py",
+    "tree": "tests",
+    "loc": 178,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/teleprompt/test_ensemble.py",
+    "tree": "tests",
+    "loc": 59,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_gepa_instruction_proposer.py",
+    "tree": "tests",
+    "loc": 370,
+    "idiomatic_n": 35,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_knn_fewshot.py",
+    "tree": "tests",
+    "loc": 66,
+    "idiomatic_n": 1,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_random_search.py",
+    "tree": "tests",
+    "loc": 76,
+    "idiomatic_n": 3,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_teleprompt.py",
+    "tree": "tests",
+    "loc": 17,
+    "idiomatic_n": 2,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_utils.py",
+    "tree": "tests",
+    "loc": 97,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 1,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/utils/resources/mcp_server.py",
+    "tree": "tests",
+    "loc": 52,
+    "idiomatic_n": 9,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_asyncify.py",
+    "tree": "tests",
+    "loc": 52,
+    "idiomatic_n": 7,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_exceptions.py",
+    "tree": "tests",
+    "loc": 174,
+    "idiomatic_n": 10,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_langchain_tool.py",
+    "tree": "tests",
+    "loc": 52,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/utils/test_lazy_import.py",
+    "tree": "tests",
+    "loc": 141,
+    "idiomatic_n": 19,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_magicattr.py",
+    "tree": "tests",
+    "loc": 127,
+    "idiomatic_n": 12,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 5,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_parallelizer.py",
+    "tree": "tests",
+    "loc": 197,
+    "idiomatic_n": 8,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 2,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/utils/test_saving.py",
+    "tree": "tests",
+    "loc": 175,
+    "idiomatic_n": 15,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 1,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_syncify.py",
+    "tree": "tests",
+    "loc": 57,
+    "idiomatic_n": 5,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_unbatchify.py",
+    "tree": "tests",
+    "loc": 97,
+    "idiomatic_n": 4,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_usage_tracker.py",
+    "tree": "tests",
+    "loc": 394,
+    "idiomatic_n": 14,
+    "legacy_n": 0,
+    "adoption_pct": 100.0,
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/__init__.py",
+    "tree": "dspy",
+    "loc": 65,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "dspy/__metadata__.py",
+    "tree": "dspy",
+    "loc": 8,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/__init__.py",
+    "tree": "dspy",
+    "loc": 24,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/adapters/types/__init__.py",
+    "tree": "dspy",
+    "loc": 10,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/core/__init__.py",
+    "tree": "dspy",
+    "loc": 4,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/__init__.py",
+    "tree": "dspy",
+    "loc": 14,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/datasets/alfworld/__init__.py",
+    "tree": "dspy",
+    "loc": 1,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/dsp/__init__.py",
+    "tree": "dspy",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/dsp/utils/__init__.py",
+    "tree": "dspy",
+    "loc": 3,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/evaluate/__init__.py",
+    "tree": "dspy",
+    "loc": 14,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/experimental/__init__.py",
+    "tree": "dspy",
+    "loc": 7,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/__init__.py",
+    "tree": "dspy",
+    "loc": 30,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/avatar/__init__.py",
+    "tree": "dspy",
+    "loc": 3,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/flex/__init__.py",
+    "tree": "dspy",
+    "loc": 3,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/parameter.py",
+    "tree": "dspy",
+    "loc": 2,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/predict/retry.py",
+    "tree": "dspy",
+    "loc": 74,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/primitives/__init__.py",
+    "tree": "dspy",
+    "loc": 21,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/propose/__init__.py",
+    "tree": "dspy",
+    "loc": 5,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/propose/propose_base.py",
+    "tree": "dspy",
+    "loc": 13,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/retrievers/__init__.py",
+    "tree": "dspy",
+    "loc": 4,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/signatures/__init__.py",
+    "tree": "dspy",
+    "loc": 21,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/streaming/__init__.py",
+    "tree": "dspy",
+    "loc": 13,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/__init__.py",
+    "tree": "dspy",
+    "loc": 35,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/teleprompt/gepa/__init__.py",
+    "tree": "dspy",
+    "loc": 3,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/constants.py",
+    "tree": "dspy",
+    "loc": 2,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "dspy/utils/logging_utils.py",
+    "tree": "dspy",
+    "loc": 73,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/__init__.py",
+    "tree": "tests",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/adapters/test_audio.py",
+    "tree": "tests",
+    "loc": 32,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  },
+  {
+    "file": "tests/evaluate/test_metrics.py",
+    "tree": "tests",
+    "loc": 35,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/metadata/test_metadata.py",
+    "tree": "tests",
+    "loc": 12,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_aggregation.py",
+    "tree": "tests",
+    "loc": 43,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_multi_chain_comparison.py",
+    "tree": "tests",
+    "loc": 40,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/predict/test_retry.py",
+    "tree": "tests",
+    "loc": 91,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/__init__.py",
+    "tree": "tests",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/reliability/generate/__main__.py",
+    "tree": "tests",
+    "loc": 29,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_finetune.py",
+    "tree": "tests",
+    "loc": 1,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/teleprompt/test_grpo.py",
+    "tree": "tests",
+    "loc": 68,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/test_utils/__init__.py",
+    "tree": "tests",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/__init__.py",
+    "tree": "tests",
+    "loc": 0,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "no"
+  },
+  {
+    "file": "tests/utils/test_annotation.py",
+    "tree": "tests",
+    "loc": 92,
+    "idiomatic_n": 0,
+    "legacy_n": 0,
+    "adoption_pct": "",
+    "ruff_violations": 0,
+    "format_drift": "yes"
+  }
+]

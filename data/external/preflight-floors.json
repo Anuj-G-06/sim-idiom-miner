@@ -1,0 +1,575 @@
+{
+ "corpus": 50,
+ "floor_known": 45,
+ "floors": {
+  "pallets/flask": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "huggingface/accelerate": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "scrapy/scrapy": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "commaai/openpilot": {
+   "floor": [
+    3,
+    12
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "TheAlgorithms/Python": {
+   "floor": [
+    3,
+    15
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "3b1b/manim": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "setup.cfg",
+   "declared": false
+  },
+  "falconry/falcon": {
+   "floor": [
+    3,
+    9
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "scikit-learn/scikit-learn": {
+   "floor": [
+    3,
+    12
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "fastapi/fastapi": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "keras-team/keras": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "sqlfluff/sqlfluff": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "Textualize/rich": {
+   "floor": [
+    3,
+    9
+   ],
+   "source": "pyproject.toml",
+   "declared": false
+  },
+  "nvbn/thefuck": {
+   "floor": null,
+   "source": null,
+   "declared": false
+  },
+  "tobymao/sqlglot": {
+   "floor": [
+    3,
+    9
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "Kozea/WeasyPrint": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "home-assistant/core": {
+   "floor": [
+    3,
+    14
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "django/django": {
+   "floor": [
+    3,
+    12
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "apache/superset": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "mem0ai/mem0": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "hiyouga/LlamaFactory": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "aws/serverless-application-model": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "browser-use/browser-use": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "huggingface/transformers": {
+   "floor": null,
+   "source": null,
+   "declared": false
+  },
+  "boto/boto3": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "PaddlePaddle/PaddleOCR": {
+   "floor": [
+    3,
+    8
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "conan-io/conan": {
+   "floor": [
+    3,
+    8
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "harry0703/MoneyPrinterTurbo": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "platformio/platformio-core": {
+   "floor": null,
+   "source": null,
+   "declared": false
+  },
+  "unit8co/darts": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "vllm-project/vllm": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "docling-project/docling": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "Graphify-Labs/graphify": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "vitalik/django-ninja": {
+   "floor": [
+    3,
+    7
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "spyder-ide/spyder": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "github/spec-kit": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "google-deepmind/sonnet": {
+   "floor": [
+    3,
+    6
+   ],
+   "source": "setup.py",
+   "declared": true
+  },
+  "langflow-ai/langflow": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "keras-team/autokeras": {
+   "floor": [
+    3,
+    8
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "django-commons/django-simple-history": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "canonical/microk8s": {
+   "floor": null,
+   "source": null,
+   "declared": false
+  },
+  "pyparsing/pyparsing": {
+   "floor": [
+    3,
+    9
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "huggingface/evaluate": {
+   "floor": [
+    3,
+    8
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "kivymd/KivyMD": {
+   "floor": [
+    3,
+    7
+   ],
+   "source": "setup.cfg",
+   "declared": false
+  },
+  "espnet/espnet": {
+   "floor": [
+    3,
+    12
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "labmlai/annotated_deep_learning_paper_implementations": {
+   "floor": null,
+   "source": null,
+   "declared": false
+  },
+  "yihong0618/bilingual_book_maker": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "Lightning-AI/torchmetrics": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "setup.py",
+   "declared": false
+  },
+  "unslothai/unsloth": {
+   "floor": [
+    3,
+    9
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "crewAIInc/crewAI": {
+   "floor": [
+    3,
+    10
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  },
+  "NVIDIA/garak": {
+   "floor": [
+    3,
+    11
+   ],
+   "source": "pyproject.toml",
+   "declared": true
+  }
+ },
+ "per_idiom": {
+  "484": {
+   "name": "Type Hints",
+   "needs": "3.5",
+   "wave": 1,
+   "eligible_repos": 45,
+   "of_known": 45
+  },
+  "526": {
+   "name": "Syntax for Variable Annotations",
+   "needs": "3.6",
+   "wave": 1,
+   "eligible_repos": 45,
+   "of_known": 45
+  },
+  "544": {
+   "name": "Protocols (structural subtyping)",
+   "needs": "3.8",
+   "wave": 0,
+   "eligible_repos": 42,
+   "of_known": 45
+  },
+  "560": {
+   "name": "Core support for typing module and generic types",
+   "needs": "3.7",
+   "wave": 0,
+   "eligible_repos": 44,
+   "of_known": 45
+  },
+  "561": {
+   "name": "Distributing and Packaging Type Information",
+   "needs": "3.7",
+   "wave": 0,
+   "eligible_repos": 44,
+   "of_known": 45
+  },
+  "589": {
+   "name": "TypedDict",
+   "needs": "3.8",
+   "wave": 0,
+   "eligible_repos": 42,
+   "of_known": 45
+  },
+  "591": {
+   "name": "Final qualifier (typing.final)",
+   "needs": "3.8",
+   "wave": 0,
+   "eligible_repos": 42,
+   "of_known": 45
+  },
+  "593": {
+   "name": "Annotated / flexible annotations",
+   "needs": "3.9",
+   "wave": 0,
+   "eligible_repos": 38,
+   "of_known": 45
+  },
+  "604": {
+   "name": "Union types as X | Y",
+   "needs": "3.10",
+   "wave": 1,
+   "eligible_repos": 33,
+   "of_known": 45
+  },
+  "612": {
+   "name": "Parameter Specification Variables (ParamSpec)",
+   "needs": "3.10",
+   "wave": 0,
+   "eligible_repos": 33,
+   "of_known": 45
+  },
+  "613": {
+   "name": "Explicit Type Aliases",
+   "needs": "3.10",
+   "wave": 0,
+   "eligible_repos": 33,
+   "of_known": 45
+  },
+  "646": {
+   "name": "Variadic Generics",
+   "needs": "3.11",
+   "wave": 0,
+   "eligible_repos": 16,
+   "of_known": 45
+  },
+  "647": {
+   "name": "User-Defined Type Guards",
+   "needs": "3.10",
+   "wave": 0,
+   "eligible_repos": 33,
+   "of_known": 45
+  },
+  "655": {
+   "name": "Required / NotRequired TypedDict items",
+   "needs": "3.11",
+   "wave": 0,
+   "eligible_repos": 16,
+   "of_known": 45
+  },
+  "673": {
+   "name": "Self Type",
+   "needs": "3.11",
+   "wave": 1,
+   "eligible_repos": 16,
+   "of_known": 45
+  },
+  "675": {
+   "name": "Arbitrary Literal String Type",
+   "needs": "3.11",
+   "wave": 0,
+   "eligible_repos": 16,
+   "of_known": 45
+  },
+  "681": {
+   "name": "Data Class Transforms",
+   "needs": "3.11",
+   "wave": 0,
+   "eligible_repos": 16,
+   "of_known": 45
+  },
+  "688": {
+   "name": "Buffer protocol accessible in Python",
+   "needs": "3.12",
+   "wave": 0,
+   "eligible_repos": 6,
+   "of_known": 45
+  },
+  "692": {
+   "name": "TypedDict for more precise kwargs typing",
+   "needs": "3.12",
+   "wave": 0,
+   "eligible_repos": 6,
+   "of_known": 45
+  },
+  "695": {
+   "name": "Type Parameter Syntax",
+   "needs": "3.12",
+   "wave": 1,
+   "eligible_repos": 6,
+   "of_known": 45
+  },
+  "696": {
+   "name": "Type Defaults for Type Parameters",
+   "needs": "3.13",
+   "wave": 0,
+   "eligible_repos": 2,
+   "of_known": 45
+  },
+  "698": {
+   "name": "Override Decorator",
+   "needs": "3.12",
+   "wave": 0,
+   "eligible_repos": 6,
+   "of_known": 45
+  },
+  "702": {
+   "name": "Marking deprecations using the type system",
+   "needs": "3.13",
+   "wave": 0,
+   "eligible_repos": 2,
+   "of_known": 45
+  },
+  "705": {
+   "name": "TypedDict: Read-only items",
+   "needs": "3.13",
+   "wave": 0,
+   "eligible_repos": 2,
+   "of_known": 45
+  },
+  "742": {
+   "name": "Narrowing types with TypeIs",
+   "needs": "3.13",
+   "wave": 0,
+   "eligible_repos": 2,
+   "of_known": 45
+  },
+  "749": {
+   "name": "Implementing PEP 649",
+   "needs": "3.14",
+   "wave": 0,
+   "eligible_repos": 2,
+   "of_known": 45
+  }
+ }
+}

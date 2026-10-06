@@ -1,0 +1,24 @@
+id: pep742-modern
+language: python
+severity: info
+message: "TypeIs in return annotation (PEP 742)"
+metadata:
+  idiom_id: type-is
+  pep: 742
+  side: modern
+rule:
+  all:
+    - kind: generic_type
+      regex: "^TypeIs\\["
+      inside:
+        kind: type
+        stopBy: end
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^typing$"

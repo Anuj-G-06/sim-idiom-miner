@@ -1,0 +1,32 @@
+[
+  {
+    "coverage": "covered",
+    "peps": 28,
+    "pct_of_index": 3.8
+  },
+  {
+    "coverage": "registry-context-only",
+    "peps": 11,
+    "pct_of_index": 1.5
+  },
+  {
+    "coverage": "residual-unchecked",
+    "peps": 114,
+    "pct_of_index": 15.4
+  },
+  {
+    "coverage": "out-of-range",
+    "peps": 67,
+    "pct_of_index": 9.1
+  },
+  {
+    "coverage": "not-applicable",
+    "peps": 518,
+    "pct_of_index": 70.2
+  },
+  {
+    "coverage": "TOTAL",
+    "peps": 738,
+    "pct_of_index": 100.0
+  }
+]

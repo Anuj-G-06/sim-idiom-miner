@@ -1,0 +1,25 @@
+id: pep544-legacy
+language: python
+severity: info
+message: "Legacy ABC base class (PEP 544)"
+metadata:
+  idiom_id: protocol
+  pep: 544
+  side: legacy
+rule:
+  all:
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: "^ABC$"
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^abc$"

@@ -1,0 +1,16 @@
+{
+  "modules_ok": 154,
+  "modules_failed": 2,
+  "all_names": 199,
+  "fn_hints_ok": 437,
+  "hints_ok": 240,
+  "coroutines": 28,
+  "properties": 59,
+  "runtime_protocols": 1,
+  "eq_defined": 10,
+  "eq_hashable": 2,
+  "eq_unhashable": 8,
+  "cm_complete": 4,
+  "fn_hints_unresolvable": 16,
+  "slots": 1
+}

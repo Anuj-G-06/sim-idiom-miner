@@ -1,0 +1,18 @@
+id: pep692-legacy
+language: python
+severity: info
+message: "Legacy **kwargs: Any (PEP 692)"
+metadata:
+  idiom_id: typed-kwargs
+  pep: 692
+  side: legacy
+rule:
+  kind: identifier
+  regex: "^Any$"
+  inside:
+    kind: type
+    inside:
+      kind: typed_parameter
+      has:
+        kind: dictionary_splat_pattern
+      stopBy: end
