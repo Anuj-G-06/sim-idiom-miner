@@ -23,8 +23,11 @@ import json
 import sys
 from pathlib import Path
 
+from .pepfilter import select_for_peps
+from .peps import required_floor
 from .rank_final import (FINAL_TERMS, MAX_PARSE_FAILURE_RATE,
                          exclude_unparseable, rank_repos)
+from .version import pack_or_none
 
 
 def load_rows(path: Path) -> list[dict]:
@@ -35,6 +38,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="miner.finalise", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--files", default="files.jsonl")
+    ap.add_argument("--repos", default="repos.jsonl",
+                    help="the repo table, for the floor the PEP filter reads")
+    ap.add_argument("--peps", type=int, nargs="*", default=[],
+                    help="select the corpus FOR these PEPs: drop repos whose "
+                         "declared floor never reaches the version they need. "
+                         "Default: no filter, every gated repo survives.")
     ap.add_argument("--target", type=int, default=50, help="corpus size (default: 50)")
     ap.add_argument("--max-parse-failure", type=float, default=MAX_PARSE_FAILURE_RATE,
                     help="drop repos above this unparseable share (default: %.2f)"
@@ -44,6 +53,30 @@ def main(argv: list[str] | None = None) -> int:
 
     rows = load_rows(Path(args.files))
     print("  loaded %d file rows" % len(rows))
+
+    # ---- optional: select FOR the question ------------------------------
+    # A denominator filter. It asks whether these idioms ever had a chance
+    # to appear in this repo, never whether they did.
+    if args.peps:
+        repo_rows = load_rows(Path(args.repos))
+        need = required_floor(args.peps)
+        key = pack_or_none(need)
+        kept, dropped = select_for_peps(repo_rows, key)
+        print("  PEP filter %s -> needs Python %s"
+              % (args.peps, ("%d.%d" % need) if need else "(none versioned)"))
+        if dropped:
+            print("    dropped %d of %d repos:" % (len(dropped), len(repo_rows)))
+            for n, why in sorted(dropped.items(), key=lambda kv: kv[1]):
+                print("      %-40s %s" % (n[:40], why))
+        keep = {r["full_name"] for r in kept}
+        before = len(rows)
+        rows = [r for r in rows if r["full_name"] in keep]
+        print("    %d -> %d file rows" % (before, len(rows)))
+        if not rows:
+            print("\n  NOTHING SURVIVES. No repo in this corpus ever declared "
+                  "a floor these PEPs need, so the corpus cannot answer the "
+                  "question -- which is a finding, not an empty result.")
+            return 1
 
     # ---- guard: repos that will not parse -------------------------------
     # Reported, never silent. See rank_final.exclude_unparseable for why this

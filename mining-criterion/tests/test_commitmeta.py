@@ -59,6 +59,15 @@ def test_the_format_asks_for_every_field_the_parser_reads():
     assert LOG_FORMAT.endswith("%x01")
 
 
+def test_the_walk_is_first_parent_with_merges_showing_their_effect():
+    from miner.commits import LOG_ARGS
+    # Both flags, or the counts are wrong. Default (merges show nothing)
+    # loses files added or deleted only while resolving a merge. Showing
+    # merge diffs while walking every commit double-counts the branch.
+    assert "--first-parent" in LOG_ARGS
+    assert "--diff-merges=first-parent" in LOG_ARGS
+
+
 # ---------------------------------------------------------------- identity
 def test_one_commit_parses_into_its_fields():
     c = parse_commit_log(_rec())[0]

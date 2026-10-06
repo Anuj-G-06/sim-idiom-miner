@@ -37,7 +37,20 @@ LOG_FORMAT = "%H%x00%at%x00%ct%x00%an%x00%ae%x00%cn%x00%ce%x00%P%x00%B%x01"
 # Arguments that make `git log` emit, per file, a raw line then a numstat
 # line: the first carries the status letter, the second the line counts.
 # -M detects renames, so a moved file is not read as a delete plus an add.
-LOG_ARGS = ("--reverse", "--raw", "--numstat", "-M", "--format=" + LOG_FORMAT)
+#
+# --first-parent with --diff-merges=first-parent is what makes the running
+# totals EXACT, and it took a wrong implementation to see why. Walking every
+# commit while merges show no diff -- git's default -- loses any file added
+# or deleted only while resolving a merge: self-critical.pytorch came out at
+# 45 .py files against a true 43. Giving merges their first-parent diff
+# while walking every commit would then double-count, because the branch
+# commits are in the walk too. Walking the mainline only, with each merge
+# carrying the whole effect of what it merged, is both complete and
+# counted once. Verified against `git ls-files` on three repos: exact.
+#
+# It also matches the file table, which has always walked --first-parent.
+LOG_ARGS = ("--reverse", "--first-parent", "--diff-merges=first-parent",
+            "--raw", "--numstat", "-M", "--format=" + LOG_FORMAT)
 
 _COAUTHOR = re.compile(r"^\s*Co-authored-by:\s*(.+?)\s*$", re.I | re.M)
 _RAW = re.compile(r"^:[0-7]{6} [0-7]{6} [0-9a-f]+ [0-9a-f]+ ([A-Z])(\d*)\t(.*)$")
@@ -104,9 +117,9 @@ def parse_commit_log(raw: str) -> list[dict]:
 
     `py_files_total` and `py_lines_net_total` accumulate forward over the
     history, which is what makes the repository's shape over time readable
-    straight off the table. Merges carry the running total through unchanged:
-    git shows no diff for a merge by default, so the files it brings in were
-    already counted on the branch that introduced them.
+    straight off the table. Under the first-parent walk in LOG_ARGS a merge
+    carries the whole effect of the branch it merged, and that branch's own
+    commits are not walked, so nothing is counted twice and nothing is lost.
     """
     # git emits: HEADER \x01 \n DIFF HEADER \x01 \n DIFF ...
     # so splitting on \x01 puts each commit's diff at the FRONT of the next
