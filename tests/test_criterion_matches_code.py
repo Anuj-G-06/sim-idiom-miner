@@ -9,7 +9,7 @@ import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import yaml
 
-from sim_miner.corpus.rank_final import FINAL_TERMS
+from sim_miner.corpus.rank import FINAL_TERMS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC = yaml.safe_load((ROOT / "criterion-v1.yaml").read_text(encoding="utf-8"))

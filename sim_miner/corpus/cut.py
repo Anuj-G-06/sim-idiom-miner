@@ -26,9 +26,9 @@ from pathlib import Path
 # The repo-wide data tree; see sim_miner/paths.py.
 _D = Path(__file__).resolve().parents[2] / "data"
 
-from .pepfilter import select_for_peps
-from .peps import required_floor
-from .rank_final import (FINAL_TERMS, MAX_PARSE_FAILURE_RATE,
+from .pep_filter import select_for_peps
+from .pep_registry import required_floor
+from .rank import (FINAL_TERMS, MAX_PARSE_FAILURE_RATE,
                          exclude_unparseable, rank_repos)
 from .version import pack_or_none
 
@@ -38,7 +38,7 @@ def load_rows(path: Path) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.corpus.finalise", description=__doc__,
+    ap = argparse.ArgumentParser(prog="sim_miner.corpus.cut", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--files", default=str(_D / "interim" / "files.jsonl"))
     ap.add_argument("--repos", default=str(_D / "interim" / "repos.jsonl"),

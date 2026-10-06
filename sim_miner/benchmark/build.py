@@ -1,7 +1,7 @@
 """Build the benchmark: layer 1's tables + the rules -> benchmark.jsonl.
 
-    python -m sim_miner.benchmark.run --peps 484 526 589 604 702
-    python -m sim_miner.benchmark.run --csv          # also a spreadsheet view
+    python -m sim_miner.benchmark.build --peps 484 526 589 604 702
+    python -m sim_miner.benchmark.build --csv          # also a spreadsheet view
 
 One pass. Detection and matching are a single stage -- the rules carry
 `side: modern | legacy`, so what pairs is decided by the same files that
@@ -51,7 +51,7 @@ GITHUB = "https://github.com/%s/blob/%s/%s#L%s-L%s"
 def read_repo_content(repo_dir: Path, pairs: list[tuple[str, str]]) -> dict:
     """Layer 1's blob reader, imported here and nowhere else."""
     sys.path.insert(0, str(paths.REPO / "sim_miner"))
-    from sim_miner.corpus.blobs import read_many                            # noqa: PLC0415
+    from sim_miner.corpus.content import read_many                            # noqa: PLC0415
     if not (repo_dir / ".git").exists():
         return {}
     return read_many(repo_dir, pairs)
@@ -163,7 +163,7 @@ def _write(rows: list[dict], dest: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.benchmark.run", description=__doc__,
+    ap = argparse.ArgumentParser(prog="sim_miner.benchmark.build", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--files", default=str(paths.FILES))
     ap.add_argument("--commits", default=str(paths.REPO_COMMITS))

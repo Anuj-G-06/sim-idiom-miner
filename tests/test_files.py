@@ -6,7 +6,7 @@ column here must be computable WITHOUT knowing whether an idiom is present.
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.files import line_metrics
+from sim_miner.corpus.code_metrics import line_metrics
 
 SRC = '''\
 """Module docstring."""
@@ -39,7 +39,7 @@ def test_chars_counts_the_whole_file():
     assert line_metrics("abc\ndef\n").chars == 8
 
 
-from sim_miner.corpus.files import ast_metrics, identifier_literal_tokens, future_imports, classify_path
+from sim_miner.corpus.code_metrics import ast_metrics, identifier_literal_tokens, future_imports, classify_path
 
 NESTED = '''\
 from __future__ import annotations

@@ -19,7 +19,7 @@ import sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from sim_miner.benchmark.run import INSTANCE_COLUMNS
+from sim_miner.benchmark.build import INSTANCE_COLUMNS
 from sim_miner.benchmark import annotate
 from sim_miner.benchmark.annotate import ANNOTATION_COLUMNS
 
@@ -100,18 +100,18 @@ def test_an_instance_whose_commit_is_unknown_is_not_paired_on_a_guess():
 
 # --------------------------------------------------- resolving back to code
 def test_a_row_can_be_resolved_back_to_its_source_lines():
-    from sim_miner.benchmark.run import slice_lines
+    from sim_miner.benchmark.build import slice_lines
     src = "a\nb\nc\nd\ne\n"
     assert slice_lines(src, 2, 4) == "b\nc\nd"
 
 
 def test_resolving_is_one_indexed_and_inclusive():
-    from sim_miner.benchmark.run import slice_lines
+    from sim_miner.benchmark.build import slice_lines
     assert slice_lines("x\ny\n", 1, 1) == "x"
     assert slice_lines("x\ny\n", 1, 2) == "x\ny"
 
 
 def test_resolving_past_the_end_clamps_rather_than_raising():
-    from sim_miner.benchmark.run import slice_lines
+    from sim_miner.benchmark.build import slice_lines
     assert slice_lines("x\n", 1, 99) == "x"
     assert slice_lines("x\n", 50, 60) == ""

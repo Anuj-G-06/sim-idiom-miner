@@ -17,7 +17,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from sim_miner.corpus.peps import load_index  # noqa: E402
+from sim_miner.corpus.pep_registry import load_index  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"          # was sim/taxonomy/ - see data/README.md

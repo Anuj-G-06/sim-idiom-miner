@@ -33,7 +33,7 @@ def _miner(module: str, argv: list[str]) -> int:
 
 
 def cmd_mine(a) -> int:
-    return _miner("run", ["--out", str(paths.CANDIDATES),
+    return _corpus("frame", ["--out", str(paths.CANDIDATES),
                           "--funnel-out", str(paths.FUNNEL),
                           "--per-band", str(a.per_band)])
 
@@ -46,7 +46,7 @@ def cmd_measure(a) -> int:
         argv += ["--repos", str(a.repos)]
     if a.at_head:
         argv += ["--at-head"]
-    return _miner("build_files", argv)
+    return _corpus("measure", argv)
 
 
 def cmd_rank(a) -> int:
@@ -54,11 +54,11 @@ def cmd_rank(a) -> int:
             "--out", str(paths.CORPUS), "--target", str(a.target)]
     if a.peps:
         argv += ["--peps"] + [str(p) for p in a.peps]
-    return _miner("finalise", argv)
+    return _corpus("cut", argv)
 
 
 def cmd_benchmark(a) -> int:
-    from .benchmark import run as runner                          # noqa: PLC0415
+    from .benchmark import build as runner                          # noqa: PLC0415
     argv = ["--files", str(paths.FILES), "--commits", str(paths.REPO_COMMITS),
             "--rules", str(paths.RULES), "--cache", str(paths.CACHE),
             "--out", str(paths.BENCHMARK_ROWS)]
@@ -74,7 +74,7 @@ def cmd_benchmark(a) -> int:
 def cmd_export(a) -> int:
     tables = a.tables or [str(paths.REPOS), str(paths.REPO_COMMITS),
                           str(paths.FILES), str(paths.CORPUS)]
-    return _miner("export", tables + ["--out-dir", str(paths.CSV)])
+    return _corpus("export", tables + ["--out-dir", str(paths.CSV)])
 
 
 def cmd_all(a) -> int:

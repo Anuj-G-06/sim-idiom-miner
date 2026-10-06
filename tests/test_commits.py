@@ -18,7 +18,7 @@ import sys, pathlib, datetime as dt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.commits import COMMIT_COLUMNS, build_commit_rows, parse_commit_log
+from sim_miner.corpus.commit_table import COMMIT_COLUMNS, build_commit_rows, parse_commit_log
 
 NUL, REC = "\x00", "\x01"
 

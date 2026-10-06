@@ -11,7 +11,7 @@ where a file sits, which is what `is_vendored` and `is_generated` record.
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.rank_final import (FINAL_TERMS, exclude_unparseable,
+from sim_miner.corpus.rank import (FINAL_TERMS, exclude_unparseable,
                               repo_profiles, rank_repos)
 
 

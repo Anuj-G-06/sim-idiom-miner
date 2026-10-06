@@ -36,7 +36,7 @@ DEFAULT_BANDS = ["500..999", "1000..2499", "2500..9999", ">=10000"]
 
 
 def build_argparser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="sim_miner.corpus.run", description=__doc__,
+    p = argparse.ArgumentParser(prog="sim_miner.corpus.frame", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--per-band", type=int, default=60,
                    help="candidates sampled per star band (default: 60)")

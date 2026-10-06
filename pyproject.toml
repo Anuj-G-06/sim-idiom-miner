@@ -7,7 +7,18 @@ requires-python = ">=3.12"
 
 dependencies = [
     "pydantic>=2.10",
+    "ast-grep-py>=0.39",   # structural matching for detection; tree-sitter based
+    "pyyaml>=6.0",         # the detection rules are YAML
 ]
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
+
+[project.scripts]
+sim = "sim_miner.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sim_miner*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

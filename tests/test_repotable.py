@@ -25,7 +25,7 @@ import sys, pathlib, datetime as dt
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.floor import FloorPeriod
-from sim_miner.corpus.repotable import REPO_COLUMNS, build_repo_row
+from sim_miner.corpus.repo_table import REPO_COLUMNS, build_repo_row
 
 CAND = {
     "full_name": "o/r", "repo_url": "https://github.com/o/r",

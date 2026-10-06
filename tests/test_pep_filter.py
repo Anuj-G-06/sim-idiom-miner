@@ -17,7 +17,7 @@ import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.pepfilter import reachable_floor, select_for_peps
+from sim_miner.corpus.pep_filter import reachable_floor, select_for_peps
 
 
 def _repo(name, chain_keys):
@@ -80,7 +80,7 @@ def test_the_filter_reads_the_floor_chain_and_nothing_else():
     # docstring is allowed to discuss idioms, the logic is not allowed to
     # read them. Every dict key this module touches must be floor-related.
     import ast, inspect
-    from sim_miner.corpus import pepfilter
+    from sim_miner.corpus import pep_filter as pepfilter
 
     tree = ast.parse(inspect.getsource(pepfilter))
     keys = {n.value for n in ast.walk(tree)

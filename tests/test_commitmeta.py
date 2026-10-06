@@ -28,7 +28,7 @@ import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.commits import LOG_FORMAT, parse_commit_log
+from sim_miner.corpus.commit_table import LOG_FORMAT, parse_commit_log
 
 NUL, REC = "\x00", "\x01"
 
@@ -60,7 +60,7 @@ def test_the_format_asks_for_every_field_the_parser_reads():
 
 
 def test_the_walk_is_first_parent_with_merges_showing_their_effect():
-    from sim_miner.corpus.commits import LOG_ARGS
+    from sim_miner.corpus.commit_table import LOG_ARGS
     # Both flags, or the counts are wrong. Default (merges show nothing)
     # loses files added or deleted only while resolving a merge. Showing
     # merge diffs while walking every commit double-counts the branch.

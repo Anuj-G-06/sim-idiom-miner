@@ -6,7 +6,7 @@ computable without knowing whether an idiom is present.
 import sys, pathlib, datetime as dt
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.filetable import build_file_row, FILE_COLUMNS
+from sim_miner.corpus.file_table import build_file_row, FILE_COLUMNS
 
 SRC = '''\
 from __future__ import annotations
@@ -83,7 +83,7 @@ def test_an_unparseable_file_still_produces_a_row():
     assert r["loc"] == 1
 
 
-from sim_miner.corpus.filetable import parse_last_touch
+from sim_miner.corpus.file_table import parse_last_touch
 
 # `git log --format=@@@%H%x09%aI --name-only`, newest first
 GIT_LOG = """\
@@ -119,7 +119,7 @@ def test_files_never_touched_are_simply_absent_rather_than_guessed():
     assert "does/not/exist.py" not in parse_last_touch(GIT_LOG)
 
 
-from sim_miner.corpus.filetable import parse_commit_chain
+from sim_miner.corpus.file_table import parse_commit_chain
 
 
 def test_the_full_chain_keeps_every_commit_that_touched_a_file():
@@ -181,7 +181,7 @@ def test_the_chain_walk_includes_merges_or_pr_projects_vanish():
     # change lands VIA a merge, so excluding merges excludes the project.
     # Merges must carry their first-parent diff, which is also what makes the
     # repo timeseries counts exact.
-    from sim_miner.corpus.build_files import CHAIN_ARGS
+    from sim_miner.corpus.measure import CHAIN_ARGS
     assert "--first-parent" in CHAIN_ARGS
     assert "--diff-merges=first-parent" in CHAIN_ARGS
     assert "--no-merges" not in CHAIN_ARGS

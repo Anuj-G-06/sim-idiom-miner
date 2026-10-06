@@ -29,7 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.pepsource import clone_or_update, pep_history, read_all  # noqa: E402
+from sim_miner.corpus.pep_source import clone_or_update, pep_history, read_all  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECKOUT = ROOT / ".peps-checkout"

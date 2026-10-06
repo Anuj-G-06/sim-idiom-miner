@@ -22,7 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.floor import effective_floor                      # noqa: E402
-from sim_miner.corpus.peps import load_allowlist, load_registry         # noqa: E402
+from sim_miner.corpus.pep_registry import load_allowlist, load_registry         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "corpus.jsonl"

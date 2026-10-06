@@ -18,7 +18,7 @@ import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.build_files import declared_requires_python
+from sim_miner.corpus.measure import declared_requires_python
 
 
 def test_pep_621_spelling_in_pyproject():

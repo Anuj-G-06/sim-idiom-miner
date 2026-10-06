@@ -10,10 +10,10 @@ describe one thing.
     detect(source_text, rules)        -> [Match]      pure: text in, spans out
     annotate(instances, commits)      -> [dict]       pure: adds cut + counterpart
 
-    python -m sim_miner.benchmark.run                 both, over layer 1's tables
+    python -m sim_miner.benchmark.build                 both, over layer 1's tables
 
 Both halves stay pure functions with no git and no corpus, so each can be
-exercised against a curated fixture. `run` is the only part that knows
+exercised against a curated fixture. `build` is the only part that knows
 layer 1 exists.
 """
 from .annotate import ANNOTATION_COLUMNS, annotate

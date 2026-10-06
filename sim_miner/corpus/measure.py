@@ -40,13 +40,13 @@ from pathlib import Path, PurePosixPath
 # The repo-wide data tree; see sim_miner/paths.py.
 _D = Path(__file__).resolve().parents[2] / "data"
 
-from .blobs import backfill, read_many
-from .ci import CI_PATHS, ci_python_versions
-from .commits import LOG_ARGS, build_commit_rows, parse_commit_log
-from .filetable import build_file_row, parse_commit_chain
+from .content import backfill, read_many
+from .ci_config import CI_PATHS, ci_python_versions
+from .commit_table import LOG_ARGS, build_commit_rows, parse_commit_log
+from .file_table import build_file_row, parse_commit_chain
 from .floor import FloorChange, build_timeline, floor_at
-from .rank_final import repo_profiles
-from .repotable import build_repo_row, history_summary
+from .rank import repo_profiles
+from .repo_table import build_repo_row, history_summary
 
 MANIFESTS = ("pyproject.toml", "setup.py", "setup.cfg")
 # Python spells the same requirement two ways, and a parser that knows only
@@ -283,7 +283,7 @@ def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.corpus.build_files", description=__doc__,
+    ap = argparse.ArgumentParser(prog="sim_miner.corpus.measure", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--corpus", default=str(_D / "raw" / "candidates.jsonl"))
     ap.add_argument("--out", default=str(_D / "interim" / "files.jsonl"))

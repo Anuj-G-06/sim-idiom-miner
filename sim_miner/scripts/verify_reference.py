@@ -102,7 +102,7 @@ def check_vendored() -> None:
     """
     import json
 
-    from sim_miner.corpus.peps import load_index
+    from sim_miner.corpus.pep_registry import load_index
     peps = load_index()
     rels = json.loads((DATA / "python_releases.json").read_text(encoding="utf-8"))
     dated = {v for v, r in rels.items() if v != "_meta" and r.get("release_date")}

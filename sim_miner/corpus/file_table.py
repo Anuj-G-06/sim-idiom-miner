@@ -29,7 +29,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 
-from .files import (ast_metrics, classify_path, future_imports,
+from .code_metrics import (ast_metrics, classify_path, future_imports,
                     identifier_literal_tokens, line_metrics)
 from .version import fmt as fmt_version, pack_or_none
 

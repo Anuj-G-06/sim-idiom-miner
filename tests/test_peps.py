@@ -7,7 +7,7 @@ clone repos that could never have used the idioms under study.
 import sys, pathlib, datetime as dt
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.peps import load_registry, required_floor, date_window, versions_for
+from sim_miner.corpus.pep_registry import load_registry, required_floor, date_window, versions_for
 
 REG = load_registry()
 
@@ -39,7 +39,7 @@ def test_an_unknown_pep_is_rejected_rather_than_silently_dropped():
     # The scope check runs BEFORE the registry lookup, so a nonexistent PEP and
     # an out-of-scope one fail the same way. That ordering is deliberate: scope
     # is ours to declare, existence is upstream's to decide.
-    from sim_miner.corpus.peps import NotAllowed
+    from sim_miner.corpus.pep_registry import NotAllowed
     try:
         required_floor([99999])
     except NotAllowed as e:
@@ -48,7 +48,7 @@ def test_an_unknown_pep_is_rejected_rather_than_silently_dropped():
         raise AssertionError("should have raised")
 
 
-from sim_miner.corpus.peps import load_index
+from sim_miner.corpus.pep_registry import load_index
 
 
 def test_load_index_gives_the_flat_shape_the_scripts_expect():
@@ -67,7 +67,7 @@ def test_the_index_is_keyed_by_string_like_the_file_it_replaces():
     assert len(idx) > 740
 
 
-from sim_miner.corpus.peps import load_allowlist, NotAllowed
+from sim_miner.corpus.pep_registry import load_allowlist, NotAllowed
 
 
 def test_the_allowlist_is_the_scope_of_the_benchmark():

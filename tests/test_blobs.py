@@ -22,7 +22,7 @@ import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.blobs import parse_batch
+from sim_miner.corpus.content import parse_batch
 
 
 def _rec(oid, body: bytes) -> bytes:
@@ -99,7 +99,7 @@ def test_the_file_list_comes_from_the_tree_not_the_index():
     # repositories cloned successfully and produced zero file rows -- a
     # silent emptiness that looked exactly like a repo with no Python in it.
     # `git ls-tree -r HEAD` reads the commit's tree and needs no index.
-    from sim_miner.corpus.build_files import PY_FILES_ARGS
+    from sim_miner.corpus.measure import PY_FILES_ARGS
     assert PY_FILES_ARGS[0] == "ls-tree", PY_FILES_ARGS
     assert "ls-files" not in PY_FILES_ARGS
     assert "-r" in PY_FILES_ARGS and "--name-only" in PY_FILES_ARGS

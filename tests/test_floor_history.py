@@ -25,7 +25,7 @@ import sys, pathlib, datetime as dt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.build_files import floor_state_at
+from sim_miner.corpus.measure import floor_state_at
 from sim_miner.corpus.floor import build_timeline, FloorChange
 
 FULL_2023 = """\

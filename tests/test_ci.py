@@ -29,7 +29,7 @@ import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.ci import CI_PATHS, ci_python_versions
+from sim_miner.corpus.ci_config import CI_PATHS, ci_python_versions
 
 
 def test_a_scalar_version_is_read():

@@ -9,7 +9,7 @@ benchmark needs.
 import sys, pathlib, datetime as dt
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.pepsource import parse_pep_headers
+from sim_miner.corpus.pep_source import parse_pep_headers
 
 # verbatim from python/peps/peps/pep-0604.rst
 PEP604 = '''\
