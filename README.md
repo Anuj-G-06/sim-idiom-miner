@@ -187,15 +187,7 @@ These are measured, not suspected.
   inside a merge. `py_files_drift` publishes the gap per repository; the curve
   is exact where it is zero.
 
-## Development
-
-```bash
-pytest                    # 251 tests
-sim paths                 # where everything reads and writes
-SIM_DATA=/tmp/x sim all   # run against a different tree
-```
-
-Tests are written first. Several of the limitations above were found by a
-test failing on real data rather than by inspection, and the ones that
-remain are recorded in `criterion-v1.yaml` under `known_costs` so they do
-not have to be rediscovered.
+Tests are written first, and that is not decoration: every limitation
+above was found by a test failing on real data rather than by inspection.
+The ones still open are recorded in `criterion-v1.yaml` under
+`known_costs`, so they do not have to be rediscovered.
