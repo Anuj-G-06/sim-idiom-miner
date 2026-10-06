@@ -185,3 +185,30 @@ def test_the_chain_walk_includes_merges_or_pr_projects_vanish():
     assert "--first-parent" in CHAIN_ARGS
     assert "--diff-merges=first-parent" in CHAIN_ARGS
     assert "--no-merges" not in CHAIN_ARGS
+
+
+def test_no_cap_truncates_a_file_s_history():
+    # --max-chain kept only the newest N commits per file. On a TEMPORAL
+    # benchmark that discards the early history where legacy forms live:
+    # onnx2tf/__init__.py had 644 commits and kept 20. It was never asked
+    # for, had no stated reason, and silently starved the pairing it fed.
+    import inspect
+    from sim_miner.corpus import measure
+    src = inspect.getsource(measure)
+    assert "max_chain" not in src, "a per-file history cap is back"
+    assert "max-chain" not in src
+
+
+def test_no_cap_silently_truncates_what_a_repo_contributes():
+    # --max-files, --max-commits and max_states were all invented rather
+    # than asked for, and none of them ever bound: the worst repo in the
+    # corpus had 2,704 files against a 4,000 cap, 7,881 commits against
+    # 20,000, 206 floor periods against 400. A limit that never fires buys
+    # nothing and silently loses data the day it does. A pathological repo
+    # should be slow and visible, not quietly shortened.
+    import inspect
+    from sim_miner.corpus import measure
+    src = inspect.getsource(measure)
+    for banned in ("max_files", "max-files", "max_commits", "max-commits",
+                   "max_states", "max_chain", "max-chain"):
+        assert banned not in src, banned

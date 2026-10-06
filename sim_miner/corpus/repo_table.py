@@ -45,7 +45,7 @@ REPO_COLUMNS = (
     # the interpreter floor, as a step function rather than a scalar
     "floor_chain", "floor_first", "floor_first_key", "floor_last",
     "floor_last_key", "n_floor_changes", "eligibility_testable",
-    # the window actually walked, which --max-commits can cut short
+    # the window actually walked
     "first_commit_observed", "last_commit_observed",
     # the history, in aggregate, from repo_commits
     "commits_total", "commits_measured", "merges",
