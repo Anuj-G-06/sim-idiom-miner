@@ -233,8 +233,17 @@ def ci_floor_history(repo: Path, max_states: int) -> list[FloorChange]:
     return changes
 
 
+# ls-tree, not ls-files. `git ls-files` reads the INDEX, and a --no-checkout
+# clone has an empty one -- so four repositories cloned cleanly and produced
+# zero file rows, which looked exactly like a repository containing no
+# Python rather than like a bug. `ls-tree -r HEAD` reads the commit's tree
+# and needs no index or working tree at all.
+PY_FILES_ARGS = ("ls-tree", "-r", "--name-only", "HEAD")
+
+
 def py_files(repo: Path, limit: int) -> list[str]:
-    out = git(repo, "ls-files", "*.py").splitlines()
+    out = [p for p in git(repo, *PY_FILES_ARGS).splitlines()
+           if p.endswith(".py")]
     return out[:limit]
 
 

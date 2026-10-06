@@ -91,3 +91,15 @@ def test_a_tree_or_commit_object_is_not_returned_as_a_file():
 
 def test_an_empty_request_list_reads_nothing():
     assert parse_batch(b"", []) == {}
+
+
+def test_the_file_list_comes_from_the_tree_not_the_index():
+    # Clones are --no-checkout, so there is no working tree and the index is
+    # EMPTY. `git ls-files` reads the index and returned nothing, so four
+    # repositories cloned successfully and produced zero file rows -- a
+    # silent emptiness that looked exactly like a repo with no Python in it.
+    # `git ls-tree -r HEAD` reads the commit's tree and needs no index.
+    from miner.build_files import PY_FILES_ARGS
+    assert PY_FILES_ARGS[0] == "ls-tree", PY_FILES_ARGS
+    assert "ls-files" not in PY_FILES_ARGS
+    assert "-r" in PY_FILES_ARGS and "--name-only" in PY_FILES_ARGS
