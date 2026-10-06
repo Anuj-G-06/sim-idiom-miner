@@ -20,15 +20,34 @@ IMMUTABLE: read it, copy it, never edit it in place.
       processed/   the canonical dataset, and the CSV views of it. This is
                    what someone else consumes.
 
-`external/repos/` is the clone cache and lives OUTSIDE the repository:
-7 GB of third-party history, rebuildable from a URL, and a clone of this
-project should not drag it along. SIM_CACHE overrides it, SIM_DATA moves
-the whole tree.
+`external/repos/` is the clone cache: third-party history, which is what
+`external/` is for. Gitignored -- about 90 MB a repository, ~7 GB for a
+79-repo corpus -- but kept inside `data/` so everything a run touches is
+in one place. Point SIM_CACHE elsewhere if that disk is small, or if a
+backup tool would try to sync it.
+
+Two things make 79 nested git repositories safe to keep here, and both
+were learned the hard way:
+
+  * each clone is marked `core.bare`, so `git status` inside one refuses
+    rather than reporting every tracked file as deleted. Without it the
+    editor summed 28,592 phantom deletions across the cache.
+  * the ignore rule ends in a slash, so git does not descend. Measured:
+    `git status` is 0.030s with the cache outside and 0.035s with it in.
+
+Configuration comes from `.env` (see sim_miner/config.py); the real
+environment wins over the file, so CI can inject secrets.
 """
 from __future__ import annotations
 
 import os
 from pathlib import Path
+
+from .config import load_env
+
+# .env before any path is resolved, so SIM_DATA and SIM_CACHE set there
+# take effect. It never overwrites a variable already in the environment.
+load_env(Path(__file__).resolve().parent.parent)
 
 # sim_miner/paths.py -> sim_miner/ -> the repo root
 REPO = Path(__file__).resolve().parent.parent
@@ -60,9 +79,11 @@ CORPUS = PROCESSED / "corpus.jsonl"
 BENCHMARK_ROWS = PROCESSED / "benchmark.jsonl"
 SPLITS = PROCESSED / "splits"
 
-# ---- not data --------------------------------------------------------------
+# ---- rules are code, not data ------------------------------------------
 RULES = REPO / "sim_miner" / "rules" / "static"
-CACHE = Path(os.environ.get("SIM_CACHE") or (REPO.parent / "_cache" / "sim-corpus"))
+
+# Third-party clones. Inside data/ by default so a run touches one tree.
+CACHE = Path(os.environ.get("SIM_CACHE") or (EXTERNAL / "repos"))
 
 _WRITABLE = (RAW, INTERIM, PROCESSED, SPLITS)
 

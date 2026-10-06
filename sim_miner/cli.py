@@ -97,7 +97,7 @@ def cmd_paths(_a) -> int:
             ("processed THE DATASET", paths.PROCESSED),
             ("", None),
             ("rules     (code, not data)", paths.RULES),
-            ("cache     clones, outside the repo", paths.CACHE))
+            ("cache     clones, gitignored", paths.CACHE))
     for label, p in rows:
         if p is None:
             print()

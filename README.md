@@ -27,21 +27,34 @@ your machine.
 
 |  | why | check |
 | --- | --- | --- |
-| **`gh`**, authenticated | the GitHub search and gate stages shell out to `gh api`, so they use your own token and rate limit | `gh auth status` |
-| **`git`** 2.36+ | `--diff-merges=first-parent` is used for the commit walk and was added in 2.36 | `git --version` |
+| **a GitHub token** | the frame and gate stages hit the API. Unauthenticated is 60 requests/hour against 5,000, so a run without one crawls and then 403s partway through | `cp .env.example .env` |
+| **`git`** 2.36+ | `--diff-merges=first-parent` drives both history walks and landed in 2.36 | `git --version` |
 
-No `GITHUB_TOKEN` to set: auth comes from `gh`.
+```bash
+cp .env.example .env     # then paste a token into GITHUB_TOKEN
+```
+
+A read-only token is enough; the pipeline never writes to GitHub. Resolution
+order is **environment → `.env` → `gh auth token`**, so CI can inject a secret,
+a laptop can use a file, and an already-signed-in `gh` needs no setup at all.
 
 ### What a full run costs
 
 |  |  |
 | --- | --- |
-| clones | ~7 GB for 79 repositories, blobless then backfilled |
-| `data/` | ~800 MB for a 5-idiom, 69-repo run |
-| time | cloning dominates — hours for 142 repositories, minutes for ten |
+| `data/external/repos/` | ~7 GB for 79 repositories — about 90 MB each |
+| the rest of `data/` | ~800 MB for a 5-idiom, 69-repo run |
+| time | cloning dominates: hours for 142 repositories, minutes for ten |
 
-Clones live **outside** the repo (`../_cache/sim-corpus`) so a checkout does
-not drag them along. `SIM_CACHE` moves them, `SIM_DATA` moves `data/`.
+Clones live in `data/external/repos/`, gitignored, so everything a run touches
+is in one tree. Set `SIM_CACHE` in `.env` to put them elsewhere — a bigger
+disk, or outside a folder your backup tool syncs. `SIM_DATA` moves the lot.
+
+Keeping 79 nested git repositories inside the checkout is safe because each
+clone is marked `core.bare` (so `git status` inside one refuses instead of
+reporting every file as deleted) and the ignore rule ends in a slash (so git
+does not descend). Measured: `git status` is 0.030s with the cache outside
+and 0.035s with it in.
 
 Start small:
 

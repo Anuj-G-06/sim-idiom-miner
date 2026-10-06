@@ -50,3 +50,7 @@ data/processed/
 
 # Pipeline logs
 *.log
+
+# Cloned repositories: ~90 MB each. Rebuildable from a URL, so not committed,
+# but kept inside data/ so everything a run touches is in one place.
+data/external/repos/
