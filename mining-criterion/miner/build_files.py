@@ -2,11 +2,19 @@
 
     python -m miner.build_files --corpus candidates.jsonl
 
-Emits TWO tables, joined on `full_name`:
+Emits THREE tables. Everything here is time-dependent -- that is the main
+ingredient of an evolving benchmark -- so there is a grain at which a moment
+can be addressed directly, at the repository level as well as the file level:
 
-    repos.jsonl   one row per repo             API metadata, measured profile,
-                                               and the floor step function
-    files.jsonl   one row per (file, commit)   the per-file measurements
+    repos.jsonl         one row per repo            what does not change
+    repo_commits.jsonl  one row per (repo, commit)  the repo's state, over time
+    files.jsonl         one row per (file, commit)  the file's state, over time
+
+Joined on `full_name`, and on `(full_name, commit_sha)` for a moment.
+
+File content is read AT each row's own commit, not at HEAD. That costs a
+one-off blob backfill per repo (~3 s, ~20 MB) and one `cat-file --batch`
+process; see miner/blobs.py for why both are needed.
 
 Reads candidates.jsonl (stage 2), clones each repo at its default branch, pins
 the SHA, reconstructs the interpreter-floor step function from the packaging
@@ -29,6 +37,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .blobs import backfill, read_many
+from .commits import build_commit_rows
 from .filetable import build_file_row, parse_commit_chain
 from .floor import FloorChange, build_timeline, floor_at
 from .rank_final import repo_profiles
@@ -173,6 +183,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="files.jsonl")
     ap.add_argument("--repos-out", default="repos.jsonl",
                     help="the repo-level table, joined on full_name")
+    ap.add_argument("--commits-out", default="repo_commits.jsonl",
+                    help="one row per (repo, commit): the repo's state over time")
+    ap.add_argument("--at-head", action="store_true",
+                    help="read every file at HEAD instead of at its own commit. "
+                         "Faster and WRONG for any temporal question; the "
+                         "manifest records which mode produced each repo.")
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     ap.add_argument("--max-files", type=int, default=4000,
@@ -190,8 +206,10 @@ def main(argv: list[str] | None = None) -> int:
 
     out = Path(args.out).open("w", encoding="utf-8")
     repos_out = Path(args.repos_out).open("w", encoding="utf-8")
+    commits_out = Path(args.commits_out).open("w", encoding="utf-8")
     manifest = []
     total = 0
+    total_commits = 0
     for i, r in enumerate(rows, 1):
         name = r["full_name"]
         dest = workdir / name.replace("/", "__")
@@ -206,21 +224,46 @@ def main(argv: list[str] | None = None) -> int:
         chain = commit_chain(dest, args.max_commits)
         tracked = set(py_files(dest, args.max_files))
 
+        # ---- every (commit, path) this repo needs, read AT that commit ---
+        # One cat-file process for the whole repo, after a one-off blob
+        # backfill. Measured on this corpus: `git show` per row is 225 ms on
+        # a blobless clone and batching alone does not help, because each
+        # missing blob is its own network round trip. Backfilled first, the
+        # same batched read is 0.1 ms -- about 2000x, and the difference
+        # between a 60-minute run and a 1-second one.
+        if not args.at_head:
+            backfilled = backfill(dest, git)
+        wanted: list[tuple[str, str]] = []
+        for rel in sorted(tracked):
+            for sha_c, _when in (chain.get(rel) or [])[: args.max_chain]:
+                wanted.append((sha_c, rel))
+        blobs = {} if args.at_head else read_many(dest, wanted)
+
         n = 0
+        missing = 0
         mine: list[dict] = []          # this repo's rows, for its profile
+        head_text: dict[str, str] = {}
         for rel in sorted(tracked):
             entries = chain.get(rel) or []
             if not entries:
                 continue                     # never touched in the window we walked
-            # Content is read at HEAD. Each row still carries its OWN commit and
-            # date, so the floor is resolved at that moment rather than today.
-            # Reading each historical blob would be exact and costs one git call
-            # per row; recorded as a limitation in the manifest instead.
-            try:
-                content = (dest / rel).read_text(encoding="utf-8", errors="replace")
-            except OSError:
-                continue
             for sha_c, when in entries[: args.max_chain]:
+                content = blobs.get((sha_c, rel))
+                if content is None:
+                    if not args.at_head:
+                        # The path did not exist at that commit -- renamed in,
+                        # or the commit touched it via a rename git log
+                        # --follow reported. Skipped, and counted, rather
+                        # than silently backfilled with today's bytes.
+                        missing += 1
+                        continue
+                    if rel not in head_text:
+                        try:
+                            head_text[rel] = (dest / rel).read_text(
+                                encoding="utf-8", errors="replace")
+                        except OSError:
+                            head_text[rel] = ""
+                    content = head_text[rel]
                 row = build_file_row(
                     full_name=name, commit_sha=sha_c, author_date=when,
                     file_path=rel, content=content,
@@ -229,6 +272,16 @@ def main(argv: list[str] | None = None) -> int:
                 mine.append(row)
                 n += 1
         total += n
+
+        # ---- one row per (repo, commit) ---------------------------------
+        # The moment-addressable grain. Floors are resolved point-in-time,
+        # once per distinct commit rather than once per row.
+        floors = {x["commit_sha"]: floor_at(timeline, dt.date.fromisoformat(x["author_date"]))
+                  for x in mine}
+        crows = build_commit_rows(name, mine, floors, sha)
+        for cr in crows:
+            commits_out.write(json.dumps(cr) + "\n")
+        total_commits += len(crows)
 
         # ---- the repo-level row, from the same pass ---------------------
         # Built here because this is the only place holding BOTH the
@@ -241,18 +294,27 @@ def main(argv: list[str] | None = None) -> int:
             observed=(dates[0], dates[-1]))) + "\n")
 
         manifest.append({"full_name": name, "head_sha": sha, "file_rows": n,
-                         "files": len(tracked), "floor_periods": len(timeline)})
-        print("  %2d/%d  %-32s %s  %5d rows from %4d files, %d floor periods"
-              % (i, len(rows), name[:32], sha[:8], n, len(tracked), len(timeline)),
+                         "commit_rows": len(crows), "files": len(tracked),
+                         "floor_periods": len(timeline),
+                         "blobs_missing_at_commit": missing,
+                         "content_read_at": "head" if args.at_head else "commit"})
+        print("  %2d/%d  %-30s %s %5d rows %4d commits %3d floors %s"
+              % (i, len(rows), name[:30], sha[:8], n, len(crows), len(timeline),
+                 ("(%d absent)" % missing) if missing else ""),
               flush=True)
 
     out.close()
     repos_out.close()
+    commits_out.close()
     Path(args.out).with_suffix(".manifest.json").write_text(
         json.dumps({"corpus": args.corpus, "repos": len(rows), "file_rows": total,
                     "repos_done": manifest}, indent=1) + "\n", encoding="utf-8")
-    print("\n  wrote %s   %d rows (one per repo)" % (args.repos_out, len(manifest)))
-    print("  wrote %s   %d rows (one per file x commit)" % (args.out, total))
+    print("\n  wrote %-20s %7d rows   one per repo" % (args.repos_out, len(manifest)))
+    print("  wrote %-20s %7d rows   one per (repo, commit)" % (args.commits_out, total_commits))
+    print("  wrote %-20s %7d rows   one per (file, commit)" % (args.out, total))
+    print("  joined on full_name, and on (full_name, commit_sha) for a moment")
+    print("  content read at: %s"
+          % ("HEAD -- NOT temporal" if args.at_head else "each row's own commit"))
     print("  joined on full_name")
     return 0
 

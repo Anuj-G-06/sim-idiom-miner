@@ -394,20 +394,29 @@ output:
   # then thrown away), the floor's SOURCE and CONFIDENCE (FloorPeriod has
   # carried both all along and nothing wrote them), and the measured profile
   # of every GATED repo rather than only the ones surviving the cut.
-  repos: repos.jsonl            # one row per repo           key: full_name
-  files: files.jsonl            # one row per (file, commit) key: full_name+file_path+commit_sha
+  repos: repos.jsonl            # one row per repo             key: full_name
+  repo_commits: repo_commits.jsonl  # one row per (repo, commit)  key: full_name+commit_sha
+  files: files.jsonl            # one row per (file, commit)   key: full_name+file_path+commit_sha
   corpus: corpus.jsonl          # the cut: repos.jsonl filtered and ranked
   eligibility: eligible.jsonl
   instances: instances.jsonl    # written by detection, not by mining
   foreign_key: files.full_name -> repos.full_name
+  moment_key: [full_name, commit_sha]   # addresses one point in time, both levels
   join_key: [full_name, commit_sha, file_path]
 
-  # NOT normalised further, deliberately. 19 of the file table's 22 columns
-  # are currently constant across a file's commits, which looks like a third
-  # table waiting to happen. It is not: that constancy is an artefact of
-  # reading content at HEAD, a recorded limitation. Read historical blobs and
-  # loc, sloc, ast_nodes and content_sha256 all start varying per commit, and
-  # the third table would have to be undone.
+  # The grain is the point. Everything in this study is time-dependent, so
+  # every level has to be addressable at a moment, not only at HEAD.
+  #
+  # This was briefly untrue in a defensible-looking way. Content was read at
+  # HEAD, so only 3 of the file table's 22 columns varied across a file's
+  # commits: the row knew its own commit and date, the floor resolved
+  # correctly, and loc / sloc / ast_nodes / content_sha256 all silently
+  # described TODAY's file. The measurement was not of the moment it claimed.
+  # Reading each blob at its own commit took that from 3 of 22 columns to
+  # 17 of 22. The 5 that stay fixed -- full_name, file_path, is_test,
+  # is_vendored, is_generated -- are genuinely per-file facts.
+  content_read_at: commit         # NOT head. --at-head exists and is recorded
+                                  # per repo in the manifest when used.
   grain_is_deliberate: true
   funnel_report: required       # counts removed at every stage above
   manifest_records: [repo_url, commit_sha, file_path, line_span, author_date,

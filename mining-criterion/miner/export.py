@@ -26,7 +26,8 @@ import json
 import sys
 from pathlib import Path
 
-DEFAULT_TABLES = ("repos.jsonl", "files.jsonl", "corpus.jsonl", "candidates.jsonl")
+DEFAULT_TABLES = ("repos.jsonl", "repo_commits.jsonl", "files.jsonl",
+                  "corpus.jsonl", "candidates.jsonl")
 
 
 def flatten(column: str, value):

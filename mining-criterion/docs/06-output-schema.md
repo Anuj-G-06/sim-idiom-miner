@@ -2,12 +2,34 @@
 
 Consolidated from [`04-mining-interface.md`](04-mining-interface.md),
 [`../criterion-v1.yaml`](../criterion-v1.yaml) and `sim_miner/mining/schema.py`.
-Layer 1 produces the first two tables; detection produces the third.
+Layer 1 produces the first three tables; detection produces the fourth.
 
 You named six columns: repo URL, file path, presence of PEPs, commit, human/AI,
 datetime. Those are all here — **marked ★** — along with eleven more we specified
 earlier. The extra ones are mostly what turns a listing into something you can
 compute a rate from.
+
+---
+
+## The three tables
+
+Everything in this study is time-dependent, so every level is addressable at
+a **moment**, not only at HEAD:
+
+| table | one row per | key |
+|---|---|---|
+| `repos.jsonl` | repository | `full_name` |
+| `repo_commits.jsonl` | **(repo, commit)** | `full_name` + `commit_sha` |
+| `files.jsonl` | **(file, commit)** | `full_name` + `commit_sha` + `file_path` |
+
+`(full_name, commit_sha)` addresses one point in time at both levels, so a
+file row, its commit row and its repo row line up.
+
+**File content is read at the row's own commit, not at HEAD.** That is what
+makes the grain real: with HEAD content only 3 of the file table's 22 columns
+varied across a file's commits, so the table looked temporal while the
+measurements described today's file. Reading per-commit blobs took it to
+**17 of 22**.
 
 ---
 
@@ -60,7 +82,24 @@ version in both tables therefore carries a readable string *and* an
 order-preserving integer key, where `pack(a) < pack(b) ⟺ a < b`. Read the
 string, sort the key. See [`../miner/version.py`](../miner/version.py).
 
-## Table 2 — `eligible.jsonl`, one row per (repo × idiom × file × commit)
+## Table 2 — `repo_commits.jsonl`, one row per (repo, commit)
+
+The repository's state at a moment.
+
+| column | what it is |
+|---|---|
+| `full_name`, `commit_sha` | the **moment key** — joins to both other tables |
+| `author_date` | author date, UTC. Not committer date, which a rebase rewrites |
+| `commit_order` | zero-based index into the walk, oldest first |
+| `is_head` | whether this is the pinned snapshot |
+| `python_floor`, `python_floor_key` | the floor **in effect at this commit** — readable, and the order-preserving integer |
+| `py_files_touched` | how many `.py` files this commit touched, among those walked |
+| `sloc_touched`, `comment_lines_touched`, `ast_nodes_touched` | summed over **the files this commit touched** — *not* the repository's size at that commit, which would need every file read at every commit. The names say which |
+| `parse_failures`, `test_files_touched` | the same, per commit |
+
+---
+
+## Table 3 — `eligible.jsonl`, one row per (repo × idiom × file × commit)
 
 The table you described. **Eligibility is the denominator** — without it you have
 counts, not adoption rates.
@@ -126,7 +165,7 @@ Carry `ai_signal` alongside it naming which signal fired, so the claim is
 auditable. Any measured AI share is a **lower bound on signal prevalence**, and
 signal prevalence is not AI prevalence — a rising curve may be rising disclosure.
 
-## Table 3 — `instances.jsonl` *(detection owns)*
+## Table 4 — `instances.jsonl` *(detection owns)*
 
 `repo_url, commit_sha, file_path, line_start, line_end, idiom_id,
 form: modern|legacy, detector_id, detector_version, confidence`

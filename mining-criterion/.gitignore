@@ -29,6 +29,7 @@ __pycache__/
 candidates.jsonl
 files.jsonl
 repos.jsonl
+repo_commits.jsonl
 files.deduped.jsonl
 files.manifest.json
 dedup-report.json

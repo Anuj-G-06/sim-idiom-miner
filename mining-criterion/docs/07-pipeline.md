@@ -34,7 +34,7 @@ it has no gaps — an earlier version had two schemes that disagreed, so "stage
 | 1 frame | `run.py` | GitHub search, 4 star bands | — | no |
 | 2 gates | `gates.py` | ~2 API calls/candidate | `candidates.jsonl` | no |
 | 3 acquire | `build_files.py` | blobless clone | pinned SHA | no |
-| 4 columns | `filetable.py` · `files.py` · `floor.py` · `repotable.py` | the clone | `files.jsonl` + `repos.jsonl` | no |
+| 4 columns | `filetable.py` · `files.py` · `floor.py` · `repotable.py` · `commits.py` · `blobs.py` | the clone, at each commit | `files.jsonl` + `repo_commits.jsonl` + `repos.jsonl` | no |
 | 5 rank | `rank_final.py` | the measured columns | — | no |
 | 6 cut | `finalise.py` | | `corpus.jsonl` | no |
 | 7 eligibility | *not built* | files.jsonl + registry | `eligible.jsonl` | **yes** |
@@ -137,16 +137,27 @@ applied before ranking, with every dropped repo named.
 
 ## Outputs
 
-`candidates.jsonl` · **`repos.jsonl`** · **`files.jsonl`** · `funnel.json` · `corpus.jsonl`
+`candidates.jsonl` · **`repos.jsonl`** · **`repo_commits.jsonl`** · **`files.jsonl`** · `funnel.json` · `corpus.jsonl`
 
-## Two tables, joined on `full_name`
+Any of them as CSV: `python -m miner.export`.
+
+## Three tables, and why there are three
+
+Everything here is time-dependent &mdash; that is the main ingredient of an
+evolving benchmark &mdash; so every level is addressable at a *moment*, not
+only at HEAD.
 
 ```
-repos.jsonl   one row per repo              PK  full_name
-   ^
+repos.jsonl          one row per repo             PK  full_name
+   ^                                                  what does not change
    |  full_name
    |
-files.jsonl   one row per (file, commit)    PK  full_name + file_path + commit_sha
+repo_commits.jsonl   one row per (repo, commit)   PK  full_name + commit_sha
+   ^                                                  the repo's state, over time
+   |  full_name + commit_sha
+   |
+files.jsonl          one row per (file, commit)   PK  + file_path
+                                                      the file's state, over time
 ```
 
 The split is not only tidiness. Three things the pipeline already computed had
@@ -165,15 +176,35 @@ nowhere to live and were being thrown away:
 Dropping `repo_url` from the file table — it is a function of `full_name` —
 saved 0.88 MB of 10.4 MB, 8.5%, spent saying the same thing 16,151 times.
 
-### Why not three tables
+### Content is read at the row's own commit
 
-19 of the file table's 22 columns are currently **constant across a file's
-commits** — only `commit_sha`, `author_date` and the floor vary. That looks
-like a third table waiting to happen, and it is not: the constancy is an
-artefact of **reading content at HEAD**, which is a recorded limitation. Read
-historical blobs and `loc`, `sloc`, `ast_nodes` and `content_sha256` all start
-varying per commit, and the third table would have to be undone. Normalising
-around a limitation bakes it into the schema.
+This is what makes the grain real rather than decorative. Content used to be
+read at HEAD: the row knew its own commit and date, the interpreter floor
+resolved correctly &mdash; and `loc`, `sloc`, `ast_nodes` and `content_sha256`
+all silently described **today's** file. Only 3 of 22 columns actually varied
+across a file's commits. The table looked temporal and the measurements were
+not.
+
+Reading each blob at its own commit took that to **17 of 22**. The five that
+stay fixed (`full_name`, `file_path`, `is_test`, `is_vendored`,
+`is_generated`) are genuinely per-file facts.
+
+It is affordable only because of two changes together, measured on this corpus:
+
+| approach | per read | 16,151 rows |
+|---|---|---|
+| `git show <sha>:<path>`, blobless clone | 225 ms | 61 min |
+| `cat-file --batch`, blobless clone | 237 ms | 64 min |
+| `cat-file --batch`, **blobs backfilled** | **0.1 ms** | **~1 s** |
+
+The middle row is the one worth knowing: batching alone buys nothing, because
+in a partial clone every missing blob is its own network round trip and git
+does not coalesce lazy fetches within a batch session. The backfill
+(`fetch --refetch` *after* unsetting the clone filter &mdash; it honours the
+filter otherwise and downloads nothing) costs about 3 s and 20 MB per repo.
+
+`--at-head` restores the old behaviour for a fast smoke run. It is wrong for
+any temporal question, so the manifest records which mode produced each repo.
 
 All gitignored. A corpus meant to be shared is committed deliberately, by hand —
 one that differs per machine makes everyone's results incomparable.
