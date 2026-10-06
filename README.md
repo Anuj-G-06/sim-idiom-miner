@@ -34,9 +34,18 @@ your machine.
 cp .env.example .env     # then paste a token into GITHUB_TOKEN
 ```
 
-A read-only token is enough; the pipeline never writes to GitHub. Resolution
-order is **environment → `.env` → `gh auth token`**, so CI can inject a secret,
-a laptop can use a file, and an already-signed-in `gh` needs no setup at all.
+**Create the token with no scopes ticked.** It buys rate limit, not access:
+everything read here is public and nothing is ever written. All three
+endpoints used return an empty `X-Accepted-Oauth-Scopes` header, so no scope
+is required, and cloning needs no credentials at all. Do not tick
+`public_repo` — that grants *write* access to your public repositories.
+
+- classic: [github.com/settings/tokens](https://github.com/settings/tokens) → *Generate new token (classic)* → tick nothing
+- fine-grained: [settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new) → *Public repositories (read-only)*, every permission at *No access*
+
+Resolution order is **environment → `.env` → `gh auth token`**, so CI can
+inject a secret, a laptop can use a file, and an already-signed-in `gh` needs
+no setup at all.
 
 ### What a full run costs
 
