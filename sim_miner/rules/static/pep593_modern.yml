@@ -1,0 +1,24 @@
+id: pep593-modern
+language: python
+severity: info
+message: "Annotated[X, metadata] (PEP 593)"
+metadata:
+  idiom_id: annotated
+  pep: 593
+  side: modern
+rule:
+  all:
+    - kind: generic_type
+      regex: "^Annotated\\["
+      inside:
+        kind: type
+        stopBy: end
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^typing$"

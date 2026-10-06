@@ -1,0 +1,23 @@
+id: pep591-modern-deco
+language: python
+severity: info
+message: "@final decorator (PEP 591)"
+metadata:
+  idiom_id: final-qualifier
+  pep: 591
+  side: modern
+rule:
+  all:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: "^final$"
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^typing$"

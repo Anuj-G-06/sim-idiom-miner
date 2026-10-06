@@ -1,0 +1,14 @@
+id: pep589-legacy
+language: python
+severity: info
+message: "Legacy dict[str, Any] for heterogeneous data (PEP 589)"
+metadata:
+  idiom_id: typed-dict
+  pep: 589
+  side: legacy
+rule:
+  kind: generic_type
+  regex: "^dict\\[str, Any\\]$"
+  inside:
+    kind: type
+    stopBy: end

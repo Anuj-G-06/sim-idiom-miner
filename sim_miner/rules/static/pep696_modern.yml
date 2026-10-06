@@ -1,0 +1,11 @@
+id: pep696-modern
+language: python
+severity: info
+message: "Type parameter with default (PEP 696)"
+metadata:
+  idiom_id: type-param-defaults
+  pep: 696
+  side: modern
+rule:
+  kind: type_parameter
+  regex: "="

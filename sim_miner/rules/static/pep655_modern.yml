@@ -1,0 +1,24 @@
+id: pep655-modern
+language: python
+severity: info
+message: "Required/NotRequired annotation (PEP 655)"
+metadata:
+  idiom_id: required-notrequired
+  pep: 655
+  side: modern
+rule:
+  all:
+    - kind: generic_type
+      regex: "^(Required|NotRequired)\\["
+      inside:
+        kind: type
+        stopBy: end
+    - inside:
+        stopBy: end
+        kind: module
+        has:
+          stopBy: end
+          kind: import_from_statement
+          has:
+            kind: dotted_name
+            regex: "^typing$"
