@@ -38,11 +38,11 @@ import sys
 from pathlib import Path
 
 from .blobs import backfill, read_many
-from .commits import build_commit_rows
+from .commits import LOG_ARGS, build_commit_rows, parse_commit_log
 from .filetable import build_file_row, parse_commit_chain
 from .floor import FloorChange, build_timeline, floor_at
 from .rank_final import repo_profiles
-from .repotable import build_repo_row
+from .repotable import build_repo_row, history_summary
 
 MANIFESTS = ("pyproject.toml", "setup.py", "setup.cfg")
 # Python spells the same requirement two ways, and a parser that knows only
@@ -276,9 +276,14 @@ def main(argv: list[str] | None = None) -> int:
         # ---- one row per (repo, commit) ---------------------------------
         # The moment-addressable grain. Floors are resolved point-in-time,
         # once per distinct commit rather than once per row.
-        floors = {x["commit_sha"]: floor_at(timeline, dt.date.fromisoformat(x["author_date"]))
-                  for x in mine}
-        crows = build_commit_rows(name, mine, floors, sha)
+        # One `git log --raw --numstat` pass gives identity, timing, the
+        # message and the churn for EVERY commit -- not only the ones that
+        # touched Python, because the running totals cannot be accumulated
+        # over a history with gaps in it.
+        log_rows = parse_commit_log(
+            git(dest, "log", *LOG_ARGS, "-n", str(args.max_commits)))
+        crows = build_commit_rows(
+            name, mine, lambda d: floor_at(timeline, d), sha, log_rows)
         for cr in crows:
             commits_out.write(json.dumps(cr) + "\n")
         total_commits += len(crows)
@@ -298,8 +303,8 @@ def main(argv: list[str] | None = None) -> int:
                          "floor_periods": len(timeline),
                          "blobs_missing_at_commit": missing,
                          "content_read_at": "head" if args.at_head else "commit"})
-        print("  %2d/%d  %-30s %s %5d rows %4d commits %3d floors %s"
-              % (i, len(rows), name[:30], sha[:8], n, len(crows), len(timeline),
+        print("  %2d/%d  %-28s %s %5d rows %5d commits %3d floors %s"
+              % (i, len(rows), name[:28], sha[:8], n, len(crows), len(timeline),
                  ("(%d absent)" % missing) if missing else ""),
               flush=True)
 

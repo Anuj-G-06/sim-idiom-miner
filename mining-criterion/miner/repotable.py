@@ -47,6 +47,15 @@ REPO_COLUMNS = (
     "floor_last_key", "n_floor_changes", "eligibility_testable",
     # the window actually walked, which --max-commits can cut short
     "first_commit_observed", "last_commit_observed",
+    # the history, in aggregate, from repo_commits
+    "commits_total", "commits_measured", "merges",
+    "py_lines_added_lifetime", "py_lines_deleted_lifetime",
+    "py_files_added_lifetime", "py_files_deleted_lifetime",
+    # Accumulating the churn gives the .py count at every commit -- but git
+    # shows no diff for a merge, so a file added or deleted ONLY inside one
+    # is never counted. Both numbers are published and the gap with them,
+    # so the trajectory can be trusted exactly where the gap is zero.
+    "py_files_at_head", "py_files_cumulative", "py_files_drift",
 )
 
 _FROM_CANDIDATE = (
@@ -84,9 +93,33 @@ def floor_chain(timeline: list[FloorPeriod]) -> list[dict]:
     return out
 
 
+def history_summary(commit_rows: list[dict], py_files_at_head: int) -> dict:
+    """Lifetime churn, and how far the accumulated file count drifted.
+
+    The drift is always >= 0 in practice: a merge that deletes a file hides
+    the deletion, so the running total over-counts. Zero means every add and
+    delete in this repo's history was visible on a non-merge commit, and the
+    whole py_files_total curve can be read literally.
+    """
+    cum = commit_rows[-1]["py_files_total"] if commit_rows else 0
+    return {
+        "commits_total": len(commit_rows),
+        "commits_measured": sum(1 for c in commit_rows if c.get("measured")),
+        "merges": sum(1 for c in commit_rows if c.get("is_merge")),
+        "py_lines_added_lifetime": sum(c["py_lines_added"] for c in commit_rows),
+        "py_lines_deleted_lifetime": sum(c["py_lines_deleted"] for c in commit_rows),
+        "py_files_added_lifetime": sum(c["py_files_added"] for c in commit_rows),
+        "py_files_deleted_lifetime": sum(c["py_files_deleted"] for c in commit_rows),
+        "py_files_at_head": py_files_at_head,
+        "py_files_cumulative": cum,
+        "py_files_drift": cum - py_files_at_head,
+    }
+
+
 def build_repo_row(*, candidate: dict, profile: dict,
                    timeline: list[FloorPeriod], pinned_sha: str,
-                   observed: tuple[str | None, str | None]) -> dict:
+                   observed: tuple[str | None, str | None],
+                   history: dict | None = None) -> dict:
     chain = floor_chain(timeline)
     first = chain[0] if chain else None
     last = chain[-1] if chain else None
@@ -108,4 +141,5 @@ def build_repo_row(*, candidate: dict, profile: dict,
         "first_commit_observed": observed[0],
         "last_commit_observed": observed[1],
     })
+    row.update(history or {})
     return {k: row.get(k) for k in REPO_COLUMNS}
