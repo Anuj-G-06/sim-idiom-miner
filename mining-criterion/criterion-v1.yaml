@@ -500,6 +500,23 @@ known_costs:
                    would catch them). Deferred to v2."
   line_dating: "git blame -M -C. LHDiff measured plain blame at 2.1% correct on reformatting
                 splits and 0% on renamings. The error rate is published, not hidden."
+  platform_paths: "Git permits filenames Windows refuses -- a trailing dot
+                   (fportantier/habu `pull_request_template.md.`) or a colon
+                   (google/tunix `docs/images/agentic_agent:env.png`). With a
+                   working tree the clone ABORTS and the repository vanishes
+                   from the corpus, which reads as nothing at all. Clones are
+                   --no-checkout, so no filename is ever written to disk and
+                   the whole class is gone. Any future step that reaches for
+                   the working tree brings it straight back."
+  empty_index: "Corollary of the above, and worse because it is silent: an
+                index is only populated by a checkout, so `git ls-files`
+                returns nothing on these clones. Four repositories produced
+                ZERO file rows beside a healthy commit count -- habu has 124
+                .py files, tunix 516 -- and the output was indistinguishable
+                from a repository containing no Python. File listings use
+                `git ls-tree -r HEAD`, which reads the commit tree and needs
+                neither index nor working tree. A zero-row repository is now
+                watched for explicitly rather than assumed to be empty."
 
 # ---------------------------------------------------------------------------
 # STILL OPEN — known gaps, recorded. These do not block a run.
