@@ -3,6 +3,8 @@ name = "idiom-miner"
 version = "0.1.0"
 description = "Live benchmark for Python idiom adoption — mines idioms from GitHub, scores LLMs on modern vs. legacy patterns."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 
 dependencies = [

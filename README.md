@@ -103,6 +103,16 @@ data/
 every threshold and why, including retired stages and the reason they went.
 [`docs/`](docs/) has the literature review, parameter catalogue and worked example.
 
+## Licence
+
+MIT, see [LICENSE](LICENSE). The dataset is **references** — repository,
+commit, path, line span — and contains no source from any mined project, so
+no mined licence propagates. Resolving a reference fetches code from the
+project that published it, under that project's terms. Every repository's
+SPDX licence is recorded in `interim/repos.jsonl`.
+
+---
+
 Two rules the code enforces mechanically: a filter may ask whether a repository
 gives an idiom a *chance* to appear, never whether it does; and the detection
 engine knows no PEP — a test reads its source and fails if a PEP number appears.
