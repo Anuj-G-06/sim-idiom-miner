@@ -123,30 +123,91 @@ def _is_ci(source_file: str) -> bool:
             or source_file.endswith(_CI_NAMES))
 
 
+def _confidence(c: FloorChange) -> str:
+    if c.requires_python:
+        return "declared"
+    if _is_ci(c.source_file):
+        return "inferred_from_ci"
+    return "inferred_from_classifiers"
+
+
+# DECLARED sources are ranked by which manifest is authoritative. Only
+# requires-python is enforced -- pip refuses to install below it -- and when
+# a project migrates to pyproject.toml the old setup.py usually lingers,
+# stale, as a shim. The newer manifest wins rather than being averaged with
+# the one it replaced.
+_MANIFEST_RANK = (("pyproject.toml", 0), ("setup.cfg", 1), ("setup.py", 2))
+
+
+def _rank(conf: str, source_file: str) -> int:
+    if conf != "declared":
+        return 10                     # every advisory source shares one tier
+    name = source_file.rsplit("/", 1)[-1]
+    for suffix, r in _MANIFEST_RANK:
+        if name == suffix:
+            return r
+    return 3                          # declared somewhere unexpected
+
+
+def _resolve(state: dict[str, tuple]) -> tuple:
+    """Pick one floor from the current state of every source.
+
+    Two different rules, because the sources make two different kinds of
+    claim:
+
+      DECLARED (requires-python) is machine-enforced, so the authoritative
+      manifest wins outright -- pyproject over setup.cfg over setup.py.
+
+      INFERRED (CI matrices, trove classifiers) are advisory and rot, so
+      the LOWEST wins. The asymmetry is deliberate: a floor set too high
+      marks a file able to use an idiom it could not, manufacturing
+      non-adoption at exactly the boundary being measured. Too low only
+      loses data.
+    """
+    live = [(f, c, ceil, src) for src, (f, c, ceil) in state.items() if f is not None]
+    if not live:
+        return (None, None, None, None)
+    best = min(_rank(c, src) for _f, c, _ceil, src in live)
+    tier = [x for x in live if _rank(x[1], x[3]) == best]
+    # Within a tier the lowest floor wins; for declared manifests the tier
+    # is normally a single file, so this only settles genuine ties.
+    floor, conf, _ceil, src = min(tier, key=lambda x: x[0])
+    ceilings = [x[2] for x in live if x[2] is not None]
+    return (floor, conf, max(ceilings) if ceilings else None, src)
+
+
 def build_timeline(changes: list[FloorChange]) -> list[FloorPeriod]:
-    """Collapse observed states into periods, newest bound closing the previous."""
+    """Resolve many sources into one floor per period.
+
+    Each source keeps its OWN state and they are read together at every
+    moment. Merging every observation into a single event stream let
+    whichever file was edited last set the floor, and since setup.py
+    declares the minimum supported while a workflow declares what is
+    tested, the result oscillated: havakv/pycox read
+    2.7 -> 3.7 -> 3.6 -> 3.7 -> 3.6 -> 3.8 -> 3.9 -> 3.8 -> 3.9, which no
+    project did. Three different claims were being treated as one.
+    """
     ordered = sorted(changes, key=lambda c: c.date)
+    state: dict[str, tuple] = {}          # source_file -> (floor, confidence, ceiling)
     periods: list[FloorPeriod] = []
+
     for i, c in enumerate(ordered):
-        floor = effective_floor(c.requires_python, c.classifiers)
         parsed = [p for p in (_parse_version(x) for x in c.classifiers) if p]
-        ceiling = max(parsed) if parsed else None
-        if c.requires_python:
-            conf = "declared"
-        elif _is_ci(c.source_file):
-            # A test matrix is a weaker claim than requires-python and a
-            # different one from a trove classifier, so a consumer can
-            # discount it on its own terms.
-            conf = "inferred_from_ci"
-        else:
-            conf = "inferred_from_classifiers"
+        state[c.source_file] = (
+            effective_floor(c.requires_python, c.classifiers),
+            _confidence(c),
+            max(parsed) if parsed else None,
+        )
+        floor, conf, ceiling, src = _resolve(state)
         end = ordered[i + 1].date if i + 1 < len(ordered) else None
+
         if periods and periods[-1].floor == floor and periods[-1].ceiling == ceiling:
             prev = periods.pop()
             periods.append(FloorPeriod(prev.effective_from, end, floor, ceiling,
                                        prev.source_file, prev.confidence))
             continue
-        periods.append(FloorPeriod(c.date, end, floor, ceiling, c.source_file, conf))
+        periods.append(FloorPeriod(c.date, end, floor, ceiling, src or c.source_file,
+                                   conf or _confidence(c)))
     return periods
 
 
