@@ -140,7 +140,7 @@ def floor_state_at(text: str, when: dt.date, manifest: str) -> FloorChange | Non
     return FloorChange(when, manifest, req, cls)
 
 
-def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
+def floor_history(repo: Path) -> list[FloorChange]:
     """Reconstruct the floor step function from the packaging files' history.
 
     One `git show <sha>:<manifest>` per commit that touched a manifest. That
@@ -164,11 +164,7 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
                       "--format=%H %aI", "--", manifest)
         except RuntimeError:
             continue
-        # The LAST max_states, not the first: the log is --reverse (oldest
-        # first), so slicing from the front would drop the most recent floor
-        # changes, which are the ones the window being analysed depends on.
-        # Largest manifest history in the 20-repo sample is flask at 221.
-        for line in log.splitlines()[-max_states:]:
+        for line in log.splitlines():
             sha, _, date_s = line.partition(" ")
             try:
                 when = dt.datetime.fromisoformat(date_s.strip())
@@ -182,7 +178,7 @@ def floor_history(repo: Path, max_states: int = 400) -> list[FloorChange]:
             if state is not None:
                 changes.append(state)
 
-    changes.extend(ci_floor_history(repo, max_states))
+    changes.extend(ci_floor_history(repo))
     return changes
 
 
@@ -208,7 +204,7 @@ def ci_tracked_paths(repo: Path) -> list[str]:
     return sorted({p for p in out if p})
 
 
-def ci_floor_history(repo: Path, max_states: int) -> list[FloorChange]:
+def ci_floor_history(repo: Path) -> list[FloorChange]:
     """The floor as CI configuration declared it, over time.
 
     A test matrix saying "we run on 3.9 through 3.12" is a support-policy
@@ -224,7 +220,7 @@ def ci_floor_history(repo: Path, max_states: int) -> list[FloorChange]:
             log = git(repo, "log", "--reverse", "--format=%H %aI", "--", path)
         except RuntimeError:
             continue
-        for line in log.splitlines()[-max_states:]:
+        for line in log.splitlines():
             sha, _, date_s = line.partition(" ")
             try:
                 when = dt.datetime.fromisoformat(date_s.strip())
@@ -253,10 +249,8 @@ def ci_floor_history(repo: Path, max_states: int) -> list[FloorChange]:
 PY_FILES_ARGS = ("ls-tree", "-r", "--name-only", "HEAD")
 
 
-def py_files(repo: Path, limit: int) -> list[str]:
-    out = [p for p in git(repo, *PY_FILES_ARGS).splitlines()
-           if p.endswith(".py")]
-    return out[:limit]
+def py_files(repo: Path) -> list[str]:
+    return [p for p in git(repo, *PY_FILES_ARGS).splitlines() if p.endswith(".py")]
 
 
 # Mainline only, with each merge showing everything it merged. The same
@@ -274,11 +268,13 @@ def py_files(repo: Path, limit: int) -> list[str]:
 CHAIN_ARGS = ("--first-parent", "--diff-merges=first-parent")
 
 
-def commit_chain(repo: Path, max_commits: int) -> dict[str, list]:
+def commit_chain(repo: Path) -> dict[str, list]:
     """Every commit touching every file, newest first — one subprocess."""
-    log = git(repo, "log", *CHAIN_ARGS,
-              "--max-count=%d" % max_commits,
-              "--format=@@@%H%x09%aI", "--name-only")
+    # --raw --numstat, not --name-only: the churn per file was already in
+    # reach and was being discarded. -M so a moved file is one rename
+    # rather than a delete plus an add.
+    log = git(repo, "log", *CHAIN_ARGS, "--raw", "--numstat", "-M",
+              "--format=@@@%H%x09%aI")
     return parse_commit_chain(log)
 
 
@@ -297,12 +293,6 @@ def main(argv: list[str] | None = None) -> int:
                          "manifest records which mode produced each repo.")
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
-    ap.add_argument("--max-files", type=int, default=4000,
-                    help="cap files per repo; home-assistant alone has 19,170")
-    ap.add_argument("--max-chain", type=int, default=20,
-                    help="cap commits kept per FILE (default 20, newest first)")
-    ap.add_argument("--max-commits", type=int, default=20000,
-                    help="cap commits walked per repo")
     args = ap.parse_args(argv)
 
     rows = [json.loads(l) for l in Path(args.corpus).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -327,8 +317,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         timeline = build_timeline(floor_history(dest))
-        chain = commit_chain(dest, args.max_commits)
-        tracked = set(py_files(dest, args.max_files))
+        chain = commit_chain(dest)
+        tracked = set(py_files(dest))
 
         # ---- every (commit, path) this repo needs, read AT that commit ---
         # One cat-file process for the whole repo, after a one-off blob
@@ -341,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
             backfilled = backfill(dest, git)
         wanted: list[tuple[str, str]] = []
         for rel in sorted(tracked):
-            for sha_c, _when in (chain.get(rel) or [])[: args.max_chain]:
+            for sha_c, _when, _churn in (chain.get(rel) or []):
                 wanted.append((sha_c, rel))
         blobs = {} if args.at_head else read_many(dest, wanted)
 
@@ -353,7 +343,12 @@ def main(argv: list[str] | None = None) -> int:
             entries = chain.get(rel) or []
             if not entries:
                 continue                     # never touched in the window we walked
-            for sha_c, when in entries[: args.max_chain]:
+            # The chain is newest-first, so the LAST entry is the file's
+            # first appearance in the walked window and `ordinal` counts
+            # forward from it.
+            born = entries[-1][1]
+            n_entries = len(entries)
+            for pos, (sha_c, when, churn) in enumerate(entries):
                 content = blobs.get((sha_c, rel))
                 if content is None:
                     if not args.at_head:
@@ -372,7 +367,9 @@ def main(argv: list[str] | None = None) -> int:
                 row = build_file_row(
                     full_name=name, commit_sha=sha_c, author_date=when,
                     file_path=rel, content=content,
-                    floor_at_commit=floor_at(timeline, when))
+                    floor_at_commit=floor_at(timeline, when),
+                    first_seen=born, ordinal=n_entries - 1 - pos,
+                    churn=churn)
                 out.write(json.dumps(row) + "\n")
                 mine.append(row)
                 n += 1
@@ -386,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
         # touched Python, because the running totals cannot be accumulated
         # over a history with gaps in it.
         log_rows = parse_commit_log(
-            git(dest, "log", *LOG_ARGS, "-n", str(args.max_commits)))
+            git(dest, "log", *LOG_ARGS))
         crows = build_commit_rows(
             name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows)
         for cr in crows:

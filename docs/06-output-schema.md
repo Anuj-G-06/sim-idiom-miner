@@ -61,7 +61,7 @@ to the top N; everything below describes both.
 | `floor_first_key`, `floor_last_key` | the same, as **order-preserving integers** — sort on these |
 | `n_floor_changes` | how many times the project moved its floor |
 | **`eligibility_testable`** | false when the project declares no floor anywhere. 8 of 20 in the 5 Oct 2026 sample. Those repos contribute files but no denominator |
-| `first_commit_observed`, `last_commit_observed` | the window this run actually walked, which `--max-commits` can cut short. Not the API's dates |
+| `first_commit_observed`, `last_commit_observed` | the window this run actually walked. Not the API's dates |
 | `funnel_stage_admitted` | which stage let it in |
 | `rank_total` + three sub-scores | volume, density, documentation — measured from the file table, not from the API. Present in `corpus.jsonl` |
 

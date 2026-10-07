@@ -130,14 +130,14 @@ def test_the_full_chain_keeps_every_commit_that_touched_a_file():
     chain = parse_commit_chain(GIT_LOG)
     # Full timestamps, not dates: two commits can share a day, and the floor
     # in force can differ between them.
-    assert [d.isoformat() for _, d in chain["src/pkg/old.py"]] == \
+    assert [d.isoformat() for _s, d, _c in chain["src/pkg/old.py"]] == \
         ["2024-07-15T09:30:00+00:00", "2019-01-08T12:00:00+00:00"]
-    assert [s for s, _ in chain["src/pkg/old.py"]] == ["bbbb222", "cccc333"]
+    assert [s for s, _d, _c in chain["src/pkg/old.py"]] == ["bbbb222", "cccc333"]
 
 
 def test_the_chain_is_newest_first_so_the_head_is_the_current_state():
     chain = parse_commit_chain(GIT_LOG)
-    sha, when = chain["src/pkg/core.py"][0]
+    sha, when, _churn = chain["src/pkg/core.py"][0]
     assert sha == "aaaa111" and when.date() == dt.date(2026, 3, 2)
 
 
@@ -167,7 +167,7 @@ def test_the_commit_chain_keeps_the_TIME_not_just_the_date():
            "@@@def5678\t2023-06-15T16:00:00+02:00\n"
            "pkg/a.py\n")
     chain = parse_commit_chain(log)
-    whens = [w for _sha, w in chain["pkg/a.py"]]
+    whens = [w for _sha, w, _c in chain["pkg/a.py"]]
     assert all(isinstance(w, dt.datetime) for w in whens), whens
     assert whens[0] != whens[1]                    # same day, different moments
     assert whens[0].hour == 9 and whens[1].hour == 16
@@ -185,3 +185,137 @@ def test_the_chain_walk_includes_merges_or_pr_projects_vanish():
     assert "--first-parent" in CHAIN_ARGS
     assert "--diff-merges=first-parent" in CHAIN_ARGS
     assert "--no-merges" not in CHAIN_ARGS
+
+
+def test_no_cap_truncates_a_file_s_history():
+    # --max-chain kept only the newest N commits per file. On a TEMPORAL
+    # benchmark that discards the early history where legacy forms live:
+    # onnx2tf/__init__.py had 644 commits and kept 20. It was never asked
+    # for, had no stated reason, and silently starved the pairing it fed.
+    import inspect
+    from sim_miner.corpus import measure
+    src = inspect.getsource(measure)
+    assert "max_chain" not in src, "a per-file history cap is back"
+    assert "max-chain" not in src
+
+
+def test_no_cap_silently_truncates_what_a_repo_contributes():
+    # --max-files, --max-commits and max_states were all invented rather
+    # than asked for, and none of them ever bound: the worst repo in the
+    # corpus had 2,704 files against a 4,000 cap, 7,881 commits against
+    # 20,000, 206 floor periods against 400. A limit that never fires buys
+    # nothing and silently loses data the day it does. A pathological repo
+    # should be slow and visible, not quietly shortened.
+    import inspect
+    from sim_miner.corpus import measure
+    src = inspect.getsource(measure)
+    for banned in ("max_files", "max-files", "max_commits", "max-commits",
+                   "max_states", "max_chain", "max-chain"):
+        assert banned not in src, banned
+
+
+# ------------------------------------------------ analytical columns
+def test_the_row_carries_the_complexity_columns():
+    r = _row(content="def f(a):\n    if a:\n        return 1\n    return 2\n")
+    assert r["cyclomatic"] == 2
+    assert r["max_nesting"] >= 1
+    assert r["max_function_length"] >= 4
+
+
+def test_the_row_carries_typing_posture():
+    r = _row(content="from typing_extensions import Self\ndef f(x: int) -> str: ...\n")
+    assert r["imports_typing_extensions"] is True
+    assert r["imports_typing"] is False
+    assert r["annotated_functions"] == 1
+    assert r["total_params"] == 1 and r["annotated_params"] == 1
+
+
+def test_the_row_carries_documentation_and_imports():
+    r = _row(content='"""mod"""\nimport os\ndef f():\n    """doc"""\n')
+    assert r["has_module_docstring"] is True
+    assert r["docstring_count"] == 2
+    assert r["import_count"] == 1
+
+
+def test_path_shape_is_recorded():
+    assert _row(path="a.py")["path_depth"] == 0
+    assert _row(path="src/pkg/sub/mod.py")["path_depth"] == 3
+    assert _row(path="pkg/__init__.py")["is_init"] is True
+    assert _row(path="pkg/mod.py")["is_init"] is False
+
+
+def test_an_entrypoint_is_flagged():
+    assert _row(content="if __name__ == '__main__':\n    pass\n")["is_entrypoint"] is True
+    assert _row(content="x = 1\n")["is_entrypoint"] is False
+
+
+def test_numerator_columns_never_reach_a_ranking_term():
+    # annotated_functions IS PEP 484 adoption. Recording it is the point;
+    # selecting on it would guarantee the study's own result.
+    from sim_miner.corpus.rank import FINAL_TERMS
+    from sim_miner.corpus.file_table import NUMERATOR_COLUMNS
+    assert "annotated_functions" in NUMERATOR_COLUMNS
+    for t in FINAL_TERMS:
+        assert t not in NUMERATOR_COLUMNS, t
+
+
+# ------------------------------------------------------- per-file churn
+def test_the_chain_carries_per_file_churn_not_just_dates():
+    # Churn existed only at (repo, commit). Without it per FILE we cannot
+    # ask whether actively-edited files adopt idioms sooner, which is the
+    # most interesting correlation the corpus design can support.
+    log = ("@@@abc1234\t2023-06-15T09:30:00+00:00\n"
+           ":100644 100644 aaa bbb M\tpkg/a.py\n"
+           "12\t3\tpkg/a.py\n"
+           "@@@def5678\t2023-06-16T09:30:00+00:00\n"
+           ":000000 100644 000 ccc A\tpkg/b.py\n"
+           "40\t0\tpkg/b.py\n")
+    chain = parse_commit_chain(log)
+    (sha, when, churn), = chain["pkg/a.py"]
+    assert sha == "abc1234"
+    assert churn["lines_added"] == 12 and churn["lines_deleted"] == 3
+    assert churn["change_kind"] == "M"
+    (_s, _w, c2), = chain["pkg/b.py"]
+    assert c2["change_kind"] == "A" and c2["lines_added"] == 40
+
+
+def test_a_binary_file_has_no_line_counts():
+    log = ("@@@abc1234\t2023-06-15T09:30:00+00:00\n"
+           ":100644 100644 aaa bbb A\tlogo.png\n"
+           "-\t-\tlogo.png\n")
+    (_s, _w, churn), = parse_commit_chain(log)["logo.png"]
+    assert churn["lines_added"] == 0 and churn["lines_deleted"] == 0
+
+
+def test_a_rename_reports_the_new_path_and_is_marked():
+    log = ("@@@abc1234\t2023-06-15T09:30:00+00:00\n"
+           ":100644 100644 aaa bbb R100\tpkg/old.py\tpkg/new.py\n"
+           "0\t0\tpkg/old.py\tpkg/new.py\n")
+    chain = parse_commit_chain(log)
+    assert "pkg/new.py" in chain
+    assert chain["pkg/new.py"][0][2]["change_kind"] == "R"
+
+
+def test_the_row_carries_file_age_and_how_often_it_has_been_touched():
+    import datetime as dt
+    born = dt.datetime(2020, 1, 1, tzinfo=dt.timezone.utc)
+    now = dt.datetime(2020, 3, 1, tzinfo=dt.timezone.utc)
+    r = build_file_row(full_name="o/r", commit_sha="abc", author_date=now,
+                       file_path="a.py", content="x = 1\n",
+                       floor_at_commit=(3, 10), first_seen=born, ordinal=4,
+                       churn={"lines_added": 7, "lines_deleted": 2,
+                              "change_kind": "M"})
+    assert r["file_age_days"] == 60
+    assert r["commit_ordinal"] == 4
+    assert r["lines_added"] == 7 and r["change_kind"] == "M"
+
+
+def test_a_file_at_its_first_commit_is_zero_days_old():
+    import datetime as dt
+    t = dt.datetime(2020, 1, 1, tzinfo=dt.timezone.utc)
+    r = build_file_row(full_name="o/r", commit_sha="abc", author_date=t,
+                       file_path="a.py", content="x = 1\n",
+                       floor_at_commit=None, first_seen=t, ordinal=0,
+                       churn=None)
+    assert r["file_age_days"] == 0 and r["commit_ordinal"] == 0
+    assert r["lines_added"] == 0 and r["change_kind"] is None

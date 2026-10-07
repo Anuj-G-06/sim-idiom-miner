@@ -136,9 +136,6 @@ applied before ranking, with every dropped repo named.
 - **File content is read at HEAD**, not at each row's commit. Dates, SHAs and
   the resolved floor are per-commit and correct; the text is current. Reading
   historical blobs costs one git call per row.
-- **`--max-chain 20`** caps commits kept per file, and `--max-commits` caps the
-  walk. On a tight smoke run that visibly reduced coverage: flask has 83 `.py`
-  files but only 43 appeared in the last 3,000 first-parent commits.
 
 ## Outputs
 

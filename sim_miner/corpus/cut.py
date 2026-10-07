@@ -28,8 +28,7 @@ _D = Path(__file__).resolve().parents[2] / "data"
 
 from .pep_filter import select_for_peps
 from .pep_registry import required_floor
-from .rank import (FINAL_TERMS, MAX_PARSE_FAILURE_RATE,
-                         exclude_unparseable, rank_repos)
+from .rank import FINAL_TERMS, rank_repos
 from .version import pack_or_none
 
 
@@ -48,9 +47,6 @@ def main(argv: list[str] | None = None) -> int:
                          "declared floor never reaches the version they need. "
                          "Default: no filter, every gated repo survives.")
     ap.add_argument("--target", type=int, default=50, help="corpus size (default: 50)")
-    ap.add_argument("--max-parse-failure", type=float, default=MAX_PARSE_FAILURE_RATE,
-                    help="drop repos above this unparseable share (default: %.2f)"
-                         % MAX_PARSE_FAILURE_RATE)
     ap.add_argument("--out", default=str(_D / "processed" / "corpus.jsonl"))
     args = ap.parse_args(argv)
 
@@ -80,19 +76,6 @@ def main(argv: list[str] | None = None) -> int:
                   "a floor these PEPs need, so the corpus cannot answer the "
                   "question -- which is a finding, not an empty result.")
             return 1
-
-    # ---- guard: repos that will not parse -------------------------------
-    # Reported, never silent. See rank_final.exclude_unparseable for why this
-    # is a threshold and not the ranking term it used to be.
-    rows, unparseable = exclude_unparseable(rows, args.max_parse_failure)
-    if unparseable:
-        print("  dropped %d repo(s) over %.0f%% unparseable:"
-              % (len(unparseable), args.max_parse_failure * 100))
-        for n, rate in sorted(unparseable.items(), key=lambda kv: -kv[1]):
-            print("    %-40s %.1f%%" % (n, rate * 100))
-    else:
-        print("  parse guard: no repo over %.0f%% unparseable"
-              % (args.max_parse_failure * 100))
 
     # ---- stage 5: rank --------------------------------------------------
     ranked = rank_repos(rows)

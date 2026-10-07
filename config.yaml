@@ -1,0 +1,116 @@
+# SIM run configuration — every knob, in one place, with its reason.
+#
+# Edit this file to tune a run. Every value can also be overridden per-run
+# with a CLI flag, and the file itself can be swapped with --config so a
+# published result can name the configuration that produced it.
+#
+# The benchmark is meant to evolve, so a threshold that cannot be changed
+# without editing Python is a threshold nobody will revisit. If a value
+# here has no reason beside it, that is a bug — say so and it goes.
+
+# ---------------------------------------------------------------------------
+# STAGE 1 — frame: what universe are we sampling from?
+# ---------------------------------------------------------------------------
+frame:
+  language: Python
+  exclude_forks: true          # a fork duplicates its parent's code
+
+  # Star bands exist because of an API limit, not a preference: GitHub
+  # reports 23,008 matching repositories but returns at most 1,000 for any
+  # one query (10 pages x 100). Partitioning the star range is the only way
+  # to see past the top 1,000.
+  star_bands:
+    - [500, 999]
+    - [1000, 2499]
+    - [2500, 9999]
+    - [10000, null]            # null = no upper bound
+
+  per_band: 110                # how many to draw from each band
+
+  # random, not top-starred. Taking the most-starred N of a band biases
+  # toward older repositories, and age correlates with conservative
+  # interpreter floors, which hides exactly the recent PEPs this benchmark
+  # measures. `top` reproduces the old behaviour if you want it.
+  sample: random               # random | top
+  seed: 20260927
+
+# ---------------------------------------------------------------------------
+# STAGE 2 — gates: hard pass/fail. Every rejection is counted in the funnel.
+# ---------------------------------------------------------------------------
+gates:
+  # No star threshold here. The frame query already filters per band
+  # (stars:500..999 and so on), so a second check was redundant. To change
+  # the star floor, edit frame.star_bands above.
+
+  # reaper (Munaiah 2017): single-author repositories skew toward abandoned
+  # scripts rather than engineered projects.
+  min_committers: 2
+
+  # reaper. The largest single gate: it removed 121 of 440.
+  min_py_files: 30
+
+  # An archived project still contains code that was written. Dropping them
+  # would bias the corpus toward currently-active projects, which is the
+  # opposite of what a historical study wants.
+  exclude_archived: false
+
+  exclude_mirrors: true
+  exclude_templates: true
+
+  # A packaging manifest is where `requires-python` is declared, and that is
+  # the interpreter floor the whole eligibility model rests on. A repo with
+  # no manifest can still be measured, it just cannot enter a denominator.
+  require_packaging_manifest: true
+
+  # OFF by default. The original reason was redistribution, and the
+  # reference design removed it: the benchmark ships no source code, so no
+  # mined licence propagates. It was removing 61 of 440 for a reason that no
+  # longer holds. The licence is still RECORDED on every repo row.
+  require_license: false
+  license_allowlist: [MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, PSF-2.0]
+
+  # OFF by default. min_py_files does not catch a repo with 30 .py files and
+  # 500 notebooks, which is a real gap but a rare one. null disables.
+  max_notebook_share: null
+
+# ---------------------------------------------------------------------------
+# STAGE 3 — acquire. No filters; clones are blobless and bare.
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# STAGE 4 — measure. Classification only: nothing here drops a file.
+# ---------------------------------------------------------------------------
+measure:
+  # Read every file at its own commit rather than at HEAD. Setting this true
+  # is faster and wrong for any temporal question; the manifest records
+  # which mode produced each repo.
+  at_head: false
+
+  # Tests are KEPT and marked. They are a quality signal, not noise: a repo
+  # with tests is more likely to be engineered. 29% of rows.
+  classify_tests: true
+
+  # Vendored code is someone else's library committed in; generated code is
+  # machine output. Both are kept and marked, and both are excluded from
+  # `sloc_original` so ranking by volume does not reward vendoring. The
+  # generated case matters more than its 0.11% suggests: protobuf output
+  # uses whatever idioms protoc emits, so counting it attributes a tool's
+  # choices to a human.
+  vendored_patterns: [vendor, _vendor, third_party, thirdparty, site-packages, node_modules]
+  generated_patterns: ['_pb2.py', '_pb2_grpc.py', 'migrations/', 'ui_*.py', '.pb.py']
+
+# ---------------------------------------------------------------------------
+# STAGE 5-6 — rank, then cut.
+# ---------------------------------------------------------------------------
+rank:
+  # Equally weighted percentile terms over the measured columns. None can
+  # see whether an idiom is present — a test enforces that.
+  terms: [volume, density, documentation]
+  target_corpus_size: 50
+
+# ---------------------------------------------------------------------------
+# DETECTION
+# ---------------------------------------------------------------------------
+detect:
+  # null = every rule found. A list narrows the run to those PEPs.
+  peps: null

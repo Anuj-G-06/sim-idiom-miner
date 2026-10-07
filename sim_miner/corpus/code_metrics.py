@@ -66,40 +66,133 @@ def line_metrics(source: str) -> LineMetrics:
 
 @dataclass(frozen=True)
 class AstMetrics:
+    """One AST walk, every structural measure.
+
+    Marked (N) are NUMERATOR columns: they measure idiom usage itself, so
+    they are recorded for analysis and must never feed a gate or a ranking
+    term. `annotated_functions` IS PEP 484 adoption; selecting on it would
+    guarantee the study's own result.
+    """
     parses: bool
     nodes: int
     functions: int
     classes: int
+    # complexity
+    max_nesting: int
+    cyclomatic: int
+    max_function_length: int
+    # typing posture
+    imports_typing: bool
+    imports_typing_extensions: bool      # a backport lets an idiom appear
+                                         # BELOW the declared floor
+    annotated_functions: int             # (N)
+    total_params: int
+    annotated_params: int                # (N)
+    # documentation
+    docstring_count: int
+    has_module_docstring: bool
+    # dependency surface
+    import_count: int
+
+
+# A branch point for cyclomatic complexity. One path through a function,
+# plus one for each of these.
+_BRANCH = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler,
+           ast.With, ast.AsyncWith, ast.Assert, ast.IfExp,
+           ast.comprehension, ast.Match)
+
+_NESTING = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith,
+            ast.Try, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+
+_FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
+_DOCSTRINGABLE = _FUNC + (ast.ClassDef, ast.Module)
+
+# Never counted as an unannotated parameter: nobody annotates them, and
+# counting them drags every method's annotation rate down.
+_IMPLICIT_PARAMS = ("self", "cls")
+
+
+def _params(node) -> tuple[int, int]:
+    """(total, annotated) for one function, ignoring self/cls."""
+    a = node.args
+    everything = list(a.posonlyargs) + list(a.args) + list(a.kwonlyargs)
+    for extra in (a.vararg, a.kwarg):
+        if extra is not None:
+            everything.append(extra)
+    everything = [x for x in everything if x.arg not in _IMPLICIT_PARAMS]
+    return len(everything), sum(1 for x in everything if x.annotation is not None)
 
 
 def ast_metrics(source: str) -> AstMetrics:
-    """Structural size. `parses=False` is recorded, never reported as zero.
+    """Structural size and shape. `parses=False` is recorded, never zeroed.
 
-    `nodes` is the density signal; `functions` and `classes` are denominators
-    for the idiom counts detection will add. Most of the idiom set attaches
-    to a signature or a class body -- PEP 484, 604, 612, 695 annotations,
-    PEP 557 dataclasses -- so "what share of functions carry an annotation"
-    is the natural adoption rate, and it needs the function count to exist.
-
-    The walk is iterative. A recursive one is the obvious implementation and
-    it blows the stack on real files.
+    One iterative walk produces everything. A recursive walk is the obvious
+    implementation and it blows the stack on real files.
     """
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return AstMetrics(False, 0, 0, 0)
+        return AstMetrics(False, 0, 0, 0, 0, 0, 0, False, False, 0, 0, 0,
+                          0, False, 0)
 
     nodes = functions = classes = 0
-    stack = [tree]
+    branches = imports = docstrings = 0
+    annotated_fns = total_params = annotated_params = 0
+    deepest = max_fn_len = 0
+    imports_typing = imports_typing_ext = False
+
+    stack = [(tree, 0)]
     while stack:
-        node = stack.pop()
+        node, depth = stack.pop()
         nodes += 1
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+
+        if isinstance(node, _BRANCH):
+            branches += 1
+        if isinstance(node, ast.BoolOp):
+            branches += len(node.values) - 1        # `a and b and c` is two
+
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            imports += 1
+            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                     else [node.module or ""])
+            for n in names:
+                root = n.split(".")[0]
+                if root == "typing":
+                    imports_typing = True
+                elif root == "typing_extensions":
+                    imports_typing_ext = True
+
+        if isinstance(node, _DOCSTRINGABLE) and ast.get_docstring(node):
+            docstrings += 1
+
+        if isinstance(node, _FUNC):
             functions += 1
+            t, a = _params(node)
+            total_params += t
+            annotated_params += a
+            if a or node.returns is not None:
+                annotated_fns += 1
+            if getattr(node, "end_lineno", None):
+                max_fn_len = max(max_fn_len, node.end_lineno - node.lineno + 1)
         elif isinstance(node, ast.ClassDef):
             classes += 1
-        stack.extend(ast.iter_child_nodes(node))
-    return AstMetrics(True, nodes, functions, classes)
+
+        child_depth = depth + 1 if isinstance(node, _NESTING) else depth
+        deepest = max(deepest, child_depth)
+        for child in ast.iter_child_nodes(node):
+            stack.append((child, child_depth))
+
+    return AstMetrics(
+        parses=True, nodes=nodes, functions=functions, classes=classes,
+        max_nesting=deepest, cyclomatic=branches + 1,
+        max_function_length=max_fn_len,
+        imports_typing=imports_typing,
+        imports_typing_extensions=imports_typing_ext,
+        annotated_functions=annotated_fns,
+        total_params=total_params, annotated_params=annotated_params,
+        docstring_count=docstrings,
+        has_module_docstring=bool(ast.get_docstring(tree)),
+        import_count=imports)
 
 
 def identifier_literal_tokens(source: str) -> int:

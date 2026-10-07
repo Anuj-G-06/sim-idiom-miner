@@ -20,8 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from sim_miner.benchmark.build import INSTANCE_COLUMNS
-from sim_miner.benchmark import annotate
-from sim_miner.benchmark.annotate import ANNOTATION_COLUMNS
+from sim_miner.evaluation import pair
+from sim_miner.evaluation.pairing import PAIRING_COLUMNS
 
 
 def _inst(commit="c2", side="modern", path="a.py", idiom="union-syntax", ls=10):
@@ -52,15 +52,15 @@ def test_an_instance_does_not_restate_what_layer_1_already_holds():
         assert k not in INSTANCE_COLUMNS, k
 
 
-# ------------------------------------------- layer 3 annotates, not copies
+# ----------------------------------------- pairing references, not copies
 def test_annotation_adds_only_what_cannot_be_joined():
-    # cut / pair_source / non_idiomatic are layer 3's own findings. Commit
+    # cut / pair_source / non_idiomatic are pairing's own findings. Commit
     # facts are not: they belong to repo_commits.jsonl.
-    assert set(ANNOTATION_COLUMNS) == {"cut", "pair_source", "non_idiomatic"}
+    assert set(PAIRING_COLUMNS) == {"cut", "pair_source", "non_idiomatic"}
 
 
 def test_the_annotated_row_carries_no_commit_columns():
-    out = annotate([_inst()], COMMITS)[0]
+    out = pair([_inst()], COMMITS)[0]
     for k in ("author_name", "coauthors", "commit_subject", "authored_at",
               "ai_coauthored", "author_date"):
         assert k not in out, k
@@ -68,7 +68,7 @@ def test_the_annotated_row_carries_no_commit_columns():
 
 def test_the_counterpart_is_a_reference_not_a_copy_of_its_source():
     rows = [_inst("c1", "legacy", ls=4), _inst("c2", "modern", ls=9)]
-    out = [r for r in annotate(rows, COMMITS) if r["side"] == "modern"][0]
+    out = [r for r in pair(rows, COMMITS) if r["side"] == "modern"][0]
     ni = out["non_idiomatic"]
     assert set(ni) == {"commit_sha", "file_path", "line_start", "line_end"}
     assert ni["commit_sha"] == "c1" and ni["line_start"] == 4
@@ -79,7 +79,7 @@ def test_pairing_still_works_without_any_source_text():
     # The join is on location and ordering. It never needed the text --
     # that was convenience, and it cost 29% of the output.
     rows = [_inst("c1", "legacy"), _inst("c2", "modern")]
-    out = [r for r in annotate(rows, COMMITS) if r["side"] == "modern"][0]
+    out = [r for r in pair(rows, COMMITS) if r["side"] == "modern"][0]
     assert out["cut"] == "paired" and out["pair_source"] == "migration_commit"
 
 
@@ -88,13 +88,13 @@ def test_ordering_comes_from_the_commit_table_not_from_the_instance():
     # silently fell back to instance order the pairing would be wrong
     # whenever detection emitted rows out of history order.
     rows = [_inst("c3", "modern"), _inst("c1", "legacy")]
-    out = [r for r in annotate(rows, COMMITS) if r["side"] == "modern"][0]
+    out = [r for r in pair(rows, COMMITS) if r["side"] == "modern"][0]
     assert out["cut"] == "paired"
 
 
 def test_an_instance_whose_commit_is_unknown_is_not_paired_on_a_guess():
     rows = [_inst("zz", "legacy"), _inst("c2", "modern")]
-    out = [r for r in annotate(rows, COMMITS) if r["side"] == "modern"][0]
+    out = [r for r in pair(rows, COMMITS) if r["side"] == "modern"][0]
     assert out["cut"] == "unpaired"
 
 
@@ -115,3 +115,47 @@ def test_resolving_past_the_end_clamps_rather_than_raising():
     from sim_miner.benchmark.build import slice_lines
     assert slice_lines("x\n", 1, 99) == "x"
     assert slice_lines("x\n", 50, 60) == ""
+
+
+# ------------------------------------- the dataset stops at identification
+def test_the_dataset_carries_no_pairing_columns():
+    # A pair is a TASK, not a fact. "Here is legacy, produce modern" is an
+    # evaluation construct; where an idiom occurs and what floor applied
+    # are historical facts. Facts are the dataset, tasks are the eval.
+    from sim_miner.benchmark.build import INSTANCE_COLUMNS
+    for k in ("cut", "pair_source", "non_idiomatic"):
+        assert k not in INSTANCE_COLUMNS, k
+
+
+def test_side_stays_because_it_is_a_fact_about_the_code():
+    # "This is the legacy form of PEP 604" is observable in one file.
+    # Pairing two sides TOGETHER is the task that moves to eval.
+    from sim_miner.benchmark.build import INSTANCE_COLUMNS
+    assert "side" in INSTANCE_COLUMNS
+    assert "pep" in INSTANCE_COLUMNS and "idiom_id" in INSTANCE_COLUMNS
+
+
+# ------------------------------------- the dataset does not depend on an eval
+def test_the_dataset_package_never_imports_the_evaluation_package():
+    # One direction only. The dataset has to be buildable and checkable
+    # with no eval in existence; an eval is free to read the dataset.
+    # If this ever reverses, "what is a fact" starts being decided by
+    # what a scoring script happens to need.
+    import ast
+    for mod in (ROOT / "sim_miner" / "benchmark").glob("*.py"):
+        tree = ast.parse(mod.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom):
+                name = ("." * node.level) + (node.module or "")
+                assert "evaluation" not in name, "%s imports %s" % (mod.name, name)
+            elif isinstance(node, ast.Import):
+                for a in node.names:
+                    assert "evaluation" not in a.name, mod.name
+
+
+def test_building_the_dataset_does_not_call_pairing():
+    import inspect
+    from sim_miner.benchmark import build
+    src = inspect.getsource(build)
+    for name in ("pair(", "annotate(", "PAIRING_COLUMNS"):
+        assert name not in src, name
