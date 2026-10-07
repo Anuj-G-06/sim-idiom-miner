@@ -11,8 +11,7 @@ where a file sits, which is what `is_vendored` and `is_generated` record.
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.rank import (FINAL_TERMS, exclude_unparseable,
-                              repo_profiles, rank_repos)
+from sim_miner.corpus.rank import FINAL_TERMS, repo_profiles, rank_repos
 
 
 def _f(name, path, sloc=100, comments=10, ast=400, parses=True,
@@ -107,15 +106,13 @@ def test_parse_failure_rate_is_still_measured_and_reported():
     assert repo_profiles(rows)["o/a"]["parse_failure_rate"] == 0.5
 
 
-def test_unparseable_repos_are_excluded_as_a_guard_not_ranked_down():
-    rows = ([_f("o/good", "a.py"), _f("o/good", "b.py")]
-            + [_f("o/broken", "c.py", parses=False), _f("o/broken", "d.py", parses=False)])
-    kept, dropped = exclude_unparseable(rows, max_rate=0.10)
-    assert {r["full_name"] for r in kept} == {"o/good"}
-    assert dropped == {"o/broken": 1.0}
 
 
-def test_the_guard_keeps_a_repo_with_a_few_stray_python_2_files():
-    rows = [_f("o/a", "f%d.py" % i) for i in range(99)] + [_f("o/a", "old.py", parses=False)]
-    kept, dropped = exclude_unparseable(rows, max_rate=0.10)
-    assert len(kept) == 100 and dropped == {}
+
+def test_parse_failures_are_measured_but_never_exclude_a_repo():
+    # The 0.10 threshold is gone. It never fired -- worst repo was 0.0185
+    # -- and the one thing it could do was drop a repo for carrying Python
+    # 2 in its early history, which is the era a temporal study wants.
+    # The measurement stays; only the automatic exclusion went.
+    rows = [_f("o/a", "x.py"), _f("o/a", "y.py", parses=False)]
+    assert repo_profiles(rows)["o/a"]["parse_failure_rate"] == 0.5
