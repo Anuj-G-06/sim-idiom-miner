@@ -1,30 +1,36 @@
-"""Annotate each detected code block with what else is true about it.
+"""Pair a modern block with the legacy block it replaced. EVALUATION-SIDE.
 
-Layer 3 does NOT re-grain. One instance in, one annotated instance out.
-Layer 2 says "this idiom occurs at these lines"; layer 3 says "and here is
-the block it replaced".
+Not part of the dataset. The dataset says where an idiom occurs and which
+PEP it belongs to -- facts, observable in one file at one commit. A PAIR
+is a task: "here is the legacy form, produce the modern one." Tasks are
+how you evaluate a model, not what you record about history, so this lives
+here and `sim dataset` does not call it.
 
-It adds THREE columns and no more:
+It adds three columns to an instance and no more:
 
     cut            paired | unpaired
     pair_source    how the counterpart was established
     non_idiomatic  a REFERENCE to the counterpart: commit, path, lines
 
-Everything else about an occurrence is a join away, and the first draft
-proved why that matters. It copied the commit's author, date and subject
-onto every row and quoted the matched source: 1.46M rows came to 1,433 MB,
-of which only 29% was source text -- the rest was layer 1's own columns
-restated 1.46 million times. Copies also drift: a row claiming a date its
-own commit row contradicts is a bug with no owner.
+A reference, never a copy. The first draft copied the commit's author,
+date and subject onto every row and quoted the matched source: 1.46M rows
+came to 1,433 MB, of which only 29% was source text -- the rest was layer
+1's own columns restated 1.46 million times. Copies also drift: a row
+claiming a date its own commit row contradicts is a bug with no owner.
 
     (full_name, commit_sha, file_path) -> files.jsonl
     (full_name, commit_sha)            -> repo_commits.jsonl
 
-PAIRING. A modern block pairs with the nearest EARLIER legacy block of the
-same idiom in the same file -- `pair_source: migration_commit`, evidence
-someone performed the migration. Ordering comes from the commit table, not
-from the order instances happen to arrive in. A later legacy occurrence is
-not a counterpart; two styles coexisting is not a migration.
+THE HEURISTIC HERE IS MEASURED WRONG. A modern block pairs with the
+nearest EARLIER legacy block of the same idiom in the same file, keyed on
+(file, idiom). Checked against the obvious necessary condition -- if B
+replaced A, A should be GONE at B's commit -- it fails on 214,064 of
+246,611 pairs, 86.8%. The key is too coarse: a file holds many
+independent occurrences of one idiom, and "nearest earlier" picks an
+unrelated one. Ordering at least is sound, from the commit table rather
+than arrival order, and a later legacy occurrence is never a counterpart.
+
+Keep it as the baseline to beat, not as ground truth. Issue #5.
 
 Pure: two lists of dicts in, one out. No git, no ast-grep, no content
 read -- which is what lets it be tested on a dozen hand-written rows.
@@ -37,8 +43,8 @@ SCHEMA_VERSION = 1
 
 MODERN, LEGACY = "modern", "legacy"
 
-# Exactly what layer 3 contributes. Anything else belongs to a join.
-ANNOTATION_COLUMNS = ("cut", "pair_source", "non_idiomatic")
+# Exactly what pairing contributes. Anything else belongs to a join.
+PAIRING_COLUMNS = ("cut", "pair_source", "non_idiomatic")
 
 
 def _order_key(inst: dict, commits: dict):
@@ -54,7 +60,7 @@ def _order_key(inst: dict, commits: dict):
     return (ts, c.get("commit_order", 0)) if ts is not None else None
 
 
-def annotate(instances: list[dict], commit_rows: list[dict]) -> list[dict]:
+def pair(instances: list[dict], commit_rows: list[dict]) -> list[dict]:
     commits = {c["commit_sha"]: c for c in commit_rows}
 
     legacy_by_slot: dict[tuple, list[tuple]] = defaultdict(list)

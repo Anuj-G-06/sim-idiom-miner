@@ -3,7 +3,7 @@
     sim mine        stages 1-2   frame GitHub, apply the hard gates
     sim measure     stages 3-4   clone, read each file at each commit
     sim rank        stages 5-6   rank on the measured columns, cut to N
-    sim benchmark   detect + match, in one pass
+    sim dataset     find every occurrence, attribute it to a PEP
     sim export      spreadsheet views of any table
     sim all         the chain, end to end
     sim paths       where everything reads and writes
@@ -56,15 +56,13 @@ def cmd_rank(a) -> int:
     return _corpus("cut", argv)
 
 
-def cmd_benchmark(a) -> int:
+def cmd_dataset(a) -> int:
+    """Identification only. Pairing legacy with modern is an eval task."""
     from .benchmark import build as runner                          # noqa: PLC0415
-    argv = ["--files", str(paths.FILES), "--commits", str(paths.REPO_COMMITS),
-            "--rules", str(paths.RULES), "--cache", str(paths.CACHE),
-            "--out", str(paths.BENCHMARK_ROWS)]
+    argv = ["--files", str(paths.FILES), "--rules", str(paths.RULES),
+            "--cache", str(paths.CACHE), "--out", str(paths.DATASET)]
     if a.peps:
         argv += ["--peps"] + [str(p) for p in a.peps]
-    if a.instances:
-        argv += ["--instances-out", str(paths.INSTANCES)]
     if a.csv:
         argv += ["--csv"]
     return runner.main(argv)
@@ -79,7 +77,7 @@ def cmd_export(a) -> int:
 def cmd_all(a) -> int:
     """The whole chain. Stops at the first failure rather than carrying on."""
     for name, fn in (("mine", cmd_mine), ("measure", cmd_measure),
-                     ("rank", cmd_rank), ("benchmark", cmd_benchmark)):
+                     ("rank", cmd_rank), ("dataset", cmd_dataset)):
         print("\n==> %s" % name)
         rc = fn(a)
         if rc:
@@ -130,12 +128,10 @@ def main(argv: list[str] | None = None) -> int:
                    help="select the corpus FOR these PEPs")
     p.set_defaults(fn=cmd_rank)
 
-    p = sub.add_parser("benchmark", help="detect + match, one pass")
+    p = sub.add_parser("dataset", help="find and attribute every occurrence")
     p.add_argument("--peps", type=int, nargs="*", default=None)
-    p.add_argument("--instances", action="store_true",
-                   help="also write the detection-only table")
     p.add_argument("--csv", action="store_true")
-    p.set_defaults(fn=cmd_benchmark)
+    p.set_defaults(fn=cmd_dataset)
 
     p = sub.add_parser("export", help="spreadsheet views")
     p.add_argument("tables", nargs="*")
@@ -147,7 +143,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--at-head", action="store_true")
     p.add_argument("--target", type=int, default=50)
     p.add_argument("--peps", type=int, nargs="*", default=None)
-    p.add_argument("--instances", action="store_true")
     p.add_argument("--csv", action="store_true")
     p.set_defaults(fn=cmd_all)
 

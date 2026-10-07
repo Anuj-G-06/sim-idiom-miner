@@ -72,11 +72,12 @@ FUNNEL = RAW / "funnel.json"
 REPOS = INTERIM / "repos.jsonl"
 REPO_COMMITS = INTERIM / "repo_commits.jsonl"
 FILES = INTERIM / "files.jsonl"
-INSTANCES = INTERIM / "instances.jsonl"
 
 # ---- processed: the dataset ----------------------------------------------
 CORPUS = PROCESSED / "corpus.jsonl"
-BENCHMARK_ROWS = PROCESSED / "benchmark.jsonl"
+# The dataset: every idiom occurrence, located and attributed. Pairing is
+# an evaluation concern and produces its own output later.
+DATASET = PROCESSED / "instances.jsonl"
 SPLITS = PROCESSED / "splits"
 
 # ---- rules are code, not data ------------------------------------------

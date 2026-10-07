@@ -1,16 +1,19 @@
-"""Build the benchmark: layer 1's tables + the rules -> benchmark.jsonl.
+"""Build the dataset: layer 1's tables + the rules -> instances.jsonl.
 
     python -m sim_miner.benchmark.build --peps 484 526 589 604 702
     python -m sim_miner.benchmark.build --csv          # also a spreadsheet view
 
-One pass. Detection and matching are a single stage -- the rules carry
-`side: modern | legacy`, so what pairs is decided by the same files that
-decide what is found -- and running them together means no intermediate
-file to keep in sync. `--instances-out` still writes the detection-only
-table for anyone who wants it.
+WHERE THIS STOPS. The dataset identifies occurrences and attributes each
+to a PEP. It does NOT pair legacy with modern: a pair is a TASK ("here is
+legacy, produce modern"), and tasks belong to evaluation. Where an idiom
+occurs, at which commit, under which interpreter floor, are facts, and
+facts are the dataset. Pairing lives in `sim_miner/evaluation/`.
 
-This module is the only part that knows layer 1 exists. `detect` and
-`annotate` take plain values and could be fed by anything.
+`side` stays, because "this is the legacy form of PEP 604" is observable
+in one file. Pairing two sides together is what moves.
+
+This module is the only part that knows layer 1 exists. `detect` takes
+plain values and could be fed by anything.
 
 A row is a REFERENCE -- repo, commit, path, line span -- never a copy of
 the source. The clones are already on disk and the rest is one join away:
@@ -28,7 +31,6 @@ from collections import defaultdict
 from pathlib import Path
 
 from .. import paths
-from .annotate import annotate
 from .detect import detect, load_rules
 
 SCHEMA_VERSION = 1
@@ -130,18 +132,9 @@ def to_csv(rows: list[dict], dest: Path, limit: int = 0) -> int:
     """
     flat = []
     for r in (rows[:limit] if limit else rows):
-        ni = r.get("non_idiomatic") or {}
-        row = {k: v for k, v in r.items() if k != "non_idiomatic"}
+        row = dict(r)
         row["permalink"] = permalink(r["full_name"], r["commit_sha"],
                                      r["file_path"], r["line_start"], r["line_end"])
-        row["ni_commit"] = ni.get("commit_sha", "")
-        row["ni_line_start"] = ni.get("line_start", "")
-        row["ni_line_end"] = ni.get("line_end", "")
-        # The counterpart's own commit: linking it at the modern sha would
-        # show code that had already been replaced.
-        row["ni_permalink"] = permalink(r["full_name"], ni.get("commit_sha"),
-                                        ni.get("file_path"), ni.get("line_start"),
-                                        ni.get("line_end")) if ni else ""
         flat.append(row)
     if not flat:
         return 0
@@ -166,14 +159,11 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="sim_miner.benchmark.build", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--files", default=str(paths.FILES))
-    ap.add_argument("--commits", default=str(paths.REPO_COMMITS))
     ap.add_argument("--rules", default=str(paths.RULES))
     ap.add_argument("--peps", type=int, nargs="*", default=None,
                     help="allowlist; omit for every rule found")
     ap.add_argument("--cache", default=str(paths.CACHE))
-    ap.add_argument("--out", default=str(paths.BENCHMARK_ROWS))
-    ap.add_argument("--instances-out", default=None,
-                    help="also write the detection-only table")
+    ap.add_argument("--out", default=str(paths.DATASET))
     ap.add_argument("--csv", action="store_true", help="also write a spreadsheet view")
     ap.add_argument("--csv-limit", type=int, default=50000)
     args = ap.parse_args(argv)
@@ -184,16 +174,9 @@ def main(argv: list[str] | None = None) -> int:
     print("  %d file rows, %d rules over %d idioms"
           % (len(file_rows), len(rules), len({r.idiom_id for r in rules})))
 
-    instances = build(file_rows, rules, Path(args.cache).resolve())
-    print("  detected %d occurrences" % len(instances))
-    if args.instances_out:
-        _write(instances, Path(args.instances_out))
-
-    rows = annotate(instances, _load(Path(args.commits)))
+    rows = build(file_rows, rules, Path(args.cache).resolve())
     _write(rows, Path(args.out))
-    paired = sum(1 for r in rows if r["cut"] == "paired")
-    print("  wrote %s  %d rows  (%d paired, %d unpaired)"
-          % (args.out, len(rows), paired, len(rows) - paired))
+    print("  wrote %s  %d rows" % (args.out, len(rows)))
 
     if args.csv:
         dest = Path(args.out).with_suffix(".csv")

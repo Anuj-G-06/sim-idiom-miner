@@ -1,8 +1,8 @@
 # SIM
 
 **An evolving benchmark for Python idiom adoption.** Mines real repositories for
-PEP-defined idioms, dates each to the commit that introduced it, and pairs the
-modern form with the legacy one it replaced.
+PEP-defined idioms and locates each one — repository, commit, file, line span —
+against the Python version that project supported at the time.
 
 Evolving in two senses: idioms are rule files, so a new PEP is a YAML file and
 not a code change; and every measurement is taken at a *moment* — a file as it
@@ -14,7 +14,7 @@ was at a commit, judged against the Python version that project supported then.
 uv sync                          # creates .venv from uv.lock
 cp .env.example .env             # then paste a token into GITHUB_TOKEN
 uv run sim paths                 # check: prints where data goes
-uv run pytest                    # 267 tests, no network
+uv run pytest                    # 322 tests, no network
 ```
 
 Also needs **git 2.36+** (`--diff-merges=first-parent` drives both history walks).
@@ -33,7 +33,7 @@ Also needs **git 2.36+** (`--diff-merges=first-parent` drives both history walks
 uv run sim mine                            # frame GitHub + gate        -> raw/
 uv run sim measure --repos 5               # clone + measure per commit -> interim/
 uv run sim rank --target 50                # rank + cut                 -> processed/
-uv run sim benchmark --peps 604 --csv      # detect + match             -> processed/
+uv run sim dataset --peps 604 --csv        # detect + attribute         -> processed/
 
 uv run sim all --peps 484 526 589 604 702  # the whole chain
 uv run sim paths                           # where everything reads and writes
@@ -53,33 +53,39 @@ Four tables. `full_name` joins them; `(full_name, commit_sha)` addresses a momen
 | `interim/repos.jsonl` | repository | what doesn't change |
 | `interim/repo_commits.jsonl` | (repo, commit) | the repo over time |
 | `interim/files.jsonl` | (file, commit) | the file over time |
-| `processed/benchmark.jsonl` | **code block** | where an idiom occurs |
+| `processed/instances.jsonl` | **code block** | where an idiom occurs |
 
-A benchmark row is a reference, never a copy — the clones are on disk and the
-rest is one join away:
+A row is a reference, never a copy — the clones are on disk and the rest is one
+join away:
 
 ```json
 {"instance_id": "havakv__pycox__b30832d9bd__pycox_models_base__deprecated-decorator__L98C8",
  "full_name": "havakv/pycox", "commit_sha": "b30832d9…", "file_path": "pycox/models/base.py",
  "line_start": 98, "line_end": 98, "col_start": 8, "col_end": 68,
  "pep": 702, "idiom_id": "deprecated-decorator", "side": "legacy",
- "cut": "unpaired", "pair_source": null, "non_idiomatic": null}
+ "rule_id": "pep702-legacy", "schema_version": 1}
 ```
 
 `--csv` adds a clickable GitHub permalink per row. `instance_id` is
 deterministic, so two runs compare row by row.
 
+**Where the dataset stops.** It records what is *there*: an occurrence, its PEP,
+its moment, the interpreter floor that applied. It does not pair a modern block
+with the legacy one it replaced — a pair is a *task*, and tasks are built in
+[`sim_miner/evaluation/`](sim_miner/evaluation/) from these rows.
+
 ## Limitations
 
 Measured, not suspected.
 
-> [!CAUTION]
-> **The paired cut is unreliable.** 86.8% of `paired` rows still have the legacy
-> form present at the commit that supposedly replaced it — pairing keys on
-> `(file, idiom)` when it needs the enclosing symbol. Treat it as an upper bound.
-
-- **Rule precision varies.** PEP 526's rule counts function parameters as
-  variable annotations; PEP 484's returns whole function bodies.
+- **Rule precision varies**, and this is the open problem. PEP 526's rule counts
+  function parameters as variable annotations; PEP 484's returns whole function
+  bodies; PEP 698's fires on any method override. Detector accuracy is unmeasured
+  against human labels.
+- **The pairing baseline is 86.8% wrong.** On eval-side pairing, 86.8% of rows
+  called `paired` still have the legacy form present at the commit that
+  supposedly replaced it — the key is `(file, idiom)` when it needs the enclosing
+  symbol. Kept as the baseline to beat, not as ground truth.
 - **6 of 20 sampled repositories declare no Python floor**, so they cannot enter
   an eligibility denominator. CI matrices recover about a third.
 - **`py_files_total` over-counts** where a file changes only inside a merge.
@@ -90,7 +96,8 @@ Measured, not suspected.
 ```text
 sim_miner/
   corpus/      which repositories, and what is in them
-  benchmark/   detection and matching, one pass
+  benchmark/   detect an occurrence, attribute it to a PEP
+  evaluation/  turn those facts into scored tasks
   rules/       41 ast-grep rules across 26 PEPs
 data/
   external/    committed inputs + the clone cache (gitignored)
