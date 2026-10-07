@@ -23,7 +23,8 @@ from pathlib import Path
 # The repo-wide data tree; see sim_miner/paths.py.
 _D = Path(__file__).resolve().parents[2] / "data"
 
-from .gates import DEFAULTS, apply_gates
+from ..runconfig import load_config
+from .gates import apply_gates, gate_config
 from .funnel import Funnel
 from .github import search_repos, to_candidate
 
@@ -43,9 +44,11 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument("--bands", nargs="+", default=DEFAULT_BANDS,
                    help="star bands to sample; default %(default)s")
     p.add_argument("--language", default="Python")
-    p.add_argument("--stars-min", type=int, default=DEFAULTS["stars_min"])
-    p.add_argument("--py-files-min", type=int, default=DEFAULTS["py_files_min"])
-    p.add_argument("--committers-min", type=int, default=DEFAULTS["committers_min"])
+    # Defaults live in config.yaml. These override it for one run; None
+    # means "no opinion", so the file's value stands.
+    p.add_argument("--config", default=None, help="path to a run config")
+    p.add_argument("--py-files-min", type=int, default=None)
+    p.add_argument("--committers-min", type=int, default=None)
     p.add_argument("--no-packaging-manifest", action="store_true",
                    help="drop the 'is an installable package' gate")
     p.add_argument("--out", default=str(_D / "raw" / "candidates.jsonl"))
@@ -57,12 +60,15 @@ def build_argparser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_argparser().parse_args(argv)
-    cfg = dict(DEFAULTS)
-    cfg["stars_min"] = args.stars_min
-    cfg["py_files_min"] = args.py_files_min
-    cfg["committers_min"] = args.committers_min
+    run = load_config(args.config)
+    over = {}
+    if args.py_files_min is not None:
+        over["min_py_files"] = args.py_files_min
+    if args.committers_min is not None:
+        over["min_committers"] = args.committers_min
     if args.no_packaging_manifest:
-        cfg["require_packaging_manifest"] = False
+        over["require_packaging_manifest"] = False
+    cfg = gate_config({"gates": dict(run["gates"], **over)})
 
     snapshot = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 

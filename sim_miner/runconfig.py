@@ -40,7 +40,8 @@ DEFAULTS: dict = {
         "seed": 20260927,
     },
     "gates": {
-        "min_stars": 500,
+        # No star check here: the frame query already filters per band, so
+        # re-testing it was redundant. Star bands live under `frame`.
         "min_committers": 2,         # reaper: single-author skews to scripts
         "min_py_files": 30,          # reaper; the largest gate, -121 of 440
         "exclude_archived": False,   # archived code was still written

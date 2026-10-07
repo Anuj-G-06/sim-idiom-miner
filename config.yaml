@@ -38,11 +38,9 @@ frame:
 # STAGE 2 — gates: hard pass/fail. Every rejection is counted in the funnel.
 # ---------------------------------------------------------------------------
 gates:
-  # Re-checked here even though the frame query already filters on it. The
-  # only real benefit is that the gate layer is self-contained and testable
-  # without a network, and that one place records one reason per repo.
-  # Set to 0 to disable.
-  min_stars: 500
+  # No star threshold here. The frame query already filters per band
+  # (stars:500..999 and so on), so a second check was redundant. To change
+  # the star floor, edit frame.star_bands above.
 
   # reaper (Munaiah 2017): single-author repositories skew toward abandoned
   # scripts rather than engineered projects.

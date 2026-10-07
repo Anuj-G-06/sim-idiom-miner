@@ -19,9 +19,9 @@ from sim_miner.runconfig import DEFAULTS, load_config, merge
 
 def test_the_shipped_config_parses():
     cfg = load_config(ROOT / "config.yaml")
-    assert cfg["gates"]["min_stars"] == 500
     assert cfg["gates"]["min_py_files"] == 30
     assert cfg["gates"]["min_committers"] == 2
+    assert cfg["frame"]["star_bands"][0][0] == 500
 
 
 def test_a_missing_config_falls_back_to_defaults():
@@ -50,8 +50,12 @@ def test_none_from_a_cli_flag_does_not_clobber_the_config():
 
 
 def test_the_three_knobs_asked_for_are_tunable():
-    for key in ("min_stars", "min_py_files", "min_committers"):
+    # min files and min contributors are gates; the star floor is the
+    # bottom of the first frame band, since the frame query is where stars
+    # are actually filtered.
+    for key in ("min_py_files", "min_committers"):
         assert key in DEFAULTS["gates"], key
+    assert DEFAULTS["frame"]["star_bands"][0][0] == 500
 
 
 def test_license_and_notebook_gates_default_OFF():
