@@ -270,8 +270,11 @@ CHAIN_ARGS = ("--first-parent", "--diff-merges=first-parent")
 
 def commit_chain(repo: Path) -> dict[str, list]:
     """Every commit touching every file, newest first — one subprocess."""
-    log = git(repo, "log", *CHAIN_ARGS,
-              "--format=@@@%H%x09%aI", "--name-only")
+    # --raw --numstat, not --name-only: the churn per file was already in
+    # reach and was being discarded. -M so a moved file is one rename
+    # rather than a delete plus an add.
+    log = git(repo, "log", *CHAIN_ARGS, "--raw", "--numstat", "-M",
+              "--format=@@@%H%x09%aI")
     return parse_commit_chain(log)
 
 
@@ -328,7 +331,7 @@ def main(argv: list[str] | None = None) -> int:
             backfilled = backfill(dest, git)
         wanted: list[tuple[str, str]] = []
         for rel in sorted(tracked):
-            for sha_c, _when in (chain.get(rel) or []):
+            for sha_c, _when, _churn in (chain.get(rel) or []):
                 wanted.append((sha_c, rel))
         blobs = {} if args.at_head else read_many(dest, wanted)
 
@@ -340,7 +343,12 @@ def main(argv: list[str] | None = None) -> int:
             entries = chain.get(rel) or []
             if not entries:
                 continue                     # never touched in the window we walked
-            for sha_c, when in entries:
+            # The chain is newest-first, so the LAST entry is the file's
+            # first appearance in the walked window and `ordinal` counts
+            # forward from it.
+            born = entries[-1][1]
+            n_entries = len(entries)
+            for pos, (sha_c, when, churn) in enumerate(entries):
                 content = blobs.get((sha_c, rel))
                 if content is None:
                     if not args.at_head:
@@ -359,7 +367,9 @@ def main(argv: list[str] | None = None) -> int:
                 row = build_file_row(
                     full_name=name, commit_sha=sha_c, author_date=when,
                     file_path=rel, content=content,
-                    floor_at_commit=floor_at(timeline, when))
+                    floor_at_commit=floor_at(timeline, when),
+                    first_seen=born, ordinal=n_entries - 1 - pos,
+                    churn=churn)
                 out.write(json.dumps(row) + "\n")
                 mine.append(row)
                 n += 1

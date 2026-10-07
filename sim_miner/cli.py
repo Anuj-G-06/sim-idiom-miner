@@ -25,9 +25,8 @@ import sys
 from . import paths
 
 
-def _miner(module: str, argv: list[str]) -> int:
-    """Run a layer-1 CLI, which lives in the sim_miner package."""
-    sys.path.insert(0, str(paths.REPO / "sim_miner"))
+def _corpus(module: str, argv: list[str]) -> int:
+    """Delegate to a corpus-stage module. Nothing is reimplemented here."""
     import importlib                                              # noqa: PLC0415
     return importlib.import_module("sim_miner.corpus." + module).main(argv)
 

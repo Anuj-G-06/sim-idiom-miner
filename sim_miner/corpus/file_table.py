@@ -27,11 +27,26 @@ Why each group is here:
 from __future__ import annotations
 
 import datetime as dt
+import re
 import hashlib
 
 from .code_metrics import (ast_metrics, classify_path, future_imports,
                     identifier_literal_tokens, line_metrics)
 from .version import fmt as fmt_version, pack_or_none
+
+# Columns that measure idiom USAGE rather than opportunity. Recorded for
+# analysis; never permitted to feed a gate or a ranking term, or the study
+# would guarantee its own result. Standing rule 3.
+def _age_days(first_seen, when) -> int | None:
+    """How old the file was at this commit. None if its birth is unknown."""
+    if first_seen is None or when is None:
+        return None
+    return max(0, (when - first_seen).days)
+
+
+NUMERATOR_COLUMNS = frozenset({
+    "annotated_functions", "annotated_params", "future_imports",
+})
 
 FILE_COLUMNS = (
     # identity. full_name is the FOREIGN KEY into repos.jsonl, and it carries
@@ -41,6 +56,20 @@ FILE_COLUMNS = (
     # size and shape
     "loc", "sloc", "blank_lines", "comment_lines", "chars",
     "ast_nodes", "functions", "classes", "parses",
+    # complexity -- does complex code resist modernisation?
+    "max_nesting", "cyclomatic", "max_function_length",
+    # typing posture. imports_typing_extensions is DENOMINATOR-relevant:
+    # a backport lets an idiom appear below the declared floor.
+    "imports_typing", "imports_typing_extensions",
+    "annotated_functions", "total_params", "annotated_params",
+    # documentation and dependency surface
+    "docstring_count", "has_module_docstring", "import_count",
+    # where the file sits and what it is
+    "path_depth", "is_init", "is_entrypoint",
+    # churn: what THIS commit did to THIS file, and how old it was then.
+    # The data was already in the --numstat pass and thrown away.
+    "lines_added", "lines_deleted", "change_kind",
+    "file_age_days", "commit_ordinal",
     # content, for downstream equivalence judgements
     "content_sha256", "identifier_literal_tokens",
     # eligibility inputs
@@ -51,11 +80,14 @@ FILE_COLUMNS = (
 
 
 def build_file_row(*, full_name: str, commit_sha: str,
-                   author_date: dt.date, file_path: str, content: str,
-                   floor_at_commit: tuple[int, int] | None) -> dict:
+                   author_date: dt.datetime, file_path: str, content: str,
+                   floor_at_commit: tuple[int, int] | None,
+                   first_seen: dt.datetime | None = None,
+                   ordinal: int = 0, churn: dict | None = None) -> dict:
     lm = line_metrics(content)
     am = ast_metrics(content)
     kind = classify_path(file_path)
+    rel = file_path.replace("\\", "/").lstrip("/")
     return {
         "full_name": full_name,
         "commit_sha": commit_sha,
@@ -68,6 +100,25 @@ def build_file_row(*, full_name: str, commit_sha: str,
         "comment_lines": lm.comment_lines,
         "chars": lm.chars,
         "ast_nodes": am.nodes,
+        "max_nesting": am.max_nesting,
+        "cyclomatic": am.cyclomatic,
+        "max_function_length": am.max_function_length,
+        "imports_typing": am.imports_typing,
+        "imports_typing_extensions": am.imports_typing_extensions,
+        "annotated_functions": am.annotated_functions,
+        "total_params": am.total_params,
+        "annotated_params": am.annotated_params,
+        "docstring_count": am.docstring_count,
+        "has_module_docstring": am.has_module_docstring,
+        "import_count": am.import_count,
+        "path_depth": rel.count("/"),
+        "is_init": rel.rsplit("/", 1)[-1] == "__init__.py",
+        "is_entrypoint": '__name__' in content and '__main__' in content,
+        "lines_added": (churn or {}).get("lines_added", 0),
+        "lines_deleted": (churn or {}).get("lines_deleted", 0),
+        "change_kind": (churn or {}).get("change_kind"),
+        "file_age_days": _age_days(first_seen, author_date),
+        "commit_ordinal": ordinal,
         "functions": am.functions,
         "classes": am.classes,
         "parses": am.parses,
@@ -89,36 +140,79 @@ def build_file_row(*, full_name: str, commit_sha: str,
     }
 
 
-def parse_commit_chain(git_log: str) -> dict[str, list[tuple[str, dt.date]]]:
-    """Every commit that touched each file, newest first.
+_RAW_LINE = re.compile(r"^:[0-7]{6} [0-7]{6} [0-9a-f]+ [0-9a-f]+ ([A-Z])\d*\t(.*)$")
 
-    The chain IS the timeseries, and it is the finest granularity git offers
-    without reading blobs. Keeping only the newest touch answers "what is this
-    file now"; keeping the chain answers "when did this change, and what was
-    the interpreter floor at that moment" - which is the only way to date a
-    first use, or to spot one that predates the release.
 
-    Parsed from a single `git log --format=@@@%H%x09%aI --name-only` walk, so
-    it costs one subprocess per repository rather than one per file.
+def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
+    """Every commit touching every file, newest first, WITH its churn.
+
+    Parsed from one `git log --raw --numstat` walk, so it costs one
+    subprocess per repository rather than one per file. Each entry is
+    (commit_sha, author_datetime, churn), where churn carries what this
+    commit did to THIS file -- lines added and deleted, and whether the
+    file was added, modified, deleted or renamed.
+
+    The churn was always in the output and was being discarded. Without it
+    per file, the corpus cannot answer whether actively-edited files adopt
+    idioms sooner, which is the most interesting question its design
+    supports.
     """
-    out: dict[str, list[tuple[str, dt.datetime]]] = {}
+    out: dict[str, list[tuple]] = {}
     sha: str | None = None
     when: dt.datetime | None = None
+    pending: dict[str, dict] = {}
+
+    def flush():
+        for path, churn in pending.items():
+            out.setdefault(path, []).append((sha, when, churn))
+        pending.clear()
+
     for line in git_log.splitlines():
         if line.startswith("@@@"):
-            sha, _, iso = line[3:].partition("	")
+            flush()
+            head_, _, iso = line[3:].partition("	")
+            sha = head_
             try:
-                # The FULL timestamp, not iso[:10]. The floor is resolved
-                # from this, and truncating to the day made every commit
-                # sharing a date with a manifest edit take the new floor --
-                # including ones made hours before it.
+                # The FULL timestamp. Truncating to the day made every
+                # commit sharing a date with a manifest edit take the new
+                # interpreter floor, including ones written hours before.
                 when = dt.datetime.fromisoformat(iso.strip())
             except ValueError:
                 sha, when = None, None
             continue
-        path = line.strip()
-        if path and sha and when:
-            out.setdefault(path, []).append((sha, when))
+        if sha is None:
+            continue
+
+        m = _RAW_LINE.match(line)
+        if m:
+            kind, paths = m.group(1), m.group(2).split("	")
+            path = paths[-1]          # for a rename, the NEW name
+            pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
+            pending[path]["change_kind"] = kind
+            continue
+
+        parts = line.split("	")
+        if len(parts) == 1 and parts[0].strip():
+            # `--name-only` output: a bare path, no churn available. Kept
+            # so a log captured either way still parses.
+            pending.setdefault(parts[0].strip(),
+                               {"lines_added": 0, "lines_deleted": 0,
+                                "change_kind": None})
+            continue
+        if len(parts) >= 3:
+            add_s, del_s, path = parts[0], parts[1], parts[-1]
+            if not path:
+                continue
+            e = pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
+            e.setdefault("change_kind", None)
+            # git writes "-	-" for a binary file: no line counts exist.
+            if add_s != "-" and del_s != "-":
+                try:
+                    e["lines_added"] += int(add_s)
+                    e["lines_deleted"] += int(del_s)
+                except ValueError:
+                    pass
+    flush()
     return out
 
 
