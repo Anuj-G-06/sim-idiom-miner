@@ -8,6 +8,63 @@ Evolving in two senses: idioms are rule files, so a new PEP is a YAML file and
 not a code change; and every measurement is taken at a *moment* — a file as it
 was at a commit, judged against the Python version that project supported then.
 
+## Pipeline
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 34, "rankSpacing": 44, "padding": 10, "curve": "basis"}}}%%
+flowchart TB
+
+    Q["GitHub code search<br/>4 star bands, random sample"]
+    G{{"gates<br/>&ge;30 .py &middot; &ge;2 committers"}}
+    C["blobless clone"]
+    W["first-parent walk<br/>every commit, counted once"]
+    F{{"interpreter floor<br/>resolved per commit"}}
+
+    T1[("repos<br/>per repository")]
+    T2[("repo_commits<br/>per commit &middot; 39 cols")]
+    T3[("files<br/>per file-commit &middot; 40 cols")]
+
+    R["41 ast-grep rules<br/>25 PEPs, one YAML each"]
+    M["match &middot; attribute to a PEP"]
+    OUT(["instances.jsonl &mdash; THE DATASET<br/>a reference, never a copy"])
+    subgraph EV["EVALUATION &mdash; designed, not built"]
+        E["pair legacy &harr; modern<br/>score recall <b>and restraint</b>"]
+    end
+
+    Q --> G --> C --> W
+    W --> T1
+    W --> T2
+    W --> T3
+    F --> T2
+    F --> T3
+    C --> F
+    T3 --> M
+    R --> M
+    M --> OUT --> E
+
+    classDef sel   fill:#1f6feb,stroke:#1158c7,color:#ffffff
+    classDef meas  fill:#8250df,stroke:#6639ba,color:#ffffff
+    classDef floor fill:#9a6700,stroke:#7d4e00,stroke-width:2px,color:#ffffff
+    classDef store fill:#3d444d,stroke:#8b949e,color:#ffffff
+    classDef det   fill:#1a7f37,stroke:#116329,color:#ffffff
+    classDef deliv fill:#116329,stroke:#2da44e,stroke-width:3px,color:#ffffff
+    classDef todo  fill:#5a6169,stroke:#8b949e,stroke-width:2px,stroke-dasharray:5 4,color:#ffffff
+
+    class Q,G,C sel
+    class W meas
+    class F floor
+    class T1,T2,T3 store
+    class R,M det
+    class OUT deliv
+    class E todo
+    classDef phase fill:none,stroke:#8b949e,stroke-dasharray:5 4
+    class EV phase
+```
+
+Nothing is read at HEAD. Every `.py` file is measured at each commit that
+touched it, against the interpreter floor in force *then* — which is what
+separates **adoption** from **usage**.
+
 ## Set up
 
 ```bash
@@ -98,7 +155,7 @@ sim_miner/
   corpus/      which repositories, and what is in them
   benchmark/   detect an occurrence, attribute it to a PEP
   evaluation/  turn those facts into scored tasks
-  rules/       41 ast-grep rules across 26 PEPs
+  rules/       41 ast-grep rules across 25 PEPs
 data/
   external/    committed inputs + the clone cache (gitignored)
   raw/         pulled unchanged, immutable
