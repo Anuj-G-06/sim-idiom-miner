@@ -1,12 +1,69 @@
 # SIM
 
 **An evolving benchmark for Python idiom adoption.** Mines real repositories for
-PEP-defined idioms and locates each one — repository, commit, file, line span —
+PEP-defined idioms and locates each one (repository, commit, file, line span)
 against the Python version that project supported at the time.
 
 Evolving in two senses: idioms are rule files, so a new PEP is a YAML file and
-not a code change; and every measurement is taken at a *moment* — a file as it
+not a code change; and every measurement is taken at a *moment*: a file as it
 was at a commit, judged against the Python version that project supported then.
+
+## Pipeline
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 34, "rankSpacing": 44, "padding": 10, "curve": "basis"}}}%%
+flowchart TB
+
+    Q["GitHub code search<br/>sampled across star bands"]
+    G{{"quality gates"}}
+    C["clone each repository"]
+    W["walk its whole history"]
+    F{{"which Python version<br/>did it support then?"}}
+
+    T1[("repos<br/>a row per repository")]
+    T2[("repo_commits<br/>a row per commit")]
+    T3[("files<br/>a row per file, per commit")]
+
+    R["ast-grep rules<br/>one file per idiom"]
+    M["find idioms,<br/>attribute each to a PEP"]
+    OUT(["THE DATASET: instances.jsonl<br/>a reference, never a copy"])
+    subgraph EV["EVALUATION: designed, not built"]
+        E["pair legacy &harr; modern,<br/>then score a model"]
+    end
+
+    Q --> G --> C --> W
+    W --> T1
+    W --> T2
+    W --> T3
+    F --> T2
+    F --> T3
+    C --> F
+    T3 --> M
+    R --> M
+    M --> OUT --> E
+
+    classDef sel   fill:#1f6feb,stroke:#1158c7,color:#ffffff
+    classDef meas  fill:#8250df,stroke:#6639ba,color:#ffffff
+    classDef floor fill:#9a6700,stroke:#7d4e00,stroke-width:2px,color:#ffffff
+    classDef store fill:#3d444d,stroke:#8b949e,color:#ffffff
+    classDef det   fill:#1a7f37,stroke:#116329,color:#ffffff
+    classDef deliv fill:#116329,stroke:#2da44e,stroke-width:3px,color:#ffffff
+    classDef todo  fill:#5a6169,stroke:#8b949e,stroke-width:2px,stroke-dasharray:5 4,color:#ffffff
+
+    class Q,G,C sel
+    class W meas
+    class F floor
+    class T1,T2,T3 store
+    class R,M det
+    class OUT deliv
+    class E todo
+    classDef phase fill:none,stroke:#8b949e,stroke-dasharray:5 4
+    class EV phase
+```
+
+Nothing is read at HEAD. Every `.py` file is measured at each commit that
+touched it, against the Python version in force *then*. That is what separates
+**adoption** from **usage**.
 
 ## Set up
 
@@ -22,7 +79,7 @@ Also needs **git 2.36+** (`--diff-merges=first-parent` drives both history walks
 > [!NOTE]
 > Create the GitHub token with **no scopes ticked**. It buys rate limit
 > (60/hr → 5,000/hr), not access: everything read is public and nothing is ever
-> written. Don't tick `public_repo` — that grants *write* access to your repos.
+> written. Don't tick `public_repo`, which grants *write* access to your repos.
 > [Classic](https://github.com/settings/tokens) ·
 > [fine-grained](https://github.com/settings/personal-access-tokens/new)
 > (*Public repositories, read-only*).
@@ -55,7 +112,7 @@ Four tables. `full_name` joins them; `(full_name, commit_sha)` addresses a momen
 | `interim/files.jsonl` | (file, commit) | the file over time |
 | `processed/instances.jsonl` | **code block** | where an idiom occurs |
 
-A row is a reference, never a copy — the clones are on disk and the rest is one
+A row is a reference, never a copy. The clones are on disk and the rest is one
 join away:
 
 ```json
@@ -71,7 +128,7 @@ deterministic, so two runs compare row by row.
 
 **Where the dataset stops.** It records what is *there*: an occurrence, its PEP,
 its moment, the interpreter floor that applied. It does not pair a modern block
-with the legacy one it replaced — a pair is a *task*, and tasks are built in
+with the legacy one it replaced. A pair is a *task*, and tasks are built in
 [`sim_miner/evaluation/`](sim_miner/evaluation/) from these rows.
 
 ## Limitations
@@ -84,7 +141,7 @@ Measured, not suspected.
   against human labels.
 - **The pairing baseline is 86.8% wrong.** On eval-side pairing, 86.8% of rows
   called `paired` still have the legacy form present at the commit that
-  supposedly replaced it — the key is `(file, idiom)` when it needs the enclosing
+  supposedly replaced it. The key is `(file, idiom)` when it needs the enclosing
   symbol. Kept as the baseline to beat, not as ground truth.
 - **6 of 20 sampled repositories declare no Python floor**, so they cannot enter
   an eligibility denominator. CI matrices recover about a third.
@@ -98,7 +155,7 @@ sim_miner/
   corpus/      which repositories, and what is in them
   benchmark/   detect an occurrence, attribute it to a PEP
   evaluation/  turn those facts into scored tasks
-  rules/       41 ast-grep rules across 26 PEPs
+  rules/       41 ast-grep rules across 25 PEPs
 data/
   external/    committed inputs + the clone cache (gitignored)
   raw/         pulled unchanged, immutable
@@ -112,8 +169,8 @@ every threshold and why, including retired stages and the reason they went.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The dataset is **references** — repository,
-commit, path, line span — and contains no source from any mined project, so
+MIT, see [LICENSE](LICENSE). The dataset is **references** (repository,
+commit, path, line span) and contains no source from any mined project, so
 no mined licence propagates. Resolving a reference fetches code from the
 project that published it, under that project's terms. Every repository's
 SPDX licence is recorded in `interim/repos.jsonl`.
@@ -122,4 +179,4 @@ SPDX licence is recorded in `interim/repos.jsonl`.
 
 Two rules the code enforces mechanically: a filter may ask whether a repository
 gives an idiom a *chance* to appear, never whether it does; and the detection
-engine knows no PEP — a test reads its source and fails if a PEP number appears.
+engine knows no PEP: a test reads its source and fails if a PEP number appears.
