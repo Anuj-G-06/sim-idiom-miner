@@ -71,7 +71,7 @@ touched it, against the Python version in force *then*. That is what separates
 uv sync                          # creates .venv from uv.lock
 cp .env.example .env             # then paste a token into GITHUB_TOKEN
 uv run sim paths                 # check: prints where data goes
-uv run pytest                    # 322 tests, no network
+uv run pytest                    # the full suite, no network
 ```
 
 Also needs **git 2.36+** (`--diff-merges=first-parent` drives both history walks).
@@ -97,8 +97,8 @@ uv run sim paths                           # where everything reads and writes
 ```
 
 > [!WARNING]
-> A full run clones ~7 GB for 79 repositories into `data/external/repos/` and
-> takes hours. Start with `--repos 5`. `SIM_CACHE` and `SIM_DATA` in `.env`
+> A full run clones several GB into `data/external/repos/` and takes hours.
+> Start with `--repos 5`. `SIM_CACHE` and `SIM_DATA` in `.env`
 > move the tree to another disk.
 
 ## Output
@@ -155,7 +155,7 @@ sim_miner/
   corpus/      which repositories, and what is in them
   benchmark/   detect an occurrence, attribute it to a PEP
   evaluation/  turn those facts into scored tasks
-  rules/       41 ast-grep rules across 25 PEPs
+  rules/       ast-grep rules, one file per idiom
 data/
   external/    committed inputs + the clone cache (gitignored)
   raw/         pulled unchanged, immutable
