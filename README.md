@@ -1,11 +1,11 @@
 # SIM
 
 **An evolving benchmark for Python idiom adoption.** Mines real repositories for
-PEP-defined idioms and locates each one — repository, commit, file, line span —
+PEP-defined idioms and locates each one (repository, commit, file, line span)
 against the Python version that project supported at the time.
 
 Evolving in two senses: idioms are rule files, so a new PEP is a YAML file and
-not a code change; and every measurement is taken at a *moment* — a file as it
+not a code change; and every measurement is taken at a *moment*: a file as it
 was at a commit, judged against the Python version that project supported then.
 
 ## Pipeline
@@ -14,21 +14,21 @@ was at a commit, judged against the Python version that project supported then.
 %%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 34, "rankSpacing": 44, "padding": 10, "curve": "basis"}}}%%
 flowchart TB
 
-    Q["GitHub code search<br/>4 star bands, random sample"]
-    G{{"gates<br/>&ge;30 .py &middot; &ge;2 committers"}}
-    C["blobless clone"]
-    W["first-parent walk<br/>every commit, counted once"]
-    F{{"interpreter floor<br/>resolved per commit"}}
+    Q["GitHub code search<br/>sampled across star bands"]
+    G{{"quality gates"}}
+    C["clone each repository"]
+    W["walk its whole history"]
+    F{{"which Python version<br/>did it support then?"}}
 
-    T1[("repos<br/>per repository")]
-    T2[("repo_commits<br/>per commit &middot; 39 cols")]
-    T3[("files<br/>per file-commit &middot; 40 cols")]
+    T1[("repos<br/>a row per repository")]
+    T2[("repo_commits<br/>a row per commit")]
+    T3[("files<br/>a row per file, per commit")]
 
-    R["41 ast-grep rules<br/>25 PEPs, one YAML each"]
-    M["match &middot; attribute to a PEP"]
-    OUT(["instances.jsonl &mdash; THE DATASET<br/>a reference, never a copy"])
-    subgraph EV["EVALUATION &mdash; designed, not built"]
-        E["pair legacy &harr; modern<br/>score recall <b>and restraint</b>"]
+    R["ast-grep rules<br/>one file per idiom"]
+    M["find idioms,<br/>attribute each to a PEP"]
+    OUT(["THE DATASET: instances.jsonl<br/>a reference, never a copy"])
+    subgraph EV["EVALUATION: designed, not built"]
+        E["pair legacy &harr; modern,<br/>then score a model"]
     end
 
     Q --> G --> C --> W
@@ -62,8 +62,8 @@ flowchart TB
 ```
 
 Nothing is read at HEAD. Every `.py` file is measured at each commit that
-touched it, against the interpreter floor in force *then* — which is what
-separates **adoption** from **usage**.
+touched it, against the Python version in force *then*. That is what separates
+**adoption** from **usage**.
 
 ## Set up
 
@@ -79,7 +79,7 @@ Also needs **git 2.36+** (`--diff-merges=first-parent` drives both history walks
 > [!NOTE]
 > Create the GitHub token with **no scopes ticked**. It buys rate limit
 > (60/hr → 5,000/hr), not access: everything read is public and nothing is ever
-> written. Don't tick `public_repo` — that grants *write* access to your repos.
+> written. Don't tick `public_repo`, which grants *write* access to your repos.
 > [Classic](https://github.com/settings/tokens) ·
 > [fine-grained](https://github.com/settings/personal-access-tokens/new)
 > (*Public repositories, read-only*).
@@ -112,7 +112,7 @@ Four tables. `full_name` joins them; `(full_name, commit_sha)` addresses a momen
 | `interim/files.jsonl` | (file, commit) | the file over time |
 | `processed/instances.jsonl` | **code block** | where an idiom occurs |
 
-A row is a reference, never a copy — the clones are on disk and the rest is one
+A row is a reference, never a copy. The clones are on disk and the rest is one
 join away:
 
 ```json
@@ -128,7 +128,7 @@ deterministic, so two runs compare row by row.
 
 **Where the dataset stops.** It records what is *there*: an occurrence, its PEP,
 its moment, the interpreter floor that applied. It does not pair a modern block
-with the legacy one it replaced — a pair is a *task*, and tasks are built in
+with the legacy one it replaced. A pair is a *task*, and tasks are built in
 [`sim_miner/evaluation/`](sim_miner/evaluation/) from these rows.
 
 ## Limitations
@@ -141,7 +141,7 @@ Measured, not suspected.
   against human labels.
 - **The pairing baseline is 86.8% wrong.** On eval-side pairing, 86.8% of rows
   called `paired` still have the legacy form present at the commit that
-  supposedly replaced it — the key is `(file, idiom)` when it needs the enclosing
+  supposedly replaced it. The key is `(file, idiom)` when it needs the enclosing
   symbol. Kept as the baseline to beat, not as ground truth.
 - **6 of 20 sampled repositories declare no Python floor**, so they cannot enter
   an eligibility denominator. CI matrices recover about a third.
@@ -169,8 +169,8 @@ every threshold and why, including retired stages and the reason they went.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). The dataset is **references** — repository,
-commit, path, line span — and contains no source from any mined project, so
+MIT, see [LICENSE](LICENSE). The dataset is **references** (repository,
+commit, path, line span) and contains no source from any mined project, so
 no mined licence propagates. Resolving a reference fetches code from the
 project that published it, under that project's terms. Every repository's
 SPDX licence is recorded in `interim/repos.jsonl`.
@@ -179,4 +179,4 @@ SPDX licence is recorded in `interim/repos.jsonl`.
 
 Two rules the code enforces mechanically: a filter may ask whether a repository
 gives an idiom a *chance* to appear, never whether it does; and the detection
-engine knows no PEP — a test reads its source and fails if a PEP number appears.
+engine knows no PEP: a test reads its source and fails if a PEP number appears.
