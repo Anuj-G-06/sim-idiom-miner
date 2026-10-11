@@ -85,7 +85,7 @@ MARKERS: dict[str, dict[str, list[str]]] = {
     "type-is": {"modern": [r"\bTypeIs\b"], "legacy": [r"\bTypeGuard\b"]},
     "deferred-annotations": {"modern": [r"\bannotationlib\b"],
                              "legacy": [r"from __future__ import annotations"]},
-    # runtime idioms get their markers when we turn to them
+    # dynamic idioms get their markers when we turn to them
 }
 
 
@@ -331,7 +331,7 @@ def mine_idiom(spec: IdiomSpec, shas: dict[str, str]) -> dict | None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
         description="Mine ONE complete, runnable example file per PEP from the doc repos.")
-    ap.add_argument("--kind", choices=["static", "runtime"], default=None)
+    ap.add_argument("--kind", choices=["static", "dynamic"], default=None)
     ap.add_argument("--idiom", default=None, help="mine a single idiom_id")
     args = ap.parse_args(argv)
 

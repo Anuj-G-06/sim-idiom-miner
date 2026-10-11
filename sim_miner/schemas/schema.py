@@ -43,7 +43,7 @@ class BenchmarkInstance(BaseModel):
     idiom_id: str
     pep: int
     bucket: str
-    idiom_kind: Literal["static", "runtime"]
+    idiom_kind: Literal["static", "dynamic"]
     introduced_in: str
     repo: Repo
     idiomatic: CodeFile
@@ -65,8 +65,3 @@ class BenchmarkInstance(BaseModel):
             raise ValueError("paired instances need non_idiomatic + pair_source; "
                              "unpaired instances must have neither")
         return self
-
-
-if __name__ == "__main__":
-    import json
-    print(json.dumps(BenchmarkInstance.model_json_schema(), indent=2))

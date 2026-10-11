@@ -1,0 +1,222 @@
+[
+  {
+    "idiom_id": "dict-comprehension",
+    "pep": 274,
+    "title": "Dict Comprehensions",
+    "bucket": "comprehensions",
+    "introduced_in": "3.0",
+    "modern": "{k: v for ...}",
+    "legacy": "loop-assign into dict / dict([(k, v) ...])",
+    "superseded_by": null,
+    "notes": "Prior work: RIdiom."
+  },
+  {
+    "idiom_id": "fstring",
+    "pep": 498,
+    "title": "Literal String Interpolation",
+    "bucket": "strings",
+    "introduced_in": "3.6",
+    "modern": "f\"{x}\"",
+    "legacy": "\"%s\" % x / \"{}\".format(x)",
+    "superseded_by": null,
+    "notes": "Prior work: RIdiom."
+  },
+  {
+    "idiom_id": "walrus",
+    "pep": 572,
+    "title": "Assignment Expressions",
+    "bucket": "control-flow",
+    "introduced_in": "3.8",
+    "modern": "if (n := f()) is not None:",
+    "legacy": "assign, then test on the next line",
+    "superseded_by": null,
+    "notes": "Legacy side heuristic; whether the rewrite improves the code is a judgement call, so no down-transform."
+  },
+  {
+    "idiom_id": "pattern-matching",
+    "pep": 634,
+    "title": "Structural Pattern Matching",
+    "bucket": "control-flow",
+    "introduced_in": "3.10",
+    "modern": "match/case",
+    "legacy": "if/elif isinstance chains",
+    "superseded_by": null,
+    "notes": "Legacy detection heuristic (>=2-arm isinstance ladder)."
+  },
+  {
+    "idiom_id": "dict-union",
+    "pep": 584,
+    "title": "Add Union Operators To dict",
+    "bucket": "collections",
+    "introduced_in": "3.9",
+    "modern": "a | b / a |= b",
+    "legacy": "{**a, **b} / copy-then-update",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "unpacking-generalizations",
+    "pep": 448,
+    "title": "Additional Unpacking Generalizations",
+    "bucket": "collections",
+    "introduced_in": "3.5",
+    "modern": "[*a, *b] / {**a, **b} / f(*a, *b)",
+    "legacy": "list(a) + list(b) / dict(a); d.update(b)",
+    "superseded_by": null,
+    "notes": "Prior work: RIdiom."
+  },
+  {
+    "idiom_id": "extended-unpacking",
+    "pep": 3132,
+    "title": "Extended Iterable Unpacking",
+    "bucket": "collections",
+    "introduced_in": "3.0",
+    "modern": "first, *rest = xs",
+    "legacy": "first = xs[0]; rest = xs[1:]",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "exception-chaining",
+    "pep": 3134,
+    "title": "Exception Chaining and Embedded Tracebacks",
+    "bucket": "exceptions",
+    "introduced_in": "3.0",
+    "modern": "raise New(...) from err",
+    "legacy": "raise New(...) inside except, no from",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "exception-groups",
+    "pep": 654,
+    "title": "Exception Groups and except*",
+    "bucket": "exceptions",
+    "introduced_in": "3.11",
+    "modern": "ExceptionGroup / except*",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": "Manual multi-error aggregation too varied to pair against."
+  },
+  {
+    "idiom_id": "async-await",
+    "pep": 492,
+    "title": "Coroutines with async and await syntax",
+    "bucket": "async",
+    "introduced_in": "3.5",
+    "modern": "async def / await",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": "The legacy form (@asyncio.coroutine + yield from) was removed in 3.11; effectively extinct, so usage count only."
+  },
+  {
+    "idiom_id": "async-generators",
+    "pep": 525,
+    "title": "Asynchronous Generators",
+    "bucket": "async",
+    "introduced_in": "3.6",
+    "modern": "async def with yield",
+    "legacy": "hand-written __aiter__/__anext__ classes",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "async-comprehensions",
+    "pep": 530,
+    "title": "Asynchronous Comprehensions",
+    "bucket": "async",
+    "introduced_in": "3.6",
+    "modern": "[x async for x in aiter]",
+    "legacy": "append loop inside async def",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "context-vars",
+    "pep": 567,
+    "title": "Context Variables",
+    "bucket": "async",
+    "introduced_in": "3.7",
+    "modern": "contextvars.ContextVar",
+    "legacy": "threading.local in async code",
+    "superseded_by": null,
+    "notes": "Pair only meaningful in async-using files; scope the denominator."
+  },
+  {
+    "idiom_id": "matmul-operator",
+    "pep": 465,
+    "title": "Dedicated matrix multiplication operator",
+    "bucket": "operators",
+    "introduced_in": "3.5",
+    "modern": "a @ b",
+    "legacy": "np.dot(a, b) / a.dot(b)",
+    "superseded_by": null,
+    "notes": "Receiver type unknowable statically; medium confidence, numeric repos only."
+  },
+  {
+    "idiom_id": "breakpoint",
+    "pep": 553,
+    "title": "Built-in breakpoint()",
+    "bucket": "debugging",
+    "introduced_in": "3.7",
+    "modern": "breakpoint()",
+    "legacy": "import pdb; pdb.set_trace()",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "str-affix-removal",
+    "pep": 616,
+    "title": "String methods to remove prefixes and suffixes",
+    "bucket": "strings",
+    "introduced_in": "3.9",
+    "modern": "s.removeprefix(p)",
+    "legacy": "if s.startswith(p): s = s[len(p):]",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "zip-strict",
+    "pep": 618,
+    "title": "Add Optional Length-Checking To zip",
+    "bucket": "control-flow",
+    "introduced_in": "3.10",
+    "modern": "zip(a, b, strict=True)",
+    "legacy": "bare zip(a, b)",
+    "superseded_by": null,
+    "notes": "Legacy is only wrong when equal lengths are assumed — strictly a conservative pair."
+  },
+  {
+    "idiom_id": "exception-notes",
+    "pep": 678,
+    "title": "Enriching Exceptions with Notes",
+    "bucket": "exceptions",
+    "introduced_in": "3.11",
+    "modern": "err.add_note(...)",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": "Legacy (message munging on re-raise) too varied to pair."
+  },
+  {
+    "idiom_id": "inlined-comprehensions",
+    "pep": 709,
+    "title": "Inlined Comprehensions",
+    "bucket": "comprehensions",
+    "introduced_in": "3.12",
+    "modern": "(no surface syntax — interpreter optimization)",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": "NOT MINABLE: changes comprehension semantics/performance, not source form. Kept for taxonomy completeness; excluded from mining."
+  },
+  {
+    "idiom_id": "template-strings",
+    "pep": 750,
+    "title": "Template Strings",
+    "bucket": "strings",
+    "introduced_in": "3.14",
+    "modern": "t\"...\" template literals",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": "Too new to pair against ad-hoc escaping patterns; usage count, prime post-cutoff test cell."
+  }
+]
