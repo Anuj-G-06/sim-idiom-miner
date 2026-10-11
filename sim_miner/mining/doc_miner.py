@@ -34,11 +34,11 @@ import textwrap
 from datetime import datetime, timezone
 from pathlib import Path
 
+from sim_miner import paths
 from sim_miner.mining.taxonomy import ALL_IDIOMS, IdiomSpec
 
-HERE = Path(__file__).resolve().parent
-FIXTURES = HERE / "fixtures"
-SOURCES = HERE / "sources"          # shallow clones; gitignored
+FIXTURES = paths.PYDOCS
+SOURCES = paths.REPO / "sim_miner" / "sources"   # shallow clones; gitignored
 
 PEPS_REPO = "https://github.com/python/peps"
 CPYTHON_REPO = "https://github.com/python/cpython"

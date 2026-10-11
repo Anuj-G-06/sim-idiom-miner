@@ -12,11 +12,11 @@ from __future__ import annotations
 
 import subprocess
 import sys
-from pathlib import Path
 
+from sim_miner import paths
 from sim_miner.mining.taxonomy import ALL_IDIOMS
 
-EXAMPLES = Path(__file__).resolve().parent / "examples"
+EXAMPLES = paths.SYNTHETIC
 NOT_SCRIPTABLE = {"py-typed", "inlined-comprehensions"}
 
 

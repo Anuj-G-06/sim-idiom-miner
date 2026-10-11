@@ -80,8 +80,12 @@ CORPUS = PROCESSED / "corpus.jsonl"
 DATASET = PROCESSED / "instances.jsonl"
 SPLITS = PROCESSED / "splits"
 
-# ---- rules are code, not data ------------------------------------------
-RULES = REPO / "sim_miner" / "rules" / "static"
+# ---- benchmark assets, one tree per language, committed -------------------
+LANGUAGE_DIR = REPO / "dataset" / "python"
+IDIOMS_DIR = LANGUAGE_DIR / "idioms"                  # static.json, dynamic.json
+PYDOCS = LANGUAGE_DIR / "pydocs"                      # examples mined from the docs
+SYNTHETIC = LANGUAGE_DIR / "synthetic examples"       # generated examples
+RULES = LANGUAGE_DIR / "rules"                        # agent-written rules
 
 # Third-party clones. Inside data/ by default so a run touches one tree.
 CACHE = Path(os.environ.get("SIM_CACHE") or (EXTERNAL / "repos"))

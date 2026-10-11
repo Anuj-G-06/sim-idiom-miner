@@ -1,4 +1,4 @@
-"""The idiom taxonomy, read from two JSON files in idioms/.
+"""The idiom taxonomy, read from two JSON files in dataset/python/idioms/.
 
     static.json    checkable from the source: mostly the typing PEPs
     dynamic.json   language constructs: f-strings, match, walrus, ...
@@ -9,12 +9,13 @@ idiom is in sets its `kind`.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel
 
-DIR = Path(__file__).resolve().parent / "idioms"
+from sim_miner import paths
+
+DIR = paths.IDIOMS_DIR
 
 
 class IdiomSpec(BaseModel):
