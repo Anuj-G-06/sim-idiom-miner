@@ -1,0 +1,26 @@
+{
+  "idiom_id": "buffer-protocol",
+  "pep": 688,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:17+00:00",
+  "python": "3.13.16",
+  "sources": {
+    "version": "3.13",
+    "tag": "v3.13.0",
+    "released": "2024-10-07T07:02:14+02:00",
+    "cpython": "60403a5409ff2c3f3b07dd2ca91a7a3e096839c7",
+    "peps": "8f0f87e300ac888fccdd963a302de77597cc767b"
+  },
+  "candidates_considered": 2,
+  "example": {
+    "side": "modern",
+    "lines": 37,
+    "assembled": false,
+    "has_import": true,
+    "source": "peps@8f0f87e300ac:peps/pep-0688.rst",
+    "section": "Example",
+    "sha256": "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "idiom_id": "self-type",
+  "pep": 673,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:47+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 16,
+  "example": {
+    "side": "modern",
+    "lines": 66,
+    "assembled": true,
+    "has_import": true,
+    "source": "peps@2f4206337426:peps/pep-0673.rst",
+    "section": "Use in Protocols",
+    "sha256": "a468411988a0dd4bcefffa416020bb1c1f6aba0bb0f9f205158e8a83a74a6111",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

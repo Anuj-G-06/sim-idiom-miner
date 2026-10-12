@@ -1,0 +1,26 @@
+{
+  "idiom_id": "final-qualifier",
+  "pep": 591,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:24:15+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 8,
+  "example": {
+    "side": "modern",
+    "lines": 30,
+    "assembled": true,
+    "has_import": true,
+    "source": "peps@aa5a2dfcd413:peps/pep-0591.rst",
+    "section": "The ``final`` decorator",
+    "sha256": "adb800fcabfe2b6430d127aacc0a7b357ff0aab14506528d76017840a8eab488",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

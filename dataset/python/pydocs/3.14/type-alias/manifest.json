@@ -1,0 +1,26 @@
+{
+  "idiom_id": "type-alias",
+  "pep": 613,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:42+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 3,
+  "example": {
+    "side": "modern",
+    "lines": 13,
+    "assembled": false,
+    "has_import": true,
+    "source": "cpython@ebf955df7a89:Doc/library/typing.rst",
+    "section": "Special types",
+    "sha256": "e84a1e76cd7ac3c0846bafcdb7ec64a68f92488334895106ee5c1c4f324d1838",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

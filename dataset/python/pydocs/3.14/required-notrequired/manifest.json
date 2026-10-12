@@ -1,0 +1,26 @@
+{
+  "idiom_id": "required-notrequired",
+  "pep": 655,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:46+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 3,
+  "example": {
+    "side": "modern",
+    "lines": 7,
+    "assembled": false,
+    "has_import": true,
+    "source": "peps@2f4206337426:peps/pep-0655.rst",
+    "section": "Usage in Python <3.11",
+    "sha256": "eb4c302fd99dc2b0150ae36a78c771b39d2618a021095642598cc3ff2a3eac94",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

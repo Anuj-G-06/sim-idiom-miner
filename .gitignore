@@ -4,6 +4,8 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+sim_miner/analysis/
+
 
 # ── Tool caches ────────────────────────────────────────────────────────────────
 .ruff_cache/

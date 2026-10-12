@@ -1,0 +1,26 @@
+{
+  "idiom_id": "readonly-items",
+  "pep": 705,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:57+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 2,
+  "example": {
+    "side": "modern",
+    "lines": 31,
+    "assembled": true,
+    "has_import": true,
+    "source": "peps@2f4206337426:peps/pep-0705.rst",
+    "section": "Rationale",
+    "sha256": "621b5fc3fa492fd6ec9a60da20c7371caa428aeaa2f7af0a0ba1ba7187aeaa23",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

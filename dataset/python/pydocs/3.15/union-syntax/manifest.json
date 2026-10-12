@@ -1,0 +1,26 @@
+{
+  "idiom_id": "union-syntax",
+  "pep": 604,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:24:18+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 10,
+  "example": {
+    "side": "modern",
+    "lines": 20,
+    "assembled": false,
+    "has_import": true,
+    "source": "cpython@d220409a13b7:Doc/library/typing.rst",
+    "section": "Special forms",
+    "sha256": "cfcbf5bd89a5adc74f154fdd10a84aae8e8855e176bfb33933b88d5175daac30",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

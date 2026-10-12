@@ -1,11 +1,16 @@
-"""Golden-source doc miner: ONE runnable example file per PEP.
+"""Golden-source doc miner: ONE runnable example file per PEP, per Python version.
 
 Mines the authoritative source repos — the PEPs (github.com/python/peps) and
-the CPython library docs (github.com/python/cpython, Doc/library) — and emits
-exactly one file per idiom:
+the CPython library docs (github.com/python/cpython, Doc/library) — AS THEY
+STOOD AT A RELEASE, and emits one file per idiom introduced by that release:
 
-    sim_miner/fixtures/<idiom_id>/pep_example.py
-    sim_miner/fixtures/<idiom_id>/manifest.json     # provenance + runner-up count
+    dataset/python/pydocs/<version>/<idiom_id>/pep_example.py
+    dataset/python/pydocs/<version>/<idiom_id>/manifest.json   # provenance
+
+For version v: the CPython docs are read at the release tag, the PEPs repo at
+the last commit on or before that tag's date, and every candidate is executed
+under the Python v interpreter. Files are read from git history, never from a
+checkout, so versions cannot leak into each other.
 
 Selection, not concatenation: every code block in the sources is a candidate;
 a candidate qualifies only if it EXECUTES as-is (exit 0) — either standalone
@@ -17,8 +22,8 @@ example that still reads as one example (<= MAX_EXAMPLE_LINES).
 PEPs whose docs never show a runnable whole yield no file and are reported;
 those go to the curated suite (sim_miner/examples/) during PEP intake.
 
-    python -m sim_miner.doc_miner --kind static
-    python -m sim_miner.doc_miner --idiom union-syntax
+    python -m sim_miner.mining.doc_miner                       # 3.13, 3.14, 3.15
+    python -m sim_miner.mining.doc_miner --python 3.15 --idiom type-is
 """
 
 from __future__ import annotations
@@ -38,7 +43,9 @@ from sim_miner import paths
 from sim_miner.mining.taxonomy import ALL_IDIOMS, IdiomSpec
 
 FIXTURES = paths.PYDOCS
-SOURCES = paths.REPO / "sim_miner" / "sources"   # shallow clones; gitignored
+SOURCES = paths.REPO / "sim_miner" / "sources"   # blobless clones; gitignored
+
+RELEASES = {"3.13": "v3.13.0", "3.14": "v3.14.0", "3.15": "v3.15.0"}
 
 PEPS_REPO = "https://github.com/python/peps"
 CPYTHON_REPO = "https://github.com/python/cpython"
@@ -100,34 +107,67 @@ def _git(cwd: Path | None, *args: str) -> str:
     return proc.stdout
 
 
-def ensure_sources() -> dict[str, str]:
-    """Clone (once) and return {repo_name: pinned_sha}."""
+def _ok(cwd: Path, *args: str) -> bool:
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, timeout=600).returncode == 0
+
+
+def ensure_sources(version: str) -> dict[str, str]:
+    """Clone once (history without blobs), pin both repos for `version`."""
     SOURCES.mkdir(parents=True, exist_ok=True)
-    peps = SOURCES / "peps"
-    if not peps.exists():
-        _git(None, "clone", "--quiet", "--depth", "1", PEPS_REPO, str(peps))
-    cpy = SOURCES / "cpython"
+    cpy, peps = SOURCES / "cpython", SOURCES / "peps"
     if not cpy.exists():
-        _git(None, "clone", "--quiet", "--depth", "1", "--filter=blob:none",
-             "--sparse", CPYTHON_REPO, str(cpy))
-        _git(cpy, "sparse-checkout", "set", "Doc/library")
-    return {"peps": _git(peps, "rev-parse", "HEAD").strip(),
-            "cpython": _git(cpy, "rev-parse", "HEAD").strip()}
+        _git(None, "clone", "--quiet", "--filter=blob:none", "--no-checkout",
+             "--depth", "1", CPYTHON_REPO, str(cpy))
+    tag = RELEASES[version]
+    if not _ok(cpy, "rev-parse", "--verify", "--quiet", f"{tag}^{{commit}}"):
+        _git(cpy, "fetch", "--quiet", "--filter=blob:none", "--depth", "1", "origin", "tag", tag)
+    if not peps.exists():
+        _git(None, "clone", "--quiet", "--filter=blob:none", "--no-checkout", PEPS_REPO, str(peps))
+    cpython_sha = _git(cpy, "rev-parse", f"{tag}^{{commit}}").strip()
+    released = _git(cpy, "log", "-1", "--format=%cI", cpython_sha).strip()
+    peps_sha = _git(peps, "rev-list", "-1", f"--before={released}", "origin/HEAD").strip()
+    return {"version": version, "tag": tag, "released": released,
+            "cpython": cpython_sha, "peps": peps_sha}
 
 
-def rst_files_for(spec: IdiomSpec) -> list[Path]:
-    files: list[Path] = []
-    hits = sorted((SOURCES / "peps").rglob(f"pep-{spec.pep:04d}.rst")) or \
-           sorted((SOURCES / "peps").rglob(f"pep-{spec.pep:04d}.txt"))
-    files.extend(hits)
-    lib = SOURCES / "cpython" / "Doc" / "library"
-    if spec.bucket == "typing" and (lib / "typing.rst").exists():
-        files.append(lib / "typing.rst")
-    if spec.idiom_id == "deprecated-decorator" and (lib / "warnings.rst").exists():
-        files.append(lib / "warnings.rst")
-    if spec.idiom_id == "deferred-annotations" and (lib / "annotationlib.rst").exists():
-        files.append(lib / "annotationlib.rst")
+def rst_files_for(spec: IdiomSpec, pin: dict[str, str]) -> list[tuple[str, str]]:
+    """(repo, path) of every source document for `spec`, as of `pin`."""
+    files: list[tuple[str, str]] = []
+    peps_files = _git(SOURCES / "peps", "ls-tree", "-r", "--name-only", pin["peps"]).split()
+    for ext in (".rst", ".txt"):
+        hit = [f for f in peps_files if f.endswith(f"pep-{spec.pep:04d}{ext}")]
+        if hit:
+            files.append(("peps", hit[0]))
+            break
+    wanted = []
+    if spec.bucket == "typing":
+        wanted.append("Doc/library/typing.rst")
+    if spec.idiom_id == "deprecated-decorator":
+        wanted.append("Doc/library/warnings.rst")
+    if spec.idiom_id == "deferred-annotations":
+        wanted.append("Doc/library/annotationlib.rst")
+    for path in wanted:
+        if _ok(SOURCES / "cpython", "cat-file", "-e", f"{pin['cpython']}:{path}"):
+            files.append(("cpython", path))
     return files
+
+
+def read_at(repo: str, path: str, pin: dict[str, str]) -> str:
+    return _git(SOURCES / repo, "show", f"{pin[repo]}:{path}")
+
+
+def interpreter(version: str) -> str:
+    out = subprocess.run(["uv", "python", "find", "--managed-python", version],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        out = subprocess.run(["uv", "python", "find", version], capture_output=True,
+                             text=True, check=True)
+    return out.stdout.strip()
+
+
+def _version_of(python: str) -> str:
+    return subprocess.run([python, "-c", "import sys; print(sys.version.split()[0])"],
+                          capture_output=True, text=True, check=True).stdout.strip()
 
 
 # ---------------------------------------------------------------------------
@@ -209,12 +249,19 @@ def match_side(text: str, spec: IdiomSpec) -> str | None:
 
 
 # Gate driver: run the snippet, then FORCE evaluation of every annotation.
-# Under PEP 649 (3.14) annotations are lazy, so `def f(x: Unpack[Movie])` with
+# Under PEP 649 (3.14+) annotations are lazy, so `def f(x: Unpack[Movie])` with
 # neither name imported still exits 0 — an incomplete file passing as complete.
+# Before 3.14 annotations are evaluated when defined, so running is enough.
 _GATE_DRIVER = """\
-import annotationlib, inspect, runpy, sys
+import inspect, runpy, sys
+try:
+    import annotationlib
+except ImportError:
+    annotationlib = None
 
 ns = runpy.run_path(sys.argv[1])
+if annotationlib is None:
+    sys.exit(0)
 if ns.get("__annotate__") is not None:
     ns["__annotate__"](annotationlib.Format.VALUE.value)
 for obj in list(ns.values()):
@@ -227,7 +274,7 @@ for obj in list(ns.values()):
 """
 
 
-def runs_clean(text: str, tmp_dir: str) -> bool:
+def runs_clean(text: str, tmp_dir: str, python: str) -> bool:
     """The gate: must execute unmodified, with all annotations evaluable, and exit 0."""
     driver = Path(tmp_dir) / "_gate.py"
     if not driver.exists():
@@ -236,7 +283,7 @@ def runs_clean(text: str, tmp_dir: str) -> bool:
     path.write_text(text, encoding="utf-8")
     try:
         proc = subprocess.run(
-            [sys.executable, "-W", "ignore", str(driver), str(path)],
+            [python, "-I", "-W", "ignore", str(driver), str(path)],
             capture_output=True, timeout=RUN_TIMEOUT, stdin=subprocess.DEVNULL,
         )
     except subprocess.TimeoutExpired:
@@ -248,27 +295,25 @@ def runs_clean(text: str, tmp_dir: str) -> bool:
 # Mine: collect qualifying candidates, keep the single best
 # ---------------------------------------------------------------------------
 
-def _candidates(spec: IdiomSpec, tmp: str) -> list[dict]:
+def _candidates(spec: IdiomSpec, tmp: str, pin: dict[str, str], python: str) -> list[dict]:
     found: list[dict] = []
     seen: set[str] = set()
-    for rst in rst_files_for(spec):
-        repo = "peps" if "peps" in rst.parts else "cpython"
-        rel = rst.relative_to(SOURCES / repo).as_posix()
+    for repo, rel in rst_files_for(spec, pin):
         context: list[str] = []
         cur_section: str | None = None
-        for section, raw in rst_blocks(rst.read_text(encoding="utf-8", errors="replace")):
+        for section, raw in rst_blocks(read_at(repo, rel, pin)):
             if section != cur_section:
                 cur_section, context = section, []
             text = clean(raw)
             side = match_side(text, spec)
             qualified: str | None = None
             if side and 10 <= len(text) <= 4000:
-                if runs_clean(text, tmp):
+                if runs_clean(text, tmp, python):
                     qualified = text
                 else:
                     prefix = "\n".join(c.rstrip() for c in context)
                     assembled = (prefix + "\n\n" + text) if prefix else text
-                    if prefix and len(assembled) <= MAX_CONTEXT_CHARS and runs_clean(assembled, tmp):
+                    if prefix and len(assembled) <= MAX_CONTEXT_CHARS and runs_clean(assembled, tmp, python):
                         qualified = assembled
             context.append(text)
             if qualified is None:
@@ -281,7 +326,7 @@ def _candidates(spec: IdiomSpec, tmp: str) -> list[dict]:
                 "text": qualified, "side": match_side(qualified, spec) or side,
                 "lines": qualified.count("\n"), "assembled": qualified != text,
                 "has_import": bool(re.search(r"^\s*(import|from)\s+\w", qualified, re.MULTILINE)),
-                "source": f"{repo}@:{rel}", "section": section, "sha256": digest,
+                "source": f"{repo}@{pin[repo][:12]}:{rel}", "section": section, "sha256": digest,
             })
     return found
 
@@ -300,27 +345,25 @@ def _best(cands: list[dict]) -> dict | None:
     return min(pool, key=lambda c: c["lines"])
 
 
-def mine_idiom(spec: IdiomSpec, shas: dict[str, str]) -> dict | None:
-    out_dir = FIXTURES / spec.idiom_id
+def mine_idiom(spec: IdiomSpec, pin: dict[str, str], python: str) -> dict | None:
+    out_dir = FIXTURES / pin["version"] / spec.idiom_id
     out_dir.mkdir(parents=True, exist_ok=True)
     for old in out_dir.glob("*.py"):        # one file per PEP, nothing else
         old.unlink()
 
     with tempfile.TemporaryDirectory() as tmp:
-        cands = _candidates(spec, tmp)
+        cands = _candidates(spec, tmp, pin, python)
     best = _best(cands)
     if best is not None:
         (out_dir / "pep_example.py").write_text(best["text"], encoding="utf-8")
-        repo = best["source"].split("@:")[0]
-        best = {**best, "file": "pep_example.py",
-                "source": f"{repo}@{shas[repo][:12]}:{best['source'].split('@:')[1]}"}
+        best = {**best, "file": "pep_example.py"}
         del best["text"]
 
     manifest = {
         "idiom_id": spec.idiom_id, "pep": spec.pep, "kind": spec.kind,
         "mined_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "python": ".".join(map(str, sys.version_info[:3])),
-        "sources": shas,
+        "python": _version_of(python),
+        "sources": pin,
         "candidates_considered": len(cands),
         "example": {**best, "reviewed": False} if best else None,
     }
@@ -328,31 +371,30 @@ def mine_idiom(spec: IdiomSpec, shas: dict[str, str]) -> dict | None:
     return best
 
 
-def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(
-        description="Mine ONE complete, runnable example file per PEP from the doc repos.")
-    ap.add_argument("--kind", choices=["static", "dynamic"], default=None)
-    ap.add_argument("--idiom", default=None, help="mine a single idiom_id")
-    args = ap.parse_args(argv)
+def _ver(v: str) -> tuple[int, ...]:
+    return tuple(int(p) for p in v.split("."))
 
-    specs = [s for s in ALL_IDIOMS if s.idiom_id not in SKIP]
-    if args.idiom:
-        specs = [s for s in specs if s.idiom_id == args.idiom]
-    if args.kind:
-        specs = [s for s in specs if s.kind == args.kind]
+
+def mine_version(version: str, kind: str | None, idiom: str | None) -> int:
+    specs = [s for s in ALL_IDIOMS if s.idiom_id not in SKIP and s.idiom_id in MARKERS
+             and s.introduced_in and _ver(s.introduced_in) <= _ver(version)]
+    if kind:
+        specs = [s for s in specs if s.kind == kind]
+    if idiom:
+        specs = [s for s in specs if s.idiom_id == idiom]
     if not specs:
-        print("nothing to mine (unknown idiom / all skipped)")
-        return 1
+        print(f"{version}: nothing to mine")
+        return 0
 
-    shas = ensure_sources()
-    print(f"sources: peps@{shas['peps'][:12]} cpython@{shas['cpython'][:12]}\n")
+    pin = ensure_sources(version)
+    python = interpreter(version)
+    print(f"\nPython {version}: cpython {pin['tag']}@{pin['cpython'][:12]} "
+          f"(released {pin['released'][:10]}), peps@{pin['peps'][:12]}, "
+          f"interpreter {_version_of(python)}")
 
     mined, missing = 0, []
     for spec in specs:
-        if spec.idiom_id not in MARKERS:
-            print(f"  {spec.idiom_id:<24} SKIPPED (no markers defined yet)")
-            continue
-        best = mine_idiom(spec, shas)
+        best = mine_idiom(spec, pin, python)
         if best:
             mined += 1
             print(f"  {spec.idiom_id:<24} {best['lines']:>3} lines  {best['side']:<6} "
@@ -360,10 +402,22 @@ def main(argv=None) -> int:
         else:
             missing.append(spec.idiom_id)
             print(f"  {spec.idiom_id:<24} --- no runnable example in the docs ---")
-
-    print(f"\n{mined}/{len(specs)} PEPs yield a complete runnable example -> {FIXTURES}")
+    print(f"  {mined}/{len(specs)} idioms yield a complete runnable example "
+          f"-> {FIXTURES / version}")
     if missing:
-        print(f"need curated examples (docs show no runnable whole): {', '.join(missing)}")
+        print(f"  no runnable whole in the docs: {', '.join(missing)}")
+    return mined
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description="Mine ONE complete, runnable example file per PEP, per Python version.")
+    ap.add_argument("--python", nargs="+", default=list(RELEASES), choices=list(RELEASES))
+    ap.add_argument("--kind", choices=["static", "dynamic"], default=None)
+    ap.add_argument("--idiom", default=None, help="mine a single idiom_id")
+    args = ap.parse_args(argv)
+    for version in args.python:
+        mine_version(version, args.kind, args.idiom)
     return 0
 
 

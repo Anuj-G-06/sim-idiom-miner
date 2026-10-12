@@ -1,0 +1,26 @@
+{
+  "idiom_id": "class-getitem",
+  "pep": 560,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:23:36+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 1,
+  "example": {
+    "side": "modern",
+    "lines": 14,
+    "assembled": false,
+    "has_import": false,
+    "source": "peps@2f4206337426:peps/pep-0560.rst",
+    "section": "``__class_getitem__``",
+    "sha256": "5476dd6af5eb454105c214e4076ae77ca2385ea01a1e8d1b71a24461e353000f",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "idiom_id": "protocol",
+  "pep": 544,
+  "kind": "static",
+  "mined_at": "2026-10-12T04:24:12+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 13,
+  "example": {
+    "side": "modern",
+    "lines": 25,
+    "assembled": true,
+    "has_import": true,
+    "source": "peps@aa5a2dfcd413:peps/pep-0544.rst",
+    "section": "Unions and intersections of protocols",
+    "sha256": "d5693d367c3dcfef6a1e14184954e1dc69f72bffba492507451eb5a88295bc29",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}
