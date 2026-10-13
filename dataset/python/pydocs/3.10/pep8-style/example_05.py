@@ -1,0 +1,2 @@
+# Correct:
+foo = (0,)

@@ -1,0 +1,232 @@
+{
+  "version": "3.7",
+  "release_date": "2018-06-27",
+  "release_state": "actual",
+  "peps": "7ef0449603189a7d7f18026972afe733d99b996d",
+  "python": "3.8.20",
+  "exported_at": "2026-10-13T23:10:22+00:00",
+  "idioms": {
+    "pep8-style": {
+      "pep": 8,
+      "doc": "pep8-style/pep-0008.txt",
+      "examples": [
+        "pep8-style/example_01.py",
+        "pep8-style/example_02.py",
+        "pep8-style/example_03.py",
+        "pep8-style/example_04.py",
+        "pep8-style/example_05.py",
+        "pep8-style/example_06.py",
+        "pep8-style/example_07.py",
+        "pep8-style/example_08.py",
+        "pep8-style/example_09.py",
+        "pep8-style/example_10.py",
+        "pep8-style/example_11.py",
+        "pep8-style/example_12.py",
+        "pep8-style/example_13.py",
+        "pep8-style/example_14.py",
+        "pep8-style/example_15.py",
+        "pep8-style/example_16.py",
+        "pep8-style/example_17.py"
+      ]
+    },
+    "type-hints": {
+      "pep": 484,
+      "doc": "type-hints/pep-0484.txt",
+      "examples": [
+        "type-hints/example_01.py",
+        "type-hints/example_02.py",
+        "type-hints/example_03.py",
+        "type-hints/example_04.py",
+        "type-hints/example_05.py",
+        "type-hints/example_06.py",
+        "type-hints/example_07.py",
+        "type-hints/example_08.py",
+        "type-hints/example_09.py",
+        "type-hints/example_10.py",
+        "type-hints/example_11.py",
+        "type-hints/example_12.py",
+        "type-hints/example_13.py",
+        "type-hints/example_14.py",
+        "type-hints/example_15.py",
+        "type-hints/example_16.py",
+        "type-hints/example_17.py",
+        "type-hints/example_18.py",
+        "type-hints/example_19.py",
+        "type-hints/example_20.py",
+        "type-hints/example_21.py",
+        "type-hints/example_22.py",
+        "type-hints/example_23.py",
+        "type-hints/example_24.py",
+        "type-hints/example_25.py",
+        "type-hints/example_26.py",
+        "type-hints/example_27.py",
+        "type-hints/example_28.py",
+        "type-hints/example_29.py",
+        "type-hints/example_30.py",
+        "type-hints/example_31.py",
+        "type-hints/example_32.py",
+        "type-hints/example_33.py",
+        "type-hints/example_34.py",
+        "type-hints/example_35.py",
+        "type-hints/example_36.py",
+        "type-hints/example_37.py",
+        "type-hints/example_38.py",
+        "type-hints/example_39.py",
+        "type-hints/example_40.py",
+        "type-hints/example_41.py",
+        "type-hints/example_42.py",
+        "type-hints/example_43.py",
+        "type-hints/example_44.py",
+        "type-hints/example_45.py",
+        "type-hints/example_46.py",
+        "type-hints/example_47.py",
+        "type-hints/example_48.py",
+        "type-hints/example_49.py",
+        "type-hints/example_50.py",
+        "type-hints/example_51.py",
+        "type-hints/example_52.py",
+        "type-hints/example_53.py"
+      ]
+    },
+    "numeric-underscores": {
+      "pep": 515,
+      "doc": "numeric-underscores/pep-0515.txt",
+      "examples": [
+        "numeric-underscores/example_01.py"
+      ]
+    },
+    "variable-annotations": {
+      "pep": 526,
+      "doc": "variable-annotations/pep-0526.txt",
+      "examples": [
+        "variable-annotations/example_01.py",
+        "variable-annotations/example_02.py",
+        "variable-annotations/example_03.py",
+        "variable-annotations/example_04.py",
+        "variable-annotations/example_05.py",
+        "variable-annotations/example_06.py",
+        "variable-annotations/example_07.py",
+        "variable-annotations/example_08.py",
+        "variable-annotations/example_09.py",
+        "variable-annotations/example_10.py",
+        "variable-annotations/example_11.py",
+        "variable-annotations/example_12.py",
+        "variable-annotations/example_13.py",
+        "variable-annotations/example_14.py",
+        "variable-annotations/example_15.py",
+        "variable-annotations/example_16.py"
+      ]
+    },
+    "class-getitem": {
+      "pep": 560,
+      "doc": "class-getitem/pep-0560.rst",
+      "examples": [
+        "class-getitem/example_01.py",
+        "class-getitem/example_02.py"
+      ]
+    },
+    "py-typed": {
+      "pep": 561,
+      "doc": "py-typed/pep-0561.rst",
+      "examples": []
+    },
+    "fstring": {
+      "pep": 498,
+      "doc": "fstring/pep-0498.txt",
+      "examples": [
+        "fstring/example_01.py",
+        "fstring/example_02.py",
+        "fstring/example_03.py",
+        "fstring/example_04.py",
+        "fstring/example_05.py",
+        "fstring/example_06.py",
+        "fstring/example_07.py",
+        "fstring/example_08.py",
+        "fstring/example_09.py",
+        "fstring/example_10.py",
+        "fstring/example_11.py",
+        "fstring/example_12.py",
+        "fstring/example_13.py",
+        "fstring/example_14.py",
+        "fstring/example_15.py",
+        "fstring/example_16.py",
+        "fstring/example_17.py",
+        "fstring/example_18.py",
+        "fstring/example_19.py",
+        "fstring/example_20.py",
+        "fstring/example_21.py",
+        "fstring/example_22.py",
+        "fstring/example_23.py",
+        "fstring/example_24.py"
+      ]
+    },
+    "async-generators": {
+      "pep": 525,
+      "doc": "async-generators/pep-0525.txt",
+      "examples": [
+        "async-generators/example_01.py",
+        "async-generators/example_02.py",
+        "async-generators/example_03.py",
+        "async-generators/example_04.py",
+        "async-generators/example_05.py",
+        "async-generators/example_06.py",
+        "async-generators/example_07.py",
+        "async-generators/example_08.py",
+        "async-generators/example_09.py"
+      ]
+    },
+    "async-comprehensions": {
+      "pep": 530,
+      "doc": "async-comprehensions/pep-0530.txt",
+      "examples": []
+    },
+    "context-vars": {
+      "pep": 567,
+      "doc": "context-vars/pep-0567.rst",
+      "examples": [
+        "context-vars/example_01.py",
+        "context-vars/example_02.py",
+        "context-vars/example_03.py",
+        "context-vars/example_04.py",
+        "context-vars/example_05.py"
+      ]
+    },
+    "breakpoint": {
+      "pep": 553,
+      "doc": "breakpoint/pep-0553.rst",
+      "examples": [
+        "breakpoint/example_01.py"
+      ]
+    },
+    "class-creation-hooks": {
+      "pep": 487,
+      "doc": "class-creation-hooks/pep-0487.txt",
+      "examples": [
+        "class-creation-hooks/example_01.py",
+        "class-creation-hooks/example_02.py",
+        "class-creation-hooks/example_03.py",
+        "class-creation-hooks/example_04.py",
+        "class-creation-hooks/example_05.py",
+        "class-creation-hooks/example_06.py",
+        "class-creation-hooks/example_07.py"
+      ]
+    },
+    "secrets-module": {
+      "pep": 506,
+      "doc": "secrets-module/pep-0506.txt",
+      "examples": [
+        "secrets-module/example_01.py"
+      ]
+    },
+    "dataclasses": {
+      "pep": 557,
+      "doc": "dataclasses/pep-0557.rst",
+      "examples": [
+        "dataclasses/example_01.py",
+        "dataclasses/example_02.py",
+        "dataclasses/example_03.py",
+        "dataclasses/example_04.py"
+      ]
+    }
+  }
+}

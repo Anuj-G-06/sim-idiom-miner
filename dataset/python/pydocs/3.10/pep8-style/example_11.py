@@ -1,0 +1,2 @@
+# Correct:
+FILES = ('setup.cfg',)

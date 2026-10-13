@@ -1,0 +1,1 @@
+x: Array[int, str, bool]  # Ts1 = ???, Ts2 = ???

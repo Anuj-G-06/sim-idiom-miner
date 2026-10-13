@@ -1,0 +1,2 @@
+# Wrong:
+FILES = 'setup.cfg',

@@ -1,0 +1,3 @@
+class ClassA[T: str]:
+    def method1(self) -> T:
+        ...

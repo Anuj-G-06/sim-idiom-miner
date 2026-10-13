@@ -1,0 +1,727 @@
+{
+  "version": "3.14",
+  "release_date": "2025-10-07",
+  "release_state": "actual",
+  "peps": "cec9cb6ae57ddb740dc344666866839f5e8eec8c",
+  "python": "3.14.7",
+  "exported_at": "2026-10-13T23:16:51+00:00",
+  "idioms": {
+    "pep8-style": {
+      "pep": 8,
+      "doc": "pep8-style/pep-0008.rst",
+      "examples": [
+        "pep8-style/example_01.py",
+        "pep8-style/example_02.py",
+        "pep8-style/example_03.py",
+        "pep8-style/example_04.py",
+        "pep8-style/example_05.py",
+        "pep8-style/example_06.py",
+        "pep8-style/example_07.py",
+        "pep8-style/example_08.py",
+        "pep8-style/example_09.py",
+        "pep8-style/example_10.py",
+        "pep8-style/example_11.py",
+        "pep8-style/example_12.py",
+        "pep8-style/example_13.py",
+        "pep8-style/example_14.py",
+        "pep8-style/example_15.py",
+        "pep8-style/example_16.py",
+        "pep8-style/example_17.py",
+        "pep8-style/example_18.py",
+        "pep8-style/example_19.py",
+        "pep8-style/example_20.py",
+        "pep8-style/example_21.py",
+        "pep8-style/example_22.py",
+        "pep8-style/example_23.py"
+      ]
+    },
+    "type-hints": {
+      "pep": 484,
+      "doc": "type-hints/pep-0484.rst",
+      "examples": [
+        "type-hints/example_01.py",
+        "type-hints/example_02.py",
+        "type-hints/example_03.py",
+        "type-hints/example_04.py",
+        "type-hints/example_05.py",
+        "type-hints/example_06.py",
+        "type-hints/example_07.py",
+        "type-hints/example_08.py",
+        "type-hints/example_09.py",
+        "type-hints/example_10.py",
+        "type-hints/example_11.py",
+        "type-hints/example_12.py",
+        "type-hints/example_13.py",
+        "type-hints/example_14.py",
+        "type-hints/example_15.py",
+        "type-hints/example_16.py",
+        "type-hints/example_17.py",
+        "type-hints/example_18.py",
+        "type-hints/example_19.py",
+        "type-hints/example_20.py",
+        "type-hints/example_21.py",
+        "type-hints/example_22.py",
+        "type-hints/example_23.py",
+        "type-hints/example_24.py",
+        "type-hints/example_25.py",
+        "type-hints/example_26.py",
+        "type-hints/example_27.py",
+        "type-hints/example_28.py",
+        "type-hints/example_29.py",
+        "type-hints/example_30.py",
+        "type-hints/example_31.py",
+        "type-hints/example_32.py",
+        "type-hints/example_33.py",
+        "type-hints/example_34.py",
+        "type-hints/example_35.py",
+        "type-hints/example_36.py",
+        "type-hints/example_37.py",
+        "type-hints/example_38.py",
+        "type-hints/example_39.py",
+        "type-hints/example_40.py",
+        "type-hints/example_41.py",
+        "type-hints/example_42.py",
+        "type-hints/example_43.py",
+        "type-hints/example_44.py",
+        "type-hints/example_45.py",
+        "type-hints/example_46.py",
+        "type-hints/example_47.py",
+        "type-hints/example_48.py",
+        "type-hints/example_49.py",
+        "type-hints/example_50.py",
+        "type-hints/example_51.py",
+        "type-hints/example_52.py",
+        "type-hints/example_53.py",
+        "type-hints/example_54.py",
+        "type-hints/example_55.py",
+        "type-hints/example_56.py",
+        "type-hints/example_57.py",
+        "type-hints/example_58.py",
+        "type-hints/example_59.py"
+      ]
+    },
+    "numeric-underscores": {
+      "pep": 515,
+      "doc": "numeric-underscores/pep-0515.rst",
+      "examples": [
+        "numeric-underscores/example_01.py"
+      ]
+    },
+    "variable-annotations": {
+      "pep": 526,
+      "doc": "variable-annotations/pep-0526.rst",
+      "examples": [
+        "variable-annotations/example_01.py",
+        "variable-annotations/example_02.py",
+        "variable-annotations/example_03.py",
+        "variable-annotations/example_04.py",
+        "variable-annotations/example_05.py",
+        "variable-annotations/example_06.py",
+        "variable-annotations/example_07.py",
+        "variable-annotations/example_08.py",
+        "variable-annotations/example_09.py",
+        "variable-annotations/example_10.py",
+        "variable-annotations/example_11.py",
+        "variable-annotations/example_12.py",
+        "variable-annotations/example_13.py",
+        "variable-annotations/example_14.py",
+        "variable-annotations/example_15.py",
+        "variable-annotations/example_16.py"
+      ]
+    },
+    "protocol": {
+      "pep": 544,
+      "doc": "protocol/pep-0544.rst",
+      "examples": [
+        "protocol/example_01.py",
+        "protocol/example_02.py",
+        "protocol/example_03.py",
+        "protocol/example_04.py",
+        "protocol/example_05.py",
+        "protocol/example_06.py",
+        "protocol/example_07.py",
+        "protocol/example_08.py",
+        "protocol/example_09.py",
+        "protocol/example_10.py",
+        "protocol/example_11.py",
+        "protocol/example_12.py",
+        "protocol/example_13.py",
+        "protocol/example_14.py",
+        "protocol/example_15.py",
+        "protocol/example_16.py",
+        "protocol/example_17.py"
+      ]
+    },
+    "class-getitem": {
+      "pep": 560,
+      "doc": "class-getitem/pep-0560.rst",
+      "examples": [
+        "class-getitem/example_01.py",
+        "class-getitem/example_02.py"
+      ]
+    },
+    "py-typed": {
+      "pep": 561,
+      "doc": "py-typed/pep-0561.rst",
+      "examples": []
+    },
+    "positional-only-params": {
+      "pep": 570,
+      "doc": "positional-only-params/pep-0570.rst",
+      "examples": [
+        "positional-only-params/example_01.py",
+        "positional-only-params/example_02.py",
+        "positional-only-params/example_03.py",
+        "positional-only-params/example_04.py",
+        "positional-only-params/example_05.py"
+      ]
+    },
+    "builtin-generics": {
+      "pep": 585,
+      "doc": "builtin-generics/pep-0585.rst",
+      "examples": [
+        "builtin-generics/example_01.py",
+        "builtin-generics/example_02.py",
+        "builtin-generics/example_03.py",
+        "builtin-generics/example_04.py",
+        "builtin-generics/example_05.py"
+      ]
+    },
+    "literal-types": {
+      "pep": 586,
+      "doc": "literal-types/pep-0586.rst",
+      "examples": [
+        "literal-types/example_01.py",
+        "literal-types/example_02.py",
+        "literal-types/example_03.py",
+        "literal-types/example_04.py",
+        "literal-types/example_05.py",
+        "literal-types/example_06.py",
+        "literal-types/example_07.py",
+        "literal-types/example_08.py"
+      ]
+    },
+    "typed-dict": {
+      "pep": 589,
+      "doc": "typed-dict/pep-0589.rst",
+      "examples": [
+        "typed-dict/example_01.py",
+        "typed-dict/example_02.py",
+        "typed-dict/example_03.py",
+        "typed-dict/example_04.py",
+        "typed-dict/example_05.py",
+        "typed-dict/example_06.py",
+        "typed-dict/example_07.py",
+        "typed-dict/example_08.py",
+        "typed-dict/example_09.py"
+      ]
+    },
+    "final-qualifier": {
+      "pep": 591,
+      "doc": "final-qualifier/pep-0591.rst",
+      "examples": [
+        "final-qualifier/example_01.py",
+        "final-qualifier/example_02.py",
+        "final-qualifier/example_03.py",
+        "final-qualifier/example_04.py",
+        "final-qualifier/example_05.py",
+        "final-qualifier/example_06.py",
+        "final-qualifier/example_07.py",
+        "final-qualifier/example_08.py",
+        "final-qualifier/example_09.py",
+        "final-qualifier/example_10.py"
+      ]
+    },
+    "annotated": {
+      "pep": 593,
+      "doc": "annotated/pep-0593.rst",
+      "examples": []
+    },
+    "union-syntax": {
+      "pep": 604,
+      "doc": "union-syntax/pep-0604.rst",
+      "examples": [
+        "union-syntax/example_01.py",
+        "union-syntax/example_02.py",
+        "union-syntax/example_03.py",
+        "union-syntax/example_04.py"
+      ]
+    },
+    "param-spec": {
+      "pep": 612,
+      "doc": "param-spec/pep-0612.rst",
+      "examples": [
+        "param-spec/example_01.py"
+      ]
+    },
+    "type-alias": {
+      "pep": 613,
+      "doc": "type-alias/pep-0613.rst",
+      "examples": [
+        "type-alias/example_01.py",
+        "type-alias/example_02.py",
+        "type-alias/example_03.py",
+        "type-alias/example_04.py",
+        "type-alias/example_05.py"
+      ]
+    },
+    "variadic-generics": {
+      "pep": 646,
+      "doc": "variadic-generics/pep-0646.rst",
+      "examples": [
+        "variadic-generics/example_01.py",
+        "variadic-generics/example_02.py",
+        "variadic-generics/example_03.py",
+        "variadic-generics/example_04.py",
+        "variadic-generics/example_05.py",
+        "variadic-generics/example_06.py"
+      ]
+    },
+    "type-guard": {
+      "pep": 647,
+      "doc": "type-guard/pep-0647.rst",
+      "examples": []
+    },
+    "required-notrequired": {
+      "pep": 655,
+      "doc": "required-notrequired/pep-0655.rst",
+      "examples": [
+        "required-notrequired/example_01.py",
+        "required-notrequired/example_02.py",
+        "required-notrequired/example_03.py",
+        "required-notrequired/example_04.py"
+      ]
+    },
+    "self-type": {
+      "pep": 673,
+      "doc": "self-type/pep-0673.rst",
+      "examples": [
+        "self-type/example_01.py",
+        "self-type/example_02.py",
+        "self-type/example_03.py",
+        "self-type/example_04.py",
+        "self-type/example_05.py",
+        "self-type/example_06.py",
+        "self-type/example_07.py",
+        "self-type/example_08.py",
+        "self-type/example_09.py",
+        "self-type/example_10.py",
+        "self-type/example_11.py",
+        "self-type/example_12.py",
+        "self-type/example_13.py",
+        "self-type/example_14.py",
+        "self-type/example_15.py",
+        "self-type/example_16.py",
+        "self-type/example_17.py",
+        "self-type/example_18.py",
+        "self-type/example_19.py"
+      ]
+    },
+    "literal-string": {
+      "pep": 675,
+      "doc": "literal-string/pep-0675.rst",
+      "examples": [
+        "literal-string/example_01.py",
+        "literal-string/example_02.py",
+        "literal-string/example_03.py"
+      ]
+    },
+    "dataclass-transform": {
+      "pep": 681,
+      "doc": "dataclass-transform/pep-0681.rst",
+      "examples": [
+        "dataclass-transform/example_01.py"
+      ]
+    },
+    "buffer-protocol": {
+      "pep": 688,
+      "doc": "buffer-protocol/pep-0688.rst",
+      "examples": [
+        "buffer-protocol/example_01.py",
+        "buffer-protocol/example_02.py"
+      ]
+    },
+    "typed-kwargs": {
+      "pep": 692,
+      "doc": "typed-kwargs/pep-0692.rst",
+      "examples": [
+        "typed-kwargs/example_01.py",
+        "typed-kwargs/example_02.py",
+        "typed-kwargs/example_03.py"
+      ]
+    },
+    "type-param-syntax": {
+      "pep": 695,
+      "doc": "type-param-syntax/pep-0695.rst",
+      "examples": [
+        "type-param-syntax/example_01.py",
+        "type-param-syntax/example_02.py",
+        "type-param-syntax/example_03.py",
+        "type-param-syntax/example_04.py",
+        "type-param-syntax/example_05.py",
+        "type-param-syntax/example_06.py",
+        "type-param-syntax/example_07.py",
+        "type-param-syntax/example_08.py",
+        "type-param-syntax/example_09.py",
+        "type-param-syntax/example_10.py",
+        "type-param-syntax/example_11.py",
+        "type-param-syntax/example_12.py",
+        "type-param-syntax/example_13.py",
+        "type-param-syntax/example_14.py",
+        "type-param-syntax/example_15.py",
+        "type-param-syntax/example_16.py",
+        "type-param-syntax/example_17.py",
+        "type-param-syntax/example_18.py",
+        "type-param-syntax/example_19.py",
+        "type-param-syntax/example_20.py",
+        "type-param-syntax/example_21.py",
+        "type-param-syntax/example_22.py",
+        "type-param-syntax/example_23.py"
+      ]
+    },
+    "type-param-defaults": {
+      "pep": 696,
+      "doc": "type-param-defaults/pep-0696.rst",
+      "examples": []
+    },
+    "override-decorator": {
+      "pep": 698,
+      "doc": "override-decorator/pep-0698.rst",
+      "examples": [
+        "override-decorator/example_01.py",
+        "override-decorator/example_02.py",
+        "override-decorator/example_03.py",
+        "override-decorator/example_04.py",
+        "override-decorator/example_05.py"
+      ]
+    },
+    "fstring-grammar": {
+      "pep": 701,
+      "doc": "fstring-grammar/pep-0701.rst",
+      "examples": [
+        "fstring-grammar/example_01.py",
+        "fstring-grammar/example_02.py",
+        "fstring-grammar/example_03.py",
+        "fstring-grammar/example_04.py",
+        "fstring-grammar/example_05.py",
+        "fstring-grammar/example_06.py",
+        "fstring-grammar/example_07.py",
+        "fstring-grammar/example_08.py",
+        "fstring-grammar/example_09.py",
+        "fstring-grammar/example_10.py"
+      ]
+    },
+    "deprecated-decorator": {
+      "pep": 702,
+      "doc": "deprecated-decorator/pep-0702.rst",
+      "examples": []
+    },
+    "readonly-items": {
+      "pep": 705,
+      "doc": "readonly-items/pep-0705.rst",
+      "examples": [
+        "readonly-items/example_01.py",
+        "readonly-items/example_02.py",
+        "readonly-items/example_03.py",
+        "readonly-items/example_04.py",
+        "readonly-items/example_05.py"
+      ]
+    },
+    "type-is": {
+      "pep": 742,
+      "doc": "type-is/pep-0742.rst",
+      "examples": [
+        "type-is/example_01.py",
+        "type-is/example_02.py",
+        "type-is/example_03.py",
+        "type-is/example_04.py",
+        "type-is/example_05.py",
+        "type-is/example_06.py",
+        "type-is/example_07.py",
+        "type-is/example_08.py",
+        "type-is/example_09.py",
+        "type-is/example_10.py"
+      ]
+    },
+    "deferred-annotations": {
+      "pep": 749,
+      "doc": "deferred-annotations/pep-0749.rst",
+      "examples": [
+        "deferred-annotations/example_01.py",
+        "deferred-annotations/example_02.py",
+        "deferred-annotations/example_03.py",
+        "deferred-annotations/example_04.py"
+      ]
+    },
+    "except-without-parens": {
+      "pep": 758,
+      "doc": "except-without-parens/pep-0758.rst",
+      "examples": [
+        "except-without-parens/example_01.py",
+        "except-without-parens/example_02.py",
+        "except-without-parens/example_03.py",
+        "except-without-parens/example_04.py",
+        "except-without-parens/example_05.py",
+        "except-without-parens/example_06.py"
+      ]
+    },
+    "fstring": {
+      "pep": 498,
+      "doc": "fstring/pep-0498.rst",
+      "examples": [
+        "fstring/example_01.py",
+        "fstring/example_02.py",
+        "fstring/example_03.py",
+        "fstring/example_04.py",
+        "fstring/example_05.py",
+        "fstring/example_06.py",
+        "fstring/example_07.py",
+        "fstring/example_08.py",
+        "fstring/example_09.py",
+        "fstring/example_10.py",
+        "fstring/example_11.py",
+        "fstring/example_12.py",
+        "fstring/example_13.py",
+        "fstring/example_14.py",
+        "fstring/example_15.py",
+        "fstring/example_16.py",
+        "fstring/example_17.py",
+        "fstring/example_18.py",
+        "fstring/example_19.py",
+        "fstring/example_20.py",
+        "fstring/example_21.py",
+        "fstring/example_22.py",
+        "fstring/example_23.py",
+        "fstring/example_24.py"
+      ]
+    },
+    "walrus": {
+      "pep": 572,
+      "doc": "walrus/pep-0572.rst",
+      "examples": [
+        "walrus/example_01.py",
+        "walrus/example_02.py",
+        "walrus/example_03.py",
+        "walrus/example_04.py",
+        "walrus/example_05.py",
+        "walrus/example_06.py",
+        "walrus/example_07.py",
+        "walrus/example_08.py",
+        "walrus/example_09.py",
+        "walrus/example_10.py",
+        "walrus/example_11.py",
+        "walrus/example_12.py",
+        "walrus/example_13.py",
+        "walrus/example_14.py",
+        "walrus/example_15.py",
+        "walrus/example_16.py",
+        "walrus/example_17.py",
+        "walrus/example_18.py"
+      ]
+    },
+    "pattern-matching": {
+      "pep": 634,
+      "doc": "pattern-matching/pep-0634.rst",
+      "examples": [
+        "pattern-matching/example_01.py",
+        "pattern-matching/example_02.py"
+      ]
+    },
+    "dict-union": {
+      "pep": 584,
+      "doc": "dict-union/pep-0584.rst",
+      "examples": [
+        "dict-union/example_01.py",
+        "dict-union/example_02.py",
+        "dict-union/example_03.py",
+        "dict-union/example_04.py",
+        "dict-union/example_05.py",
+        "dict-union/example_06.py",
+        "dict-union/example_07.py",
+        "dict-union/example_08.py",
+        "dict-union/example_09.py"
+      ]
+    },
+    "exception-groups": {
+      "pep": 654,
+      "doc": "exception-groups/pep-0654.rst",
+      "examples": [
+        "exception-groups/example_01.py",
+        "exception-groups/example_02.py",
+        "exception-groups/example_03.py",
+        "exception-groups/example_04.py",
+        "exception-groups/example_05.py",
+        "exception-groups/example_06.py",
+        "exception-groups/example_07.py",
+        "exception-groups/example_08.py",
+        "exception-groups/example_09.py",
+        "exception-groups/example_10.py",
+        "exception-groups/example_11.py",
+        "exception-groups/example_12.py",
+        "exception-groups/example_13.py",
+        "exception-groups/example_14.py",
+        "exception-groups/example_15.py",
+        "exception-groups/example_16.py",
+        "exception-groups/example_17.py",
+        "exception-groups/example_18.py"
+      ]
+    },
+    "async-generators": {
+      "pep": 525,
+      "doc": "async-generators/pep-0525.rst",
+      "examples": [
+        "async-generators/example_01.py",
+        "async-generators/example_02.py",
+        "async-generators/example_03.py",
+        "async-generators/example_04.py",
+        "async-generators/example_05.py",
+        "async-generators/example_06.py",
+        "async-generators/example_07.py",
+        "async-generators/example_08.py",
+        "async-generators/example_09.py"
+      ]
+    },
+    "async-comprehensions": {
+      "pep": 530,
+      "doc": "async-comprehensions/pep-0530.rst",
+      "examples": []
+    },
+    "context-vars": {
+      "pep": 567,
+      "doc": "context-vars/pep-0567.rst",
+      "examples": [
+        "context-vars/example_01.py",
+        "context-vars/example_02.py",
+        "context-vars/example_03.py",
+        "context-vars/example_04.py",
+        "context-vars/example_05.py"
+      ]
+    },
+    "breakpoint": {
+      "pep": 553,
+      "doc": "breakpoint/pep-0553.rst",
+      "examples": [
+        "breakpoint/example_01.py"
+      ]
+    },
+    "str-affix-removal": {
+      "pep": 616,
+      "doc": "str-affix-removal/pep-0616.rst",
+      "examples": [
+        "str-affix-removal/example_01.py",
+        "str-affix-removal/example_02.py",
+        "str-affix-removal/example_03.py",
+        "str-affix-removal/example_04.py"
+      ]
+    },
+    "zip-strict": {
+      "pep": 618,
+      "doc": "zip-strict/pep-0618.rst",
+      "examples": [
+        "zip-strict/example_01.py",
+        "zip-strict/example_02.py",
+        "zip-strict/example_03.py",
+        "zip-strict/example_04.py"
+      ]
+    },
+    "exception-notes": {
+      "pep": 678,
+      "doc": "exception-notes/pep-0678.rst",
+      "examples": []
+    },
+    "inlined-comprehensions": {
+      "pep": 709,
+      "doc": "inlined-comprehensions/pep-0709.rst",
+      "examples": [
+        "inlined-comprehensions/example_01.py",
+        "inlined-comprehensions/example_02.py",
+        "inlined-comprehensions/example_03.py",
+        "inlined-comprehensions/example_04.py"
+      ]
+    },
+    "template-strings": {
+      "pep": 750,
+      "doc": "template-strings/pep-0750.rst",
+      "examples": [
+        "template-strings/example_01.py",
+        "template-strings/example_02.py",
+        "template-strings/example_03.py",
+        "template-strings/example_04.py",
+        "template-strings/example_05.py",
+        "template-strings/example_06.py",
+        "template-strings/example_07.py",
+        "template-strings/example_08.py",
+        "template-strings/example_09.py",
+        "template-strings/example_10.py",
+        "template-strings/example_11.py",
+        "template-strings/example_12.py",
+        "template-strings/example_13.py",
+        "template-strings/example_14.py",
+        "template-strings/example_15.py",
+        "template-strings/example_16.py",
+        "template-strings/example_17.py",
+        "template-strings/example_18.py",
+        "template-strings/example_19.py",
+        "template-strings/example_20.py",
+        "template-strings/example_21.py",
+        "template-strings/example_22.py"
+      ]
+    },
+    "class-creation-hooks": {
+      "pep": 487,
+      "doc": "class-creation-hooks/pep-0487.rst",
+      "examples": [
+        "class-creation-hooks/example_01.py",
+        "class-creation-hooks/example_02.py",
+        "class-creation-hooks/example_03.py",
+        "class-creation-hooks/example_04.py",
+        "class-creation-hooks/example_05.py",
+        "class-creation-hooks/example_06.py",
+        "class-creation-hooks/example_07.py"
+      ]
+    },
+    "secrets-module": {
+      "pep": 506,
+      "doc": "secrets-module/pep-0506.rst",
+      "examples": [
+        "secrets-module/example_01.py"
+      ]
+    },
+    "dataclasses": {
+      "pep": 557,
+      "doc": "dataclasses/pep-0557.rst",
+      "examples": [
+        "dataclasses/example_01.py",
+        "dataclasses/example_02.py",
+        "dataclasses/example_03.py",
+        "dataclasses/example_04.py"
+      ]
+    },
+    "zoneinfo": {
+      "pep": 615,
+      "doc": "zoneinfo/pep-0615.rst",
+      "examples": [
+        "zoneinfo/example_01.py",
+        "zoneinfo/example_02.py"
+      ]
+    },
+    "explicit-encoding": {
+      "pep": 597,
+      "doc": "explicit-encoding/pep-0597.rst",
+      "examples": [
+        "explicit-encoding/example_01.py",
+        "explicit-encoding/example_02.py"
+      ]
+    },
+    "tomllib": {
+      "pep": 680,
+      "doc": "tomllib/pep-0680.rst",
+      "examples": []
+    },
+    "tarfile-filter": {
+      "pep": 706,
+      "doc": "tarfile-filter/pep-0706.rst",
+      "examples": []
+    }
+  }
+}

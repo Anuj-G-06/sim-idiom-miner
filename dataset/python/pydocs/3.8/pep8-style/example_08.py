@@ -1,0 +1,1 @@
+FILES = 'setup.cfg',
