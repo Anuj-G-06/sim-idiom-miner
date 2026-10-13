@@ -92,7 +92,59 @@ MARKERS: dict[str, dict[str, list[str]]] = {
     "type-is": {"modern": [r"\bTypeIs\b"], "legacy": [r"\bTypeGuard\b"]},
     "deferred-annotations": {"modern": [r"\bannotationlib\b"],
                              "legacy": [r"from __future__ import annotations"]},
-    # dynamic idioms get their markers when we turn to them
+    "numeric-underscores": {"modern": [r"\b\d{1,3}(?:_\d{3})+\b"]},
+    "positional-only-params": {"modern": [r"def \w+\([^)]*,\s*/\s*[,)]"]},
+    "literal-types": {"modern": [r"\bLiteral\["]},
+    "builtin-generics": {"modern": [r"\b(?:list|dict|tuple|set|frozenset|type)\[\w"],
+                         "legacy": [r"\b(?:List|Dict|Tuple|Set|FrozenSet|Type)\["]},
+    "fstring-grammar": {"modern": [r'f"[^"\n]*\{[^}\n]*"[^"\n]*"[^}\n]*\}',
+                                   r"f'[^'\n]*\{[^}\n]*'[^'\n]*'[^}\n]*\}"]},
+    "except-without-parens": {"modern": [r"^\s*except\*?\s+[\w.]+\s*,\s*\w"],
+                              "legacy": [r"^\s*except\*?\s*\(\s*[\w.]+\s*,"]},
+    "typeddict-extra-items": {"modern": [r"closed\s*=\s*True", r"extra_items\s*="]},
+    "type-form": {"modern": [r"\bTypeForm\b"]},
+    "disjoint-base": {"modern": [r"\bdisjoint_base\b"]},
+    "class-creation-hooks": {"modern": [r"__init_subclass__", r"__set_name__"],
+                             "legacy": [r"metaclass\s*="]},
+    "secrets-module": {"modern": [r"\bsecrets\.\w", r"from secrets import"]},
+    "dataclasses": {"modern": [r"@dataclass\b", r"@dataclasses\.dataclass"],
+                    "legacy": [r"\bnamedtuple\("]},
+    "zoneinfo": {"modern": [r"\bZoneInfo\("], "legacy": [r"\bpytz\b"]},
+    "explicit-encoding": {"modern": [r"\bopen\([^)]*encoding\s*="]},
+    "tomllib": {"modern": [r"\btomllib\b"], "legacy": [r"^\s*import (?:toml|tomli)\b"]},
+    "tarfile-filter": {"modern": [r"\.extract(?:all)?\([^)]*filter\s*="]},
+    "sentinel": {"modern": [r"\bsentinel\("]},
+    "comprehension-unpacking": {"modern": [r"[\[{(]\s*\*\*?\w+\s+for\b"],
+                                "legacy": [r"chain\.from_iterable"]},
+    "lazy-imports": {"modern": [r"^\s*lazy\s+(?:import|from)\b"]},
+    "frozendict": {"modern": [r"\bfrozendict\("], "legacy": [r"\bMappingProxyType\b"]},
+    # dynamic idioms from the first tables get their markers when we turn to them
+}
+
+# Doc pages (besides the PEP itself) that document each idiom. Every listed
+# path is tried; the ones that exist at the release are read. Built-ins moved
+# from Doc/library/ to Doc/builtins/ in 3.15, so both are listed.
+_BUILTINS = ["Doc/library/functions.rst", "Doc/builtins/functions.rst"]
+_STDTYPES = ["Doc/library/stdtypes.rst", "Doc/builtins/stdtypes.rst"]
+DOCS: dict[str, list[str]] = {
+    "deprecated-decorator": ["Doc/library/warnings.rst"],
+    "deferred-annotations": ["Doc/library/annotationlib.rst"],
+    "numeric-underscores": ["Doc/reference/lexical_analysis.rst"],
+    "positional-only-params": ["Doc/reference/compound_stmts.rst", "Doc/tutorial/controlflow.rst"],
+    "builtin-generics": _STDTYPES,
+    "fstring-grammar": ["Doc/reference/lexical_analysis.rst"],
+    "except-without-parens": ["Doc/reference/compound_stmts.rst"],
+    "class-creation-hooks": ["Doc/reference/datamodel.rst"],
+    "secrets-module": ["Doc/library/secrets.rst"],
+    "dataclasses": ["Doc/library/dataclasses.rst"],
+    "zoneinfo": ["Doc/library/zoneinfo.rst"],
+    "explicit-encoding": ["Doc/library/io.rst"],
+    "tomllib": ["Doc/library/tomllib.rst"],
+    "tarfile-filter": ["Doc/library/tarfile.rst"],
+    "sentinel": _BUILTINS,
+    "comprehension-unpacking": ["Doc/reference/expressions.rst", "Doc/tutorial/datastructures.rst"],
+    "lazy-imports": ["Doc/reference/simple_stmts.rst"],
+    "frozendict": _STDTYPES + ["Doc/builtins/functions.rst"],
 }
 
 
@@ -139,13 +191,7 @@ def rst_files_for(spec: IdiomSpec, pin: dict[str, str]) -> list[tuple[str, str]]
         if hit:
             files.append(("peps", hit[0]))
             break
-    wanted = []
-    if spec.bucket == "typing":
-        wanted.append("Doc/library/typing.rst")
-    if spec.idiom_id == "deprecated-decorator":
-        wanted.append("Doc/library/warnings.rst")
-    if spec.idiom_id == "deferred-annotations":
-        wanted.append("Doc/library/annotationlib.rst")
+    wanted = (["Doc/library/typing.rst"] if spec.bucket == "typing" else []) + DOCS.get(spec.idiom_id, [])
     for path in wanted:
         if _ok(SOURCES / "cpython", "cat-file", "-e", f"{pin['cpython']}:{path}"):
             files.append(("cpython", path))
@@ -238,12 +284,25 @@ def clean(block: str) -> str:
     return text.rstrip() + "\n"
 
 
+def _without_comments(text: str) -> str:
+    """Drop comments, so a form mentioned only in a comment is not a match."""
+    import io
+    import tokenize
+    try:
+        toks = [t for t in tokenize.generate_tokens(io.StringIO(text).readline)
+                if t.type != tokenize.COMMENT]
+        return tokenize.untokenize(toks)
+    except (tokenize.TokenError, SyntaxError):
+        return text
+
+
 def match_side(text: str, spec: IdiomSpec) -> str | None:
     """'modern' / 'legacy' / None. Modern wins when both match."""
     m = MARKERS.get(spec.idiom_id, {})
+    code = _without_comments(text)
     for side in ("modern", "legacy"):
         for pat in m.get(side, []):
-            if re.search(pat, text, re.MULTILINE):
+            if re.search(pat, code, re.MULTILINE):
                 return side
     return None
 
@@ -284,7 +343,7 @@ def runs_clean(text: str, tmp_dir: str, python: str) -> bool:
     try:
         proc = subprocess.run(
             [python, "-I", "-W", "ignore", str(driver), str(path)],
-            capture_output=True, timeout=RUN_TIMEOUT, stdin=subprocess.DEVNULL,
+            cwd=tmp_dir, capture_output=True, timeout=RUN_TIMEOUT, stdin=subprocess.DEVNULL,
         )
     except subprocess.TimeoutExpired:
         return False
@@ -375,13 +434,13 @@ def _ver(v: str) -> tuple[int, ...]:
     return tuple(int(p) for p in v.split("."))
 
 
-def mine_version(version: str, kind: str | None, idiom: str | None) -> int:
+def mine_version(version: str, kind: str | None, idioms: list[str] | None) -> int:
     specs = [s for s in ALL_IDIOMS if s.idiom_id not in SKIP and s.idiom_id in MARKERS
              and s.introduced_in and _ver(s.introduced_in) <= _ver(version)]
     if kind:
         specs = [s for s in specs if s.kind == kind]
-    if idiom:
-        specs = [s for s in specs if s.idiom_id == idiom]
+    if idioms:
+        specs = [s for s in specs if s.idiom_id in idioms]
     if not specs:
         print(f"{version}: nothing to mine")
         return 0
@@ -414,7 +473,7 @@ def main(argv=None) -> int:
         description="Mine ONE complete, runnable example file per PEP, per Python version.")
     ap.add_argument("--python", nargs="+", default=list(RELEASES), choices=list(RELEASES))
     ap.add_argument("--kind", choices=["static", "dynamic"], default=None)
-    ap.add_argument("--idiom", default=None, help="mine a single idiom_id")
+    ap.add_argument("--idiom", nargs="+", default=None, help="mine only these idiom_ids")
     args = ap.parse_args(argv)
     for version in args.python:
         mine_version(version, args.kind, args.idiom)

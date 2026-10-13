@@ -1,0 +1,26 @@
+{
+  "idiom_id": "disjoint-base",
+  "pep": 800,
+  "kind": "static",
+  "mined_at": "2026-10-13T17:51:43+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 2,
+  "example": {
+    "side": "modern",
+    "lines": 34,
+    "assembled": false,
+    "has_import": true,
+    "source": "peps@aa5a2dfcd413:peps/pep-0800.rst",
+    "section": "Specification",
+    "sha256": "43da6a4579e0160115702a6519bf077a90a07773057f1826305a5c2871630d85",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

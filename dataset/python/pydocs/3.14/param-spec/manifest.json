@@ -2,7 +2,7 @@
   "idiom_id": "param-spec",
   "pep": 612,
   "kind": "static",
-  "mined_at": "2026-10-12T04:23:42+00:00",
+  "mined_at": "2026-10-13T17:50:44+00:00",
   "python": "3.14.7",
   "sources": {
     "version": "3.14",
@@ -11,7 +11,7 @@
     "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
     "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
   },
-  "candidates_considered": 5,
+  "candidates_considered": 4,
   "example": {
     "side": "modern",
     "lines": 6,

@@ -1,16 +1,5 @@
 [
   {
-    "idiom_id": "dict-comprehension",
-    "pep": 274,
-    "title": "Dict Comprehensions",
-    "bucket": "comprehensions",
-    "introduced_in": "3.0",
-    "modern": "{k: v for ...}",
-    "legacy": "loop-assign into dict / dict([(k, v) ...])",
-    "superseded_by": null,
-    "notes": "Prior work: RIdiom."
-  },
-  {
     "idiom_id": "fstring",
     "pep": 498,
     "title": "Literal String Interpolation",
@@ -55,39 +44,6 @@
     "notes": ""
   },
   {
-    "idiom_id": "unpacking-generalizations",
-    "pep": 448,
-    "title": "Additional Unpacking Generalizations",
-    "bucket": "collections",
-    "introduced_in": "3.5",
-    "modern": "[*a, *b] / {**a, **b} / f(*a, *b)",
-    "legacy": "list(a) + list(b) / dict(a); d.update(b)",
-    "superseded_by": null,
-    "notes": "Prior work: RIdiom."
-  },
-  {
-    "idiom_id": "extended-unpacking",
-    "pep": 3132,
-    "title": "Extended Iterable Unpacking",
-    "bucket": "collections",
-    "introduced_in": "3.0",
-    "modern": "first, *rest = xs",
-    "legacy": "first = xs[0]; rest = xs[1:]",
-    "superseded_by": null,
-    "notes": ""
-  },
-  {
-    "idiom_id": "exception-chaining",
-    "pep": 3134,
-    "title": "Exception Chaining and Embedded Tracebacks",
-    "bucket": "exceptions",
-    "introduced_in": "3.0",
-    "modern": "raise New(...) from err",
-    "legacy": "raise New(...) inside except, no from",
-    "superseded_by": null,
-    "notes": ""
-  },
-  {
     "idiom_id": "exception-groups",
     "pep": 654,
     "title": "Exception Groups and except*",
@@ -97,17 +53,6 @@
     "legacy": null,
     "superseded_by": null,
     "notes": "Manual multi-error aggregation too varied to pair against."
-  },
-  {
-    "idiom_id": "async-await",
-    "pep": 492,
-    "title": "Coroutines with async and await syntax",
-    "bucket": "async",
-    "introduced_in": "3.5",
-    "modern": "async def / await",
-    "legacy": null,
-    "superseded_by": null,
-    "notes": "The legacy form (@asyncio.coroutine + yield from) was removed in 3.11; effectively extinct, so usage count only."
   },
   {
     "idiom_id": "async-generators",
@@ -141,17 +86,6 @@
     "legacy": "threading.local in async code",
     "superseded_by": null,
     "notes": "Pair only meaningful in async-using files; scope the denominator."
-  },
-  {
-    "idiom_id": "matmul-operator",
-    "pep": 465,
-    "title": "Dedicated matrix multiplication operator",
-    "bucket": "operators",
-    "introduced_in": "3.5",
-    "modern": "a @ b",
-    "legacy": "np.dot(a, b) / a.dot(b)",
-    "superseded_by": null,
-    "notes": "Receiver type unknowable statically; medium confidence, numeric repos only."
   },
   {
     "idiom_id": "breakpoint",
@@ -218,5 +152,126 @@
     "legacy": null,
     "superseded_by": null,
     "notes": "Too new to pair against ad-hoc escaping patterns; usage count, prime post-cutoff test cell."
+  },
+  {
+    "idiom_id": "class-creation-hooks",
+    "pep": 487,
+    "title": "Simpler customisation of class creation",
+    "bucket": "classes",
+    "introduced_in": "3.6",
+    "modern": "__init_subclass__, __set_name__",
+    "legacy": "a custom metaclass",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "secrets-module",
+    "pep": 506,
+    "title": "Adding A Secrets Module To The Standard Library",
+    "bucket": "security",
+    "introduced_in": "3.6",
+    "modern": "secrets.token_hex() and friends",
+    "legacy": "random used to generate tokens",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "dataclasses",
+    "pep": 557,
+    "title": "Data Classes",
+    "bucket": "classes",
+    "introduced_in": "3.7",
+    "modern": "@dataclass",
+    "legacy": "hand-written __init__/__repr__/__eq__, or namedtuple",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "zoneinfo",
+    "pep": 615,
+    "title": "Support for the IANA Time Zone Database in the Standard Library",
+    "bucket": "datetime",
+    "introduced_in": "3.9",
+    "modern": "zoneinfo.ZoneInfo",
+    "legacy": "pytz",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "explicit-encoding",
+    "pep": 597,
+    "title": "Add optional EncodingWarning",
+    "bucket": "io",
+    "introduced_in": "3.10",
+    "modern": "open(p, encoding=\"utf-8\")",
+    "legacy": "open(p) with no encoding",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "tomllib",
+    "pep": 680,
+    "title": "tomllib: Support for Parsing TOML in the Standard Library",
+    "bucket": "config",
+    "introduced_in": "3.11",
+    "modern": "tomllib",
+    "legacy": "third-party toml / tomli",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "tarfile-filter",
+    "pep": 706,
+    "title": "Filter for tarfile.extractall",
+    "bucket": "security",
+    "introduced_in": "3.12",
+    "modern": "tarfile.extractall(filter=\"data\")",
+    "legacy": "bare extractall()",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "sentinel",
+    "pep": 661,
+    "title": "Sentinel Values",
+    "bucket": "values",
+    "introduced_in": "3.15",
+    "modern": "sentinel()",
+    "legacy": "MISSING = object()",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "comprehension-unpacking",
+    "pep": 798,
+    "title": "Unpacking in Comprehensions",
+    "bucket": "comprehensions",
+    "introduced_in": "3.15",
+    "modern": "[*xs for xs in groups]",
+    "legacy": "itertools.chain.from_iterable(...)",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "lazy-imports",
+    "pep": 810,
+    "title": "Explicit lazy imports",
+    "bucket": "imports",
+    "introduced_in": "3.15",
+    "modern": "lazy import x",
+    "legacy": "an import inside a function, or importlib.util.LazyLoader",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "frozendict",
+    "pep": 814,
+    "title": "Add frozendict built-in type",
+    "bucket": "collections",
+    "introduced_in": "3.15",
+    "modern": "frozendict",
+    "legacy": "types.MappingProxyType",
+    "superseded_by": null,
+    "notes": ""
   }
 ]

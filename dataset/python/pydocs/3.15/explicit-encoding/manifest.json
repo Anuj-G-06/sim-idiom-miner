@@ -1,0 +1,26 @@
+{
+  "idiom_id": "explicit-encoding",
+  "pep": 597,
+  "kind": "dynamic",
+  "mined_at": "2026-10-13T17:51:46+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 1,
+  "example": {
+    "side": "modern",
+    "lines": 4,
+    "assembled": false,
+    "has_import": false,
+    "source": "peps@aa5a2dfcd413:peps/pep-0597.rst",
+    "section": "``io.text_encoding()``",
+    "sha256": "0fff40f99eda9f47f1e020a93a2eefef1966ba691cc43d7ea002a8a4ae45775c",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

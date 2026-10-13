@@ -1,0 +1,26 @@
+{
+  "idiom_id": "fstring-grammar",
+  "pep": 701,
+  "kind": "static",
+  "mined_at": "2026-10-13T17:50:56+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 4,
+  "example": {
+    "side": "modern",
+    "lines": 2,
+    "assembled": false,
+    "has_import": false,
+    "source": "peps@2f4206337426:peps/pep-0701.rst",
+    "section": "Considerations regarding quote reuse",
+    "sha256": "c4053022ae4c1b335cda5806731462e1a17f6af79ac6dc03c95875afa1de2ecb",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

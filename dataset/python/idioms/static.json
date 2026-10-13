@@ -22,6 +22,17 @@
     "notes": "Adoption measured per function-with-annotatable-signature. ANN rules flag the legacy side (missing annotations); modern side counted by AST. Migration needs inferring types, not syntax."
   },
   {
+    "idiom_id": "numeric-underscores",
+    "pep": 515,
+    "title": "Underscores in Numeric Literals",
+    "bucket": "literals",
+    "introduced_in": "3.6",
+    "modern": "1_000_000",
+    "legacy": "1000000",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
     "idiom_id": "variable-annotations",
     "pep": 526,
     "title": "Syntax for Variable Annotations",
@@ -64,6 +75,39 @@
     "legacy": null,
     "superseded_by": null,
     "notes": "REPO-level, not file-level: detector is a file-presence check. Excluded from instance mining; reported per repo."
+  },
+  {
+    "idiom_id": "positional-only-params",
+    "pep": 570,
+    "title": "Python Positional-Only Parameters",
+    "bucket": "functions",
+    "introduced_in": "3.8",
+    "modern": "def f(a, /)",
+    "legacy": "leading-underscore parameter names or a docstring convention",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "builtin-generics",
+    "pep": 585,
+    "title": "Type Hinting Generics In Standard Collections",
+    "bucket": "typing",
+    "introduced_in": "3.9",
+    "modern": "list[int], dict[str, int]",
+    "legacy": "typing.List, typing.Dict",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "literal-types",
+    "pep": 586,
+    "title": "Literal Types",
+    "bucket": "typing",
+    "introduced_in": "3.8",
+    "modern": "Literal[\"r\", \"w\"]",
+    "legacy": "str plus a comment",
+    "superseded_by": null,
+    "notes": ""
   },
   {
     "idiom_id": "typed-dict",
@@ -253,6 +297,17 @@
     "notes": "Legacy side needs class-hierarchy analysis — a type-checker capability (pyright reportImplicitOverride / mypy explicit-override), not a linter's. Statically: same-file bases only, medium confidence."
   },
   {
+    "idiom_id": "fstring-grammar",
+    "pep": 701,
+    "title": "Syntactic formalization of f-strings",
+    "bucket": "strings",
+    "introduced_in": "3.12",
+    "modern": "nested quotes in f-strings, e.g. f\"{d[\"k\"]}\"",
+    "legacy": "switching quote styles or a temporary variable",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
     "idiom_id": "deprecated-decorator",
     "pep": 702,
     "title": "Marking deprecations using the type system",
@@ -275,6 +330,17 @@
     "notes": ""
   },
   {
+    "idiom_id": "typeddict-extra-items",
+    "pep": 728,
+    "title": "TypedDict with Typed Extra Items",
+    "bucket": "typing",
+    "introduced_in": "3.15",
+    "modern": "TypedDict closed=True / extra_items=",
+    "legacy": "total=False workarounds or dict[str, Any]",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
     "idiom_id": "type-is",
     "pep": 742,
     "title": "Narrowing types with TypeIs",
@@ -286,6 +352,17 @@
     "notes": "Rewrite is mechanical syntactically; semantic caveat (TypeIs narrows both branches) noted in the down-transformer."
   },
   {
+    "idiom_id": "type-form",
+    "pep": 747,
+    "title": "Annotating Type Forms",
+    "bucket": "typing",
+    "introduced_in": "3.15",
+    "modern": "TypeForm",
+    "legacy": "type[Any] or object",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
     "idiom_id": "deferred-annotations",
     "pep": 749,
     "title": "Implementing PEP 649 (deferred annotations)",
@@ -295,5 +372,27 @@
     "legacy": "from __future__ import annotations / \"quoted\" annotations",
     "superseded_by": null,
     "notes": "Modern form is the ABSENCE of workarounds — only the legacy side is minable (UP037 covers quoted annotations; the __future__ import is trivial AST). Adoption blank, legacy count reported."
+  },
+  {
+    "idiom_id": "except-without-parens",
+    "pep": 758,
+    "title": "Allow `except` and `except*` expressions without parentheses",
+    "bucket": "exceptions",
+    "introduced_in": "3.14",
+    "modern": "except A, B:",
+    "legacy": "except (A, B):",
+    "superseded_by": null,
+    "notes": ""
+  },
+  {
+    "idiom_id": "disjoint-base",
+    "pep": 800,
+    "title": "Disjoint bases in the type system",
+    "bucket": "typing",
+    "introduced_in": "3.15",
+    "modern": "@disjoint_base",
+    "legacy": null,
+    "superseded_by": null,
+    "notes": ""
   }
 ]

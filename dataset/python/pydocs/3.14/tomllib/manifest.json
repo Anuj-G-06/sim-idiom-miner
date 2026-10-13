@@ -1,0 +1,26 @@
+{
+  "idiom_id": "tomllib",
+  "pep": 680,
+  "kind": "dynamic",
+  "mined_at": "2026-10-13T17:51:01+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 1,
+  "example": {
+    "side": "modern",
+    "lines": 8,
+    "assembled": false,
+    "has_import": true,
+    "source": "cpython@ebf955df7a89:Doc/library/tomllib.rst",
+    "section": "Examples",
+    "sha256": "962b2e4bce221aabb7d8dd695d25233db6962dfa036d5bf5da6a9a9f1a03873f",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

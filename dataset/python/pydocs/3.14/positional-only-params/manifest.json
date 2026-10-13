@@ -1,0 +1,26 @@
+{
+  "idiom_id": "positional-only-params",
+  "pep": 570,
+  "kind": "static",
+  "mined_at": "2026-10-13T17:50:36+00:00",
+  "python": "3.14.7",
+  "sources": {
+    "version": "3.14",
+    "tag": "v3.14.0",
+    "released": "2025-10-07T12:34:52+03:00",
+    "cpython": "ebf955df7a89ed0c7968f79faec1de49f61ed7cb",
+    "peps": "2f4206337426669110d54c8b9133686e7efd8da1"
+  },
+  "candidates_considered": 3,
+  "example": {
+    "side": "modern",
+    "lines": 11,
+    "assembled": false,
+    "has_import": false,
+    "source": "peps@2f4206337426:peps/pep-0570.rst",
+    "section": "Function Examples",
+    "sha256": "3d88f31f19b7e37932ea71fda507516951f991e6abc317fa4287733bd84db1c8",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

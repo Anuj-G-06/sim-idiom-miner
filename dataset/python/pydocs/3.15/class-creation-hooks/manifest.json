@@ -1,0 +1,26 @@
+{
+  "idiom_id": "class-creation-hooks",
+  "pep": 487,
+  "kind": "dynamic",
+  "mined_at": "2026-10-13T17:51:44+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 9,
+  "example": {
+    "side": "modern",
+    "lines": 12,
+    "assembled": false,
+    "has_import": true,
+    "source": "peps@aa5a2dfcd413:peps/pep-0487.rst",
+    "section": "Proposal",
+    "sha256": "50f485f96aab885a3a11a4bd6c06fd09718147c00b987d6d0b56186a307048d8",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

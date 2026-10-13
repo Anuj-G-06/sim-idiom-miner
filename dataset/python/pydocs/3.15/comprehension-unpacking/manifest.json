@@ -1,0 +1,26 @@
+{
+  "idiom_id": "comprehension-unpacking",
+  "pep": 798,
+  "kind": "dynamic",
+  "mined_at": "2026-10-13T17:51:48+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 6,
+  "example": {
+    "side": "modern",
+    "lines": 5,
+    "assembled": false,
+    "has_import": false,
+    "source": "cpython@d220409a13b7:Doc/reference/expressions.rst",
+    "section": "Unpacking in comprehensions",
+    "sha256": "2eb0679bda704d25f4ddd4534511e24790c5ca5f6a79769801962827d641713f",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}

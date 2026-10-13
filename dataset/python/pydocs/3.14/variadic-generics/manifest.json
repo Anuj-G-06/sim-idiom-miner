@@ -2,7 +2,7 @@
   "idiom_id": "variadic-generics",
   "pep": 646,
   "kind": "static",
-  "mined_at": "2026-10-12T04:23:44+00:00",
+  "mined_at": "2026-10-13T17:50:46+00:00",
   "python": "3.14.7",
   "sources": {
     "version": "3.14",

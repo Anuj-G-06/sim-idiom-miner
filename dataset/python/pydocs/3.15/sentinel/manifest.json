@@ -1,0 +1,26 @@
+{
+  "idiom_id": "sentinel",
+  "pep": 661,
+  "kind": "dynamic",
+  "mined_at": "2026-10-13T17:51:47+00:00",
+  "python": "3.15.0",
+  "sources": {
+    "version": "3.15",
+    "tag": "v3.15.0",
+    "released": "2026-10-09T13:16:41+02:00",
+    "cpython": "d220409a13b77de7a6c30abe16ea90db01528edc",
+    "peps": "aa5a2dfcd413f12be654b5a803be6c48102525f3"
+  },
+  "candidates_considered": 9,
+  "example": {
+    "side": "modern",
+    "lines": 10,
+    "assembled": false,
+    "has_import": true,
+    "source": "cpython@d220409a13b7:Doc/builtins/functions.rst",
+    "section": "| |                       | |  :func:`iter`       | |                     | |  :func:`__import__`   |",
+    "sha256": "cff2dcfe3e29023848366e8a31c54dc3c6a567bf5ea588180df4e77c0f1fff3c",
+    "file": "pep_example.py",
+    "reviewed": false
+  }
+}
