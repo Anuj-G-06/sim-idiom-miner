@@ -1,2 +1,2 @@
 # Correct:
-FILES = ('setup.cfg',)
+FILES = ("setup.cfg",)

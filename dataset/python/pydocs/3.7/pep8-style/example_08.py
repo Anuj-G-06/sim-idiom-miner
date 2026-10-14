@@ -1,1 +1,2 @@
-def f(x): return 2*x
+def f(x):
+    return 2 * x

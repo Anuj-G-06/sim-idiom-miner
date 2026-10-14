@@ -3,7 +3,9 @@
 One row per file. Detection enriches each row into code-block rows, so every
 column here must be computable WITHOUT knowing whether an idiom is present.
 """
+
 import sys, pathlib
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.code_metrics import line_metrics
@@ -25,7 +27,7 @@ def test_counts_lines_by_kind():
     assert m.loc == 7
     assert m.blank_lines == 2
     assert m.comment_lines == 1  # the standalone one only
-    assert m.sloc == 4           # docstring, import, def, return
+    assert m.sloc == 4  # docstring, import, def, return
 
 
 def test_a_trailing_comment_does_not_make_the_line_a_comment_line():
@@ -39,9 +41,14 @@ def test_chars_counts_the_whole_file():
     assert line_metrics("abc\ndef\n").chars == 8
 
 
-from sim_miner.corpus.code_metrics import ast_metrics, identifier_literal_tokens, future_imports, classify_path
+from sim_miner.corpus.code_metrics import (
+    ast_metrics,
+    identifier_literal_tokens,
+    future_imports,
+    classify_path,
+)
 
-NESTED = '''\
+NESTED = """\
 from __future__ import annotations
 
 class A:
@@ -52,7 +59,7 @@ class A:
                     pass
 
 def g(): pass
-'''
+"""
 
 
 def test_counts_functions_and_classes():
@@ -79,7 +86,7 @@ def test_a_file_that_does_not_parse_says_so_instead_of_reporting_zero():
 
 def test_identifier_and_literal_tokens_drive_the_triviality_threshold():
     # Allamanis excludes files under 20 identifier+literal tokens.
-    assert identifier_literal_tokens("x = 1\ny = 'two'\n") == 4   # x, 1, y, 'two'
+    assert identifier_literal_tokens("x = 1\ny = 'two'\n") == 4  # x, 1, y, 'two'
 
 
 def test_future_imports_are_captured_because_they_change_eligibility():

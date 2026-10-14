@@ -21,6 +21,7 @@ the sample showed a decreasing floor; otto-torino/django-baton read
 
 which no project did. The fix is to read the whole file at that commit.
 """
+
 import sys, pathlib, datetime as dt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -43,11 +44,13 @@ classifiers = [
 # added line were 3.12 the diff would read 3.12 and the file reads 3.8.
 ADDS_AN_OLDER_ENTRY = FULL_2023.replace(
     '  "Programming Language :: Python :: 3.9",',
-    '  "Programming Language :: Python :: 3.8",\n  "Programming Language :: Python :: 3.9",')
+    '  "Programming Language :: Python :: 3.8",\n  "Programming Language :: Python :: 3.9",',
+)
 
 ADDS_A_NEWER_ENTRY = FULL_2023.replace(
     '  "Programming Language :: Python :: 3.11",',
-    '  "Programming Language :: Python :: 3.11",\n  "Programming Language :: Python :: 3.12",')
+    '  "Programming Language :: Python :: 3.11",\n  "Programming Language :: Python :: 3.12",',
+)
 
 
 def test_the_floor_is_the_minimum_of_the_whole_classifier_set():
@@ -76,17 +79,28 @@ def test_a_declared_requires_python_outranks_the_classifiers():
 
 
 def test_a_file_with_no_declaration_at_all_yields_no_change():
-    assert floor_state_at("[project]\nname = 'x'\n", dt.date(2024, 1, 1),
-                          "pyproject.toml") is None
+    assert (
+        floor_state_at("[project]\nname = 'x'\n", dt.date(2024, 1, 1), "pyproject.toml")
+        is None
+    )
 
 
 def test_the_chain_built_from_file_states_does_not_go_backwards_spuriously():
     # The django-baton shape: a re-sorted classifier block in the middle.
     states = [
-        (dt.date(2022, 1, 1), 'classifiers = ["Programming Language :: Python :: 3.6"]'),
-        (dt.date(2024, 7, 19), 'classifiers = ["Programming Language :: Python :: 3.11"]'),
+        (
+            dt.date(2022, 1, 1),
+            'classifiers = ["Programming Language :: Python :: 3.6"]',
+        ),
+        (
+            dt.date(2024, 7, 19),
+            'classifiers = ["Programming Language :: Python :: 3.11"]',
+        ),
         # a commit that only REORDERS; the whole file still says 3.11
-        (dt.date(2025, 5, 21), 'classifiers = [\n "Programming Language :: Python :: 3.11",\n]'),
+        (
+            dt.date(2025, 5, 21),
+            'classifiers = [\n "Programming Language :: Python :: 3.11",\n]',
+        ),
     ]
     changes = [floor_state_at(t, d, "setup.py") for d, t in states]
     keys = [p.floor for p in build_timeline([c for c in changes if c])]

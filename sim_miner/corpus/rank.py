@@ -13,6 +13,7 @@ real metric existed.
 These terms are measured from the code itself, and every one is still
 denominator-safe: none can see whether an idiom is present.
 """
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -43,11 +44,19 @@ def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
     Path-based exclusions stay, because `is_vendored` and `is_generated` are
     facts about where a file sits, not judgements about what it means.
     """
-    agg: dict[str, dict] = defaultdict(lambda: {
-        "files": 0, "sloc_total": 0, "sloc_original": 0,
-        "comment_lines": 0, "ast_nodes": 0, "parse_failures": 0,
-        "test_files": 0, "excluded_files": 0, "commit_rows": 0,
-    })
+    agg: dict[str, dict] = defaultdict(
+        lambda: {
+            "files": 0,
+            "sloc_total": 0,
+            "sloc_original": 0,
+            "comment_lines": 0,
+            "ast_nodes": 0,
+            "parse_failures": 0,
+            "test_files": 0,
+            "excluded_files": 0,
+            "commit_rows": 0,
+        }
+    )
 
     # One row per (file, commit): collapse to one entry per file first.
     # Summing over rows would multiply a repo's size by its commit depth, so
@@ -85,7 +94,8 @@ def repo_profiles(file_rows: list[dict]) -> dict[str, dict]:
         n = max(a["files"], 1)
         a["parse_failure_rate"] = round(a["parse_failures"] / n, 4)
         a["comment_ratio"] = round(
-            a["comment_lines"] / max(a["sloc_total"] + a["comment_lines"], 1), 4)
+            a["comment_lines"] / max(a["sloc_total"] + a["comment_lines"], 1), 4
+        )
         a["ast_per_sloc"] = round(a["ast_nodes"] / max(a["sloc_total"], 1), 3)
     return dict(agg)
 
@@ -112,6 +122,7 @@ def rank_repos(file_rows: list[dict]) -> list[RankedRepo]:
     out = []
     for i, n in enumerate(names):
         subs = {t: pct[t][i] for t in FINAL_TERMS}
-        out.append(RankedRepo(n, sum(subs.values()) / len(FINAL_TERMS),
-                              subs, profiles[n]))
+        out.append(
+            RankedRepo(n, sum(subs.values()) / len(FINAL_TERMS), subs, profiles[n])
+        )
     return sorted(out, key=lambda r: (-r.total, r.full_name))

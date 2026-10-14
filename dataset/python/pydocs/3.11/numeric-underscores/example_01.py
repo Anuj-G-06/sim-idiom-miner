@@ -8,4 +8,4 @@ addr = 0xCAFE_F00D
 flags = 0b_0011_1111_0100_1110
 
 # same, for string conversions
-flags = int('0b_1111_0000', 2)
+flags = int("0b_1111_0000", 2)

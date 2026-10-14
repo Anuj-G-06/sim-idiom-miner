@@ -1,4 +1,5 @@
 def foo():
-  return 20
+    return 20
 
-f'result={foo()}'
+
+f"result={foo()}"

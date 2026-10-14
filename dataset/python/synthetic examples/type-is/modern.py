@@ -10,7 +10,7 @@ def is_str(x: object) -> TypeIs[str]:
 def label(x: int | str) -> str:
     if is_str(x):
         return x.upper()
-    return str(x + 1)   # checker knows x is int here - TypeGuard could not
+    return str(x + 1)  # checker knows x is int here - TypeGuard could not
 
 
 assert label("ab") == "AB"

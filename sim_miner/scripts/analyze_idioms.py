@@ -16,6 +16,7 @@ than filled in from memory.
     python scripts/analyze_idioms.py            # fetch + cache + write the doc
     python scripts/analyze_idioms.py --offline  # rebuild from cache only
 """
+
 from __future__ import annotations
 
 import html as htmllib
@@ -43,8 +44,13 @@ def fetch(pep: int, offline: bool) -> str | None:
     if offline:
         return None
     url = "https://peps.python.org/pep-%04d/" % pep
-    p = subprocess.run(["curl", "-sS", "-L", "--max-time", "45", "-H", "User-Agent: " + UA, url],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    p = subprocess.run(
+        ["curl", "-sS", "-L", "--max-time", "45", "-H", "User-Agent: " + UA, url],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if p.returncode != 0 or "<html" not in (p.stdout or "").lower():
         print("   fetch failed for PEP %s" % pep)
         return None
@@ -64,7 +70,7 @@ def section(doc: str, sid: str) -> str:
     m = re.search(r'<section[^>]*id="%s"[^>]*>' % re.escape(sid), doc)
     if not m:
         return ""
-    rest = doc[m.end():]
+    rest = doc[m.end() :]
     # stop at the next top-level <section ...> sibling
     nxt = re.search(r'<section[^>]*id="[^"]+"', rest)
     body = rest[: nxt.start()] if nxt else rest
@@ -85,8 +91,11 @@ def code_blocks(doc: str, limit: int = 3) -> list[str]:
 
 def meta_field(doc: str, name: str) -> str:
     """peps.python.org renders `<dt class=..>Name<span class="colon">:</span></dt><dd ..>v</dd>`."""
-    m = re.search(r"(?is)<dt[^>]*>\s*%s\s*(?:<span[^>]*>:?</span>)?\s*:?\s*</dt>\s*<dd[^>]*>(.*?)</dd>"
-                  % re.escape(name), doc)
+    m = re.search(
+        r"(?is)<dt[^>]*>\s*%s\s*(?:<span[^>]*>:?</span>)?\s*:?\s*</dt>\s*<dd[^>]*>(.*?)</dd>"
+        % re.escape(name),
+        doc,
+    )
     return detag(m.group(1)) if m else ""
 
 
@@ -124,7 +133,11 @@ def analyse(pep: int, doc: str) -> dict:
                 break
     for key, pat in SIGNALS.items():
         found = re.findall(pat, body_txt, flags=re.I)
-        rec[key] = sorted(set(f if isinstance(f, str) else f[0] for f in found))[:4] if found else []
+        rec[key] = (
+            sorted(set(f if isinstance(f, str) else f[0] for f in found))[:4]
+            if found
+            else []
+        )
     return rec
 
 
@@ -144,23 +157,46 @@ def main() -> int:
             continue
         r = analyse(pep, doc)
         s = by_pep[pep]
-        r.update({"wave": s["wave"], "proposed": s["proposed"],
-                  "window_start": s["window_start"], "window_end": s["window_end"],
-                  "sim_detector": s["sim_detector"], "pairable": s["pairable"],
-                  "release_date": s["release_date"]})
+        r.update(
+            {
+                "wave": s["wave"],
+                "proposed": s["proposed"],
+                "window_start": s["window_start"],
+                "window_end": s["window_end"],
+                "sim_detector": s["sim_detector"],
+                "pairable": s["pairable"],
+                "release_date": s["release_date"],
+            }
+        )
         # cross-check the official page against our stored index
-        r["version_matches_our_index"] = (r["python_version"] or None) == (s["python_version"] or None)
+        r["version_matches_our_index"] = (r["python_version"] or None) == (
+            s["python_version"] or None
+        )
         recs.append(r)
-        print("  PEP %-5s %-9s %-11s %s" % (pep, r["status"], r["python_version"] or "-", r["title"][:52]))
+        print(
+            "  PEP %-5s %-9s %-11s %s"
+            % (pep, r["status"], r["python_version"] or "-", r["title"][:52])
+        )
 
-    OUT_JSON.write_text(json.dumps({"generated": time.strftime("%Y-%m-%d"),
-                                    "source": "https://peps.python.org/pep-NNNN/",
-                                    "missing": missing, "idioms": recs}, indent=1) + "\n",
-                        encoding="utf-8")
+    OUT_JSON.write_text(
+        json.dumps(
+            {
+                "generated": time.strftime("%Y-%m-%d"),
+                "source": "https://peps.python.org/pep-NNNN/",
+                "missing": missing,
+                "idioms": recs,
+            },
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     write_md(recs, missing)
     bad = [r["pep"] for r in recs if not r["version_matches_our_index"]]
-    print("\n%d analysed, %d missing, %d version mismatches vs our index %s"
-          % (len(recs), len(missing), len(bad), bad or ""))
+    print(
+        "\n%d analysed, %d missing, %d version mismatches vs our index %s"
+        % (len(recs), len(missing), len(bad), bad or "")
+    )
     return 0
 
 
@@ -169,36 +205,61 @@ def esc(s: str) -> str:
 
 
 def write_md(recs, missing):
-    md = ["# Idiom analysis — from the official PEPs\n",
-          "**Generated from [`scripts/analyze_idioms.py`](../scripts/analyze_idioms.py), which reads",
-          "`peps.python.org/pep-NNNN/` directly.** Abstracts are quoted, not summarised. Where the PEP",
-          "does not state something, this says so rather than guessing.\n",
-          "This is step 1 of stage 3: understand each idiom from the authoritative source before",
-          "writing a detector for it.\n"]
+    md = [
+        "# Idiom analysis — from the official PEPs\n",
+        "**Generated from [`scripts/analyze_idioms.py`](../scripts/analyze_idioms.py), which reads",
+        "`peps.python.org/pep-NNNN/` directly.** Abstracts are quoted, not summarised. Where the PEP",
+        "does not state something, this says so rather than guessing.\n",
+        "This is step 1 of stage 3: understand each idiom from the authoritative source before",
+        "writing a detector for it.\n",
+    ]
 
     md.append("## Summary\n")
-    md.append("| PEP | title | status | ver | topic | `__future__` | typing_extensions | deprecates | wave |")
+    md.append(
+        "| PEP | title | status | ver | topic | `__future__` | typing_extensions | deprecates | wave |"
+    )
     md.append("|---|---|---|---|---|---|---|---|---|")
     for r in sorted(recs, key=lambda x: (x["wave"] is None, x["wave"], x["pep"])):
-        md.append("| [%s](%s) | %s | %s | %s | %s | %s | %s | %s | %s |" % (
-            r["pep"], r["url"], esc(r["title"][:40]), r["status"], r["python_version"] or "—",
-            r["topic"] or "—",
-            "`%s`" % r["future_import"][0] if r["future_import"] else "—",
-            "yes" if r["typing_extensions"] else "—",
-            "yes" if r["deprecat"] else "—",
-            "**1**" if r["wave"] == 1 else ("proposed" if r["proposed"] else (r["wave"] or "—"))))
+        md.append(
+            "| [%s](%s) | %s | %s | %s | %s | %s | %s | %s | %s |"
+            % (
+                r["pep"],
+                r["url"],
+                esc(r["title"][:40]),
+                r["status"],
+                r["python_version"] or "—",
+                r["topic"] or "—",
+                "`%s`" % r["future_import"][0] if r["future_import"] else "—",
+                "yes" if r["typing_extensions"] else "—",
+                "yes" if r["deprecat"] else "—",
+                (
+                    "**1**"
+                    if r["wave"] == 1
+                    else ("proposed" if r["proposed"] else (r["wave"] or "—"))
+                ),
+            )
+        )
 
     warn = [r for r in recs if not r["version_matches_our_index"]]
     if warn:
-        md.append("\n> **Version mismatch against our stored index** for PEP(s) %s — the official page is "
-                  "authoritative; rebuild with scripts/build_pep_registry.py.\n"
-                  % ", ".join(str(r["pep"]) for r in warn))
+        md.append(
+            "\n> **Version mismatch against our stored index** for PEP(s) %s — the official page is "
+            "authoritative; rebuild with scripts/build_pep_registry.py.\n"
+            % ", ".join(str(r["pep"]) for r in warn)
+        )
     if missing:
         md.append("\n> Could not fetch: %s\n" % ", ".join(map(str, missing)))
 
-    for wave, title in [(1, "Wave 1 — the first five"), (0, "Scheduled"), (None, "Proposed additions")]:
-        sel = [r for r in recs if (r["wave"] == wave and not r["proposed"])] if wave is not None \
+    for wave, title in [
+        (1, "Wave 1 — the first five"),
+        (0, "Scheduled"),
+        (None, "Proposed additions"),
+    ]:
+        sel = (
+            [r for r in recs if (r["wave"] == wave and not r["proposed"])]
+            if wave is not None
             else [r for r in recs if r["proposed"]]
+        )
         if not sel:
             continue
         md.append("\n---\n\n# %s\n" % title)
@@ -207,8 +268,14 @@ def write_md(recs, missing):
             md.append("| | |")
             md.append("|---|---|")
             md.append("| status | **%s** |" % r["status"])
-            md.append("| Python version | %s, released %s |" % (r["python_version"] or "—", r["release_date"] or "—"))
-            md.append("| mining window | %s → %s |" % (r["window_start"] or "—", r["window_end"] or "—"))
+            md.append(
+                "| Python version | %s, released %s |"
+                % (r["python_version"] or "—", r["release_date"] or "—")
+            )
+            md.append(
+                "| mining window | %s → %s |"
+                % (r["window_start"] or "—", r["window_end"] or "—")
+            )
             md.append("| topic | %s |" % (r["topic"] or "—"))
             md.append("| created | %s |" % (r["created"] or "—"))
             if r["replaces"] and r["replaces"] != "None":
@@ -217,10 +284,22 @@ def write_md(recs, missing):
                 md.append("| **superseded by** | **PEP %s** |" % r["superseded_by"])
             md.append("| SIM detector | %s |" % (r["sim_detector"] or "**none yet**"))
             md.append("| rate computable | %s |" % r["pairable"])
-            md.append("| `__future__` | %s |" % ("`from __future__ import %s`" % r["future_import"][0]
-                                                 if r["future_import"] else "not mentioned in the PEP"))
-            md.append("| `typing_extensions` | %s |" % ("mentioned" if r["typing_extensions"] else "not mentioned"))
-            md.append("| deprecation language | %s |" % ("present" if r["deprecat"] else "absent"))
+            md.append(
+                "| `__future__` | %s |"
+                % (
+                    "`from __future__ import %s`" % r["future_import"][0]
+                    if r["future_import"]
+                    else "not mentioned in the PEP"
+                )
+            )
+            md.append(
+                "| `typing_extensions` | %s |"
+                % ("mentioned" if r["typing_extensions"] else "not mentioned")
+            )
+            md.append(
+                "| deprecation language | %s |"
+                % ("present" if r["deprecat"] else "absent")
+            )
             if r["abstract"]:
                 md.append("\n**Abstract** (quoted from the PEP):\n")
                 md.append("> " + r["abstract"].replace("\n", " "))

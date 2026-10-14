@@ -16,6 +16,7 @@ whether it did. It reads the floor chain and nothing else.
 Default is no filter -- with no PEPs selected every gated repository
 survives, and the corpus stays the general-purpose one.
 """
+
 from __future__ import annotations
 
 from .version import RADIX
@@ -38,8 +39,9 @@ def _label(key: int) -> str:
     return "%d.%d" % (major, minor)
 
 
-def select_for_peps(repos: list[dict], required_key: int | None
-                    ) -> tuple[list[dict], dict[str, str]]:
+def select_for_peps(
+    repos: list[dict], required_key: int | None
+) -> tuple[list[dict], dict[str, str]]:
     """Keep repos that could ever have used the selection. Returns (kept, dropped).
 
     `dropped` maps full_name to a reason, and the two reasons are kept

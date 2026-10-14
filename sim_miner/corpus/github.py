@@ -7,6 +7,7 @@ and keeps credentials out of this file entirely.
 Everything here is I/O. The decisions live in gates.py and score.py, which take
 plain dataclasses and are tested without a network.
 """
+
 from __future__ import annotations
 
 import json
@@ -29,8 +30,9 @@ def gh_api(path: str, *, paginate: bool = False, jq: str | None = None) -> objec
         cmd.append("--paginate")
     if jq:
         cmd += ["--jq", jq]
-    p = subprocess.run(cmd, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+    p = subprocess.run(
+        cmd, capture_output=True, text=True, encoding="utf-8", errors="replace"
+    )
     if p.returncode != 0:
         raise GhError((p.stderr or "").strip()[:200])
     out = (p.stdout or "").strip()
@@ -44,11 +46,13 @@ def gh_api(path: str, *, paginate: bool = False, jq: str | None = None) -> objec
 def search_repos(query: str, want: int, *, pause: float = 1.0) -> list[dict]:
     """Search, paging to `want`. GitHub caps any one query at 1,000 results."""
     got: list[dict] = []
-    for page in range(1, 11):                      # 10 x 100 = the hard cap
+    for page in range(1, 11):  # 10 x 100 = the hard cap
         if len(got) >= want:
             break
-        path = ("search/repositories?q=%s&per_page=100&page=%d&sort=stars&order=desc"
-                % (query.replace(" ", "+"), page))
+        path = "search/repositories?q=%s&per_page=100&page=%d&sort=stars&order=desc" % (
+            query.replace(" ", "+"),
+            page,
+        )
         data = gh_api(path)
         items = (data or {}).get("items") or []
         if not items:
@@ -82,8 +86,13 @@ def committers_from_link_header(link: str, fallback: int) -> int:
 
 def _count_committers(full_name: str) -> int:
     path = "repos/%s/contributors?per_page=1&anon=false" % full_name
-    p = subprocess.run(["gh", "api", "-i", path], capture_output=True, text=True,
-                       encoding="utf-8", errors="replace")
+    p = subprocess.run(
+        ["gh", "api", "-i", path],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if p.returncode != 0:
         return 0
     raw = p.stdout or ""
@@ -103,7 +112,7 @@ def _count_committers(full_name: str) -> int:
 def to_candidate(item: dict) -> Candidate | None:
     """Build a Candidate from a search hit plus the two extra calls it needs."""
     full_name = item["full_name"]
-    sha = (item.get("default_branch") or "HEAD")
+    sha = item.get("default_branch") or "HEAD"
     try:
         py, nb, manifest = _count_py_files(full_name, sha)
     except GhError:

@@ -18,6 +18,7 @@ Precedence is CLI > config.yaml > DEFAULTS, so a published result can name
 the config file that produced it and a one-off run can still override a
 single value.
 """
+
 from __future__ import annotations
 
 import copy
@@ -42,33 +43,50 @@ DEFAULTS: dict = {
     "gates": {
         # No star check here: the frame query already filters per band, so
         # re-testing it was redundant. Star bands live under `frame`.
-        "min_committers": 2,         # reaper: single-author skews to scripts
-        "min_py_files": 30,          # reaper; the largest gate, -121 of 440
-        "exclude_archived": False,   # archived code was still written
+        "min_committers": 2,  # reaper: single-author skews to scripts
+        "min_py_files": 30,  # reaper; the largest gate, -121 of 440
+        "exclude_archived": False,  # archived code was still written
         "exclude_mirrors": True,
         "exclude_templates": True,
         "require_packaging_manifest": True,
         # OFF: the reference design means no mined licence propagates, so
         # the original reason is gone. Still recorded per repo.
         "require_license": False,
-        "license_allowlist": ["MIT", "Apache-2.0", "BSD-2-Clause",
-                              "BSD-3-Clause", "ISC", "PSF-2.0"],
+        "license_allowlist": [
+            "MIT",
+            "Apache-2.0",
+            "BSD-2-Clause",
+            "BSD-3-Clause",
+            "ISC",
+            "PSF-2.0",
+        ],
         "max_notebook_share": None,  # OFF; min_py_files mostly covers it
     },
     "measure": {
-        "at_head": False,            # true is faster and wrong for temporal work
-        "classify_tests": True,      # kept and marked, never dropped
-        "vendored_patterns": ["vendor", "_vendor", "third_party", "thirdparty",
-                              "site-packages", "node_modules"],
-        "generated_patterns": ["_pb2.py", "_pb2_grpc.py", "migrations/",
-                               "ui_*.py", ".pb.py"],
+        "at_head": False,  # true is faster and wrong for temporal work
+        "classify_tests": True,  # kept and marked, never dropped
+        "vendored_patterns": [
+            "vendor",
+            "_vendor",
+            "third_party",
+            "thirdparty",
+            "site-packages",
+            "node_modules",
+        ],
+        "generated_patterns": [
+            "_pb2.py",
+            "_pb2_grpc.py",
+            "migrations/",
+            "ui_*.py",
+            ".pb.py",
+        ],
     },
     "rank": {
         "terms": ["volume", "density", "documentation"],
         "target_corpus_size": 50,
     },
     "detect": {
-        "peps": None,                # null = every rule found
+        "peps": None,  # null = every rule found
     },
 }
 

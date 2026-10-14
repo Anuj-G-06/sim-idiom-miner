@@ -1,2 +1,2 @@
-def foo(name: str, year: int): ...     # Preferred way.
+def foo(name: str, year: int): ...  # Preferred way.
 def foo(**kwargs: Unpack[Movie]): ...

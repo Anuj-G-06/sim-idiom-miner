@@ -14,6 +14,7 @@ They earn their place three ways:
                   count. Python 2 files under a 3.x parser are the common case,
                   and they cluster in exactly the early history we care about.
 """
+
 from __future__ import annotations
 
 import ast
@@ -26,8 +27,8 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class LineMetrics:
-    loc: int            # every line
-    sloc: int           # lines carrying code
+    loc: int  # every line
+    sloc: int  # lines carrying code
     blank_lines: int
     comment_lines: int  # lines that are ONLY a comment
     chars: int
@@ -73,6 +74,7 @@ class AstMetrics:
     term. `annotated_functions` IS PEP 484 adoption; selecting on it would
     guarantee the study's own result.
     """
+
     parses: bool
     nodes: int
     functions: int
@@ -83,11 +85,11 @@ class AstMetrics:
     max_function_length: int
     # typing posture
     imports_typing: bool
-    imports_typing_extensions: bool      # a backport lets an idiom appear
-                                         # BELOW the declared floor
-    annotated_functions: int             # (N)
+    imports_typing_extensions: bool  # a backport lets an idiom appear
+    # BELOW the declared floor
+    annotated_functions: int  # (N)
     total_params: int
-    annotated_params: int                # (N)
+    annotated_params: int  # (N)
     # documentation
     docstring_count: int
     has_module_docstring: bool
@@ -97,12 +99,32 @@ class AstMetrics:
 
 # A branch point for cyclomatic complexity. One path through a function,
 # plus one for each of these.
-_BRANCH = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.ExceptHandler,
-           ast.With, ast.AsyncWith, ast.Assert, ast.IfExp,
-           ast.comprehension, ast.Match)
+_BRANCH = (
+    ast.If,
+    ast.For,
+    ast.AsyncFor,
+    ast.While,
+    ast.ExceptHandler,
+    ast.With,
+    ast.AsyncWith,
+    ast.Assert,
+    ast.IfExp,
+    ast.comprehension,
+    ast.Match,
+)
 
-_NESTING = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith,
-            ast.Try, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+_NESTING = (
+    ast.If,
+    ast.For,
+    ast.AsyncFor,
+    ast.While,
+    ast.With,
+    ast.AsyncWith,
+    ast.Try,
+    ast.FunctionDef,
+    ast.AsyncFunctionDef,
+    ast.ClassDef,
+)
 
 _FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
 _DOCSTRINGABLE = _FUNC + (ast.ClassDef, ast.Module)
@@ -132,8 +154,7 @@ def ast_metrics(source: str) -> AstMetrics:
     try:
         tree = ast.parse(source)
     except (SyntaxError, ValueError, RecursionError):
-        return AstMetrics(False, 0, 0, 0, 0, 0, 0, False, False, 0, 0, 0,
-                          0, False, 0)
+        return AstMetrics(False, 0, 0, 0, 0, 0, 0, False, False, 0, 0, 0, 0, False, 0)
 
     nodes = functions = classes = 0
     branches = imports = docstrings = 0
@@ -149,12 +170,15 @@ def ast_metrics(source: str) -> AstMetrics:
         if isinstance(node, _BRANCH):
             branches += 1
         if isinstance(node, ast.BoolOp):
-            branches += len(node.values) - 1        # `a and b and c` is two
+            branches += len(node.values) - 1  # `a and b and c` is two
 
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             imports += 1
-            names = ([a.name for a in node.names] if isinstance(node, ast.Import)
-                     else [node.module or ""])
+            names = (
+                [a.name for a in node.names]
+                if isinstance(node, ast.Import)
+                else [node.module or ""]
+            )
             for n in names:
                 root = n.split(".")[0]
                 if root == "typing":
@@ -183,16 +207,22 @@ def ast_metrics(source: str) -> AstMetrics:
             stack.append((child, child_depth))
 
     return AstMetrics(
-        parses=True, nodes=nodes, functions=functions, classes=classes,
-        max_nesting=deepest, cyclomatic=branches + 1,
+        parses=True,
+        nodes=nodes,
+        functions=functions,
+        classes=classes,
+        max_nesting=deepest,
+        cyclomatic=branches + 1,
         max_function_length=max_fn_len,
         imports_typing=imports_typing,
         imports_typing_extensions=imports_typing_ext,
         annotated_functions=annotated_fns,
-        total_params=total_params, annotated_params=annotated_params,
+        total_params=total_params,
+        annotated_params=annotated_params,
         docstring_count=docstrings,
         has_module_docstring=bool(ast.get_docstring(tree)),
-        import_count=imports)
+        import_count=imports,
+    )
 
 
 def identifier_literal_tokens(source: str) -> int:
@@ -244,8 +274,12 @@ class PathKind:
 
 
 _TEST = re.compile(r"(^|/)(tests?|testing)(/|$)|(^|/)test_[^/]*\.py$|_test\.py$")
-_VENDORED = re.compile(r"(^|/)(vendor|_vendor|third_party|thirdparty|site-packages|node_modules)(/|$)")
-_GENERATED = re.compile(r"_pb2(_grpc)?\.py$|(^|/)migrations/|(^|/)ui_[^/]*\.py$|\.pb\.py$")
+_VENDORED = re.compile(
+    r"(^|/)(vendor|_vendor|third_party|thirdparty|site-packages|node_modules)(/|$)"
+)
+_GENERATED = re.compile(
+    r"_pb2(_grpc)?\.py$|(^|/)migrations/|(^|/)ui_[^/]*\.py$|\.pb\.py$"
+)
 
 
 def classify_path(path: str) -> PathKind:
@@ -256,4 +290,6 @@ def classify_path(path: str) -> PathKind:
     style to someone else and counts the same bytes many times over.
     """
     p = path.replace("\\", "/")
-    return PathKind(bool(_TEST.search(p)), bool(_VENDORED.search(p)), bool(_GENERATED.search(p)))
+    return PathKind(
+        bool(_TEST.search(p)), bool(_VENDORED.search(p)), bool(_GENERATED.search(p))
+    )

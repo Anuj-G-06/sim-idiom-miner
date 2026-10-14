@@ -22,6 +22,7 @@ needed, and together they are a ~2000x difference:
   1. backfill(repo)   -- one fetch per repo, ~3 s and ~20 MB
   2. read_many(...)   -- one cat-file process per repo
 """
+
 from __future__ import annotations
 
 import subprocess
@@ -55,14 +56,14 @@ def parse_batch(raw: bytes, requests: list[str]) -> dict[str, str]:
         pos = nl + 1
         parts = header.split(b" ")
         if len(parts) < 3:
-            continue                      # "<request> missing" -- nothing to skip
+            continue  # "<request> missing" -- nothing to skip
         kind, size_s = parts[-2], parts[-1]
         try:
             size = int(size_s)
         except ValueError:
             continue
-        body = raw[pos:pos + size]
-        pos += size + 1                   # +1 for the trailing newline
+        body = raw[pos : pos + size]
+        pos += size + 1  # +1 for the trailing newline
         if kind == b"blob":
             out[req] = body.decode("utf-8", "replace")
         # a tree or commit object is not a file; consumed, not returned
@@ -77,9 +78,11 @@ def backfill(repo: Path, git) -> bool:
     repository grows by zero bytes. The filter has to come off first.
     """
     try:
-        current = git(repo, "config", "--get", "remote.origin.partialclonefilter").strip()
+        current = git(
+            repo, "config", "--get", "remote.origin.partialclonefilter"
+        ).strip()
     except RuntimeError:
-        return False                      # already a full clone
+        return False  # already a full clone
     if not current:
         return False
     try:
@@ -100,9 +103,12 @@ def read_many(repo: Path, pairs: list[tuple[str, str]]) -> dict[tuple[str, str],
     if not pairs:
         return {}
     requests = ["%s:%s" % (sha, path) for sha, path in pairs]
-    p = subprocess.run(["git", "-C", str(repo), "cat-file", "--batch"],
-                       input=("\n".join(requests) + "\n").encode("utf-8"),
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                       timeout=3600)
+    p = subprocess.run(
+        ["git", "-C", str(repo), "cat-file", "--batch"],
+        input=("\n".join(requests) + "\n").encode("utf-8"),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=3600,
+    )
     found = parse_batch(p.stdout, requests)
     return {pairs[i]: found[r] for i, r in enumerate(requests) if r in found}

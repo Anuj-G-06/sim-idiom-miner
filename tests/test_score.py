@@ -3,7 +3,9 @@
 Every term here must be a DENOMINATOR term - it may depend on whether a repo
 gives an idiom a chance to appear, never on whether it did.
 """
+
 import sys, pathlib
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.score import percentile_rank

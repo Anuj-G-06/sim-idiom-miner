@@ -17,6 +17,7 @@ Three traps this module exists to avoid, all found on real data:
      classifiers are the only declared signal, and they give a SET, not a floor.
   3. Versions are tuples. As a float 3.10 is 3.1, which sorts below 3.5.
 """
+
 from __future__ import annotations
 
 import bisect
@@ -58,9 +59,9 @@ def _lower_bound(spec: str) -> Version | None:
     return None
 
 
-def effective_floor(requires_python: str | None,
-                    classifiers: list[str],
-                    *, python3_only: bool = False) -> Version | None:
+def effective_floor(
+    requires_python: str | None, classifiers: list[str], *, python3_only: bool = False
+) -> Version | None:
     """Lowest Python version the project claims to support.
 
     `python3_only` answers the different question "what is the lowest Python 3
@@ -95,10 +96,10 @@ def effective_floor(requires_python: str | None,
     return min(candidates) if candidates else None
 
 
-
 @dataclass(frozen=True)
 class FloorChange:
     """One observed state of a packaging file."""
+
     date: dt.date
     source_file: str
     requires_python: str | None
@@ -108,19 +109,20 @@ class FloorChange:
 @dataclass(frozen=True)
 class FloorPeriod:
     effective_from: dt.date
-    effective_to: dt.date | None       # None = still in effect
+    effective_to: dt.date | None  # None = still in effect
     floor: Version | None
     ceiling: Version | None
     source_file: str
-    confidence: str                    # "declared" | "inferred_from_classifiers"
+    confidence: str  # "declared" | "inferred_from_classifiers"
 
 
 _CI_NAMES = (".travis.yml", "tox.ini", "noxfile.py", ".python-version")
 
 
 def _is_ci(source_file: str) -> bool:
-    return (source_file.startswith(".github/workflows/")
-            or source_file.endswith(_CI_NAMES))
+    return source_file.startswith(".github/workflows/") or source_file.endswith(
+        _CI_NAMES
+    )
 
 
 def _confidence(c: FloorChange) -> str:
@@ -141,12 +143,12 @@ _MANIFEST_RANK = (("pyproject.toml", 0), ("setup.cfg", 1), ("setup.py", 2))
 
 def _rank(conf: str, source_file: str) -> int:
     if conf != "declared":
-        return 10                     # every advisory source shares one tier
+        return 10  # every advisory source shares one tier
     name = source_file.rsplit("/", 1)[-1]
     for suffix, r in _MANIFEST_RANK:
         if name == suffix:
             return r
-    return 3                          # declared somewhere unexpected
+    return 3  # declared somewhere unexpected
 
 
 def _resolve(state: dict[str, tuple]) -> tuple:
@@ -188,7 +190,7 @@ def build_timeline(changes: list[FloorChange]) -> list[FloorPeriod]:
     project did. Three different claims were being treated as one.
     """
     ordered = sorted(changes, key=lambda c: c.date)
-    state: dict[str, tuple] = {}          # source_file -> (floor, confidence, ceiling)
+    state: dict[str, tuple] = {}  # source_file -> (floor, confidence, ceiling)
     periods: list[FloorPeriod] = []
 
     for i, c in enumerate(ordered):
@@ -203,11 +205,27 @@ def build_timeline(changes: list[FloorChange]) -> list[FloorPeriod]:
 
         if periods and periods[-1].floor == floor and periods[-1].ceiling == ceiling:
             prev = periods.pop()
-            periods.append(FloorPeriod(prev.effective_from, end, floor, ceiling,
-                                       prev.source_file, prev.confidence))
+            periods.append(
+                FloorPeriod(
+                    prev.effective_from,
+                    end,
+                    floor,
+                    ceiling,
+                    prev.source_file,
+                    prev.confidence,
+                )
+            )
             continue
-        periods.append(FloorPeriod(c.date, end, floor, ceiling, src or c.source_file,
-                                   conf or _confidence(c)))
+        periods.append(
+            FloorPeriod(
+                c.date,
+                end,
+                floor,
+                ceiling,
+                src or c.source_file,
+                conf or _confidence(c),
+            )
+        )
     return periods
 
 

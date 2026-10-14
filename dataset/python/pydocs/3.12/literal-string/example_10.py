@@ -2,8 +2,10 @@ from typing import Literal, LiteralString, TypeVar
 
 TLiteral = TypeVar("TLiteral", bound=LiteralString)
 
+
 def literal_identity(s: TLiteral) -> TLiteral:
     return s
+
 
 hello: Literal["hello"] = "hello"
 y = literal_identity(hello)

@@ -1,8 +1,10 @@
-N = 10 ** 7
+N = 10**7
+
 
 async def agen():
     for i in range(N):
         yield i
+
 
 class AIter:
     def __init__(self):

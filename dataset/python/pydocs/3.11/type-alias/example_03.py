@@ -1,4 +1,4 @@
 class Foo:
-  x = ClassName
-  y: TypeAlias = ClassName
-  z: Type[ClassName] = ClassName
+    x = ClassName
+    y: TypeAlias = ClassName
+    z: Type[ClassName] = ClassName

@@ -1,4 +1,4 @@
 Currency = Annotated[
-    TypedDict('Currency', {'dollars': float, 'pounds': float}, total=False),
+    TypedDict("Currency", {"dollars": float, "pounds": float}, total=False),
     TaggedUnion,
 ]

@@ -1,5 +1,6 @@
 def foo(**kwargs: Unpack[Movie]) -> None: ...
 
+
 movie: dict[str, object] = {"name": "Life of Brian", "year": 1979}
 foo(**movie)  # WRONG! Movie is of type dict[str, object]
 

@@ -12,6 +12,7 @@ def logged(func: Callable[P, T]) -> Callable[P, T]:
     def wrapper(*args: P.args, **kwargs: P.kwargs) -> T:
         calls.append(func.__name__)
         return func(*args, **kwargs)
+
     return wrapper
 
 

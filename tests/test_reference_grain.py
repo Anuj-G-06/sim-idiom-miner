@@ -14,6 +14,7 @@ row, plus JSON repeating all 22 key names 1.46 million times.
 Copying also lets the copies drift. One row saying a commit was authored
 on a date its own commit row disagrees with is a bug with no owner.
 """
+
 import sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -25,30 +26,64 @@ from sim_miner.evaluation.pairing import PAIRING_COLUMNS
 
 
 def _inst(commit="c2", side="modern", path="a.py", idiom="union-syntax", ls=10):
-    return {"full_name": "o/r", "commit_sha": commit, "file_path": path,
-            "pep": 604, "idiom_id": idiom, "side": side, "rule_id": "r",
-            "line_start": ls, "line_end": ls, "col_start": 0, "col_end": 10,
-            "schema_version": 1}
+    return {
+        "full_name": "o/r",
+        "commit_sha": commit,
+        "file_path": path,
+        "pep": 604,
+        "idiom_id": idiom,
+        "side": side,
+        "rule_id": "r",
+        "line_start": ls,
+        "line_end": ls,
+        "col_start": 0,
+        "col_end": 10,
+        "schema_version": 1,
+    }
 
 
-COMMITS = [{"full_name": "o/r", "commit_sha": c, "author_timestamp": i,
-            "author_date": "2024-01-0%d" % i, "coauthors": [], "message": "m",
-            "author_name": "Ada", "subject": "s"}
-           for i, c in enumerate(["c1", "c2", "c3"], 1)]
+COMMITS = [
+    {
+        "full_name": "o/r",
+        "commit_sha": c,
+        "author_timestamp": i,
+        "author_date": "2024-01-0%d" % i,
+        "coauthors": [],
+        "message": "m",
+        "author_name": "Ada",
+        "subject": "s",
+    }
+    for i, c in enumerate(["c1", "c2", "c3"], 1)
+]
 
 
 # ------------------------------------------------- layer 2 emits a pointer
 def test_an_instance_locates_a_code_block_without_quoting_it():
     assert "matched_code" not in INSTANCE_COLUMNS
-    for k in ("full_name", "commit_sha", "file_path",
-              "line_start", "line_end", "col_start", "col_end"):
+    for k in (
+        "full_name",
+        "commit_sha",
+        "file_path",
+        "line_start",
+        "line_end",
+        "col_start",
+        "col_end",
+    ):
         assert k in INSTANCE_COLUMNS, k
 
 
 def test_an_instance_does_not_restate_what_layer_1_already_holds():
     # All of these are one join away on (full_name, commit_sha).
-    for k in ("author_date", "author_name", "author_timestamp",
-              "coauthors", "commit_subject", "message", "sloc", "python_floor"):
+    for k in (
+        "author_date",
+        "author_name",
+        "author_timestamp",
+        "coauthors",
+        "commit_subject",
+        "message",
+        "sloc",
+        "python_floor",
+    ):
         assert k not in INSTANCE_COLUMNS, k
 
 
@@ -61,8 +96,14 @@ def test_annotation_adds_only_what_cannot_be_joined():
 
 def test_the_annotated_row_carries_no_commit_columns():
     out = pair([_inst()], COMMITS)[0]
-    for k in ("author_name", "coauthors", "commit_subject", "authored_at",
-              "ai_coauthored", "author_date"):
+    for k in (
+        "author_name",
+        "coauthors",
+        "commit_subject",
+        "authored_at",
+        "ai_coauthored",
+        "author_date",
+    ):
         assert k not in out, k
 
 
@@ -101,18 +142,21 @@ def test_an_instance_whose_commit_is_unknown_is_not_paired_on_a_guess():
 # --------------------------------------------------- resolving back to code
 def test_a_row_can_be_resolved_back_to_its_source_lines():
     from sim_miner.benchmark.build import slice_lines
+
     src = "a\nb\nc\nd\ne\n"
     assert slice_lines(src, 2, 4) == "b\nc\nd"
 
 
 def test_resolving_is_one_indexed_and_inclusive():
     from sim_miner.benchmark.build import slice_lines
+
     assert slice_lines("x\ny\n", 1, 1) == "x"
     assert slice_lines("x\ny\n", 1, 2) == "x\ny"
 
 
 def test_resolving_past_the_end_clamps_rather_than_raising():
     from sim_miner.benchmark.build import slice_lines
+
     assert slice_lines("x\n", 1, 99) == "x"
     assert slice_lines("x\n", 50, 60) == ""
 
@@ -123,6 +167,7 @@ def test_the_dataset_carries_no_pairing_columns():
     # evaluation construct; where an idiom occurs and what floor applied
     # are historical facts. Facts are the dataset, tasks are the eval.
     from sim_miner.benchmark.build import INSTANCE_COLUMNS
+
     for k in ("cut", "pair_source", "non_idiomatic"):
         assert k not in INSTANCE_COLUMNS, k
 
@@ -131,6 +176,7 @@ def test_side_stays_because_it_is_a_fact_about_the_code():
     # "This is the legacy form of PEP 604" is observable in one file.
     # Pairing two sides TOGETHER is the task that moves to eval.
     from sim_miner.benchmark.build import INSTANCE_COLUMNS
+
     assert "side" in INSTANCE_COLUMNS
     assert "pep" in INSTANCE_COLUMNS and "idiom_id" in INSTANCE_COLUMNS
 
@@ -142,6 +188,7 @@ def test_the_dataset_package_never_imports_the_evaluation_package():
     # If this ever reverses, "what is a fact" starts being decided by
     # what a scoring script happens to need.
     import ast
+
     for mod in (ROOT / "sim_miner" / "benchmark").glob("*.py"):
         tree = ast.parse(mod.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
@@ -156,6 +203,7 @@ def test_the_dataset_package_never_imports_the_evaluation_package():
 def test_building_the_dataset_does_not_call_pairing():
     import inspect
     from sim_miner.benchmark import build
+
     src = inspect.getsource(build)
     for name in ("pair(", "annotate(", "PAIRING_COLUMNS"):
         assert name not in src, name

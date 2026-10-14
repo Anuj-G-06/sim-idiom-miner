@@ -1,5 +1,6 @@
 @overload
 def foo(**kwargs: Unpack[Movie]): ...
 
+
 @overload
 def foo(**kwargs: Unpack[Book]): ...

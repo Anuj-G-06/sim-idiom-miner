@@ -16,6 +16,7 @@ Why the repo rather than peps.python.org:
 Every PEP is `peps/pep-NNNN.rst`, opening with an RFC-822 header block
 terminated by the first blank line.
 """
+
 from __future__ import annotations
 
 import re
@@ -57,16 +58,32 @@ def clone_or_update(dest: Path, *, pin: str | None = None) -> str:
     """
     if not (dest / ".git").exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["git", "clone", "--filter=blob:none", UPSTREAM, str(dest)],
-                       check=True, capture_output=True, text=True)
+        subprocess.run(
+            ["git", "clone", "--filter=blob:none", UPSTREAM, str(dest)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
     else:
-        subprocess.run(["git", "-C", str(dest), "fetch", "--quiet", "origin"],
-                       check=True, capture_output=True, text=True)
+        subprocess.run(
+            ["git", "-C", str(dest), "fetch", "--quiet", "origin"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
     if pin:
-        subprocess.run(["git", "-C", str(dest), "checkout", "--quiet", pin],
-                       check=True, capture_output=True, text=True)
-    sha = subprocess.run(["git", "-C", str(dest), "rev-parse", "HEAD"],
-                         check=True, capture_output=True, text=True).stdout.strip()
+        subprocess.run(
+            ["git", "-C", str(dest), "checkout", "--quiet", pin],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    sha = subprocess.run(
+        ["git", "-C", str(dest), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
     return sha
 
 
@@ -78,7 +95,8 @@ def read_all(checkout: Path) -> dict[int, dict[str, str]]:
         if not m:
             continue
         out[int(m.group(1))] = parse_pep_headers(
-            p.read_text(encoding="utf-8", errors="replace"))
+            p.read_text(encoding="utf-8", errors="replace")
+        )
     return out
 
 
@@ -92,9 +110,21 @@ def pep_history(checkout: Path, number: int) -> list[tuple[str, str, str]]:
     """
     rel = "peps/pep-%04d.rst" % number
     p = subprocess.run(
-        ["git", "-C", str(checkout), "log", "--follow",
-         "--format=%aI%x09%H%x09%s", "--", rel],
-        capture_output=True, text=True, encoding="utf-8", errors="replace")
+        [
+            "git",
+            "-C",
+            str(checkout),
+            "log",
+            "--follow",
+            "--format=%aI%x09%H%x09%s",
+            "--",
+            rel,
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     rows = []
     for line in (p.stdout or "").splitlines():
         parts = line.split("\t")

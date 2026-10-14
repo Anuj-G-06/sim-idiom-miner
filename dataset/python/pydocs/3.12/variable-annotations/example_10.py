@@ -1,6 +1,9 @@
 from typing import Dict
-class Player:
-    ...
+
+
+class Player: ...
+
+
 players: Dict[str, Player]
 __points: int
 

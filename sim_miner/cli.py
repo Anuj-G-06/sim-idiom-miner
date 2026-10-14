@@ -17,6 +17,7 @@ scatter its output across four directories again.
 Every path defaults to `sim_miner.paths`; override any of them per run,
 or move the whole tree with SIM_DATA.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -27,20 +28,38 @@ from . import paths
 
 def _corpus(module: str, argv: list[str]) -> int:
     """Delegate to a corpus-stage module. Nothing is reimplemented here."""
-    import importlib                                              # noqa: PLC0415
+    import importlib  # noqa: PLC0415
+
     return importlib.import_module("sim_miner.corpus." + module).main(argv)
 
 
 def cmd_mine(a) -> int:
-    return _corpus("frame", ["--out", str(paths.CANDIDATES),
-                          "--funnel-out", str(paths.FUNNEL),
-                          "--per-band", str(a.per_band)])
+    return _corpus(
+        "frame",
+        [
+            "--out",
+            str(paths.CANDIDATES),
+            "--funnel-out",
+            str(paths.FUNNEL),
+            "--per-band",
+            str(a.per_band),
+        ],
+    )
 
 
 def cmd_measure(a) -> int:
-    argv = ["--corpus", str(paths.CANDIDATES), "--out", str(paths.FILES),
-            "--repos-out", str(paths.REPOS), "--commits-out", str(paths.REPO_COMMITS),
-            "--workdir", str(paths.CACHE)]
+    argv = [
+        "--corpus",
+        str(paths.CANDIDATES),
+        "--out",
+        str(paths.FILES),
+        "--repos-out",
+        str(paths.REPOS),
+        "--commits-out",
+        str(paths.REPO_COMMITS),
+        "--workdir",
+        str(paths.CACHE),
+    ]
     if a.repos:
         argv += ["--repos", str(a.repos)]
     if a.at_head:
@@ -49,8 +68,16 @@ def cmd_measure(a) -> int:
 
 
 def cmd_rank(a) -> int:
-    argv = ["--files", str(paths.FILES), "--repos", str(paths.REPOS),
-            "--out", str(paths.CORPUS), "--target", str(a.target)]
+    argv = [
+        "--files",
+        str(paths.FILES),
+        "--repos",
+        str(paths.REPOS),
+        "--out",
+        str(paths.CORPUS),
+        "--target",
+        str(a.target),
+    ]
     if a.peps:
         argv += ["--peps"] + [str(p) for p in a.peps]
     return _corpus("cut", argv)
@@ -58,9 +85,18 @@ def cmd_rank(a) -> int:
 
 def cmd_dataset(a) -> int:
     """Identification only. Pairing legacy with modern is an eval task."""
-    from .benchmark import build as runner                          # noqa: PLC0415
-    argv = ["--files", str(paths.FILES), "--rules", str(paths.RULES),
-            "--cache", str(paths.CACHE), "--out", str(paths.DATASET)]
+    from .benchmark import build as runner  # noqa: PLC0415
+
+    argv = [
+        "--files",
+        str(paths.FILES),
+        "--rules",
+        str(paths.RULES),
+        "--cache",
+        str(paths.CACHE),
+        "--out",
+        str(paths.DATASET),
+    ]
     if a.peps:
         argv += ["--peps"] + [str(p) for p in a.peps]
     if a.csv:
@@ -69,15 +105,23 @@ def cmd_dataset(a) -> int:
 
 
 def cmd_export(a) -> int:
-    tables = a.tables or [str(paths.REPOS), str(paths.REPO_COMMITS),
-                          str(paths.FILES), str(paths.CORPUS)]
+    tables = a.tables or [
+        str(paths.REPOS),
+        str(paths.REPO_COMMITS),
+        str(paths.FILES),
+        str(paths.CORPUS),
+    ]
     return _corpus("export", tables + ["--out-dir", str(paths.CSV)])
 
 
 def cmd_all(a) -> int:
     """The whole chain. Stops at the first failure rather than carrying on."""
-    for name, fn in (("mine", cmd_mine), ("measure", cmd_measure),
-                     ("rank", cmd_rank), ("dataset", cmd_dataset)):
+    for name, fn in (
+        ("mine", cmd_mine),
+        ("measure", cmd_measure),
+        ("rank", cmd_rank),
+        ("dataset", cmd_dataset),
+    ):
         print("\n==> %s" % name)
         rc = fn(a)
         if rc:
@@ -88,27 +132,34 @@ def cmd_all(a) -> int:
 
 def cmd_paths(_a) -> int:
     paths.ensure()
-    rows = (("external  third-party, immutable", paths.EXTERNAL),
-            ("raw       pulled, unchanged", paths.RAW),
-            ("interim   transformed", paths.INTERIM),
-            ("processed THE DATASET", paths.PROCESSED),
-            ("", None),
-            ("rules     (code, not data)", paths.RULES),
-            ("cache     clones, gitignored", paths.CACHE))
+    rows = (
+        ("external  third-party, immutable", paths.EXTERNAL),
+        ("raw       pulled, unchanged", paths.RAW),
+        ("interim   transformed", paths.INTERIM),
+        ("processed THE DATASET", paths.PROCESSED),
+        ("", None),
+        ("rules     (code, not data)", paths.RULES),
+        ("cache     clones, gitignored", paths.CACHE),
+    )
     for label, p in rows:
         if p is None:
             print()
             continue
         n = len(list(p.glob("*"))) if p.exists() else 0
-        print("  %-38s %-52s %s"
-              % (label, p, ("%d entries" % n) if p.exists() else "[missing]"))
+        print(
+            "  %-38s %-52s %s"
+            % (label, p, ("%d entries" % n) if p.exists() else "[missing]")
+        )
     print("\n  SIM_DATA moves the tree; SIM_CACHE moves the clones.")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="sim",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("mine", help="stages 1-2: frame + gate")
@@ -117,15 +168,23 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("measure", help="stages 3-4: clone + measure per commit")
     p.add_argument("--repos", type=int, default=0, help="only the first N")
-    p.add_argument("--at-head", action="store_true",
-                   help="read files at HEAD instead of at their own commit. "
-                        "Faster and wrong for any temporal question.")
+    p.add_argument(
+        "--at-head",
+        action="store_true",
+        help="read files at HEAD instead of at their own commit. "
+        "Faster and wrong for any temporal question.",
+    )
     p.set_defaults(fn=cmd_measure)
 
     p = sub.add_parser("rank", help="stages 5-6: rank + cut")
     p.add_argument("--target", type=int, default=50)
-    p.add_argument("--peps", type=int, nargs="*", default=None,
-                   help="select the corpus FOR these PEPs")
+    p.add_argument(
+        "--peps",
+        type=int,
+        nargs="*",
+        default=None,
+        help="select the corpus FOR these PEPs",
+    )
     p.set_defaults(fn=cmd_rank)
 
     p = sub.add_parser("dataset", help="find and attribute every occurrence")

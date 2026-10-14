@@ -1,9 +1,13 @@
 from typing import Union
 from enum import Enum
 
+
 class Empty(Enum):
     token = 0
+
+
 _empty = Empty.token
+
 
 def func(x: Union[int, None, Empty] = _empty) -> int:
 

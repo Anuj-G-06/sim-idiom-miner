@@ -644,33 +644,50 @@
       "examples": [
         {
           "file": "dataclasses/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass on InventoryItem"
+          "note": "@dataclass on InventoryItem",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with and without arguments"
+          "note": "@dataclass with and without arguments",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass fields with and without defaults"
+          "note": "@dataclass fields with and without defaults",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(repr=False)"
+          "note": "@dataclass with field(repr=False)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(init=False) and __post_init__"
+          "note": "@dataclass with field(init=False) and __post_init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_06.py",
@@ -680,15 +697,22 @@
         },
         {
           "file": "dataclasses/example_07.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass inheritance"
+          "note": "@dataclass inheritance",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import Any"
+          ]
         },
         {
           "file": "dataclasses/example_08.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "field(default_factory=list), a function PEP 557 adds"
+          "note": "field(default_factory=list), a function PEP 557 adds",
+          "imports_added": [
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_09.py",
@@ -698,15 +722,24 @@
         },
         {
           "file": "dataclasses/example_10.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(default_factory=list)"
+          "note": "@dataclass with field(default_factory=list)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_11.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass classes and asdict()"
+          "note": "@dataclass classes and asdict()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from dataclasses import asdict"
+          ]
         },
         {
           "file": "dataclasses/example_12.py",
@@ -716,15 +749,22 @@
         },
         {
           "file": "dataclasses/example_13.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "make_dataclass()"
+          "note": "make_dataclass()",
+          "imports_added": [
+            "from dataclasses import make_dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_14.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with a method"
+          "note": "@dataclass with a method",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_15.py",
@@ -734,15 +774,26 @@
         },
         {
           "file": "dataclasses/example_16.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with __post_init__ and replace()"
+          "note": "@dataclass with __post_init__ and replace()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field",
+            "from dataclasses import replace"
+          ]
         },
         {
           "file": "dataclasses/example_17.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass(init=False) with a hand-written __init__"
+          "note": "@dataclass(init=False) with a hand-written __init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from typing import Any",
+            "from typing import Mapping"
+          ]
         },
         {
           "file": "dataclasses/example_18.py",

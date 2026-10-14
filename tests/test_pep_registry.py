@@ -4,10 +4,17 @@ A PEP set implies a required interpreter floor and a date window. Without that
 link, the corpus is selected with no reference to what it is for -- you would
 clone repos that could never have used the idioms under study.
 """
+
 import sys, pathlib, datetime as dt
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
-from sim_miner.corpus.pep_registry import load_registry, required_floor, date_window, versions_for
+from sim_miner.corpus.pep_registry import (
+    load_registry,
+    required_floor,
+    date_window,
+    versions_for,
+)
 
 REG = load_registry()
 
@@ -27,8 +34,8 @@ def test_required_floor_is_the_highest_version_any_selected_pep_needs():
 
 def test_date_window_spans_the_earliest_and_latest_selected_pep():
     lo, hi = date_window([484, 695], years=1)
-    assert lo == dt.date(2014, 9, 13)     # PEP 484 release minus a year
-    assert hi == dt.date(2024, 10, 2)     # PEP 695 release plus a year
+    assert lo == dt.date(2014, 9, 13)  # PEP 484 release minus a year
+    assert hi == dt.date(2024, 10, 2)  # PEP 695 release plus a year
 
 
 def test_versions_for_groups_the_selection_by_python_version():
@@ -40,6 +47,7 @@ def test_an_unknown_pep_is_rejected_rather_than_silently_dropped():
     # an out-of-scope one fail the same way. That ordering is deliberate: scope
     # is ours to declare, existence is upstream's to decide.
     from sim_miner.corpus.pep_registry import NotAllowed
+
     try:
         required_floor([99999])
     except NotAllowed as e:
@@ -73,8 +81,8 @@ from sim_miner.corpus.pep_registry import load_allowlist, NotAllowed
 def test_the_allowlist_is_the_scope_of_the_benchmark():
     allow = load_allowlist()
     assert 604 in allow and 484 in allow
-    assert len(allow) == 27                      # the supplied set
-    assert allow[604].wave == 1                  # wave 1 is mined first
+    assert len(allow) == 27  # the supplied set
+    assert allow[604].wave == 1  # wave 1 is mined first
 
 
 def test_a_pep_in_the_registry_but_not_allowed_is_refused():
@@ -82,7 +90,7 @@ def test_a_pep_in_the_registry_but_not_allowed_is_refused():
     # processed -- otherwise scope creeps silently and the corpus stops being
     # about a declared idiom set.
     try:
-        required_floor([1])                      # PEP 1 is real, and out of scope
+        required_floor([1])  # PEP 1 is real, and out of scope
     except NotAllowed as e:
         assert "1" in str(e)
     else:

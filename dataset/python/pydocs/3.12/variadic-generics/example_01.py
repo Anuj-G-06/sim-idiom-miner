@@ -1,3 +1,3 @@
 from typing import TypeVarTuple
 
-Ts = TypeVarTuple('Ts')
+Ts = TypeVarTuple("Ts")

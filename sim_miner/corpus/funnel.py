@@ -5,6 +5,7 @@ careful gate from an accidental one. Every rejection is counted by gate and a
 sample of the repositories dropped is kept, so any single decision can be
 audited after the fact.
 """
+
 from __future__ import annotations
 
 from collections import Counter, defaultdict

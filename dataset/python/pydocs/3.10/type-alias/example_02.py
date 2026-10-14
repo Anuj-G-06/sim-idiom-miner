@@ -1,5 +1,9 @@
 x: TypeAlias = ClassName
+
+
 def foo() -> None:
-  x = ClassName
+    x = ClassName
+
+
 def bar() -> None:
-  x: TypeAlias = ClassName
+    x: TypeAlias = ClassName

@@ -23,8 +23,13 @@ def main() -> int:
     files = sorted(EXAMPLES.rglob("*.py"))
     for f in files:
         try:
-            proc = subprocess.run([sys.executable, str(f)], capture_output=True,
-                                  text=True, timeout=30, stdin=subprocess.DEVNULL)
+            proc = subprocess.run(
+                [sys.executable, str(f)],
+                capture_output=True,
+                text=True,
+                timeout=30,
+                stdin=subprocess.DEVNULL,
+            )
         except subprocess.TimeoutExpired:
             failures.append(f"{f.relative_to(EXAMPLES)}: timeout")
             continue

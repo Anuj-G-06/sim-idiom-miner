@@ -16,6 +16,7 @@ AST-level comparison, which belongs to the matching layer; layer 1 emits
 Writes:
     corpus.jsonl   the final N, ranked, with profiles and sub-scores
 """
+
 from __future__ import annotations
 
 import argparse
@@ -33,19 +34,34 @@ from .version import pack_or_none
 
 
 def load_rows(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [
+        json.loads(l)
+        for l in path.read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.corpus.cut", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="sim_miner.corpus.cut",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--files", default=str(_D / "interim" / "files.jsonl"))
-    ap.add_argument("--repos", default=str(_D / "interim" / "repos.jsonl"),
-                    help="the repo table, for the floor the PEP filter reads")
-    ap.add_argument("--peps", type=int, nargs="*", default=[],
-                    help="select the corpus FOR these PEPs: drop repos whose "
-                         "declared floor never reaches the version they need. "
-                         "Default: no filter, every gated repo survives.")
+    ap.add_argument(
+        "--repos",
+        default=str(_D / "interim" / "repos.jsonl"),
+        help="the repo table, for the floor the PEP filter reads",
+    )
+    ap.add_argument(
+        "--peps",
+        type=int,
+        nargs="*",
+        default=[],
+        help="select the corpus FOR these PEPs: drop repos whose "
+        "declared floor never reaches the version they need. "
+        "Default: no filter, every gated repo survives.",
+    )
     ap.add_argument("--target", type=int, default=50, help="corpus size (default: 50)")
     ap.add_argument("--out", default=str(_D / "processed" / "corpus.jsonl"))
     args = ap.parse_args(argv)
@@ -61,8 +77,10 @@ def main(argv: list[str] | None = None) -> int:
         need = required_floor(args.peps)
         key = pack_or_none(need)
         kept, dropped = select_for_peps(repo_rows, key)
-        print("  PEP filter %s -> needs Python %s"
-              % (args.peps, ("%d.%d" % need) if need else "(none versioned)"))
+        print(
+            "  PEP filter %s -> needs Python %s"
+            % (args.peps, ("%d.%d" % need) if need else "(none versioned)")
+        )
         if dropped:
             print("    dropped %d of %d repos:" % (len(dropped), len(repo_rows)))
             for n, why in sorted(dropped.items(), key=lambda kv: kv[1]):
@@ -72,9 +90,11 @@ def main(argv: list[str] | None = None) -> int:
         rows = [r for r in rows if r["full_name"] in keep]
         print("    %d -> %d file rows" % (before, len(rows)))
         if not rows:
-            print("\n  NOTHING SURVIVES. No repo in this corpus ever declared "
-                  "a floor these PEPs need, so the corpus cannot answer the "
-                  "question -- which is a finding, not an empty result.")
+            print(
+                "\n  NOTHING SURVIVES. No repo in this corpus ever declared "
+                "a floor these PEPs need, so the corpus cannot answer the "
+                "question -- which is a finding, not an empty result."
+            )
             return 1
 
     # ---- stage 5: rank --------------------------------------------------
@@ -85,22 +105,41 @@ def main(argv: list[str] | None = None) -> int:
     chosen = ranked[: args.target]
     print("  cut to %d" % len(chosen))
 
-    Path(args.out).write_text("\n".join(json.dumps({
-        "full_name": r.full_name,
-        "repo_url": "https://github.com/" + r.full_name,
-        "rank_total": round(r.total, 4),
-        **{"rank_" + k: round(v, 4) for k, v in r.subscores.items()},
-        **r.profile,
-    }) for r in chosen) + "\n", encoding="utf-8")
+    Path(args.out).write_text(
+        "\n".join(
+            json.dumps(
+                {
+                    "full_name": r.full_name,
+                    "repo_url": "https://github.com/" + r.full_name,
+                    "rank_total": round(r.total, 4),
+                    **{"rank_" + k: round(v, 4) for k, v in r.subscores.items()},
+                    **r.profile,
+                }
+            )
+            for r in chosen
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     print("\n  wrote %s (%d repos)" % (args.out, len(chosen)))
-    print("\n  %-3s %-34s %-7s %-8s %-8s %s"
-          % ("#", "repo", "total", "sloc", "files", "rows"))
+    print(
+        "\n  %-3s %-34s %-7s %-8s %-8s %s"
+        % ("#", "repo", "total", "sloc", "files", "rows")
+    )
     for i, r in enumerate(chosen[:15], 1):
         p = r.profile
-        print("  %-3d %-34s %-7.3f %-8d %-8d %d"
-              % (i, r.full_name[:34], r.total, p["sloc_total"],
-                 p["files"], p["commit_rows"]))
+        print(
+            "  %-3d %-34s %-7.3f %-8d %-8d %d"
+            % (
+                i,
+                r.full_name[:34],
+                r.total,
+                p["sloc_total"],
+                p["files"],
+                p["commit_rows"],
+            )
+        )
     return 0
 
 

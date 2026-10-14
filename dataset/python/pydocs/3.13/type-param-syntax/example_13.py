@@ -4,6 +4,7 @@
 # eliminate this limitation.
 class ClassA[S, T: Sequence[S]]: ...
 
+
 # The following generates no compiler error, because the bound for ``S``
 # is lazily evaluated. However, type checkers should generate an error.
 class ClassB[S: Sequence[T], T]: ...

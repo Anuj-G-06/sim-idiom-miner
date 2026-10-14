@@ -1,5 +1,6 @@
 def expect_literal_string(s: LiteralString) -> None: ...
 
+
 expect_literal_string("foo" + "bar")  # OK
 expect_literal_string(literal_string + "bar")  # OK
 

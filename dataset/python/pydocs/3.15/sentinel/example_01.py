@@ -1,4 +1,4 @@
-MISSING = sentinel('MISSING')
+MISSING = sentinel("MISSING")
 
-def read_value(default=MISSING):
-    ...
+
+def read_value(default=MISSING): ...

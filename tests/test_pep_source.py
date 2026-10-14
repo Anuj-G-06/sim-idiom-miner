@@ -6,13 +6,15 @@ for twenty years. It is also git -- so the registry can be pinned to a SHA for
 reproducibility and advanced with `git pull`, which is what an evolving
 benchmark needs.
 """
+
 import sys, pathlib, datetime as dt
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.pep_source import parse_pep_headers
 
 # verbatim from python/peps/peps/pep-0604.rst
-PEP604 = '''\
+PEP604 = """\
 PEP: 604
 Title: Allow writing union types as ``X | Y``
 Author: Philippe PRADOS <python@prados.fr>, Maggie Moss <maggiebmoss@gmail.com>
@@ -29,7 +31,7 @@ Abstract
 ========
 
 This PEP proposes...
-'''
+"""
 
 
 def test_reads_the_rfc822_header_block():
@@ -47,7 +49,9 @@ def test_stops_at_the_blank_line_so_body_text_is_not_mistaken_for_a_header():
 
 
 def test_title_keeps_its_rst_markup_rather_than_being_mangled():
-    assert parse_pep_headers(PEP604)["Title"] == "Allow writing union types as ``X | Y``"
+    assert (
+        parse_pep_headers(PEP604)["Title"] == "Allow writing union types as ``X | Y``"
+    )
 
 
 def test_a_pep_with_no_python_version_simply_lacks_the_key():

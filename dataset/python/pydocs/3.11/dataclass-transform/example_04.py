@@ -9,6 +9,7 @@ def create_model(
     kw_only: bool = True,
 ) -> Callable[[Type[_T]], Type[_T]]: ...
 
+
 # Example of how this decorator would be used by code that imports
 # from this library:
 @create_model(frozen=True, kw_only=False)

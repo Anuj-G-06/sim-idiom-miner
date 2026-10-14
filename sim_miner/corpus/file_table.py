@@ -24,15 +24,22 @@ Why each group is here:
                 Sort and compare on the KEY -- "3.10" < "3.5" as a string.
   exclusions    test / vendored / generated, recorded rather than silently dropped
 """
+
 from __future__ import annotations
 
 import datetime as dt
 import re
 import hashlib
 
-from .code_metrics import (ast_metrics, classify_path, future_imports,
-                    identifier_literal_tokens, line_metrics)
+from .code_metrics import (
+    ast_metrics,
+    classify_path,
+    future_imports,
+    identifier_literal_tokens,
+    line_metrics,
+)
 from .version import fmt as fmt_version, pack_or_none
+
 
 # Columns that measure idiom USAGE rather than opportunity. Recorded for
 # analysis; never permitted to feed a gate or a ranking term, or the study
@@ -44,46 +51,84 @@ def _age_days(first_seen, when) -> int | None:
     return max(0, (when - first_seen).days)
 
 
-NUMERATOR_COLUMNS = frozenset({
-    "annotated_functions", "annotated_params", "future_imports",
-})
+NUMERATOR_COLUMNS = frozenset(
+    {
+        "annotated_functions",
+        "annotated_params",
+        "future_imports",
+    }
+)
 
 FILE_COLUMNS = (
     # identity. full_name is the FOREIGN KEY into repos.jsonl, and it carries
     # the join on its own -- repo_url is a function of it, and repeating it
     # cost 8.5% of the table to say the same thing on every row.
-    "full_name", "commit_sha", "file_path", "author_date",
+    "full_name",
+    "commit_sha",
+    "file_path",
+    "author_date",
     # size and shape
-    "loc", "sloc", "blank_lines", "comment_lines", "chars",
-    "ast_nodes", "functions", "classes", "parses",
+    "loc",
+    "sloc",
+    "blank_lines",
+    "comment_lines",
+    "chars",
+    "ast_nodes",
+    "functions",
+    "classes",
+    "parses",
     # complexity -- does complex code resist modernisation?
-    "max_nesting", "cyclomatic", "max_function_length",
+    "max_nesting",
+    "cyclomatic",
+    "max_function_length",
     # typing posture. imports_typing_extensions is DENOMINATOR-relevant:
     # a backport lets an idiom appear below the declared floor.
-    "imports_typing", "imports_typing_extensions",
-    "annotated_functions", "total_params", "annotated_params",
+    "imports_typing",
+    "imports_typing_extensions",
+    "annotated_functions",
+    "total_params",
+    "annotated_params",
     # documentation and dependency surface
-    "docstring_count", "has_module_docstring", "import_count",
+    "docstring_count",
+    "has_module_docstring",
+    "import_count",
     # where the file sits and what it is
-    "path_depth", "is_init", "is_entrypoint",
+    "path_depth",
+    "is_init",
+    "is_entrypoint",
     # churn: what THIS commit did to THIS file, and how old it was then.
     # The data was already in the --numstat pass and thrown away.
-    "lines_added", "lines_deleted", "change_kind",
-    "file_age_days", "commit_ordinal",
+    "lines_added",
+    "lines_deleted",
+    "change_kind",
+    "file_age_days",
+    "commit_ordinal",
     # content, for downstream equivalence judgements
-    "content_sha256", "identifier_literal_tokens",
+    "content_sha256",
+    "identifier_literal_tokens",
     # eligibility inputs
-    "python_floor_at_commit", "python_floor_key", "future_imports",
+    "python_floor_at_commit",
+    "python_floor_key",
+    "future_imports",
     # exclusions
-    "is_test", "is_vendored", "is_generated",
+    "is_test",
+    "is_vendored",
+    "is_generated",
 )
 
 
-def build_file_row(*, full_name: str, commit_sha: str,
-                   author_date: dt.datetime, file_path: str, content: str,
-                   floor_at_commit: tuple[int, int] | None,
-                   first_seen: dt.datetime | None = None,
-                   ordinal: int = 0, churn: dict | None = None) -> dict:
+def build_file_row(
+    *,
+    full_name: str,
+    commit_sha: str,
+    author_date: dt.datetime,
+    file_path: str,
+    content: str,
+    floor_at_commit: tuple[int, int] | None,
+    first_seen: dt.datetime | None = None,
+    ordinal: int = 0,
+    churn: dict | None = None,
+) -> dict:
     lm = line_metrics(content)
     am = ast_metrics(content)
     kind = classify_path(file_path)
@@ -93,7 +138,6 @@ def build_file_row(*, full_name: str, commit_sha: str,
         "commit_sha": commit_sha,
         "file_path": file_path.replace("\\", "/").lstrip("/"),
         "author_date": author_date.isoformat(),
-
         "loc": lm.loc,
         "sloc": lm.sloc,
         "blank_lines": lm.blank_lines,
@@ -113,7 +157,7 @@ def build_file_row(*, full_name: str, commit_sha: str,
         "import_count": am.import_count,
         "path_depth": rel.count("/"),
         "is_init": rel.rsplit("/", 1)[-1] == "__init__.py",
-        "is_entrypoint": '__name__' in content and '__main__' in content,
+        "is_entrypoint": "__name__" in content and "__main__" in content,
         "lines_added": (churn or {}).get("lines_added", 0),
         "lines_deleted": (churn or {}).get("lines_deleted", 0),
         "change_kind": (churn or {}).get("change_kind"),
@@ -122,18 +166,18 @@ def build_file_row(*, full_name: str, commit_sha: str,
         "functions": am.functions,
         "classes": am.classes,
         "parses": am.parses,
-
-        "content_sha256": hashlib.sha256(content.encode("utf-8", "replace")).hexdigest(),
+        "content_sha256": hashlib.sha256(
+            content.encode("utf-8", "replace")
+        ).hexdigest(),
         "identifier_literal_tokens": identifier_literal_tokens(content),
-
         # Two columns for one fact, deliberately. The string is what a person
         # reads; the key is what anything COMPARES, because "3.10" < "3.5" is
         # true as a string and false as a version. See miner/version.py.
-        "python_floor_at_commit": (fmt_version(floor_at_commit)
-                                   if floor_at_commit else None),
+        "python_floor_at_commit": (
+            fmt_version(floor_at_commit) if floor_at_commit else None
+        ),
         "python_floor_key": pack_or_none(floor_at_commit),
         "future_imports": future_imports(content),
-
         "is_test": kind.is_test,
         "is_vendored": kind.is_vendored,
         "is_generated": kind.is_generated,
@@ -186,7 +230,7 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
         m = _RAW_LINE.match(line)
         if m:
             kind, paths = m.group(1), m.group(2).split("	")
-            path = paths[-1]          # for a rename, the NEW name
+            path = paths[-1]  # for a rename, the NEW name
             pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
             pending[path]["change_kind"] = kind
             continue
@@ -195,9 +239,10 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
         if len(parts) == 1 and parts[0].strip():
             # `--name-only` output: a bare path, no churn available. Kept
             # so a log captured either way still parses.
-            pending.setdefault(parts[0].strip(),
-                               {"lines_added": 0, "lines_deleted": 0,
-                                "change_kind": None})
+            pending.setdefault(
+                parts[0].strip(),
+                {"lines_added": 0, "lines_deleted": 0, "change_kind": None},
+            )
             continue
         if len(parts) >= 3:
             add_s, del_s, path = parts[0], parts[1], parts[-1]

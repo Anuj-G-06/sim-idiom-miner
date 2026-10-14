@@ -35,6 +35,7 @@ Keep it as the baseline to beat, not as ground truth. Issue #5.
 Pure: two lists of dicts in, one out. No git, no ast-grep, no content
 read -- which is what lets it be tested on a dozen hand-written rows.
 """
+
 from __future__ import annotations
 
 from collections import defaultdict
@@ -69,7 +70,7 @@ def pair(instances: list[dict], commit_rows: list[dict]) -> list[dict]:
             continue
         key = _order_key(i, commits)
         if key is None:
-            continue                  # unplaceable in history; cannot pair
+            continue  # unplaceable in history; cannot pair
         slot = (i["full_name"], i["file_path"], i["idiom_id"])
         legacy_by_slot[slot].append((key, i))
     for v in legacy_by_slot.values():
@@ -81,19 +82,22 @@ def pair(instances: list[dict], commit_rows: list[dict]) -> list[dict]:
         here = _order_key(i, commits)
         if i.get("side") == MODERN and here is not None:
             slot = (i["full_name"], i["file_path"], i["idiom_id"])
-            earlier = [inst for key, inst in legacy_by_slot.get(slot, ())
-                       if key < here]
+            earlier = [inst for key, inst in legacy_by_slot.get(slot, ()) if key < here]
             if earlier:
-                counterpart = earlier[-1]        # the nearest one before
+                counterpart = earlier[-1]  # the nearest one before
 
         row = dict(i)
         row["cut"] = "paired" if counterpart else "unpaired"
         row["pair_source"] = "migration_commit" if counterpart else None
-        row["non_idiomatic"] = {
-            "commit_sha": counterpart["commit_sha"],
-            "file_path": counterpart["file_path"],
-            "line_start": counterpart["line_start"],
-            "line_end": counterpart["line_end"],
-        } if counterpart else None
+        row["non_idiomatic"] = (
+            {
+                "commit_sha": counterpart["commit_sha"],
+                "file_path": counterpart["file_path"],
+                "line_start": counterpart["line_start"],
+                "line_end": counterpart["line_end"],
+            }
+            if counterpart
+            else None
+        )
         out.append(row)
     return out

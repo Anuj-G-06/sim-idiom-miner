@@ -9,6 +9,7 @@ decisive checks run earliest.
 
 See ../criterion-v1.yaml `gates`.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -17,6 +18,7 @@ from dataclasses import dataclass
 @dataclass(frozen=True)
 class Candidate:
     """Metadata from stage 2. One API call per candidate, no clone."""
+
     full_name: str
     stars: int
     is_fork: bool
@@ -44,7 +46,8 @@ def gate_config(run_cfg: dict) -> dict:
     decoration -- editing it changed nothing -- which is how a per-file
     history cap and a parse threshold that never fired survived unnoticed.
     """
-    from ..runconfig import DEFAULTS                       # noqa: PLC0415
+    from ..runconfig import DEFAULTS  # noqa: PLC0415
+
     return dict(DEFAULTS["gates"], **(run_cfg.get("gates") or {}))
 
 
@@ -63,8 +66,9 @@ def apply_gates(c: Candidate, cfg: dict) -> Verdict:
     if cfg["exclude_archived"] and c.is_archived:
         return fail("exclude_archived", "is archived")
     if c.committers < cfg["min_committers"]:
-        return fail("min_committers",
-                    f"{c.committers} committers < {cfg['min_committers']}")
+        return fail(
+            "min_committers", f"{c.committers} committers < {cfg['min_committers']}"
+        )
     if c.py_files < cfg["min_py_files"]:
         return fail("min_py_files", f"{c.py_files} .py files < {cfg['min_py_files']}")
     # The allowlist is part of requiring a licence, not a separate gate.
@@ -74,13 +78,17 @@ def apply_gates(c: Candidate, cfg: dict) -> Verdict:
         if not c.license_spdx:
             return fail("require_license", "no licence detected")
         if c.license_spdx not in cfg["license_allowlist"]:
-            return fail("license_allowlist",
-                        f"licence {c.license_spdx} not in allowlist")
+            return fail(
+                "license_allowlist", f"licence {c.license_spdx} not in allowlist"
+            )
     if cfg["require_packaging_manifest"] and not c.has_packaging_manifest:
-        return fail("require_packaging_manifest",
-                    "no pyproject.toml / setup.py / setup.cfg at the root")
+        return fail(
+            "require_packaging_manifest",
+            "no pyproject.toml / setup.py / setup.cfg at the root",
+        )
     cap = cfg.get("max_notebook_share")
     if cap is not None and c.notebook_share > cap:
-        return fail("max_notebook_share",
-                    f"notebooks are {c.notebook_share:.0%} of the tree")
+        return fail(
+            "max_notebook_share", f"notebooks are {c.notebook_share:.0%} of the tree"
+        )
     return Verdict(True)

@@ -3,6 +3,7 @@ T = 0
 # T refers to the global variable
 print(T)  # Prints 0
 
+
 class Outer[T]:
     T = 1
 

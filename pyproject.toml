@@ -11,6 +11,7 @@ dependencies = [
     "pydantic>=2.10",
     "ast-grep-py>=0.39",   # structural matching for detection; tree-sitter based
     "pyyaml>=6.0",         # the detection rules are YAML
+    "black>=26.10.1",
 ]
 
 [dependency-groups]

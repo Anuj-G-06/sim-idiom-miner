@@ -14,6 +14,7 @@ setup.py and was missed because the pattern only matched `requires-python`.
 A missed floor is worse than a wrong one: it reads as "this project declares
 nothing", so the repo drops out of the eligibility denominator entirely.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -39,12 +40,12 @@ def test_the_real_declarations_from_the_audited_corpus():
     # Copied verbatim from the six repos in the 5 Oct 2026 sample that use
     # the setuptools spelling.
     for line, want in [
-        ('python_requires=">=3.8,<4.0",',  ">=3.8,<4.0"),
-        ('python_requires=">=3.8.0",',     ">=3.8.0"),
-        ("python_requires='>=3.8'",        ">=3.8"),
-        ('python_requires=">=3.10.0",',    ">=3.10.0"),
-        ("python_requires='>=3.5.0',",     ">=3.5.0"),
-        ('python_requires=">=3.10",',      ">=3.10"),
+        ('python_requires=">=3.8,<4.0",', ">=3.8,<4.0"),
+        ('python_requires=">=3.8.0",', ">=3.8.0"),
+        ("python_requires='>=3.8'", ">=3.8"),
+        ('python_requires=">=3.10.0",', ">=3.10.0"),
+        ("python_requires='>=3.5.0',", ">=3.5.0"),
+        ('python_requires=">=3.10",', ">=3.10"),
     ]:
         assert declared_requires_python(line) == want, line
 
@@ -57,8 +58,12 @@ def test_a_set_expression_survives_intact():
 
 
 def test_nothing_declared_returns_none():
-    for text in ("", "name='x'", "# python_requires is not set here\n",
-                 "install_requires=['six']"):
+    for text in (
+        "",
+        "name='x'",
+        "# python_requires is not set here\n",
+        "install_requires=['six']",
+    ):
         assert declared_requires_python(text) is None, text
 
 

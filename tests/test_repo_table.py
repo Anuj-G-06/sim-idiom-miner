@@ -20,6 +20,7 @@ even though 19 of 22 columns are currently constant across a file's commits.
 That constancy is an artefact of reading content at HEAD, not a property of
 the domain -- read historical blobs and it disappears.
 """
+
 import sys, pathlib, datetime as dt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -28,44 +29,70 @@ from sim_miner.corpus.floor import FloorPeriod
 from sim_miner.corpus.repo_table import REPO_COLUMNS, build_repo_row
 
 CAND = {
-    "full_name": "o/r", "repo_url": "https://github.com/o/r",
-    "default_branch": "main", "snapshot_date": "2026-10-05",
-    "stars": 1200, "forks": 90, "license": "Apache-2.0",
-    "first_commit_date": "2019-03-01", "last_commit_date": "2026-09-30",
-    "files_per_project": 140, "committers_per_project": 23,
+    "full_name": "o/r",
+    "repo_url": "https://github.com/o/r",
+    "default_branch": "main",
+    "snapshot_date": "2026-10-05",
+    "stars": 1200,
+    "forks": 90,
+    "license": "Apache-2.0",
+    "first_commit_date": "2019-03-01",
+    "last_commit_date": "2026-09-30",
+    "files_per_project": 140,
+    "committers_per_project": 23,
     "funnel_stage_admitted": "gates",
 }
 
 PROFILE = {
-    "files": 120, "commit_rows": 420, "sloc_total": 9000, "sloc_original": 8600,
-    "comment_lines": 900, "ast_nodes": 40000, "parse_failures": 1,
-    "parse_failure_rate": 0.0083, "comment_ratio": 0.0909, "ast_per_sloc": 4.444,
-    "test_files": 30, "excluded_files": 4,
+    "files": 120,
+    "commit_rows": 420,
+    "sloc_total": 9000,
+    "sloc_original": 8600,
+    "comment_lines": 900,
+    "ast_nodes": 40000,
+    "parse_failures": 1,
+    "parse_failure_rate": 0.0083,
+    "comment_ratio": 0.0909,
+    "ast_per_sloc": 4.444,
+    "test_files": 30,
+    "excluded_files": 4,
 }
 
 TIMELINE = [
-    FloorPeriod(dt.date(2019, 3, 1), dt.date(2021, 6, 1), (3, 6), None,
-                "setup.py", "declared"),
-    FloorPeriod(dt.date(2021, 6, 1), dt.date(2024, 1, 1), (3, 8), None,
-                "setup.py", "declared"),
-    FloorPeriod(dt.date(2024, 1, 1), None, (3, 10), None,
-                "pyproject.toml", "declared"),
+    FloorPeriod(
+        dt.date(2019, 3, 1), dt.date(2021, 6, 1), (3, 6), None, "setup.py", "declared"
+    ),
+    FloorPeriod(
+        dt.date(2021, 6, 1), dt.date(2024, 1, 1), (3, 8), None, "setup.py", "declared"
+    ),
+    FloorPeriod(dt.date(2024, 1, 1), None, (3, 10), None, "pyproject.toml", "declared"),
 ]
 
 
 HISTORY = {
-    "commits_total": 900, "commits_measured": 420, "merges": 70,
-    "py_lines_added_lifetime": 80000, "py_lines_deleted_lifetime": 30000,
-    "py_files_added_lifetime": 160, "py_files_deleted_lifetime": 40,
-    "py_files_at_head": 120, "py_files_cumulative": 120, "py_files_drift": 0,
+    "commits_total": 900,
+    "commits_measured": 420,
+    "merges": 70,
+    "py_lines_added_lifetime": 80000,
+    "py_lines_deleted_lifetime": 30000,
+    "py_files_added_lifetime": 160,
+    "py_files_deleted_lifetime": 40,
+    "py_files_at_head": 120,
+    "py_files_cumulative": 120,
+    "py_files_drift": 0,
 }
 
 
 def _row(timeline=TIMELINE, history=HISTORY, **kw):
     c = dict(CAND, **kw)
-    return build_repo_row(candidate=c, profile=PROFILE, timeline=timeline,
-                          pinned_sha="deadbee", observed=("2019-03-04", "2026-09-28"),
-                          history=history)
+    return build_repo_row(
+        candidate=c,
+        profile=PROFILE,
+        timeline=timeline,
+        pinned_sha="deadbee",
+        observed=("2019-03-04", "2026-09-28"),
+        history=history,
+    )
 
 
 def test_history_is_required_so_forgetting_it_cannot_yield_silent_nulls():
@@ -73,9 +100,15 @@ def test_history_is_required_so_forgetting_it_cannot_yield_silent_nulls():
     # every history column wrote out as null across all 20 repos, with
     # nothing failing. A required argument turns that into a TypeError.
     import pytest
+
     with pytest.raises(TypeError):
-        build_repo_row(candidate=CAND, profile=PROFILE, timeline=TIMELINE,
-                       pinned_sha="deadbee", observed=(None, None))
+        build_repo_row(
+            candidate=CAND,
+            profile=PROFILE,
+            timeline=TIMELINE,
+            pinned_sha="deadbee",
+            observed=(None, None),
+        )
 
 
 def test_the_history_summary_lands_on_the_row():
@@ -120,7 +153,7 @@ def test_every_floor_in_the_chain_carries_its_order_preserving_key():
     chain = _row()["floor_chain"]
     assert [c["key"] for c in chain] == [3006, 3008, 3010]
     assert chain[0]["key"] < chain[-1]["key"]
-    assert chain[0]["version"] > chain[-1]["version"]      # the string is wrong
+    assert chain[0]["version"] > chain[-1]["version"]  # the string is wrong
 
 
 def test_the_span_summarises_the_chain_for_a_quick_scan():
@@ -149,7 +182,7 @@ def test_the_observed_window_is_what_was_walked_not_what_the_api_claimed():
     # The API's created_at/pushed_at describe the repo; these describe the
     # commits this run actually read, which --max-commits can cut short.
     r = _row()
-    assert r["first_commit_date"] == "2019-03-01"      # API
+    assert r["first_commit_date"] == "2019-03-01"  # API
     assert r["first_commit_observed"] == "2019-03-04"  # what we walked
     assert r["last_commit_observed"] == "2026-09-28"
 

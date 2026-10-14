@@ -4,6 +4,7 @@ A spec that drifts from the code is worse than no spec: it is a claim about
 what was done that is no longer true, and nothing catches it. This file is the
 thing that catches it.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -27,8 +28,16 @@ def test_every_ranking_term_states_why_it_is_there():
 def test_no_ranking_term_can_see_whether_an_idiom_is_present():
     # Standing rule 3, enforced on the SPEC as well as on the code. A term that
     # could see the numerator would guarantee our own result.
-    forbidden = {"idiom", "adoption", "modern", "legacy", "coverage",
-                 "typed", "annotated", "pep"}
+    forbidden = {
+        "idiom",
+        "adoption",
+        "modern",
+        "legacy",
+        "coverage",
+        "typed",
+        "annotated",
+        "pep",
+    }
     for t in SPEC["rank_final"]["terms"]:
         blob = (t["id"] + " " + str(t["measure"])).lower()
         assert not any(f in blob for f in forbidden), t["id"]

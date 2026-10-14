@@ -12,6 +12,7 @@ Stages, cheapest first (criterion-v1.yaml):
 Every default below comes from criterion-v1.yaml and every one is overridable on
 the command line, so a different question does not need a different script.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -37,24 +38,42 @@ DEFAULT_BANDS = ["500..999", "1000..2499", "2500..9999", ">=10000"]
 
 
 def build_argparser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="sim_miner.corpus.frame", description=__doc__,
-                                formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--per-band", type=int, default=60,
-                   help="candidates sampled per star band (default: 60)")
-    p.add_argument("--bands", nargs="+", default=DEFAULT_BANDS,
-                   help="star bands to sample; default %(default)s")
+    p = argparse.ArgumentParser(
+        prog="sim_miner.corpus.frame",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    p.add_argument(
+        "--per-band",
+        type=int,
+        default=60,
+        help="candidates sampled per star band (default: 60)",
+    )
+    p.add_argument(
+        "--bands",
+        nargs="+",
+        default=DEFAULT_BANDS,
+        help="star bands to sample; default %(default)s",
+    )
     p.add_argument("--language", default="Python")
     # Defaults live in config.yaml. These override it for one run; None
     # means "no opinion", so the file's value stands.
     p.add_argument("--config", default=None, help="path to a run config")
     p.add_argument("--py-files-min", type=int, default=None)
     p.add_argument("--committers-min", type=int, default=None)
-    p.add_argument("--no-packaging-manifest", action="store_true",
-                   help="drop the 'is an installable package' gate")
+    p.add_argument(
+        "--no-packaging-manifest",
+        action="store_true",
+        help="drop the 'is an installable package' gate",
+    )
     p.add_argument("--out", default=str(_D / "raw" / "candidates.jsonl"))
     p.add_argument("--funnel-out", default=str(_D / "raw" / "funnel.json"))
-    p.add_argument("--limit-candidates", type=int, default=0,
-                   help="stop after N candidates (for a smoke test)")
+    p.add_argument(
+        "--limit-candidates",
+        type=int,
+        default=0,
+        help="stop after N candidates (for a smoke test)",
+    )
     return p
 
 
@@ -119,29 +138,41 @@ def main(argv: list[str] | None = None) -> int:
     # columns, and the cut happens there.
     rows = []
     for item, cand in survivors:
-        rows.append({
-            "repo_url": item["html_url"],
-            "full_name": item["full_name"],
-            "commit_sha": None,                   # pinned at acquire time
-            "default_branch": item.get("default_branch"),
-            "snapshot_date": snapshot,
-            "stars": item.get("stargazers_count", 0),
-            "forks": item.get("forks_count", 0),
-            "first_commit_date": item["created_at"][:10],
-            "last_commit_date": item["pushed_at"][:10],
-            "files_per_project": cand.py_files,
-            "committers_per_project": cand.committers,
-            "license": cand.license_spdx,
-            "funnel_stage_admitted": "gates",
-        })
+        rows.append(
+            {
+                "repo_url": item["html_url"],
+                "full_name": item["full_name"],
+                "commit_sha": None,  # pinned at acquire time
+                "default_branch": item.get("default_branch"),
+                "snapshot_date": snapshot,
+                "stars": item.get("stargazers_count", 0),
+                "forks": item.get("forks_count", 0),
+                "first_commit_date": item["created_at"][:10],
+                "last_commit_date": item["pushed_at"][:10],
+                "files_per_project": cand.py_files,
+                "committers_per_project": cand.committers,
+                "license": cand.license_spdx,
+                "funnel_stage_admitted": "gates",
+            }
+        )
 
     Path(args.out).write_text(
-        "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+        "\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8"
+    )
     Path(args.funnel_out).write_text(
-        json.dumps({"snapshot_date": snapshot, "queries": queries,
-                    "config": {k: v for k, v in cfg.items() if not callable(v)},
-                    **funnel.report()}, indent=1, default=list) + "\n",
-        encoding="utf-8")
+        json.dumps(
+            {
+                "snapshot_date": snapshot,
+                "queries": queries,
+                "config": {k: v for k, v in cfg.items() if not callable(v)},
+                **funnel.report(),
+            },
+            indent=1,
+            default=list,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     print("\n  wrote %s (%d repos) and %s" % (args.out, len(rows), args.funnel_out))
     for g, n in funnel.removed_by.most_common():

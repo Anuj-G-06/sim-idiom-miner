@@ -27,6 +27,7 @@ Blobless clones (`--filter=blob:none`): full history metadata, blobs fetched on
 demand. The alternative, a shallow clone, cannot answer historical questions at
 all, and a full clone of fifty repos is tens of gigabytes.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -71,7 +72,9 @@ _REQ = re.compile(
           | ([^
 ,#]+?)                        # bare, as setup.cfg writes it
         )\s*(?:,|\#|$)
-    """, re.I | re.M | re.X)
+    """,
+    re.I | re.M | re.X,
+)
 _CLS = re.compile(r"Programming Language :: Python :: (\d+\.\d+)")
 
 
@@ -89,8 +92,14 @@ def declared_requires_python(text: str) -> str | None:
 
 def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:
     cmd = ["git"] + (["-C", str(cwd)] if cwd else []) + list(args)
-    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
-                       encoding="utf-8", errors="replace")
+    p = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        encoding="utf-8",
+        errors="replace",
+    )
     if p.returncode != 0:
         raise RuntimeError((p.stderr or "")[:200])
     return p.stdout
@@ -110,8 +119,15 @@ def clone(full_name: str, dest: Path) -> str:
     """
     if not (dest / ".git").exists():
         dest.parent.mkdir(parents=True, exist_ok=True)
-        git(None, "clone", "--quiet", "--no-checkout", "--filter=blob:none",
-            "https://github.com/%s.git" % full_name, str(dest))
+        git(
+            None,
+            "clone",
+            "--quiet",
+            "--no-checkout",
+            "--filter=blob:none",
+            "https://github.com/%s.git" % full_name,
+            str(dest),
+        )
         # core.bare, because --no-checkout alone leaves a repository that
         # LOOKS catastrophically broken: HEAD points at content, the work
         # tree is empty, so `git status` reports every tracked file as
@@ -160,8 +176,7 @@ def floor_history(repo: Path) -> list[FloorChange]:
             # %aI, not --date=short: the timeline's boundaries are moments,
             # so a commit made before a same-day manifest edit keeps the
             # floor that was actually in force when it was written.
-            log = git(repo, "log", "--reverse",
-                      "--format=%H %aI", "--", manifest)
+            log = git(repo, "log", "--reverse", "--format=%H %aI", "--", manifest)
         except RuntimeError:
             continue
         for line in log.splitlines():
@@ -173,7 +188,7 @@ def floor_history(repo: Path) -> list[FloorChange]:
             try:
                 text = git(repo, "show", "%s:%s" % (sha, manifest))
             except RuntimeError:
-                continue              # deleted at this commit, or renamed in
+                continue  # deleted at this commit, or renamed in
             state = floor_state_at(text, when, manifest)
             if state is not None:
                 changes.append(state)
@@ -191,14 +206,25 @@ def ci_tracked_paths(repo: Path) -> list[str]:
     """
     out: list[str] = []
     for spec in CI_PATHS:
-        pattern = (str(PurePosixPath(spec) / "*.yml"), str(PurePosixPath(spec) / "*.yaml")) \
-            if "/" in spec and not spec.endswith((".yml", ".yaml", ".ini", ".py")) \
+        pattern = (
+            (str(PurePosixPath(spec) / "*.yml"), str(PurePosixPath(spec) / "*.yaml"))
+            if "/" in spec and not spec.endswith((".yml", ".yaml", ".ini", ".py"))
             else (spec,)
+        )
         for pat in pattern:
             try:
-                out.extend(git(repo, "log", "--all", "--pretty=format:",
-                               "--name-only", "--diff-filter=A", "--", pat
-                               ).split())
+                out.extend(
+                    git(
+                        repo,
+                        "log",
+                        "--all",
+                        "--pretty=format:",
+                        "--name-only",
+                        "--diff-filter=A",
+                        "--",
+                        pat,
+                    ).split()
+                )
             except RuntimeError:
                 continue
     return sorted({p for p in out if p})
@@ -231,13 +257,15 @@ def ci_floor_history(repo: Path) -> list[FloorChange]:
             except RuntimeError:
                 continue
             versions = ci_python_versions(
-                text, travis=(kind == ".travis.yml"), tox=(kind == "tox.ini"))
+                text, travis=(kind == ".travis.yml"), tox=(kind == "tox.ini")
+            )
             if versions:
                 # Passed as the classifier list, which effective_floor already
                 # reduces to its minimum. build_timeline labels the confidence
                 # from the source path.
-                changes.append(FloorChange(
-                    when, path, None, ["%d.%d" % v for v in versions]))
+                changes.append(
+                    FloorChange(when, path, None, ["%d.%d" % v for v in versions])
+                )
     return changes
 
 
@@ -273,29 +301,46 @@ def commit_chain(repo: Path) -> dict[str, list]:
     # --raw --numstat, not --name-only: the churn per file was already in
     # reach and was being discarded. -M so a moved file is one rename
     # rather than a delete plus an add.
-    log = git(repo, "log", *CHAIN_ARGS, "--raw", "--numstat", "-M",
-              "--format=@@@%H%x09%aI")
+    log = git(
+        repo, "log", *CHAIN_ARGS, "--raw", "--numstat", "-M", "--format=@@@%H%x09%aI"
+    )
     return parse_commit_chain(log)
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.corpus.measure", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="sim_miner.corpus.measure",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--corpus", default=str(_D / "raw" / "candidates.jsonl"))
     ap.add_argument("--out", default=str(_D / "interim" / "files.jsonl"))
-    ap.add_argument("--repos-out", default=str(_D / "interim" / "repos.jsonl"),
-                    help="the repo-level table, joined on full_name")
-    ap.add_argument("--commits-out", default=str(_D / "interim" / "repo_commits.jsonl"),
-                    help="one row per (repo, commit): the repo's state over time")
-    ap.add_argument("--at-head", action="store_true",
-                    help="read every file at HEAD instead of at its own commit. "
-                         "Faster and WRONG for any temporal question; the "
-                         "manifest records which mode produced each repo.")
+    ap.add_argument(
+        "--repos-out",
+        default=str(_D / "interim" / "repos.jsonl"),
+        help="the repo-level table, joined on full_name",
+    )
+    ap.add_argument(
+        "--commits-out",
+        default=str(_D / "interim" / "repo_commits.jsonl"),
+        help="one row per (repo, commit): the repo's state over time",
+    )
+    ap.add_argument(
+        "--at-head",
+        action="store_true",
+        help="read every file at HEAD instead of at its own commit. "
+        "Faster and WRONG for any temporal question; the "
+        "manifest records which mode produced each repo.",
+    )
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     args = ap.parse_args(argv)
 
-    rows = [json.loads(l) for l in Path(args.corpus).read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [
+        json.loads(l)
+        for l in Path(args.corpus).read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
     if args.repos:
         rows = rows[: args.repos]
     workdir = Path(args.workdir).resolve()
@@ -311,7 +356,7 @@ def main(argv: list[str] | None = None) -> int:
         dest = workdir / name.replace("/", "__")
         try:
             sha = clone(name, dest)
-        except Exception as e:                                  # noqa: BLE001
+        except Exception as e:  # noqa: BLE001
             print("  %2d/%d  %-34s CLONE FAILED %s" % (i, len(rows), name[:34], e))
             manifest.append({"full_name": name, "error": str(e)[:120]})
             continue
@@ -331,18 +376,18 @@ def main(argv: list[str] | None = None) -> int:
             backfilled = backfill(dest, git)
         wanted: list[tuple[str, str]] = []
         for rel in sorted(tracked):
-            for sha_c, _when, _churn in (chain.get(rel) or []):
+            for sha_c, _when, _churn in chain.get(rel) or []:
                 wanted.append((sha_c, rel))
         blobs = {} if args.at_head else read_many(dest, wanted)
 
         n = 0
         missing = 0
-        mine: list[dict] = []          # this repo's rows, for its profile
+        mine: list[dict] = []  # this repo's rows, for its profile
         head_text: dict[str, str] = {}
         for rel in sorted(tracked):
             entries = chain.get(rel) or []
             if not entries:
-                continue                     # never touched in the window we walked
+                continue  # never touched in the window we walked
             # The chain is newest-first, so the LAST entry is the file's
             # first appearance in the walked window and `ordinal` counts
             # forward from it.
@@ -365,11 +410,16 @@ def main(argv: list[str] | None = None) -> int:
                         head_text[rel] = got.get(("HEAD", rel), "")
                     content = head_text[rel]
                 row = build_file_row(
-                    full_name=name, commit_sha=sha_c, author_date=when,
-                    file_path=rel, content=content,
+                    full_name=name,
+                    commit_sha=sha_c,
+                    author_date=when,
+                    file_path=rel,
+                    content=content,
                     floor_at_commit=floor_at(timeline, when),
-                    first_seen=born, ordinal=n_entries - 1 - pos,
-                    churn=churn)
+                    first_seen=born,
+                    ordinal=n_entries - 1 - pos,
+                    churn=churn,
+                )
                 out.write(json.dumps(row) + "\n")
                 mine.append(row)
                 n += 1
@@ -382,10 +432,10 @@ def main(argv: list[str] | None = None) -> int:
         # message and the churn for EVERY commit -- not only the ones that
         # touched Python, because the running totals cannot be accumulated
         # over a history with gaps in it.
-        log_rows = parse_commit_log(
-            git(dest, "log", *LOG_ARGS))
+        log_rows = parse_commit_log(git(dest, "log", *LOG_ARGS))
         crows = build_commit_rows(
-            name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows)
+            name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows
+        )
         for cr in crows:
             commits_out.write(json.dumps(cr) + "\n")
         total_commits += len(crows)
@@ -395,34 +445,74 @@ def main(argv: list[str] | None = None) -> int:
         # candidate metadata and the floor timeline. The timeline is
         # otherwise discarded once per-commit floors have been resolved.
         dates = sorted(x["author_date"] for x in mine) or [None]
-        repos_out.write(json.dumps(build_repo_row(
-            candidate=r, profile=repo_profiles(mine).get(name, {}),
-            timeline=timeline, pinned_sha=sha,
-            observed=(dates[0], dates[-1]),
-            history=history_summary(crows, len(tracked)))) + "\n")
+        repos_out.write(
+            json.dumps(
+                build_repo_row(
+                    candidate=r,
+                    profile=repo_profiles(mine).get(name, {}),
+                    timeline=timeline,
+                    pinned_sha=sha,
+                    observed=(dates[0], dates[-1]),
+                    history=history_summary(crows, len(tracked)),
+                )
+            )
+            + "\n"
+        )
 
-        manifest.append({"full_name": name, "head_sha": sha, "file_rows": n,
-                         "commit_rows": len(crows), "files": len(tracked),
-                         "floor_periods": len(timeline),
-                         "blobs_missing_at_commit": missing,
-                         "content_read_at": "head" if args.at_head else "commit"})
-        print("  %2d/%d  %-28s %s %5d rows %5d commits %3d floors %s"
-              % (i, len(rows), name[:28], sha[:8], n, len(crows), len(timeline),
-                 ("(%d absent)" % missing) if missing else ""),
-              flush=True)
+        manifest.append(
+            {
+                "full_name": name,
+                "head_sha": sha,
+                "file_rows": n,
+                "commit_rows": len(crows),
+                "files": len(tracked),
+                "floor_periods": len(timeline),
+                "blobs_missing_at_commit": missing,
+                "content_read_at": "head" if args.at_head else "commit",
+            }
+        )
+        print(
+            "  %2d/%d  %-28s %s %5d rows %5d commits %3d floors %s"
+            % (
+                i,
+                len(rows),
+                name[:28],
+                sha[:8],
+                n,
+                len(crows),
+                len(timeline),
+                ("(%d absent)" % missing) if missing else "",
+            ),
+            flush=True,
+        )
 
     out.close()
     repos_out.close()
     commits_out.close()
     Path(args.out).with_suffix(".manifest.json").write_text(
-        json.dumps({"corpus": args.corpus, "repos": len(rows), "file_rows": total,
-                    "repos_done": manifest}, indent=1) + "\n", encoding="utf-8")
+        json.dumps(
+            {
+                "corpus": args.corpus,
+                "repos": len(rows),
+                "file_rows": total,
+                "repos_done": manifest,
+            },
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print("\n  wrote %-20s %7d rows   one per repo" % (args.repos_out, len(manifest)))
-    print("  wrote %-20s %7d rows   one per (repo, commit)" % (args.commits_out, total_commits))
+    print(
+        "  wrote %-20s %7d rows   one per (repo, commit)"
+        % (args.commits_out, total_commits)
+    )
     print("  wrote %-20s %7d rows   one per (file, commit)" % (args.out, total))
     print("  joined on full_name, and on (full_name, commit_sha) for a moment")
-    print("  content read at: %s"
-          % ("HEAD -- NOT temporal" if args.at_head else "each row's own commit"))
+    print(
+        "  content read at: %s"
+        % ("HEAD -- NOT temporal" if args.at_head else "each row's own commit")
+    )
     print("  joined on full_name")
     return 0
 

@@ -1,2 +1,2 @@
-header = 'Subject'
-fr'{header}:\s+'
+header = "Subject"
+rf"{header}:\s+"

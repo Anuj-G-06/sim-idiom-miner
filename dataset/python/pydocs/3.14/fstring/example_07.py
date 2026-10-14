@@ -1,6 +1,7 @@
 def foo():
-  return 20
+    return 20
 
-f'result={foo()}'
 
-'result=' + str(foo())
+f"result={foo()}"
+
+"result=" + str(foo())

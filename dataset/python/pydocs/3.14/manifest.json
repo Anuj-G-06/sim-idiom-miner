@@ -854,33 +854,55 @@
       "examples": [
         {
           "file": "type-guard/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> TypeGuard[List[str]]"
+          "note": "-> TypeGuard[List[str]]",
+          "imports_added": [
+            "from typing import List"
+          ]
         },
         {
           "file": "type-guard/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> \"TypeGuard[Person]\" as a string annotation"
+          "note": "-> \"TypeGuard[Person]\" as a string annotation",
+          "imports_added": [
+            "from typing import TypedDict"
+          ]
         },
         {
           "file": "type-guard/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "a generic TypeGuard on tuples"
+          "note": "a generic TypeGuard on tuples",
+          "imports_added": [
+            "from typing import TypeVar",
+            "from typing import Tuple",
+            "from typing import TypeGuard"
+          ]
         },
         {
           "file": "type-guard/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeGuard functions with extra parameters"
+          "note": "TypeGuard functions with extra parameters",
+          "imports_added": [
+            "from typing import List",
+            "from typing import TypeGuard",
+            "from typing import TypeVar",
+            "from typing import Set",
+            "from typing import Any",
+            "from typing import Type"
+          ]
         },
         {
           "file": "type-guard/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> TypeGuard[str]"
+          "note": "-> TypeGuard[str]",
+          "imports_added": [
+            "from typing import TypeGuard"
+          ]
         }
       ]
     },
@@ -994,21 +1016,32 @@
       "examples": [
         {
           "file": "dataclass-transform/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a decorator function"
+          "note": "@dataclass_transform() on a decorator function",
+          "imports_added": [
+            "from typing import TypeVar",
+            "import typing",
+            "from typing import Type"
+          ]
         },
         {
           "file": "dataclass-transform/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a base class"
+          "note": "@dataclass_transform() on a base class",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a metaclass"
+          "note": "@dataclass_transform() on a metaclass",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_04.py",
@@ -1018,9 +1051,12 @@
         },
         {
           "file": "dataclass-transform/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform on a base class with __init_subclass__ options"
+          "note": "@dataclass_transform on a base class with __init_subclass__ options",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_06.py",
@@ -1224,15 +1260,25 @@
       "examples": [
         {
           "file": "type-param-defaults/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar(\"T\", default=int) with a generic dataclass"
+          "note": "TypeVar(\"T\", default=int) with a generic dataclass",
+          "imports_added": [
+            "from typing import TypeVar",
+            "from dataclasses import dataclass",
+            "from typing import Generic",
+            "from typing import reveal_type"
+          ]
         },
         {
           "file": "type-param-defaults/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVars with default=None"
+          "note": "TypeVars with default=None",
+          "imports_added": [
+            "from typing import TypeVar",
+            "from typing import Generic"
+          ]
         },
         {
           "file": "type-param-defaults/example_03.py",
@@ -1248,15 +1294,26 @@
         },
         {
           "file": "type-param-defaults/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "ParamSpec with a default"
+          "note": "ParamSpec with a default",
+          "imports_added": [
+            "from typing import ParamSpec",
+            "from typing import Generic",
+            "from typing import reveal_type"
+          ]
         },
         {
           "file": "type-param-defaults/example_06.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVarTuple with a default"
+          "note": "TypeVarTuple with a default",
+          "imports_added": [
+            "from typing import TypeVarTuple",
+            "from typing import Unpack",
+            "from typing import Generic",
+            "from typing import reveal_type"
+          ]
         },
         {
           "file": "type-param-defaults/example_07.py",
@@ -1272,15 +1329,21 @@
         },
         {
           "file": "type-param-defaults/example_09.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar defaults combined with bounds"
+          "note": "TypeVar defaults combined with bounds",
+          "imports_added": [
+            "from typing import TypeVar"
+          ]
         },
         {
           "file": "type-param-defaults/example_10.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar defaults combined with constraints"
+          "note": "TypeVar defaults combined with constraints",
+          "imports_added": [
+            "from typing import TypeVar"
+          ]
         },
         {
           "file": "type-param-defaults/example_11.py",
@@ -1290,21 +1353,31 @@
         },
         {
           "file": "type-param-defaults/example_12.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar defaults with bounds, valid and invalid"
+          "note": "TypeVar defaults with bounds, valid and invalid",
+          "imports_added": [
+            "from typing import TypeVar"
+          ]
         },
         {
           "file": "type-param-defaults/example_13.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar defaults with constraints, valid and invalid"
+          "note": "TypeVar defaults with constraints, valid and invalid",
+          "imports_added": [
+            "from typing import TypeVar"
+          ]
         },
         {
           "file": "type-param-defaults/example_14.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeVar(\"T\", default=int) in a function"
+          "note": "TypeVar(\"T\", default=int) in a function",
+          "imports_added": [
+            "from typing import TypeVar",
+            "from typing import reveal_type"
+          ]
         },
         {
           "file": "type-param-defaults/example_15.py",
@@ -1320,9 +1393,13 @@
         },
         {
           "file": "type-param-defaults/example_17.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "class Foo[T = int]"
+          "note": "class Foo[T = int]",
+          "imports_added": [
+            "from typing import Self",
+            "from typing import reveal_type"
+          ]
         },
         {
           "file": "type-param-defaults/example_18.py",
@@ -1392,9 +1469,12 @@
       "examples": [
         {
           "file": "deprecated-decorator/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@deprecated on a class, function, overload, method and property"
+          "note": "@deprecated on a class, function, overload, method and property",
+          "imports_added": [
+            "from typing import overload"
+          ]
         }
       ]
     },
@@ -2159,33 +2239,50 @@
       "examples": [
         {
           "file": "dataclasses/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass on InventoryItem"
+          "note": "@dataclass on InventoryItem",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with and without arguments"
+          "note": "@dataclass with and without arguments",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass fields with and without defaults"
+          "note": "@dataclass fields with and without defaults",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(repr=False)"
+          "note": "@dataclass with field(repr=False)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(init=False) and __post_init__"
+          "note": "@dataclass with field(init=False) and __post_init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_06.py",
@@ -2195,15 +2292,22 @@
         },
         {
           "file": "dataclasses/example_07.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass inheritance"
+          "note": "@dataclass inheritance",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import Any"
+          ]
         },
         {
           "file": "dataclasses/example_08.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "field(default_factory=list), a function PEP 557 adds"
+          "note": "field(default_factory=list), a function PEP 557 adds",
+          "imports_added": [
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_09.py",
@@ -2213,15 +2317,24 @@
         },
         {
           "file": "dataclasses/example_10.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(default_factory=list)"
+          "note": "@dataclass with field(default_factory=list)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_11.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass classes and asdict()"
+          "note": "@dataclass classes and asdict()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from dataclasses import asdict"
+          ]
         },
         {
           "file": "dataclasses/example_12.py",
@@ -2231,15 +2344,22 @@
         },
         {
           "file": "dataclasses/example_13.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "make_dataclass()"
+          "note": "make_dataclass()",
+          "imports_added": [
+            "from dataclasses import make_dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_14.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with a method"
+          "note": "@dataclass with a method",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_15.py",
@@ -2249,15 +2369,26 @@
         },
         {
           "file": "dataclasses/example_16.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with __post_init__ and replace()"
+          "note": "@dataclass with __post_init__ and replace()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field",
+            "from dataclasses import replace"
+          ]
         },
         {
           "file": "dataclasses/example_17.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass(init=False) with a hand-written __init__"
+          "note": "@dataclass(init=False) with a hand-written __init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from typing import Any",
+            "from typing import Mapping"
+          ]
         },
         {
           "file": "dataclasses/example_18.py",
@@ -2287,9 +2418,12 @@
         },
         {
           "file": "zoneinfo/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "ZoneInfo.clear_cache"
+          "note": "ZoneInfo.clear_cache",
+          "imports_added": [
+            "from zoneinfo import ZoneInfo"
+          ]
         },
         {
           "file": "zoneinfo/example_04.py",

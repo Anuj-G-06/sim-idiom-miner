@@ -30,7 +30,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TAXONOMY = HERE.parent / "data"   # sim_miner/data/, not sim/taxonomy/
+TAXONOMY = HERE.parent / "data"  # sim_miner/data/, not sim/taxonomy/
 
 PEPS_API = "https://peps.python.org/api/peps.json"
 RELEASES_API = "https://peps.python.org/api/python-releases.json"
@@ -55,7 +55,14 @@ def releases_from_official(data: dict) -> dict[str, dict]:
     """
     out: dict[str, dict] = {}
     for ver, md in data["metadata"].items():
-        final = next((s for s in data["releases"].get(ver, []) if s["stage"] == f"{ver}.0 final"), None)
+        final = next(
+            (
+                s
+                for s in data["releases"].get(ver, [])
+                if s["stage"] == f"{ver}.0 final"
+            ),
+            None,
+        )
         out[ver] = {
             "release_date": final["date"] if final else None,
             "state": final["state"] if final else None,
@@ -65,22 +72,37 @@ def releases_from_official(data: dict) -> dict[str, dict]:
     return out
 
 
-def cross_check(releases: dict[str, dict], eol: dict[str, str | None]) -> dict[str, dict]:
+def cross_check(
+    releases: dict[str, dict], eol: dict[str, str | None]
+) -> dict[str, dict]:
     """Attach the endoflife.date value and whether it agrees; the official date is kept either way."""
     checked = {}
     for ver, rec in releases.items():
         cross = eol.get(ver)
-        agrees = (rec["release_date"] == cross) if rec["release_date"] and cross else None
-        checked[ver] = {**rec, "crosscheck_endoflife": cross, "crosscheck_agrees": agrees}
+        agrees = (
+            (rec["release_date"] == cross) if rec["release_date"] and cross else None
+        )
+        checked[ver] = {
+            **rec,
+            "crosscheck_endoflife": cross,
+            "crosscheck_agrees": agrees,
+        }
     return checked
 
 
 def fetch_release_dates() -> dict[str, dict]:
-    releases = releases_from_official(json.loads(_get(RELEASES_API).decode("utf-8", "replace")))
+    releases = releases_from_official(
+        json.loads(_get(RELEASES_API).decode("utf-8", "replace"))
+    )
     try:
-        eol = {str(e["cycle"]): e.get("releaseDate") for e in json.loads(_get(EOL_API).decode())}
+        eol = {
+            str(e["cycle"]): e.get("releaseDate")
+            for e in json.loads(_get(EOL_API).decode())
+        }
     except Exception as exc:  # cross-check is optional, never fatal
-        print(f"  cross-check unavailable ({type(exc).__name__}) - proceeding without it")
+        print(
+            f"  cross-check unavailable ({type(exc).__name__}) - proceeding without it"
+        )
         eol = {}
     return cross_check(releases, eol)
 
@@ -98,8 +120,11 @@ def write_pep_index() -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--releases-only", action="store_true",
-                    help="refresh data/python_releases.json and leave the vendored PEP index untouched")
+    ap.add_argument(
+        "--releases-only",
+        action="store_true",
+        help="refresh data/python_releases.json and leave the vendored PEP index untouched",
+    )
     args = ap.parse_args(argv)
     TAXONOMY.mkdir(parents=True, exist_ok=True)
     if not args.releases_only:
@@ -115,9 +140,9 @@ def main(argv: list[str] | None = None) -> int:
     payload = {
         "_meta": {
             "description": "Python feature-release dates: the 'X.Y.0 final' stage of each version in "
-                           "peps.python.org/api/python-releases.json. state = actual | expected.",
+            "peps.python.org/api/python-releases.json. state = actual | expected.",
             "crosscheck": f"Independently compared against endoflife.date: {agree} agreed, "
-                          f"{len(disagree)} disagreed.",
+            f"{len(disagree)} disagreed.",
             "disagreements": disagree,
             "expected": expected,
             "missing": missing,
@@ -126,13 +151,18 @@ def main(argv: list[str] | None = None) -> int:
     }
     payload.update(releases)
     (TAXONOMY / "python_releases.json").write_text(
-        json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
+        json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8"
+    )
 
     for ver in sorted(releases, key=_vkey):
         r = releases[ver]
         flag = "DISAGREE" if r["crosscheck_agrees"] is False else "ok"
-        print(f"  {ver:5s} {str(r['release_date']):12s} {r['state'] or '-':9s} PEP {r['source_pep']!s:5s} {flag}")
-    print(f"\nagreed={agree} disagreed={len(disagree)} expected={len(expected)} missing={len(missing)}")
+        print(
+            f"  {ver:5s} {str(r['release_date']):12s} {r['state'] or '-':9s} PEP {r['source_pep']!s:5s} {flag}"
+        )
+    print(
+        f"\nagreed={agree} disagreed={len(disagree)} expected={len(expected)} missing={len(missing)}"
+    )
     return 1 if disagree else 0
 
 

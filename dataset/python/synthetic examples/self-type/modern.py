@@ -16,6 +16,6 @@ class SqlQuery(Query):
     pass
 
 
-q = SqlQuery().where("a").where("b")   # stays SqlQuery through the chain
+q = SqlQuery().where("a").where("b")  # stays SqlQuery through the chain
 assert isinstance(q, SqlQuery)
 assert q.terms == ["a", "b"]

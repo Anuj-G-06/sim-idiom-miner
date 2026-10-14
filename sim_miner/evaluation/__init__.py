@@ -17,6 +17,7 @@ is "leave it alone" -- below the floor, or idiomatic already.
 Nothing in `sim_miner.benchmark` imports this, and that direction is the
 point: the dataset must be buildable and checkable without an eval.
 """
+
 from .pairing import PAIRING_COLUMNS, pair
 
 __all__ = ["PAIRING_COLUMNS", "pair"]

@@ -3,7 +3,7 @@
 import annotationlib
 
 
-def build() -> Config:      # Config is defined AFTER build - no quotes, no __future__
+def build() -> Config:  # Config is defined AFTER build - no quotes, no __future__
     return Config()
 
 

@@ -1,8 +1,10 @@
 from typing import TypedDict, TypeIs
 
+
 class Point(TypedDict):
     x: int
     y: int
+
 
 def is_point(x: object) -> TypeIs[Point]:
     return (

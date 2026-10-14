@@ -10,4 +10,4 @@ class Movie(TypedDict, total=False):
 
 m: Movie = {"title": "Alien"}
 assert m["title"] == "Alien"
-assert Movie.__required_keys__ == frozenset()   # the intent is lost
+assert Movie.__required_keys__ == frozenset()  # the intent is lost

@@ -4,6 +4,7 @@ def foo(x):
     else:
         return None
 
+
 def bar(x):
     if x < 0:
         return None

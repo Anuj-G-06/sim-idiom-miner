@@ -1,4 +1,6 @@
 a = 42
+
+
 def f():
     # `a` is local to `f`, but remains unbound
     # until the caller executes this genexp:
@@ -11,7 +13,8 @@ def f():
     except UnboundLocalError:
         print("`a` is not yet bound")
 
-results = list(f()) # [genexp, lambda]
+
+results = list(f())  # [genexp, lambda]
 list(map(type, results))
 list(results[0])
 results[1]()

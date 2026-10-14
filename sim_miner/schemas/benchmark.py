@@ -21,10 +21,12 @@ from pydantic import BaseModel, Field, model_validator
 
 class CodeFile(BaseModel):
     """One side of an instance: the full file plus where the idiom lives."""
+
     path: str
     content: str
     line_start: int = Field(ge=1)
     line_end: int = Field(ge=1)
+
 
 class Repo(BaseModel):
     full_name: str
@@ -33,6 +35,7 @@ class Repo(BaseModel):
     stars: int = 0
     license_spdx: str
     python_floor: str | None = None
+
 
 class BenchmarkInstance(BaseModel):
     instance_id: UUID = Field(default_factory=uuid4)
@@ -62,6 +65,8 @@ class BenchmarkInstance(BaseModel):
     def _paired_consistency(self) -> "BenchmarkInstance":
         has_pair = self.non_idiomatic is not None and self.pair_source is not None
         if (self.cut == "paired") != has_pair:
-            raise ValueError("paired instances need non_idiomatic + pair_source; "
-                             "unpaired instances must have neither")
+            raise ValueError(
+                "paired instances need non_idiomatic + pair_source; "
+                "unpaired instances must have neither"
+            )
         return self

@@ -25,6 +25,7 @@ missing credential.
 is written against, read only by the docs generator. It is not runtime
 configuration and nothing here touches it.
 """
+
 from __future__ import annotations
 
 import os
@@ -42,10 +43,10 @@ def parse_env(text: str) -> dict[str, str]:
         if not line or line.startswith("#"):
             continue
         if line.startswith("export "):
-            line = line[len("export "):].lstrip()
+            line = line[len("export ") :].lstrip()
         key, sep, value = line.partition("=")
         if not sep:
-            continue                      # not an assignment; skip, do not fail
+            continue  # not an assignment; skip, do not fail
         key = key.strip()
         value = value.strip()
         if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
@@ -75,15 +76,18 @@ def load_env(root: Path | str | None = None) -> dict[str, str]:
 
 def _gh_token() -> str | None:
     try:
-        p = subprocess.run(["gh", "auth", "token"], capture_output=True,
-                           text=True, timeout=15)
+        p = subprocess.run(
+            ["gh", "auth", "token"], capture_output=True, text=True, timeout=15
+        )
     except (OSError, subprocess.SubprocessError):
         return None
     tok = (p.stdout or "").strip()
     return tok if p.returncode == 0 and tok else None
 
 
-def github_token(root: Path | str | None = None, *, allow_gh: bool = True) -> str | None:
+def github_token(
+    root: Path | str | None = None, *, allow_gh: bool = True
+) -> str | None:
     """The token to authenticate with, or None."""
     for var in TOKEN_VARS:
         if os.environ.get(var):
@@ -103,4 +107,5 @@ def require_github_token(root: Path | str | None = None) -> str:
         "No GitHub token.\n"
         "  Put GITHUB_TOKEN in .env (copy .env.example), export it, or run\n"
         "  `gh auth login`. Unauthenticated access is 60 requests/hour and\n"
-        "  will fail partway through rather than up front.")
+        "  will fail partway through rather than up front."
+    )

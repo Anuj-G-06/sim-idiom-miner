@@ -21,6 +21,7 @@ the source. The clones are already on disk and the rest is one join away:
     (full_name, commit_sha, file_path) -> files.jsonl
     (full_name, commit_sha)            -> repo_commits.jsonl
 """
+
 from __future__ import annotations
 
 import argparse
@@ -39,10 +40,18 @@ INSTANCE_COLUMNS = (
     # a stable, deterministic key so two runs can be compared row by row
     "instance_id",
     # WHERE: the join key into layer 1, plus the span within the file
-    "full_name", "commit_sha", "file_path",
-    "line_start", "line_end", "col_start", "col_end",
+    "full_name",
+    "commit_sha",
+    "file_path",
+    "line_start",
+    "line_end",
+    "col_start",
+    "col_end",
     # WHAT: what was found there
-    "pep", "idiom_id", "side", "rule_id",
+    "pep",
+    "idiom_id",
+    "side",
+    "rule_id",
     "schema_version",
 )
 
@@ -53,7 +62,8 @@ GITHUB = "https://github.com/%s/blob/%s/%s#L%s-L%s"
 def read_repo_content(repo_dir: Path, pairs: list[tuple[str, str]]) -> dict:
     """Layer 1's blob reader, imported here and nowhere else."""
     sys.path.insert(0, str(paths.REPO / "sim_miner"))
-    from sim_miner.corpus.content import read_many                            # noqa: PLC0415
+    from sim_miner.corpus.content import read_many  # noqa: PLC0415
+
     if not (repo_dir / ".git").exists():
         return {}
     return read_many(repo_dir, pairs)
@@ -66,7 +76,7 @@ def slice_lines(text: str, line_start: int, line_end: int) -> str:
     reference and the content have drifted, which a consumer should see as
     empty, not as a crash.
     """
-    return "\n".join(text.splitlines()[max(line_start, 1) - 1:line_end])
+    return "\n".join(text.splitlines()[max(line_start, 1) - 1 : line_end])
 
 
 def resolve(rows: list[dict], cache: Path) -> dict[int, str]:
@@ -78,7 +88,8 @@ def resolve(rows: list[dict], cache: Path) -> dict[int, str]:
     for full_name, idxs in by_repo.items():
         blobs = read_repo_content(
             cache / full_name.replace("/", "__"),
-            [(rows[i]["commit_sha"], rows[i]["file_path"]) for i in idxs])
+            [(rows[i]["commit_sha"], rows[i]["file_path"]) for i in idxs],
+        )
         for i in idxs:
             text = blobs.get((rows[i]["commit_sha"], rows[i]["file_path"]))
             if text is not None:
@@ -96,31 +107,47 @@ def build(file_rows: list[dict], rules, cache: Path) -> list[dict]:
     for full_name, rows in by_repo.items():
         blobs = read_repo_content(
             cache / full_name.replace("/", "__"),
-            [(r["commit_sha"], r["file_path"]) for r in rows])
+            [(r["commit_sha"], r["file_path"]) for r in rows],
+        )
         for r in rows:
             text = blobs.get((r["commit_sha"], r["file_path"]))
             if text is None:
                 continue
             for m in detect(text, rules):
-                out.append({
-                    "instance_id": paths.instance_id(
-                        full_name, r["commit_sha"], r["file_path"],
-                        m.line_start, m.col_start, m.idiom_id),
-                    "full_name": full_name,
-                    "commit_sha": r["commit_sha"],
-                    "file_path": r["file_path"],
-                    "line_start": m.line_start, "line_end": m.line_end,
-                    "col_start": m.col_start, "col_end": m.col_end,
-                    "pep": m.pep, "idiom_id": m.idiom_id,
-                    "side": m.side, "rule_id": m.rule_id,
-                    "schema_version": SCHEMA_VERSION,
-                })
+                out.append(
+                    {
+                        "instance_id": paths.instance_id(
+                            full_name,
+                            r["commit_sha"],
+                            r["file_path"],
+                            m.line_start,
+                            m.col_start,
+                            m.idiom_id,
+                        ),
+                        "full_name": full_name,
+                        "commit_sha": r["commit_sha"],
+                        "file_path": r["file_path"],
+                        "line_start": m.line_start,
+                        "line_end": m.line_end,
+                        "col_start": m.col_start,
+                        "col_end": m.col_end,
+                        "pep": m.pep,
+                        "idiom_id": m.idiom_id,
+                        "side": m.side,
+                        "rule_id": m.rule_id,
+                        "schema_version": SCHEMA_VERSION,
+                    }
+                )
     return out
 
 
 # ------------------------------------------------------------------ output
 def permalink(repo, sha, path, start, end) -> str:
-    return GITHUB % (repo, sha, path, start, end or start) if (repo and sha and path) else ""
+    return (
+        GITHUB % (repo, sha, path, start, end or start)
+        if (repo and sha and path)
+        else ""
+    )
 
 
 def to_csv(rows: list[dict], dest: Path, limit: int = 0) -> int:
@@ -133,22 +160,32 @@ def to_csv(rows: list[dict], dest: Path, limit: int = 0) -> int:
     flat = []
     for r in (rows[:limit] if limit else rows):
         row = dict(r)
-        row["permalink"] = permalink(r["full_name"], r["commit_sha"],
-                                     r["file_path"], r["line_start"], r["line_end"])
+        row["permalink"] = permalink(
+            r["full_name"],
+            r["commit_sha"],
+            r["file_path"],
+            r["line_start"],
+            r["line_end"],
+        )
         flat.append(row)
     if not flat:
         return 0
     # utf-8-sig: Excel on Windows reads plain UTF-8 as the system codepage.
     with dest.open("w", encoding="utf-8-sig", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(flat[0]), lineterminator="\n",
-                           extrasaction="ignore")
+        w = csv.DictWriter(
+            fh, fieldnames=list(flat[0]), lineterminator="\n", extrasaction="ignore"
+        )
         w.writeheader()
         w.writerows(flat)
     return len(flat)
 
 
 def _load(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [
+        json.loads(l)
+        for l in path.read_text(encoding="utf-8").splitlines()
+        if l.strip()
+    ]
 
 
 def _write(rows: list[dict], dest: Path) -> None:
@@ -156,12 +193,20 @@ def _write(rows: list[dict], dest: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.benchmark.build", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        prog="sim_miner.benchmark.build",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--files", default=str(paths.FILES))
     ap.add_argument("--rules", default=str(paths.RULES))
-    ap.add_argument("--peps", type=int, nargs="*", default=None,
-                    help="allowlist; omit for every rule found")
+    ap.add_argument(
+        "--peps",
+        type=int,
+        nargs="*",
+        default=None,
+        help="allowlist; omit for every rule found",
+    )
     ap.add_argument("--cache", default=str(paths.CACHE))
     ap.add_argument("--out", default=str(paths.DATASET))
     ap.add_argument("--csv", action="store_true", help="also write a spreadsheet view")
@@ -171,8 +216,10 @@ def main(argv: list[str] | None = None) -> int:
 
     file_rows = _load(Path(args.files))
     rules = load_rules(args.rules, peps=set(args.peps) if args.peps else None)
-    print("  %d file rows, %d rules over %d idioms"
-          % (len(file_rows), len(rules), len({r.idiom_id for r in rules})))
+    print(
+        "  %d file rows, %d rules over %d idioms"
+        % (len(file_rows), len(rules), len({r.idiom_id for r in rules}))
+    )
 
     rows = build(file_rows, rules, Path(args.cache).resolve())
     _write(rows, Path(args.out))

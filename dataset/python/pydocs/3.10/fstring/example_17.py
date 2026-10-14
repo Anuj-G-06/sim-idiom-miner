@@ -1,4 +1,4 @@
-a = 'some string'
-f'{a!r}'
+a = "some string"
+f"{a!r}"
 
-f'{repr(a)}'
+f"{repr(a)}"

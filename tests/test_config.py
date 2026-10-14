@@ -17,6 +17,7 @@ Unauthenticated is not a fallback. Search is ~10 requests/minute and core
 cleanly -- it crawls, then starts returning 403s partway through, which
 looks like a bug in the pipeline rather than a missing token.
 """
+
 import sys, pathlib, textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ def test_a_plain_assignment_is_read():
 
 
 def test_quotes_are_stripped():
-    assert parse_env('A="x"\nB=\'y\'\n') == {"A": "x", "B": "y"}
+    assert parse_env("A=\"x\"\nB='y'\n") == {"A": "x", "B": "y"}
 
 
 def test_comments_and_blank_lines_are_ignored():
@@ -98,6 +99,7 @@ def test_load_env_does_not_overwrite_what_is_already_set(tmp_path, monkeypatch):
     monkeypatch.setenv("A", "already_set")
     load_env(tmp_path)
     import os
+
     assert os.environ["A"] == "already_set"
 
 
@@ -106,6 +108,7 @@ def test_load_env_sets_what_is_missing(tmp_path, monkeypatch):
     monkeypatch.delenv("SIM_TEST_ONLY", raising=False)
     load_env(tmp_path)
     import os
+
     assert os.environ["SIM_TEST_ONLY"] == "xyz"
 
 

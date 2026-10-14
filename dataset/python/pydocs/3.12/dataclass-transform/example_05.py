@@ -1,3 +1,6 @@
+import typing
+
+
 # Indicate that classes that derive from this class default to
 # synthesizing comparison methods.
 @typing.dataclass_transform(eq_default=True, order_default=True)
@@ -9,8 +12,8 @@ class ModelBase:
         frozen: bool = False,
         eq: bool = True,
         order: bool = True,
-    ):
-        ...
+    ): ...
+
 
 # Example of how this class would be used by code that imports
 # from this library:

@@ -4,7 +4,7 @@ from typing import ReadOnly, TypedDict
 
 
 class Account(TypedDict):
-    id: ReadOnly[int]      # a checker rejects acct["id"] = ...
+    id: ReadOnly[int]  # a checker rejects acct["id"] = ...
     balance: float
 
 

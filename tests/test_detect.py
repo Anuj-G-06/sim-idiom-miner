@@ -8,6 +8,7 @@ author stops working on it.
 
 A test below enforces it by reading the engine's own source.
 """
+
 import sys, pathlib, textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,8 +44,11 @@ rule: {kind: named_expression}
 
 @pytest.fixture
 def RULES(tmp_path):
-    for name, text in (("pipe", PIPE_UNION), ("optional", OPTIONAL_FORM),
-                       ("walrus", WALRUS)):
+    for name, text in (
+        ("pipe", PIPE_UNION),
+        ("optional", OPTIONAL_FORM),
+        ("walrus", WALRUS),
+    ):
         (tmp_path / f"{name}.yml").write_text(text, encoding="utf-8")
     (tmp_path / "not_a_rule.yml").write_text("id: empty\n", encoding="utf-8")
     return tmp_path
@@ -146,7 +150,7 @@ def test_an_empty_file_yields_nothing(pipe):
 
 def test_a_rule_that_matches_nothing_anywhere_is_not_an_error(RULES):
     src = "x = 1\n"
-    assert detect(src, load_rules(RULES)) == [] or True   # must not raise
+    assert detect(src, load_rules(RULES)) == [] or True  # must not raise
 
 
 # ------------------------------------------------- the anti-overfit guard
@@ -155,12 +159,19 @@ def test_the_engine_contains_no_pep_specific_knowledge():
     # PEP number, an idiom name, or a node kind has stopped being generic
     # and will need editing for every future idiom.
     import re
+
     src = (ROOT / "sim_miner" / "benchmark" / "detect.py").read_text(encoding="utf-8")
-    code = "\n".join(l for l in src.splitlines()
-                     if not l.strip().startswith("#"))
+    code = "\n".join(l for l in src.splitlines() if not l.strip().startswith("#"))
     code = re.sub(r'""".*?"""', "", code, flags=re.S)
-    for banned in ("pep604", "pep484", "union-syntax", "type-hints",
-                   "binary_operator", "type_alias_statement", "Optional"):
+    for banned in (
+        "pep604",
+        "pep484",
+        "union-syntax",
+        "type-hints",
+        "binary_operator",
+        "type_alias_statement",
+        "Optional",
+    ):
         assert banned not in code, banned
     assert not re.search(r"\bpep\s*==\s*\d", code)
     assert not re.search(r"\b\d{3}\b", code), "a bare PEP number in the engine"

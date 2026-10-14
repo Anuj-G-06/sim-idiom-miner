@@ -1,7 +1,8 @@
 from typing import Dict, List, Optional
 
-class Node:
-    ...
+
+class Node: ...
+
 
 class SymbolTable(Dict[str, List[Node]]):
     def push(self, name: str, node: Node) -> None:

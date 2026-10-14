@@ -25,6 +25,7 @@ The reference form resolves itself: the literals it points at live in a
 `matrix:` block that is itself a `python-version:` key, so scanning every
 occurrence and keeping only the literals catches both.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -46,44 +47,56 @@ def test_an_inline_list_gives_every_version():
 
 
 def test_a_block_list_gives_every_version():
-    txt = ("    python-version:\n"
-           '      - "3.8"\n'
-           '      - "3.9"\n'
-           "      - 3.10\n"
-           "    steps:\n")
+    txt = (
+        "    python-version:\n"
+        '      - "3.8"\n'
+        '      - "3.9"\n'
+        "      - 3.10\n"
+        "    steps:\n"
+    )
     assert ci_python_versions(txt) == [(3, 8), (3, 9), (3, 10)]
 
 
 def test_a_matrix_reference_contributes_nothing_by_itself():
     # The literals live in the matrix block, which is its own
     # python-version: key and is picked up there.
-    assert ci_python_versions("        python-version: ${{ matrix.python-version }}\n") == []
+    assert (
+        ci_python_versions("        python-version: ${{ matrix.python-version }}\n")
+        == []
+    )
 
 
 def test_a_workflow_with_both_a_matrix_and_a_reference_reads_the_matrix():
-    txt = ("    strategy:\n"
-           "      matrix:\n"
-           '        python-version: ["3.10", "3.11"]\n'
-           "    steps:\n"
-           "      - uses: actions/setup-python@v5\n"
-           "        with:\n"
-           "          python-version: ${{ matrix.python-version }}\n")
+    txt = (
+        "    strategy:\n"
+        "      matrix:\n"
+        '        python-version: ["3.10", "3.11"]\n'
+        "    steps:\n"
+        "      - uses: actions/setup-python@v5\n"
+        "        with:\n"
+        "          python-version: ${{ matrix.python-version }}\n"
+    )
     assert ci_python_versions(txt) == [(3, 10), (3, 11)]
 
 
 def test_travis_style_python_keys_are_read():
-    txt = ("language: python\n"
-           "python:\n"
-           "  - 2.7\n"
-           '  - "3.5"\n'
-           "  - 3.6\n"
-           "install:\n")
+    txt = (
+        "language: python\n"
+        "python:\n"
+        "  - 2.7\n"
+        '  - "3.5"\n'
+        "  - 3.6\n"
+        "install:\n"
+    )
     assert ci_python_versions(txt, travis=True) == [(2, 7), (3, 5), (3, 6)]
 
 
 def test_tox_envlist_names_are_read():
     assert ci_python_versions("envlist = py38,py39,py310\n", tox=True) == [
-        (3, 8), (3, 9), (3, 10)]
+        (3, 8),
+        (3, 9),
+        (3, 10),
+    ]
 
 
 def test_a_tox_envlist_written_as_a_block_is_read():
@@ -128,15 +141,17 @@ def test_travis_matrix_include_entries_are_read():
     # `python:` block list, each matrix entry is its own list item whose key
     # is `python`. Anchoring the pattern at column zero missed all of them
     # and the repository read as having no floor at all.
-    txt = ("language: python\n"
-           "matrix:\n"
-           "  include:\n"
-           "    - python: 3.6\n"
-           "      env: TF=1.15\n"
-           "    - python: 3.6\n"
-           "      env: TF=2.0\n"
-           "    - python: 2.7\n"
-           "      env: TF=1.15\n")
+    txt = (
+        "language: python\n"
+        "matrix:\n"
+        "  include:\n"
+        "    - python: 3.6\n"
+        "      env: TF=1.15\n"
+        "    - python: 3.6\n"
+        "      env: TF=2.0\n"
+        "    - python: 2.7\n"
+        "      env: TF=1.15\n"
+    )
     assert ci_python_versions(txt, travis=True) == [(2, 7), (3, 6)]
 
 
@@ -144,7 +159,9 @@ def test_a_shell_line_mentioning_a_python_version_is_not_a_declaration():
     # The same file carries `if [[ "$TRAVIS_PYTHON_VERSION" == "2.7" ]]` and
     # `conda create ... python=$TRAVIS_PYTHON_VERSION`. Neither declares
     # support for anything.
-    txt = ('script:\n'
-           '  - if [[ "$TRAVIS_PYTHON_VERSION" == "2.7" ]]; then echo x; fi\n'
-           '  - conda create -q -n test python=$TRAVIS_PYTHON_VERSION\n')
+    txt = (
+        "script:\n"
+        '  - if [[ "$TRAVIS_PYTHON_VERSION" == "2.7" ]]; then echo x; fi\n'
+        "  - conda create -q -n test python=$TRAVIS_PYTHON_VERSION\n"
+    )
     assert ci_python_versions(txt, travis=True) == []

@@ -1,5 +1,9 @@
+from typing import TypedDict
+
+
 class Movie(TypedDict, extra_items=bool):
     name: str
+
 
 a: Movie = {"name": "Blade Runner", "novel_adaptation": True}  # OK
 b: Movie = {

@@ -24,6 +24,7 @@ Three things this covers.
 The message and author fields are captured raw. No classification happens
 here -- that is for whoever builds the human/AI column later.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -33,9 +34,18 @@ from sim_miner.corpus.commit_table import LOG_FORMAT, parse_commit_log
 NUL, REC = "\x00", "\x01"
 
 
-def _rec(sha="abc1234", at="1714563725", ct="1714570000",
-         an="Ada", ae="ada@example.org", cn="Ada", ce="ada@example.org",
-         parents="p1", body="fix the thing\n", diff=""):
+def _rec(
+    sha="abc1234",
+    at="1714563725",
+    ct="1714570000",
+    an="Ada",
+    ae="ada@example.org",
+    cn="Ada",
+    ce="ada@example.org",
+    parents="p1",
+    body="fix the thing\n",
+    diff="",
+):
     head = NUL.join([sha, at, ct, an, ae, cn, ce, parents, body]) + REC
     # git terminates every diff line, the last one included, before the next
     # header begins. Without that trailing newline the final numstat line and
@@ -61,6 +71,7 @@ def test_the_format_asks_for_every_field_the_parser_reads():
 
 def test_the_walk_is_first_parent_with_merges_showing_their_effect():
     from sim_miner.corpus.commit_table import LOG_ARGS
+
     # Both flags, or the counts are wrong. Default (merges show nothing)
     # loses files added or deleted only while resolving a merge. Showing
     # merge diffs while walking every commit double-counts the branch.
@@ -87,12 +98,13 @@ def test_the_committer_is_kept_separately_from_the_author():
 def test_timestamps_are_integers_so_they_sort_as_numbers():
     c = parse_commit_log(_rec(at="1714563725"))[0]
     assert isinstance(c["author_timestamp"], int)
-    assert 9 < c["author_timestamp"]          # "9" > "1714563725" as strings
+    assert 9 < c["author_timestamp"]  # "9" > "1714563725" as strings
 
 
 def test_commit_order_is_git_s_own_order_not_a_sort_of_the_dates():
-    raw = (_rec(sha="c1", at="100") + _rec(sha="c2", at="300")
-           + _rec(sha="c3", at="200"))        # authored before c2, applied after
+    raw = (
+        _rec(sha="c1", at="100") + _rec(sha="c2", at="300") + _rec(sha="c3", at="200")
+    )  # authored before c2, applied after
     got = parse_commit_log(raw)
     assert [c["commit_sha"] for c in got] == ["c1", "c2", "c3"]
     assert [c["commit_order"] for c in got] == [0, 1, 2]
@@ -119,7 +131,9 @@ def test_a_message_with_blank_lines_and_bullets_survives_intact():
 def test_coauthor_trailers_are_pulled_out_verbatim():
     body = "fix\n\nCo-authored-by: Bo <bo@example.org>\nCo-Authored-By: Cy <cy@x.org>\n"
     assert parse_commit_log(_rec(body=body))[0]["coauthors"] == [
-        "Bo <bo@example.org>", "Cy <cy@x.org>"]
+        "Bo <bo@example.org>",
+        "Cy <cy@x.org>",
+    ]
 
 
 def test_no_coauthors_is_an_empty_list_not_null():
@@ -135,22 +149,34 @@ def test_a_commit_that_adds_a_python_file_counts_it_as_created():
 
 
 def test_modified_deleted_and_renamed_are_each_their_own_count():
-    diff = "\n".join([
-        _raw("M", "pkg/a.py"),              _num(10, 3, "pkg/a.py"),
-        _raw("D", "pkg/gone.py"),           _num(0, 88, "pkg/gone.py"),
-        _raw("R100", "pkg/new.py", "pkg/old.py"),
-        _num(0, 0, "pkg/new.py", "pkg/old.py"),
-    ])
+    diff = "\n".join(
+        [
+            _raw("M", "pkg/a.py"),
+            _num(10, 3, "pkg/a.py"),
+            _raw("D", "pkg/gone.py"),
+            _num(0, 88, "pkg/gone.py"),
+            _raw("R100", "pkg/new.py", "pkg/old.py"),
+            _num(0, 0, "pkg/new.py", "pkg/old.py"),
+        ]
+    )
     c = parse_commit_log(_rec(diff=diff))[0]
-    assert (c["py_files_modified"], c["py_files_deleted"], c["py_files_renamed"]) == (1, 1, 1)
+    assert (c["py_files_modified"], c["py_files_deleted"], c["py_files_renamed"]) == (
+        1,
+        1,
+        1,
+    )
     assert c["py_lines_added"] == 10 and c["py_lines_deleted"] == 91
 
 
 def test_non_python_files_count_in_the_totals_but_not_the_python_split():
-    diff = "\n".join([
-        _raw("A", "README.md"),  _num(20, 0, "README.md"),
-        _raw("A", "pkg/a.py"),   _num(5, 0, "pkg/a.py"),
-    ])
+    diff = "\n".join(
+        [
+            _raw("A", "README.md"),
+            _num(20, 0, "README.md"),
+            _raw("A", "pkg/a.py"),
+            _num(5, 0, "pkg/a.py"),
+        ]
+    )
     c = parse_commit_log(_rec(diff=diff))[0]
     assert c["files_added"] == 2 and c["py_files_added"] == 1
     assert c["lines_added"] == 25 and c["py_lines_added"] == 5
@@ -166,34 +192,46 @@ def test_a_binary_file_has_no_line_counts_and_must_not_crash():
 
 def test_a_commit_touching_nothing_reports_zeros_not_nulls():
     c = parse_commit_log(_rec())[0]
-    for k in ("files_added", "files_modified", "files_deleted", "files_renamed",
-              "lines_added", "lines_deleted", "py_files_added", "py_lines_added"):
+    for k in (
+        "files_added",
+        "files_modified",
+        "files_deleted",
+        "files_renamed",
+        "lines_added",
+        "lines_deleted",
+        "py_files_added",
+        "py_lines_added",
+    ):
         assert c[k] == 0, k
 
 
 # ------------------------------------------------- the macroscopic running total
 def test_the_python_file_count_accumulates_across_the_history():
-    raw = (_rec(sha="c1", at="100", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py"))
-           + _rec(sha="c2", at="200", diff=_raw("A", "b.py") + "\n" + _num(20, 0, "b.py"))
-           + _rec(sha="c3", at="300", diff=_raw("D", "a.py") + "\n" + _num(0, 10, "a.py")))
+    raw = (
+        _rec(sha="c1", at="100", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py"))
+        + _rec(sha="c2", at="200", diff=_raw("A", "b.py") + "\n" + _num(20, 0, "b.py"))
+        + _rec(sha="c3", at="300", diff=_raw("D", "a.py") + "\n" + _num(0, 10, "a.py"))
+    )
     got = parse_commit_log(raw)
     assert [c["py_files_total"] for c in got] == [1, 2, 1]
     assert [c["py_lines_net_total"] for c in got] == [10, 30, 20]
 
 
 def test_a_rename_does_not_change_the_running_file_count():
-    raw = (_rec(sha="c1", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py"))
-           + _rec(sha="c2", diff=_raw("R100", "b.py", "a.py") + "\n"
-                  + _num(0, 0, "b.py", "a.py")))
+    raw = _rec(sha="c1", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py")) + _rec(
+        sha="c2", diff=_raw("R100", "b.py", "a.py") + "\n" + _num(0, 0, "b.py", "a.py")
+    )
     assert [c["py_files_total"] for c in parse_commit_log(raw)] == [1, 1]
 
 
 def test_a_merge_does_not_double_count_the_running_total():
     # git shows no diff for a merge by default, so a merge contributes
     # nothing -- but the running total must carry through it unchanged.
-    raw = (_rec(sha="c1", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py"))
-           + _rec(sha="m1", parents="p1 p2")
-           + _rec(sha="c2", diff=_raw("A", "b.py") + "\n" + _num(5, 0, "b.py")))
+    raw = (
+        _rec(sha="c1", diff=_raw("A", "a.py") + "\n" + _num(10, 0, "a.py"))
+        + _rec(sha="m1", parents="p1 p2")
+        + _rec(sha="c2", diff=_raw("A", "b.py") + "\n" + _num(5, 0, "b.py"))
+    )
     got = parse_commit_log(raw)
     assert [c["py_files_total"] for c in got] == [1, 1, 2]
     assert got[1]["is_merge"] is True

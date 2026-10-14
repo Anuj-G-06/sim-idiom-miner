@@ -8,17 +8,28 @@ No term depends on deduplication. Judging two files "the same" needs AST-level
 comparison and belongs to the matching layer; what layer 1 can honestly say is
 where a file sits, which is what `is_vendored` and `is_generated` record.
 """
+
 import sys, pathlib
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 
 from sim_miner.corpus.rank import FINAL_TERMS, repo_profiles, rank_repos
 
 
-def _f(name, path, sloc=100, comments=10, ast=400, parses=True,
-       vendored=False, test=False):
-    return {"full_name": name, "file_path": path, "sloc": sloc,
-            "comment_lines": comments, "ast_nodes": ast, "parses": parses,
-            "is_test": test, "is_vendored": vendored, "is_generated": False}
+def _f(
+    name, path, sloc=100, comments=10, ast=400, parses=True, vendored=False, test=False
+):
+    return {
+        "full_name": name,
+        "file_path": path,
+        "sloc": sloc,
+        "comment_lines": comments,
+        "ast_nodes": ast,
+        "parses": parses,
+        "is_test": test,
+        "is_vendored": vendored,
+        "is_generated": False,
+    }
 
 
 def test_a_profile_aggregates_the_file_rows_of_one_repo():
@@ -36,8 +47,8 @@ def test_vendored_copies_do_not_inflate_the_volume_a_repo_is_ranked_on():
     # AST-level judgement and belongs to the matching layer.
     rows = [_f("o/a", "x.py"), _f("o/a", "vendor/six.py", vendored=True)]
     p = repo_profiles(rows)
-    assert p["o/a"]["files"] == 2            # both are real files
-    assert p["o/a"]["sloc_total"] == 200     # and both are real lines
+    assert p["o/a"]["files"] == 2  # both are real files
+    assert p["o/a"]["sloc_total"] == 200  # and both are real lines
     assert p["o/a"]["excluded_files"] == 1
     assert p["o/a"]["sloc_original"] == 100  # but only one is this repo's work
 
@@ -48,8 +59,7 @@ def test_parse_failures_are_surfaced_as_a_rate():
 
 
 def test_ranking_returns_every_repo_scored_and_sorted():
-    rows = ([_f("o/big", "f%d.py" % i) for i in range(20)]
-            + [_f("o/small", "g.py")])
+    rows = [_f("o/big", "f%d.py" % i) for i in range(20)] + [_f("o/small", "g.py")]
     ranked = rank_repos(rows)
     assert {r.full_name for r in ranked} == {"o/big", "o/small"}
     assert ranked == sorted(ranked, key=lambda r: -r.total)
@@ -67,7 +77,7 @@ def test_a_file_appearing_at_many_commits_is_counted_once():
     # multiplies a repo's size by its commit depth, so the repos with the
     # longest histories -- the ones a temporal study most wants -- would score
     # highest for the wrong reason.
-    rows = [_f("o/a", "x.py", sloc=100) for _ in range(5)]     # same file, 5 commits
+    rows = [_f("o/a", "x.py", sloc=100) for _ in range(5)]  # same file, 5 commits
     for i, r in enumerate(rows):
         r["commit_sha"] = "c%d" % i
     p = repo_profiles(rows)
@@ -104,9 +114,6 @@ def test_parse_failure_rate_is_still_measured_and_reported():
     # every AST count downstream.
     rows = [_f("o/a", "x.py"), _f("o/a", "y.py", parses=False)]
     assert repo_profiles(rows)["o/a"]["parse_failure_rate"] == 0.5
-
-
-
 
 
 def test_parse_failures_are_measured_but_never_exclude_a_repo():

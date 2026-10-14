@@ -6,6 +6,7 @@
 Scope is Python 3 only. Edit the JSON to change the taxonomy; the file an
 idiom is in sets its `kind`.
 """
+
 from __future__ import annotations
 
 import json
@@ -24,11 +25,11 @@ class IdiomSpec(BaseModel):
     title: str
     bucket: str
     kind: Literal["static", "dynamic"]
-    introduced_in: str | None      # None = not version-bound (PEP 8)
-    modern: str                    # the idiomatic form
-    legacy: str | None = None      # the form it replaces; None = no counterpart
-    superseded_by: int | None = None   # PEP that later makes this form legacy
-    extra_peps: list[int] = []         # further PEPs documenting it, e.g. a tutorial
+    introduced_in: str | None  # None = not version-bound (PEP 8)
+    modern: str  # the idiomatic form
+    legacy: str | None = None  # the form it replaces; None = no counterpart
+    superseded_by: int | None = None  # PEP that later makes this form legacy
+    extra_peps: list[int] = []  # further PEPs documenting it, e.g. a tutorial
     notes: str = ""
 
 

@@ -16,6 +16,7 @@ key with the property
 for every pair of versions. That is the whole contract, and the test below
 checks it exhaustively over the real domain rather than on examples.
 """
+
 import sys, pathlib, itertools, json
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -57,10 +58,36 @@ def test_the_pairs_that_broke_string_ordering():
 
 
 def test_sorting_the_real_floors_from_the_audit():
-    observed = ["3.11", "3.10", "3.9", "3.8", "3.7", "3.5", "2.6", "3.13", "3.12", "2.5", "2.7", "3.6"]
-    want = ["2.5", "2.6", "2.7", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
+    observed = [
+        "3.11",
+        "3.10",
+        "3.9",
+        "3.8",
+        "3.7",
+        "3.5",
+        "2.6",
+        "3.13",
+        "3.12",
+        "2.5",
+        "2.7",
+        "3.6",
+    ]
+    want = [
+        "2.5",
+        "2.6",
+        "2.7",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10",
+        "3.11",
+        "3.12",
+        "3.13",
+    ]
     assert sorted(observed, key=lambda s: pack(parse(s))) == want
-    assert sorted(observed) != want            # the naive sort really is wrong
+    assert sorted(observed) != want  # the naive sort really is wrong
 
 
 def test_parse_and_fmt_round_trip():

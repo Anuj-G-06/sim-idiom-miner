@@ -1,4 +1,4 @@
-MISSING = sentinel('MISSING')
+MISSING = sentinel("MISSING")
 
-def foo(value: int | MISSING = MISSING) -> int:
-    ...
+
+def foo(value: int | MISSING = MISSING) -> int: ...

@@ -1,6 +1,7 @@
 import contextlib
 import inspect
 
+
 class MyBuffer:
     def __init__(self, data: bytes):
         self.data = bytearray(data)
@@ -23,6 +24,7 @@ class MyBuffer:
         if self.view is not None:
             raise RuntimeError("Cannot extend held buffer")
         self.data.extend(b)
+
 
 buffer = MyBuffer(b"capybara")
 with memoryview(buffer) as view:

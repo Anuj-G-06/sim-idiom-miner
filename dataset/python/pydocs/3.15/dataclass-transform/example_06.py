@@ -12,11 +12,11 @@ class ModelMeta(type):
         frozen: bool = False,
         eq: bool = True,
         order: bool = True,
-    ):
-        ...
+    ): ...
 
-class ModelBase(metaclass=ModelMeta):
-    ...
+
+class ModelBase(metaclass=ModelMeta): ...
+
 
 # Example of how this class would be used by code that imports
 # from this library:

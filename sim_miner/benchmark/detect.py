@@ -18,6 +18,7 @@ Pure. No git, no filesystem beyond loading rules once, no layer-1 import.
 That is what lets detection be tested against a curated fixture with no
 corpus, and what keeps the layer boundary honest.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -32,11 +33,12 @@ LANGUAGE = "python"
 @dataclass(frozen=True)
 class Rule:
     """One loaded rule file."""
+
     rule_id: str
     idiom_id: str
     pep: int | None
-    side: str                     # "modern" | "legacy"
-    config: dict                  # passed to ast-grep unchanged
+    side: str  # "modern" | "legacy"
+    config: dict  # passed to ast-grep unchanged
     source_path: str
 
 
@@ -48,6 +50,7 @@ class Match:
     BenchmarkInstance schema requires line_start >= 1; converting at this
     boundary keeps every consumer on the same convention.
     """
+
     rule_id: str
     idiom_id: str
     pep: int | None
@@ -80,14 +83,16 @@ def load_rules(directory: Path | str, peps: set[int] | None = None) -> list[Rule
         for optional in ("constraints", "utils"):
             if doc.get(optional):
                 config[optional] = doc[optional]
-        out.append(Rule(
-            rule_id=doc.get("id") or path.stem,
-            idiom_id=meta.get("idiom_id") or path.stem,
-            pep=pep,
-            side=meta.get("side") or "modern",
-            config=config,
-            source_path=str(path),
-        ))
+        out.append(
+            Rule(
+                rule_id=doc.get("id") or path.stem,
+                idiom_id=meta.get("idiom_id") or path.stem,
+                pep=pep,
+                side=meta.get("side") or "modern",
+                config=config,
+                source_path=str(path),
+            )
+        )
     return out
 
 
@@ -107,27 +112,29 @@ def detect(source: str, rules: list[Rule]) -> list[Match]:
         return []
     try:
         root = SgRoot(source, LANGUAGE).root()
-    except Exception:                                      # noqa: BLE001
+    except Exception:  # noqa: BLE001
         return []
 
     out: list[Match] = []
     for rule in rules:
         try:
             hits = root.find_all(rule.config)
-        except Exception:                                  # noqa: BLE001
-            continue        # a malformed rule skips itself, not the file
+        except Exception:  # noqa: BLE001
+            continue  # a malformed rule skips itself, not the file
         for hit in hits:
             rng = hit.range()
-            out.append(Match(
-                rule_id=rule.rule_id,
-                idiom_id=rule.idiom_id,
-                pep=rule.pep,
-                side=rule.side,
-                line_start=rng.start.line + 1,
-                line_end=rng.end.line + 1,
-                col_start=rng.start.column,
-                col_end=rng.end.column,
-                matched_code=hit.text(),
-            ))
+            out.append(
+                Match(
+                    rule_id=rule.rule_id,
+                    idiom_id=rule.idiom_id,
+                    pep=rule.pep,
+                    side=rule.side,
+                    line_start=rng.start.line + 1,
+                    line_end=rng.end.line + 1,
+                    col_start=rng.start.column,
+                    col_end=rng.end.column,
+                    matched_code=hit.text(),
+                )
+            )
     out.sort(key=lambda m: (m.line_start, m.col_start, m.rule_id))
     return out

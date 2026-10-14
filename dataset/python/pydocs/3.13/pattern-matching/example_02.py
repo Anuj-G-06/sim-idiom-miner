@@ -1,9 +1,11 @@
 from dataclasses import dataclass
 
+
 @dataclass
 class Point:
     x: int
     y: int
+
 
 def where_is(point):
     match point:

@@ -38,6 +38,7 @@ were learned the hard way:
 Configuration comes from `.env` (see sim_miner/config.py); the real
 environment wins over the file, so CI can inject secrets.
 """
+
 from __future__ import annotations
 
 import os
@@ -82,10 +83,10 @@ SPLITS = PROCESSED / "splits"
 
 # ---- benchmark assets, one tree per language, committed -------------------
 LANGUAGE_DIR = REPO / "dataset" / "python"
-IDIOMS_DIR = LANGUAGE_DIR / "idioms"                  # static.json, dynamic.json
-PYDOCS = LANGUAGE_DIR / "pydocs"                      # examples mined from the docs
-SYNTHETIC = LANGUAGE_DIR / "synthetic examples"       # generated examples
-RULES = LANGUAGE_DIR / "rules"                        # agent-written rules
+IDIOMS_DIR = LANGUAGE_DIR / "idioms"  # static.json, dynamic.json
+PYDOCS = LANGUAGE_DIR / "pydocs"  # examples mined from the docs
+SYNTHETIC = LANGUAGE_DIR / "synthetic examples"  # generated examples
+RULES = LANGUAGE_DIR / "rules"  # agent-written rules
 
 # Third-party clones. Inside data/ by default so a run touches one tree.
 CACHE = Path(os.environ.get("SIM_CACHE") or (EXTERNAL / "repos"))
@@ -99,8 +100,14 @@ def ensure() -> None:
         d.mkdir(parents=True, exist_ok=True)
 
 
-def instance_id(repo: str, commit_sha: str, file_path: str,
-                line_start: int, col_start: int, idiom_id: str) -> str:
+def instance_id(
+    repo: str,
+    commit_sha: str,
+    file_path: str,
+    line_start: int,
+    col_start: int,
+    idiom_id: str,
+) -> str:
     """A stable, readable key for one benchmark row.
 
     Deterministic, not a UUID: the same occurrence must get the same id on
@@ -112,6 +119,10 @@ def instance_id(repo: str, commit_sha: str, file_path: str,
     slot with another match -- one line held twelve.
     """
     return "%s__%s__%s__%s__L%dC%d" % (
-        repo.replace("/", "__"), commit_sha[:10],
+        repo.replace("/", "__"),
+        commit_sha[:10],
         file_path.replace("/", "_").removesuffix(".py"),
-        idiom_id, line_start, col_start)
+        idiom_id,
+        line_start,
+        col_start,
+    )

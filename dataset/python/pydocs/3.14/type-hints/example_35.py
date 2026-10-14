@@ -1,5 +1,6 @@
 async def spam(ignored: int) -> str:
-    return 'spam'
+    return "spam"
+
 
 async def foo() -> None:
     bar = await spam(42)  # type: str

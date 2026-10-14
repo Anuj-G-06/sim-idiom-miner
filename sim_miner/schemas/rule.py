@@ -9,6 +9,7 @@ add, supersede (set `legacy_from`), widen (new import location), repair
 (grammar changed). Whether `body` compiles is checked by ast-grep, a tool
 the agent calls, not by this model.
 """
+
 from __future__ import annotations
 
 from typing import Literal
@@ -19,19 +20,19 @@ from pydantic import BaseModel
 
 class RuleChange(BaseModel):
     action: Literal["add", "supersede", "widen", "repair"]
-    at_python: str          # version step, e.g. "3.10"
-    reason: str             # the doc entry that triggered it
+    at_python: str  # version step, e.g. "3.10"
+    reason: str  # the doc entry that triggered it
 
 
 class Rule(BaseModel):
     rule_id: str
     idiom_id: str
     pep: int
-    description: str        # the code shape matched
-    modern_from: str        # first version where this form is idiomatic
-    legacy_from: str | None = None   # first version where a newer idiom replaces it
-    derived_from: list[str]          # doc entries the rule was written from
-    body: dict                       # the ast-grep rule config
+    description: str  # the code shape matched
+    modern_from: str  # first version where this form is idiomatic
+    legacy_from: str | None = None  # first version where a newer idiom replaces it
+    derived_from: list[str]  # doc entries the rule was written from
+    body: dict  # the ast-grep rule config
     history: list[RuleChange] = []
 
     def verdict_at(self, python: str) -> Literal["modern", "legacy"] | None:
@@ -45,8 +46,10 @@ class Rule(BaseModel):
 
     def to_yaml(self) -> str:
         meta = self.model_dump(exclude={"rule_id", "body"})
-        return yaml.safe_dump({"id": self.rule_id, "language": "python",
-                               "metadata": meta, **self.body}, sort_keys=False)
+        return yaml.safe_dump(
+            {"id": self.rule_id, "language": "python", "metadata": meta, **self.body},
+            sort_keys=False,
+        )
 
     @classmethod
     def from_yaml(cls, text: str) -> "Rule":

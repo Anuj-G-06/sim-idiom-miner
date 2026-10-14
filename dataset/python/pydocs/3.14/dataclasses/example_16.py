@@ -1,3 +1,8 @@
+from dataclasses import replace
+from dataclasses import field
+from dataclasses import dataclass
+
+
 @dataclass
 class Square:
     length: float
@@ -5,6 +10,7 @@ class Square:
 
     def __post_init__(self):
         self.area = self.length * self.length
+
 
 s1 = Square(1.0)
 s2 = replace(s1, length=2.0)

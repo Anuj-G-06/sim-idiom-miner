@@ -8,4 +8,5 @@ class C:
             file_value = int(fl.read())
         return C(file_value)
 
-c = C.from_file('file.txt')
+
+c = C.from_file("file.txt")

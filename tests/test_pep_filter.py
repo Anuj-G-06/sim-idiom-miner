@@ -13,6 +13,7 @@ did appear. A numerator filter here would guarantee the study's own result.
 
 Default is no filter: pass no --peps and every gated repository survives.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -21,17 +22,19 @@ from sim_miner.corpus.pep_filter import reachable_floor, select_for_peps
 
 
 def _repo(name, chain_keys):
-    return {"full_name": name,
-            "floor_chain": [{"version": "x", "key": k} for k in chain_keys],
-            "floor_last_key": chain_keys[-1] if chain_keys else None}
+    return {
+        "full_name": name,
+        "floor_chain": [{"version": "x", "key": k} for k in chain_keys],
+        "floor_last_key": chain_keys[-1] if chain_keys else None,
+    }
 
 
 REPOS = [
-    _repo("o/old", [2007, 3006]),          # never past 3.6
-    _repo("o/mid", [3006, 3008, 3010]),    # reaches 3.10
-    _repo("o/new", [3010, 3012]),          # reaches 3.12
-    _repo("o/none", []),                   # declares nothing
-    _repo("o/dropped", [3012, 3009]),      # reached 3.12, then LOWERED to 3.9
+    _repo("o/old", [2007, 3006]),  # never past 3.6
+    _repo("o/mid", [3006, 3008, 3010]),  # reaches 3.10
+    _repo("o/new", [3010, 3012]),  # reaches 3.12
+    _repo("o/none", []),  # declares nothing
+    _repo("o/dropped", [3012, 3009]),  # reached 3.12, then LOWERED to 3.9
 ]
 
 
@@ -83,10 +86,26 @@ def test_the_filter_reads_the_floor_chain_and_nothing_else():
     from sim_miner.corpus import pep_filter as pepfilter
 
     tree = ast.parse(inspect.getsource(pepfilter))
-    keys = {n.value for n in ast.walk(tree)
-            if isinstance(n, ast.Constant) and isinstance(n.value, str)}
+    keys = {
+        n.value
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Constant) and isinstance(n.value, str)
+    }
     # string constants used as lookups, minus the human-readable labels
-    looked_up = {k for k in keys if k in (
-        "floor_chain", "key", "full_name", "floor_last_key",
-        "ast_nodes", "content", "sloc", "idiom_count", "instances")}
+    looked_up = {
+        k
+        for k in keys
+        if k
+        in (
+            "floor_chain",
+            "key",
+            "full_name",
+            "floor_last_key",
+            "ast_nodes",
+            "content",
+            "sloc",
+            "idiom_count",
+            "instances",
+        )
+    }
     assert looked_up <= {"floor_chain", "key", "full_name", "floor_last_key"}, looked_up

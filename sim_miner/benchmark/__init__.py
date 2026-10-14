@@ -17,6 +17,7 @@ question is a task, and tasks are the eval's.
 exercised against a curated fixture. `build` is the only part that knows
 layer 1 exists.
 """
+
 from .detect import Match, Rule, detect, load_rules
 
 __all__ = ["Match", "Rule", "detect", "load_rules"]

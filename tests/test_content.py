@@ -18,6 +18,7 @@ This file tests the parser for that process's output, which is a binary
 stream and cannot be split on newlines: a blob's own bytes may contain
 anything, so the declared length is the only safe delimiter.
 """
+
 import sys, pathlib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -46,7 +47,7 @@ def test_a_blob_containing_newlines_is_not_split_on_them():
     raw = _rec("a" * 40, body) + _rec("b" * 40, b"after")
     got = parse_batch(raw, ["s1:a.py", "s2:b.py"])
     assert got["s1:a.py"] == body.decode()
-    assert got["s2:b.py"] == "after"        # the next record still lines up
+    assert got["s2:b.py"] == "after"  # the next record still lines up
 
 
 def test_a_blob_whose_body_looks_like_a_header_does_not_confuse_the_parser():
@@ -65,13 +66,13 @@ def test_a_missing_object_is_skipped_and_the_rest_still_line_up():
     got = parse_batch(raw, ["s1:a.py", "s2:gone.py", "s3:c.py"])
     assert "s2:gone.py" not in got
     assert got["s1:a.py"] == "one"
-    assert got["s3:c.py"] == "three"        # alignment survives the gap
+    assert got["s3:c.py"] == "three"  # alignment survives the gap
 
 
 def test_an_empty_file_is_a_blob_of_length_zero_not_a_missing_one():
     raw = _rec("a" * 40, b"") + _rec("b" * 40, b"next")
     got = parse_batch(raw, ["s1:__init__.py", "s2:b.py"])
-    assert got["s1:__init__.py"] == ""      # present, and empty
+    assert got["s1:__init__.py"] == ""  # present, and empty
     assert got["s2:b.py"] == "next"
 
 
@@ -100,6 +101,7 @@ def test_the_file_list_comes_from_the_tree_not_the_index():
     # silent emptiness that looked exactly like a repo with no Python in it.
     # `git ls-tree -r HEAD` reads the commit's tree and needs no index.
     from sim_miner.corpus.measure import PY_FILES_ARGS
+
     assert PY_FILES_ARGS[0] == "ls-tree", PY_FILES_ARGS
     assert "ls-files" not in PY_FILES_ARGS
     assert "-r" in PY_FILES_ARGS and "--name-only" in PY_FILES_ARGS

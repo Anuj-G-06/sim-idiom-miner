@@ -12,6 +12,7 @@ Each version's schedule PEP is already recorded in SIM's release table as
 
     python scripts/build_prerelease_dates.py [--offline]
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -24,26 +25,44 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "data"          # was sim/taxonomy/ - see data/README.md
+DATA = ROOT / "data"  # was sim/taxonomy/ - see data/README.md
 CACHE = ROOT / ".pep-cache"
 OUT = ROOT.parent / "data" / "external" / "prerelease-dates.json"
 
 UA = "sim_miner/0.2 (academic study of PEP idiom adoption)"
 
 # Versions our idiom set actually needs.
-WANTED = ["3.0", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+WANTED = [
+    "3.0",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+]
 
-MONTHS = ("January February March April May June July August September October "
-          "November December").split()
+MONTHS = (
+    "January February March April May June July August September October "
+    "November December"
+).split()
 MONTH_RE = "|".join(MONTHS) + "|" + "|".join(m[:3] for m in MONTHS)
 
 # "3.12.0 alpha 1: Monday, 2022-10-24" and the older "Python 3.5.0 alpha 1: February 8, 2015"
 ISO_RE = re.compile(
     r"(?P<ver>\d+\.\d+)\.0\s+(?P<kind>alpha|beta|candidate|rc)\s*(?P<num>\d+)?\s*:?\s*"
-    r"(?:[A-Za-z]+,?\s*)?(?P<date>\d{4}-\d{2}-\d{2})", re.I)
+    r"(?:[A-Za-z]+,?\s*)?(?P<date>\d{4}-\d{2}-\d{2})",
+    re.I,
+)
 LONG_RE = re.compile(
     r"(?P<ver>\d+\.\d+)\.0\s+(?P<kind>alpha|beta|candidate|rc)\s*(?P<num>\d+)?\s*:?\s*"
-    r"(?P<date>(?:%s)\.?\s+\d{1,2},?\s+\d{4})" % MONTH_RE, re.I)
+    r"(?P<date>(?:%s)\.?\s+\d{1,2},?\s+\d{4})" % MONTH_RE,
+    re.I,
+)
 
 RANK = {"alpha": 0, "beta": 1, "candidate": 2, "rc": 2}
 
@@ -56,8 +75,13 @@ def fetch(pep: int, offline: bool) -> str | None:
     if offline:
         return None
     url = "https://peps.python.org/pep-%04d/" % pep
-    p = subprocess.run(["curl", "-sS", "-L", "--max-time", "45", "-H", "User-Agent: " + UA, url],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    p = subprocess.run(
+        ["curl", "-sS", "-L", "--max-time", "45", "-H", "User-Agent: " + UA, url],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     if p.returncode != 0 or "<html" not in (p.stdout or "").lower():
         return None
     f.write_text(p.stdout, encoding="utf-8")
@@ -89,8 +113,14 @@ def earliest(text: str, version: str) -> dict | None:
             iso = conv(m.group("date"))
             if not iso:
                 continue
-            hits.append({"date": iso, "kind": m.group("kind").lower(),
-                         "num": m.group("num") or "", "quote": " ".join(m.group(0).split())})
+            hits.append(
+                {
+                    "date": iso,
+                    "kind": m.group("kind").lower(),
+                    "num": m.group("num") or "",
+                    "quote": " ".join(m.group(0).split()),
+                }
+            )
     if not hits:
         return None
     hits.sort(key=lambda h: (h["date"], RANK.get(h["kind"], 9)))
@@ -120,23 +150,40 @@ def main() -> int:
             continue
         lead = None
         if final:
-            lead = (dt.date.fromisoformat(final) - dt.date.fromisoformat(hit["date"])).days
-        out[v] = {"version": v, "schedule_pep": int(pep),
-                  "source_url": "https://peps.python.org/pep-%04d/" % int(pep),
-                  "first_prerelease": hit["date"], "first_prerelease_kind": hit["kind"],
-                  "quote": hit["quote"], "final_release": final,
-                  "anticipation_window_days": lead}
-        print("  %-5s  %s %s %-8s -> final %s  (%s days early)  [PEP %s]"
-              % (v, hit["date"], hit["kind"], hit["num"], final, lead, pep))
+            lead = (
+                dt.date.fromisoformat(final) - dt.date.fromisoformat(hit["date"])
+            ).days
+        out[v] = {
+            "version": v,
+            "schedule_pep": int(pep),
+            "source_url": "https://peps.python.org/pep-%04d/" % int(pep),
+            "first_prerelease": hit["date"],
+            "first_prerelease_kind": hit["kind"],
+            "quote": hit["quote"],
+            "final_release": final,
+            "anticipation_window_days": lead,
+        }
+        print(
+            "  %-5s  %s %s %-8s -> final %s  (%s days early)  [PEP %s]"
+            % (v, hit["date"], hit["kind"], hit["num"], final, lead, pep)
+        )
 
-    OUT.write_text(json.dumps({
-        "generated": dt.date.today().isoformat(),
-        "what": "first X.Y.0 pre-release date per Python version, from that version's schedule PEP",
-        "why": "Dyer ICSE 2014 RQ1 - eligibility must be cut at the pre-release date, not the "
-               "final release, or every anticipation event is discarded",
-        "source": "peps.python.org, schedule PEP recorded as source_pep in data/python_releases.json",
-        "missing": missing, "versions": out,
-    }, indent=1) + "\n", encoding="utf-8")
+    OUT.write_text(
+        json.dumps(
+            {
+                "generated": dt.date.today().isoformat(),
+                "what": "first X.Y.0 pre-release date per Python version, from that version's schedule PEP",
+                "why": "Dyer ICSE 2014 RQ1 - eligibility must be cut at the pre-release date, not the "
+                "final release, or every anticipation event is discarded",
+                "source": "peps.python.org, schedule PEP recorded as source_pep in data/python_releases.json",
+                "missing": missing,
+                "versions": out,
+            },
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print("\nresolved %d/%d; missing: %s" % (len(out), len(WANTED), missing or "none"))
     return 0
 

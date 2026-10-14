@@ -766,9 +766,12 @@
       "examples": [
         {
           "file": "type-alias/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "MyType: TypeAlias = \"ClassName\""
+          "note": "MyType: TypeAlias = \"ClassName\"",
+          "imports_added": [
+            "from typing import TypeAlias"
+          ]
         },
         {
           "file": "type-alias/example_02.py",
@@ -790,9 +793,13 @@
         },
         {
           "file": "type-alias/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "x: TypeAlias = int alongside other assignments"
+          "note": "x: TypeAlias = int alongside other assignments",
+          "imports_added": [
+            "from typing import Type",
+            "from typing import TypeAlias"
+          ]
         },
         {
           "file": "type-alias/example_06.py",
@@ -830,33 +837,55 @@
       "examples": [
         {
           "file": "type-guard/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> TypeGuard[List[str]]"
+          "note": "-> TypeGuard[List[str]]",
+          "imports_added": [
+            "from typing import List"
+          ]
         },
         {
           "file": "type-guard/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> \"TypeGuard[Person]\" as a string annotation"
+          "note": "-> \"TypeGuard[Person]\" as a string annotation",
+          "imports_added": [
+            "from typing import TypedDict"
+          ]
         },
         {
           "file": "type-guard/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "a generic TypeGuard on tuples"
+          "note": "a generic TypeGuard on tuples",
+          "imports_added": [
+            "from typing import TypeVar",
+            "from typing import Tuple",
+            "from typing import TypeGuard"
+          ]
         },
         {
           "file": "type-guard/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "TypeGuard functions with extra parameters"
+          "note": "TypeGuard functions with extra parameters",
+          "imports_added": [
+            "from typing import List",
+            "from typing import TypeGuard",
+            "from typing import TypeVar",
+            "from typing import Set",
+            "from typing import Any",
+            "from typing import Type"
+          ]
         },
         {
           "file": "type-guard/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "-> TypeGuard[str]"
+          "note": "-> TypeGuard[str]",
+          "imports_added": [
+            "from typing import TypeGuard"
+          ]
         }
       ]
     },
@@ -938,15 +967,24 @@
         },
         {
           "file": "literal-string/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "LiteralString in variable, parameter, attribute, type-argument and bound positions"
+          "note": "LiteralString in variable, parameter, attribute, type-argument and bound positions",
+          "imports_added": [
+            "from typing import LiteralString",
+            "from typing import List",
+            "from typing import TypeVar"
+          ]
         },
         {
           "file": "literal-string/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "LiteralString used, but in forms the PEP rejects (a type checker error)"
+          "note": "LiteralString used, but in forms the PEP rejects (a type checker error)",
+          "imports_added": [
+            "from typing import Literal",
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_04.py",
@@ -974,15 +1012,21 @@
         },
         {
           "file": "literal-string/example_08.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "LiteralString parameters and return"
+          "note": "LiteralString parameters and return",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_09.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "functions returning LiteralString"
+          "note": "functions returning LiteralString",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_10.py",
@@ -998,9 +1042,13 @@
         },
         {
           "file": "literal-string/example_12.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "List[LiteralString] annotation"
+          "note": "List[LiteralString] annotation",
+          "imports_added": [
+            "from typing import List",
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_13.py",
@@ -1016,45 +1064,76 @@
         },
         {
           "file": "literal-string/example_15.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "command: LiteralString on run()"
+          "note": "command: LiteralString on run()",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_16.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "s: LiteralString on mark_safe()"
+          "note": "s: LiteralString on mark_safe()",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_17.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "source: LiteralString on a Template constructor"
+          "note": "source: LiteralString on a Template constructor",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_18.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "msg: LiteralString on info()"
+          "note": "msg: LiteralString on info()",
+          "imports_added": [
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_19.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "a str method overloaded on self: LiteralString"
+          "note": "a str method overloaded on self: LiteralString",
+          "imports_added": [
+            "from typing import overload",
+            "from typing import LiteralString"
+          ]
         },
         {
           "file": "literal-string/example_20.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "str method overloads on self: LiteralString"
+          "note": "str method overloads on self: LiteralString",
+          "imports_added": [
+            "from typing import overload",
+            "from typing import LiteralString",
+            "from typing import SupportsIndex",
+            "import sys",
+            "from typing import Iterable",
+            "from typing import Iterator",
+            "from typing import Union",
+            "from typing import Tuple"
+          ]
         },
         {
           "file": "literal-string/example_21.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "overloads on LiteralString, valid and invalid"
+          "note": "overloads on LiteralString, valid and invalid",
+          "imports_added": [
+            "from typing import overload",
+            "from typing import LiteralString",
+            "from typing import Literal"
+          ]
         }
       ]
     },
@@ -1066,21 +1145,32 @@
       "examples": [
         {
           "file": "dataclass-transform/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a decorator function"
+          "note": "@dataclass_transform() on a decorator function",
+          "imports_added": [
+            "from typing import TypeVar",
+            "import typing",
+            "from typing import Type"
+          ]
         },
         {
           "file": "dataclass-transform/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a base class"
+          "note": "@dataclass_transform() on a base class",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform() on a metaclass"
+          "note": "@dataclass_transform() on a metaclass",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_04.py",
@@ -1090,9 +1180,12 @@
         },
         {
           "file": "dataclass-transform/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass_transform on a base class with __init_subclass__ options"
+          "note": "@dataclass_transform on a base class with __init_subclass__ options",
+          "imports_added": [
+            "import typing"
+          ]
         },
         {
           "file": "dataclass-transform/example_06.py",
@@ -1613,33 +1706,50 @@
       "examples": [
         {
           "file": "dataclasses/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass on InventoryItem"
+          "note": "@dataclass on InventoryItem",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with and without arguments"
+          "note": "@dataclass with and without arguments",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass fields with and without defaults"
+          "note": "@dataclass fields with and without defaults",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(repr=False)"
+          "note": "@dataclass with field(repr=False)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_05.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(init=False) and __post_init__"
+          "note": "@dataclass with field(init=False) and __post_init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_06.py",
@@ -1649,15 +1759,22 @@
         },
         {
           "file": "dataclasses/example_07.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass inheritance"
+          "note": "@dataclass inheritance",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import Any"
+          ]
         },
         {
           "file": "dataclasses/example_08.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "field(default_factory=list), a function PEP 557 adds"
+          "note": "field(default_factory=list), a function PEP 557 adds",
+          "imports_added": [
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_09.py",
@@ -1667,15 +1784,24 @@
         },
         {
           "file": "dataclasses/example_10.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with field(default_factory=list)"
+          "note": "@dataclass with field(default_factory=list)",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_11.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass classes and asdict()"
+          "note": "@dataclass classes and asdict()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from dataclasses import asdict"
+          ]
         },
         {
           "file": "dataclasses/example_12.py",
@@ -1685,15 +1811,22 @@
         },
         {
           "file": "dataclasses/example_13.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "make_dataclass()"
+          "note": "make_dataclass()",
+          "imports_added": [
+            "from dataclasses import make_dataclass",
+            "from dataclasses import field"
+          ]
         },
         {
           "file": "dataclasses/example_14.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with a method"
+          "note": "@dataclass with a method",
+          "imports_added": [
+            "from dataclasses import dataclass"
+          ]
         },
         {
           "file": "dataclasses/example_15.py",
@@ -1703,15 +1836,26 @@
         },
         {
           "file": "dataclasses/example_16.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass with __post_init__ and replace()"
+          "note": "@dataclass with __post_init__ and replace()",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from dataclasses import field",
+            "from dataclasses import replace"
+          ]
         },
         {
           "file": "dataclasses/example_17.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "@dataclass(init=False) with a hand-written __init__"
+          "note": "@dataclass(init=False) with a hand-written __init__",
+          "imports_added": [
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from typing import Any",
+            "from typing import Mapping"
+          ]
         },
         {
           "file": "dataclasses/example_18.py",
@@ -1741,9 +1885,12 @@
         },
         {
           "file": "zoneinfo/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "ZoneInfo.clear_cache"
+          "note": "ZoneInfo.clear_cache",
+          "imports_added": [
+            "from zoneinfo import ZoneInfo"
+          ]
         },
         {
           "file": "zoneinfo/example_04.py",

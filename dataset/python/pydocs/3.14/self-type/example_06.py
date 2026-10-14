@@ -1,5 +1,6 @@
 from typing import Protocol, Self
 
+
 class ShapeProtocol(Protocol):
     scale: float
 

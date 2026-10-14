@@ -9,6 +9,7 @@ and they survived precisely because they were invisible.
 Precedence: CLI flag > config.yaml > built-in default. A published result
 can then name the config that produced it.
 """
+
 import sys, pathlib, textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ def test_a_partial_config_keeps_the_defaults_it_does_not_mention(tmp_path):
     p = tmp_path / "c.yaml"
     p.write_text("gates:\n  min_stars: 1000\n", encoding="utf-8")
     cfg = load_config(p)
-    assert cfg["gates"]["min_stars"] == 1000              # overridden
+    assert cfg["gates"]["min_stars"] == 1000  # overridden
     assert cfg["gates"]["min_py_files"] == DEFAULTS["gates"]["min_py_files"]
 
 
@@ -86,7 +87,7 @@ def test_star_bands_exist_because_of_the_api_cap_not_a_preference():
     bands = DEFAULTS["frame"]["star_bands"]
     assert len(bands) >= 2
     assert bands[0][0] == 500
-    assert bands[-1][1] is None                 # open-ended top band
+    assert bands[-1][1] is None  # open-ended top band
 
 
 def test_no_parse_failure_threshold_survives():
@@ -95,6 +96,7 @@ def test_no_parse_failure_threshold_survives():
     # early history, which is the era the study cares about.
     import inspect
     from sim_miner.corpus import rank
+
     assert "MAX_PARSE_FAILURE_RATE" not in inspect.getsource(rank)
     assert "max_parse_failure" not in str(DEFAULTS)
 
@@ -102,9 +104,11 @@ def test_no_parse_failure_threshold_survives():
 def test_every_default_appears_in_the_shipped_config():
     # So the file is the readable record of what is tunable, not a subset.
     shipped = load_config(ROOT / "config.yaml")
+
     def keys(d, p=""):
         for k, v in d.items():
             yield p + k
             if isinstance(v, dict):
                 yield from keys(v, p + k + ".")
+
     assert set(keys(DEFAULTS)) <= set(keys(shipped))

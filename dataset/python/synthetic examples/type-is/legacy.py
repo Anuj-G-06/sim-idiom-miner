@@ -10,7 +10,7 @@ def is_str(x: object) -> TypeGuard[str]:
 def label(x: int | str) -> str:
     if is_str(x):
         return x.upper()
-    return str(x)       # checker still thinks x may be str here
+    return str(x)  # checker still thinks x may be str here
 
 
 assert label("ab") == "AB"

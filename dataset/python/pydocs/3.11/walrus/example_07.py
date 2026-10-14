@@ -1,4 +1,6 @@
 a = 42
+
+
 def f():
     # `a` is local to `f`, but remains unbound
     # until the caller executes this genexp:

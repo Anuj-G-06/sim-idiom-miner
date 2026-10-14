@@ -13,6 +13,7 @@ The only interesting part is that two columns are not scalars:
 Flattening them has to be lossy in a readable way rather than dumping JSON
 into a cell, because the point of the CSV is to be read.
 """
+
 import sys, pathlib, csv, io, json
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -20,10 +21,22 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from sim_miner.corpus.export import flatten, to_csv
 
 CHAIN = [
-    {"from": "2019-03-01", "to": "2021-06-01", "version": "3.6", "key": 3006,
-     "source": "setup.py", "confidence": "declared"},
-    {"from": "2021-06-01", "to": None, "version": "3.10", "key": 3010,
-     "source": "pyproject.toml", "confidence": "inferred_from_classifiers"},
+    {
+        "from": "2019-03-01",
+        "to": "2021-06-01",
+        "version": "3.6",
+        "key": 3006,
+        "source": "setup.py",
+        "confidence": "declared",
+    },
+    {
+        "from": "2021-06-01",
+        "to": None,
+        "version": "3.10",
+        "key": 3010,
+        "source": "pyproject.toml",
+        "confidence": "inferred_from_classifiers",
+    },
 ]
 
 
@@ -48,7 +61,10 @@ def test_an_empty_floor_chain_is_an_empty_cell():
 
 
 def test_a_list_of_strings_joins_on_a_comma():
-    assert flatten("future_imports", ["annotations", "division"]) == "annotations, division"
+    assert (
+        flatten("future_imports", ["annotations", "division"])
+        == "annotations, division"
+    )
     assert flatten("future_imports", []) == ""
 
 
@@ -76,11 +92,16 @@ def test_a_value_containing_a_comma_is_quoted_not_split():
 
 
 def test_a_repo_row_round_trips_with_its_chain_readable():
-    row = {"full_name": "o/r", "floor_chain": CHAIN, "n_floor_changes": 2,
-           "eligibility_testable": True, "floor_last_key": 3010}
+    row = {
+        "full_name": "o/r",
+        "floor_chain": CHAIN,
+        "n_floor_changes": 2,
+        "eligibility_testable": True,
+        "floor_last_key": 3010,
+    }
     out = io.StringIO()
     to_csv([row], out)
     back = list(csv.DictReader(io.StringIO(out.getvalue())))[0]
     assert back["floor_chain"] == "3.6 > 3.10"
-    assert back["floor_last_key"] == "3010"      # the sortable key survives
+    assert back["floor_last_key"] == "3010"  # the sortable key survives
     assert back["eligibility_testable"] == "True"

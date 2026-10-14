@@ -1,5 +1,10 @@
+from typing import LiteralString
+from typing import overload
+
+
 # before
 def capitalize(self) -> str: ...
+
 
 # after
 @overload

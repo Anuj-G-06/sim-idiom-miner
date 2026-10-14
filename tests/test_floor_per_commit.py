@@ -14,6 +14,7 @@ exactly the boundary where adoption is being measured.
 The fix is to carry timestamps end to end. Git has them; only the format
 string was throwing them away.
 """
+
 import sys, pathlib, datetime as dt
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))

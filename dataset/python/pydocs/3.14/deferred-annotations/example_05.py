@@ -1,4 +1,9 @@
 mytype = str
-def foo(a:mytype): pass
+
+
+def foo(a: mytype):
+    pass
+
+
 mytype = int
-print(foo.__annotations__['a'])
+print(foo.__annotations__["a"])

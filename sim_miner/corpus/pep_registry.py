@@ -15,6 +15,7 @@ from it:
 Read from `idiom-schedule.json`, which is generated from the verified PEP index
 and release table. Nothing here is typed by hand.
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -52,8 +53,11 @@ def load_registry(path: Path | None = None) -> dict[int, Pep]:
             number=r["pep"],
             title=r["title"],
             python_version=_version(r.get("python_version")),
-            release_date=(dt.date.fromisoformat(r["release_date"])
-                          if r.get("release_date") else None),
+            release_date=(
+                dt.date.fromisoformat(r["release_date"])
+                if r.get("release_date")
+                else None
+            ),
             status=r.get("status", ""),
         )
     return out
@@ -68,14 +72,17 @@ def _select(peps: list[int], registry: dict[int, Pep] | None = None) -> list[Pep
     return [reg[p] for p in peps]
 
 
-def required_floor(peps: list[int], registry: dict[int, Pep] | None = None) -> Version | None:
+def required_floor(
+    peps: list[int], registry: dict[int, Pep] | None = None
+) -> Version | None:
     """Highest version the selection needs. None if no selected PEP is versioned."""
     versions = [p.python_version for p in _select(peps, registry) if p.python_version]
     return max(versions) if versions else None
 
 
-def date_window(peps: list[int], years: int = 1,
-                registry: dict[int, Pep] | None = None) -> tuple[dt.date, dt.date] | None:
+def date_window(
+    peps: list[int], years: int = 1, registry: dict[int, Pep] | None = None
+) -> tuple[dt.date, dt.date] | None:
     """Earliest release − `years` to latest release + `years`."""
     dates = [p.release_date for p in _select(peps, registry) if p.release_date]
     if not dates:
@@ -84,8 +91,9 @@ def date_window(peps: list[int], years: int = 1,
     return (lo.replace(year=lo.year - years), hi.replace(year=hi.year + years))
 
 
-def versions_for(peps: list[int],
-                 registry: dict[int, Pep] | None = None) -> dict[Version, list[int]]:
+def versions_for(
+    peps: list[int], registry: dict[int, Pep] | None = None
+) -> dict[Version, list[int]]:
     """Group the selection by the Python version that shipped each PEP."""
     out: dict[Version, list[int]] = {}
     for p in _select(peps, registry):
@@ -135,8 +143,10 @@ def load_allowlist(path: Path | None = None) -> dict[int, AllowEntry]:
     reviewable diff, which is how the benchmark is meant to grow.
     """
     data = json.loads((path or ALLOWLIST).read_text(encoding="utf-8"))
-    return {e["pep"]: AllowEntry(e["pep"], e["wave"], e["name"], e["level"])
-            for e in data["peps"]}
+    return {
+        e["pep"]: AllowEntry(e["pep"], e["wave"], e["name"], e["level"])
+        for e in data["peps"]
+    }
 
 
 def check_allowed(peps: list[int]) -> None:
@@ -145,4 +155,5 @@ def check_allowed(peps: list[int]) -> None:
     if out:
         raise NotAllowed(
             "outside the declared idiom set: %s. Add to data/idiom_set.json "
-            "if in scope." % ", ".join(map(str, out)))
+            "if in scope." % ", ".join(map(str, out))
+        )

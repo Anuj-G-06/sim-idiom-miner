@@ -10,6 +10,7 @@ them is fine and is the point. Feeding one into a gate or a ranking term
 would guarantee the study's own result, so each is marked in the schema and
 a test asserts the ranking terms never name one.
 """
+
 import sys, pathlib, textwrap
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -98,13 +99,13 @@ def test_annotated_functions_are_counted():
         def c() -> None: ...
     """)
     assert r.functions == 3
-    assert r.annotated_functions == 2      # a and c; b has nothing
+    assert r.annotated_functions == 2  # a and c; b has nothing
 
 
 def test_parameters_are_counted_annotated_and_total():
     r = m("def f(a: int, b, c: str = 'x', *, d: float = 1.0): ...\n")
     assert r.total_params == 4
-    assert r.annotated_params == 3         # a, c, d
+    assert r.annotated_params == 3  # a, c, d
 
 
 def test_self_is_not_counted_as_an_unannotated_parameter():
@@ -145,5 +146,10 @@ def test_an_unparseable_file_reports_nothing_rather_than_zero():
 
 
 def test_a_deeply_nested_file_does_not_blow_the_stack():
-    src = "if a:\n" + "".join("    " * i + "if b:\n" for i in range(1, 60)) + "    " * 60 + "pass\n"
-    assert m(src).parses or True        # must not raise
+    src = (
+        "if a:\n"
+        + "".join("    " * i + "if b:\n" for i in range(1, 60))
+        + "    " * 60
+        + "pass\n"
+    )
+    assert m(src).parses or True  # must not raise

@@ -29,6 +29,7 @@ The shapes below were measured across the corpus before this was written,
 The reference form needs no special handling: the literals it points at sit
 in a `matrix:` block that is itself a `python-version:` key.
 """
+
 from __future__ import annotations
 
 import re
@@ -37,7 +38,7 @@ Version = tuple[int, int]
 
 # Paths worth reading, in the precedence order criterion-v1.yaml declares.
 CI_PATHS = (
-    ".github/workflows",          # a directory: every *.yml / *.yaml inside
+    ".github/workflows",  # a directory: every *.yml / *.yaml inside
     "tox.ini",
     ".travis.yml",
     "noxfile.py",
@@ -58,8 +59,7 @@ _PY_KEY = re.compile(r"^%spython[-_]version%s:%s(.*)$" % (_H, _H, _H), re.I | re
 # a `matrix: include:` whose entries are list items keyed `python`. Anchoring
 # at column zero caught only the first, and tensornets -- which uses only the
 # second -- read as having no floor at all.
-_TRAVIS_KEY = re.compile(r"^%s(?:-%s)?python%s:%s(.*)$" % (_H, _H, _H, _H),
-                         re.I | re.M)
+_TRAVIS_KEY = re.compile(r"^%s(?:-%s)?python%s:%s(.*)$" % (_H, _H, _H, _H), re.I | re.M)
 _TOX_KEY = re.compile(r"^\s*envlist\s*=\s*(.*)$", re.I | re.M)
 _TOX_ENV = re.compile(r"\bpy(\d)(\d+)\b", re.I)
 _BLOCK_ITEM = re.compile(r"^\s*-\s*(.+?)\s*$")
@@ -72,7 +72,7 @@ def _clean(tok: str) -> str:
 def _version(tok: str) -> Version | None:
     tok = _clean(tok)
     if not tok or "pypy" in tok.lower():
-        return None               # a different interpreter; not our call to map
+        return None  # a different interpreter; not our call to map
     m = _VER.match(tok)
     return (int(m.group(1)), int(m.group(2))) if m else None
 
@@ -97,21 +97,22 @@ def _from_block(text: str, start: int) -> list[Version]:
             continue
         m = _BLOCK_ITEM.match(line)
         if not m:
-            break                 # the block ended
+            break  # the block ended
         v = _version(m.group(1))
         if v:
             out.append(v)
     return out
 
 
-def ci_python_versions(text: str, *, travis: bool = False,
-                       tox: bool = False) -> list[Version]:
+def ci_python_versions(
+    text: str, *, travis: bool = False, tox: bool = False
+) -> list[Version]:
     """Every concrete CPython version this config names, sorted and unique."""
     found: set[Version] = set()
 
     if tox:
         for m in _TOX_KEY.finditer(text):
-            tail = text[m.start():]
+            tail = text[m.start() :]
             # envlist can be inline or an indented block; both are covered by
             # scanning forward to the next section header.
             chunk = tail.split("\n[", 1)[0]
@@ -123,7 +124,7 @@ def ci_python_versions(text: str, *, travis: bool = False,
     for m in keys.finditer(text):
         value = m.group(1).strip()
         if "${{" in value:
-            continue              # a reference; its literals are found elsewhere
+            continue  # a reference; its literals are found elsewhere
         if value.startswith("["):
             found.update(_from_inline_list(value))
         elif value in ("", "|", ">"):

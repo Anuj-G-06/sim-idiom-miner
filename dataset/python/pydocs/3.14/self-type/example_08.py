@@ -1,5 +1,6 @@
 from typing import Protocol, Self
 
+
 class ShapeProtocol(Protocol):
     scale: float
 
@@ -7,9 +8,11 @@ class ShapeProtocol(Protocol):
         self.scale = scale
         return self
 
+
 from typing import TypeVar
 
 SelfShape = TypeVar("SelfShape", bound="ShapeProtocol")
+
 
 class ShapeProtocol(Protocol):
     scale: float
@@ -18,10 +21,13 @@ class ShapeProtocol(Protocol):
         self.scale = scale
         return self
 
+
 from typing import Protocol
+
 
 class ShapeProtocol(Protocol):
     def set_scale(self, scale: float) -> Self: ...
+
 
 class ReturnSelf:
     scale: float = 1.0
@@ -30,12 +36,14 @@ class ReturnSelf:
         self.scale = scale
         return self
 
+
 class ReturnConcreteShape:
     scale: float = 1.0
 
     def set_scale(self, scale: float) -> ReturnConcreteShape:
         self.scale = scale
         return self
+
 
 class BadReturnType:
     scale: float = 1.0
@@ -44,15 +52,18 @@ class BadReturnType:
         self.scale = scale
         return 42
 
+
 class ReturnDifferentClass:
     scale: float = 1.0
 
     def set_scale(self, scale: float) -> ReturnConcreteShape:
         return ReturnConcreteShape(...)
 
+
 def accepts_shape(shape: ShapeProtocol) -> None:
     y = shape.set_scale(0.5)
     reveal_type(y)
+
 
 def main() -> None:
     return_self_shape: ReturnSelf

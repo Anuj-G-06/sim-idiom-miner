@@ -28,6 +28,7 @@ RADIX is 1000 against a largest minor so far of 14, which is three orders of
 headroom. CPython would have to ship 986 more minor releases in the 3.x line
 to reach it.
 """
+
 from __future__ import annotations
 
 import re
@@ -40,7 +41,7 @@ _VER = re.compile(r"^\s*(\d+)\.(\d+)\s*$")
 
 
 def parse(text: str | None) -> Version | None:
-    """"3.10" -> (3, 10). None for anything that is not major.minor."""
+    """ "3.10" -> (3, 10). None for anything that is not major.minor."""
     if not isinstance(text, str):
         return None
     m = _VER.match(text)
@@ -59,7 +60,8 @@ def pack(v: Version) -> int:
         raise ValueError(
             "version component out of range for radix %d: %r -- packing it "
             "would collide with a neighbouring major and break the ordering"
-            % (RADIX, (major, minor)))
+            % (RADIX, (major, minor))
+        )
     return major * RADIX + minor
 
 

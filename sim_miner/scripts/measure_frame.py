@@ -8,6 +8,7 @@ Unauthenticated search is limited to ~10 requests/minute, so calls are paced.
 
     python scripts/measure_frame.py
 """
+
 from __future__ import annotations
 
 import datetime as dt
@@ -23,7 +24,7 @@ OUT = ROOT.parent / "data" / "external" / "frame-distribution.json"
 
 API = "https://api.github.com/search/repositories"
 BASE = "language:Python fork:false"
-PACE = 7.0                      # seconds between calls; unauth search is ~10/min
+PACE = 7.0  # seconds between calls; unauth search is ~10/min
 
 STAR_BANDS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000]
 CREATED_BANDS = [
@@ -34,16 +35,29 @@ CREATED_BANDS = [
     ("2021-2023", "created:2021-01-01..2023-12-31"),
     ("2024-2026", "created:2024-01-01..2026-12-31"),
 ]
-CREATED_AT_STARS = 500          # creation-year profile is measured at this band
+CREATED_AT_STARS = 500  # creation-year profile is measured at this band
 
 
 def count(q: str) -> int | None:
     url = API + "?" + urllib.parse.urlencode({"q": q, "per_page": 1})
     p = subprocess.run(
-        ["curl", "-sS", "-L", "--max-time", "40",
-         "-H", "Accept: application/vnd.github+json",
-         "-H", "User-Agent: sim_miner-frame-measure", url],
-        capture_output=True, text=True, encoding="utf-8", errors="replace")
+        [
+            "curl",
+            "-sS",
+            "-L",
+            "--max-time",
+            "40",
+            "-H",
+            "Accept: application/vnd.github+json",
+            "-H",
+            "User-Agent: sim_miner-frame-measure",
+            url,
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
     try:
         d = json.loads(p.stdout)
     except Exception:
@@ -80,16 +94,27 @@ def main() -> int:
     for i, k in enumerate(ks):
         hi = ks[i + 1] if i + 1 < len(ks) else None
         per_band["%d-%s" % (k, hi - 1 if hi else "inf")] = (
-            stars[k] - stars[hi] if hi else stars[k])
+            stars[k] - stars[hi] if hi else stars[k]
+        )
 
-    OUT.write_text(json.dumps({
-        "measured": today,
-        "source": "GitHub search API, total_count",
-        "base_query": BASE,
-        "stars_cumulative": stars,
-        "stars_per_band": per_band,
-        "created_bands_at_stars": {"threshold": CREATED_AT_STARS, "counts": created},
-    }, indent=1) + "\n", encoding="utf-8")
+    OUT.write_text(
+        json.dumps(
+            {
+                "measured": today,
+                "source": "GitHub search API, total_count",
+                "base_query": BASE,
+                "stars_cumulative": stars,
+                "stars_per_band": per_band,
+                "created_bands_at_stars": {
+                    "threshold": CREATED_AT_STARS,
+                    "counts": created,
+                },
+            },
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
     print("\nwrote %s" % OUT.name)
     return 0
 

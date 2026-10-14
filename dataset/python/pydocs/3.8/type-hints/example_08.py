@@ -1,7 +1,8 @@
 from typing import TypeVar, Generic
 from logging import Logger
 
-T = TypeVar('T')
+T = TypeVar("T")
+
 
 class LoggedVar(Generic[T]):
     def __init__(self, value: T, name: str, logger: Logger) -> None:
@@ -10,17 +11,19 @@ class LoggedVar(Generic[T]):
         self.value = value
 
     def set(self, new: T) -> None:
-        self.log('Set ' + repr(self.value))
+        self.log("Set " + repr(self.value))
         self.value = new
 
     def get(self) -> T:
-        self.log('Get ' + repr(self.value))
+        self.log("Get " + repr(self.value))
         return self.value
 
     def log(self, message: str) -> None:
-        self.logger.info('{}: {}'.format(self.name, message))
+        self.logger.info("{}: {}".format(self.name, message))
+
 
 from typing import Iterable
+
 
 def zero_all_vars(vars: Iterable[LoggedVar[int]]) -> None:
     for var in vars:

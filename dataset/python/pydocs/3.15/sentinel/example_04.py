@@ -1,6 +1,7 @@
 from typing import assert_type
 
-MISSING = sentinel('MISSING')
+MISSING = sentinel("MISSING")
+
 
 def foo(value: int | MISSING) -> None:
     if value is MISSING:

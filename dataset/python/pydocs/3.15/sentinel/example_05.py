@@ -1,3 +1,5 @@
 class MyClass:
-   NotGiven = sentinel('MyClass.NotGiven')
+    NotGiven = sentinel("MyClass.NotGiven")
+
+
 MyClass.NotGiven

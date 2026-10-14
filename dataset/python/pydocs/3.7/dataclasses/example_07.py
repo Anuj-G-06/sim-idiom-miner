@@ -1,7 +1,12 @@
+from typing import Any
+from dataclasses import dataclass
+
+
 @dataclass
 class Base:
     x: Any = 15.0
     y: int = 0
+
 
 @dataclass
 class C(Base):

@@ -1,2 +1,2 @@
-a = 'some string'
-f'{a!r}'
+a = "some string"
+f"{a!r}"

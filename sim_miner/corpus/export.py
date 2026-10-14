@@ -18,6 +18,7 @@ readable, rather than dumping JSON into a cell:
 That loses the per-period dates, sources and confidences. The CSV is for
 reading; `repos.jsonl` remains the record.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -29,14 +30,19 @@ from pathlib import Path
 # The repo-wide data tree; see sim_miner/paths.py.
 _D = Path(__file__).resolve().parents[2] / "data"
 
-DEFAULT_TABLES = ("repos.jsonl", "repo_commits.jsonl", "files.jsonl",
-                  "corpus.jsonl", "candidates.jsonl")
+DEFAULT_TABLES = (
+    "repos.jsonl",
+    "repo_commits.jsonl",
+    "files.jsonl",
+    "corpus.jsonl",
+    "candidates.jsonl",
+)
 
 
 def flatten(column: str, value):
     """One JSON value -> one cell."""
     if value is None:
-        return ""                     # "None" in a cell reads as a 4-char string
+        return ""  # "None" in a cell reads as a 4-char string
     if isinstance(value, list):
         if not value:
             return ""
@@ -59,8 +65,9 @@ def to_csv(rows: list[dict], out) -> int:
             if k not in seen:
                 seen.add(k)
                 header.append(k)
-    w = csv.DictWriter(out, fieldnames=header, lineterminator="\n",
-                       extrasaction="ignore")
+    w = csv.DictWriter(
+        out, fieldnames=header, lineterminator="\n", extrasaction="ignore"
+    )
     w.writeheader()
     for r in rows:
         w.writerow({k: flatten(k, r.get(k)) for k in header})
@@ -68,7 +75,9 @@ def to_csv(rows: list[dict], out) -> int:
 
 
 def convert(src: Path, dest: Path) -> int:
-    rows = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
+    rows = [
+        json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()
+    ]
     if not rows:
         return 0
     # utf-8-sig: Excel on Windows reads a plain UTF-8 CSV as the system
@@ -78,12 +87,22 @@ def convert(src: Path, dest: Path) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="sim_miner.corpus.export", description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tables", nargs="*", default=list(DEFAULT_TABLES),
-                    help="jsonl files to convert (default: all four)")
-    ap.add_argument("--out-dir", default=str(_D / "processed"),
-                    help="where to write (default: data/processed/)")
+    ap = argparse.ArgumentParser(
+        prog="sim_miner.corpus.export",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument(
+        "tables",
+        nargs="*",
+        default=list(DEFAULT_TABLES),
+        help="jsonl files to convert (default: all four)",
+    )
+    ap.add_argument(
+        "--out-dir",
+        default=str(_D / "processed"),
+        help="where to write (default: data/processed/)",
+    )
     args = ap.parse_args(argv)
 
     out_dir = Path(args.out_dir)
@@ -95,15 +114,17 @@ def main(argv: list[str] | None = None) -> int:
             continue
         dest = out_dir / (src.stem + ".csv")
         n = convert(src, dest)
-        print("  %-22s -> %-28s %6d rows  %s"
-              % (name, str(dest), n, _size(dest)))
+        print("  %-22s -> %-28s %6d rows  %s" % (name, str(dest), n, _size(dest)))
     return 0
 
 
 def _size(p: Path) -> str:
     b = p.stat().st_size
-    return "%d B" % b if b < 1024 else (
-        "%.0f KB" % (b / 1024) if b < 1048576 else "%.1f MB" % (b / 1048576))
+    return (
+        "%d B" % b
+        if b < 1024
+        else ("%.0f KB" % (b / 1024) if b < 1048576 else "%.1f MB" % (b / 1048576))
+    )
 
 
 if __name__ == "__main__":
