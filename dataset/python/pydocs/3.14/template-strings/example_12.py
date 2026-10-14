@@ -1,5 +1,4 @@
-name = "World"
-template = t"Hello {name=}"
-assert template.strings[0] == "Hello name="
-assert template.interpolations[0].value == "World"
-assert template.interpolations[0].conversion == "r"
+trade = 'shrubberies'
+template = rt'Did you say "{trade}"?\n'
+assert template.strings[0] == r'Did you say "'
+assert template.strings[1] == r'"?\n'

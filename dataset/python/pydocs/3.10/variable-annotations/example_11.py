@@ -1,2 +1,2 @@
-(x): int      # Annotates x with int, (x) treated as expression by compiler.
-(y): int = 0  # Same situation here.
+alice: 'well done' = 'A+'
+bob: 'what a shame' = 'F-'

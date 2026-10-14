@@ -1,7 +1,5 @@
-# If a type checker infers 'var' has type Literal[3]
-# and my_list has type List[Literal[3]]...
-var = 3
-my_list = [var]
+def expects_str(x: str) -> None: ...
+var: Literal["foo"] = "foo"
 
-# ...this call would be a type-error.
-my_list.append(4)
+# Legal: Literal["foo"] is a subtype of str
+expects_str(var)

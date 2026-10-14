@@ -1,6 +1,12 @@
-from typing import TypeVar, Mapping
+class User: ...  # Abstract base for User classes
+class BasicUser(User): ...
+class ProUser(User): ...
+class TeamUser(User): ...
 
-T = TypeVar('T')
+def new_user(user_class):
+    user = user_class()
+    # (Here we could write the user object to a database)
+    return user
 
-class MyDict(Mapping[str, T]):
+def new_user(user_class: type) -> User:
     ...

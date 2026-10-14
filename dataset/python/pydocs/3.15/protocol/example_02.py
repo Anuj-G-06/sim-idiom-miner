@@ -1,9 +1,10 @@
-from typing import Iterator, Iterable
+from typing import Protocol
+from abc import abstractmethod
 
-class Bucket:
-    ...
-    def __len__(self) -> int: ...
-    def __iter__(self) -> Iterator[int]: ...
+class Example(Protocol):
+    def first(self) -> int:     # This is a protocol member
+        return 42
 
-def collect(items: Iterable[int]) -> int: ...
-result: int = collect(Bucket())  # Passes type check
+    @abstractmethod
+    def second(self) -> int:    # Method without a default implementation
+        raise NotImplementedError

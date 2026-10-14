@@ -1,30 +1,40 @@
-from typing import TypeVar, Generic
+_empty = object()
 
-T = TypeVar('T')
+def func(x=_empty):
+    if x is _empty:  # default argument value
+        return 0
+    elif x is None:  # argument was provided and it's None
+        return 1
+    else:
+        return x * 2
 
-class Node(Generic[T]):
-    ...
+from typing import Union
+from enum import Enum
 
-from typing import TypeVar, Generic
+class Empty(Enum):
+    token = 0
+_empty = Empty.token
 
-T = TypeVar('T')
+def func(x: Union[int, None, Empty] = _empty) -> int:
 
-class Node(Generic[T]):
-    def __init__(self, label: T = None) -> None:
-        ...
+    boom = x * 42  # This fails type check
 
-x = Node('')  # Inferred type is Node[str]
-y = Node(0)   # Inferred type is Node[int]
-z = Node()    # Inferred type is Node[Any]
+    if x is _empty:
+        return 0
+    elif x is None:
+        return 1
+    else:  # At this point typechecker knows that x can only have type int
+        return x * 2
 
-# (continued from previous example)
-a = Node()  # type: Node[int]
-b = Node()  # type: Node[str]
+class Reason(Enum):
+    timeout = 1
+    error = 2
 
-# (continued from previous example)
-IntNode = Node[int]
-StrNode = Node[str]
-p = IntNode()    # Inferred type is Node[str]
-q = StrNode()    # Inferred type is Node[int]
-r = IntNode('')  # Error
-s = StrNode(0)   # Error
+def process(response: Union[str, Reason] = '') -> str:
+    if response is Reason.timeout:
+        return 'TIMEOUT'
+    elif response is Reason.error:
+        return 'ERROR'
+    else:
+        # response can be only str, all other possible values exhausted
+        return 'PROCESSED: ' + response

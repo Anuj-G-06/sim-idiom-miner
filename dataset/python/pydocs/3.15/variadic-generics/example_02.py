@@ -1,1 +1,2 @@
-x: Array[int, str, bool]  # Ts1 = ???, Ts2 = ???
+x: Tuple[int, *Ts, str, *Ts2]  # Error
+y: Tuple[int, *Tuple[int, ...], str, *Tuple[str, ...]]  # Error

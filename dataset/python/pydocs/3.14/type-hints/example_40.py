@@ -1,12 +1,12 @@
-class User: ...  # Abstract base for User classes
-class BasicUser(User): ...
-class ProUser(User): ...
-class TeamUser(User): ...
+from typing import Callable, Iterable, Iterator, Tuple, TypeVar, overload
 
-def new_user(user_class):
-    user = user_class()
-    # (Here we could write the user object to a database)
-    return user
+T1 = TypeVar('T1')
+T2 = TypeVar('T2')
+S = TypeVar('S')
 
-def new_user(user_class: type) -> User:
-    ...
+@overload
+def map(func: Callable[[T1], S], iter1: Iterable[T1]) -> Iterator[S]: ...
+@overload
+def map(func: Callable[[T1, T2], S],
+        iter1: Iterable[T1], iter2: Iterable[T2]) -> Iterator[S]: ...
+# ... and we could add more items to support more than two iterables

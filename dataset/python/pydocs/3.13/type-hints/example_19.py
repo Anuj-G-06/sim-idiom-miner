@@ -1,12 +1,13 @@
-from typing import TypeVar, Generic
+from typing import TypeVar, Sized
 
-T = TypeVar('T')
+ST = TypeVar('ST', bound=Sized)
 
-class Node(Generic[T]):
-    x = None  # type: T # Instance attribute (see below)
-    def __init__(self, label: T = None) -> None:
-        ...
+def longer(x: ST, y: ST) -> ST:
+    if len(x) > len(y):
+        return x
+    else:
+        return y
 
-x = Node('')  # Inferred type is Node[str]
-y = Node(0)   # Inferred type is Node[int]
-z = Node()    # Inferred type is Node[Any]
+longer([1], [1, 2])  # ok, return type List[int]
+longer({1}, {1, 2})  # ok, return type Set[int]
+longer([1], {1, 2})  # ok, return type Collection[int]

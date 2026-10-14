@@ -1,10 +1,16 @@
-from typing import Protocol
-from abc import abstractmethod
+from typing import Union, Optional, Protocol
 
-class Example(Protocol):
-    def first(self) -> int:     # This is a protocol member
-        return 42
+class Exitable(Protocol):
+    def exit(self) -> int:
+        ...
+class Quittable(Protocol):
+    def quit(self) -> Optional[int]:
+        ...
 
-    @abstractmethod
-    def second(self) -> int:    # Method without a default implementation
-        raise NotImplementedError
+def finish(task: Union[Exitable, Quittable]) -> int:
+    ...
+class DefaultJob:
+    ...
+    def quit(self) -> int:
+        return 0
+finish(DefaultJob()) # OK

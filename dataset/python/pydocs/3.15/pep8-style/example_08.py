@@ -1,4 +1,4 @@
-# Wrong:
-x             = 1
-y             = 2
-long_variable = 3
+"""Return a foobang
+
+Optional plotz says to frobnicate the bizbaz first.
+"""

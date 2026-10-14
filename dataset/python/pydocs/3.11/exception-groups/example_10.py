@@ -1,6 +1,15 @@
 try:
-    raise ExceptionGroup("problem", [BlockingIOError()])
-except* OSError as e:   # Would catch the error
-    print(repr(e))
-except* BlockingIOError: # Would never run
-    print('never')
+    raise ExceptionGroup(
+        "eg",
+        [
+            ValueError('a'),
+            TypeError('b'),
+            ExceptionGroup(
+                "nested",
+                [TypeError('c'), KeyError('d')])
+        ]
+    )
+except* TypeError as e1:
+    print(f'e1 = {e1!r}')
+except* Exception as e2:
+    print(f'e2 = {e2!r}')

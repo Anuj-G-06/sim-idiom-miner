@@ -1,6 +1,9 @@
-x = 0
-f'''{x
-+1}'''
-d = {0: 'zero'}
-f'''{d[0
-]}'''
+def fn(l, incr):
+   result = l[0]
+   l[0] += incr
+   return result
+
+lst = [0]
+f'{fn(lst,2)} {fn(lst,3)}'
+f'{fn(lst,2)} {fn(lst,3)}'
+lst

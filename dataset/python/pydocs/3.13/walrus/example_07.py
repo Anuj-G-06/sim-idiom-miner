@@ -1,5 +1,12 @@
+a = 42
 def f():
-    def genexpr(iterator):
-        for VAR in iterator:
-            yield EXPR
-    a = list(genexpr(iter(ITERABLE)))
+    # `a` is local to `f`, but remains unbound
+    # until the caller executes this genexp:
+    yield ((a := i) for i in range(3))
+    yield lambda: a + 100
+    print("done")
+    try:
+        print(f"`a` is bound to {a}")
+        assert False
+    except UnboundLocalError:
+        print("`a` is not yet bound")

@@ -1,2 +1,4 @@
-def complex(real, imag=0.0):
-    return magic(r=real, i=imag)
+"""Return a foobang
+
+Optional plotz says to frobnicate the bizbaz first.
+"""

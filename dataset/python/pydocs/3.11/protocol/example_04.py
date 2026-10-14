@@ -1,7 +1,5 @@
-from collections.abc import Iterable
+from typing import Sized, Protocol
 
-class MyIterable:
-    def __iter__(self):
-        return []
-
-assert isinstance(MyIterable(), Iterable)
+class SizedAndClosable(Sized, Protocol):
+    def close(self) -> None:
+        ...

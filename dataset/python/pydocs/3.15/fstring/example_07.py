@@ -1,2 +1,6 @@
-f'{{ {4*10} }}'
-f'{{{4*10}}}'
+def foo():
+  return 20
+
+f'result={foo()}'
+
+'result=' + str(foo())

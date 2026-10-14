@@ -1,17 +1,8 @@
-from typing import Union
-from enum import Enum
+import typing
 
-class Empty(Enum):
-    token = 0
-_empty = Empty.token
+if typing.TYPE_CHECKING:
+    import expensive_mod
 
-def func(x: Union[int, None, Empty] = _empty) -> int:
-
-    boom = x * 42  # This fails type check
-
-    if x is _empty:
-        return 0
-    elif x is None:
-        return 1
-    else:  # At this point typechecker knows that x can only have type int
-        return x * 2
+def a_func(arg: 'expensive_mod.SomeClass') -> None:
+    a_var = arg  # type: expensive_mod.SomeClass
+    ...

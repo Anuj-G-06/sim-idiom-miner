@@ -1,3 +1,2 @@
-x             = 1
-y             = 2
-long_variable = 3
+def complex(real, imag=0.0):
+    return magic(r=real, i=imag)

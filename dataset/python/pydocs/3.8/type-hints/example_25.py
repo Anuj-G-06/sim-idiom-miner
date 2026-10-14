@@ -1,6 +1,4 @@
-from typing import TypeVar, Mapping
+from typing import NoReturn
 
-T = TypeVar('T')
-
-class MyDict(Mapping[str, T]):
-    ...
+def stop() -> NoReturn:
+    raise RuntimeError('no way')

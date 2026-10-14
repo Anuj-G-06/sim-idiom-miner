@@ -1,4 +1,10 @@
-from typing import TypeVar
+def foo(x):
+    if x >= 0:
+        return math.sqrt(x)
+    else:
+        return None
 
-VT_co = TypeVar('VT_co', covariant=True)
-KT_contra = TypeVar('KT_contra', contravariant=True)
+def bar(x):
+    if x < 0:
+        return None
+    return math.sqrt(x)

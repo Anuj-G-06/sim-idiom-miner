@@ -1,4 +1,6 @@
-def new_user(user_class):
-    user = user_class()
-    # (Here we could write the user object to a database)
-    return user
+from __future__ import annotations
+
+class ImSet:
+    def add(self, a: ImSet) -> List[ImSet]: ...
+
+assert ImSet.add.__annotations__ == {'a': 'ImSet', 'return': 'List[ImSet]'}

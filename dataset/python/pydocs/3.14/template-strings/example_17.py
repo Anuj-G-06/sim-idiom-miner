@@ -3,6 +3,5 @@ async def example():
         await asyncio.sleep(1)
         return "Sleepy"
 
-    template = t"Hello {await get_name()}"
-    # Use the f() function from the f-string example, above
-    assert f(template) == "Hello Sleepy"
+    template = t"Hello {get_name}"
+    assert await async_f(template) == "Hello Sleepy"

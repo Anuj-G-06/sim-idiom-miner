@@ -1,6 +1,4 @@
-from typing import TypeVar, Mapping
+from typing import Mapping
 
-T = TypeVar('T')
-
-class MyDict(Mapping[str, T]):
+def use_map(m: Mapping) -> None:  # Same as Mapping[Any, Any]
     ...

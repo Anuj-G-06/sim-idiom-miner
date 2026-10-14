@@ -1,3 +1,2 @@
-# Wrong:
-def complex(real, imag = 0.0):
-    return magic(r = real, i = imag)
+# Correct:
+def f(x): return 2*x

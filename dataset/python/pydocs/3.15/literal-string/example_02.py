@@ -1,3 +1,1 @@
-def foo(s: str) -> None:
-    if s == "bar":
-        reveal_type(s)  # => Literal["bar"]
+xs: List[LiteralString] = ["foo", "bar", "baz"]

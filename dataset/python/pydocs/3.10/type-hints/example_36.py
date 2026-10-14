@@ -1,8 +1,8 @@
-from typing import List, NoReturn
+from typing import overload
 
-# All of the following are errors
-def bad1(x: NoReturn) -> int:
+class bytes:
     ...
-bad2 = None  # type: NoReturn
-def bad3() -> List[NoReturn]:
-    ...
+    @overload
+    def __getitem__(self, i: int) -> int: ...
+    @overload
+    def __getitem__(self, s: slice) -> bytes: ...

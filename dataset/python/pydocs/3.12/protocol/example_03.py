@@ -1,9 +1,18 @@
-from abc import ABC
+from typing import Protocol, List
 
-class MyTuple(ABC):
-    pass
+class Template(Protocol):
+    name: str        # This is a protocol member
+    value: int = 0   # This one too (with default)
 
-MyTuple.register(tuple)
+    def method(self) -> None:
+        self.temp: List[int] = [] # Error in type checker
 
-assert issubclass(tuple, MyTuple)
-assert isinstance((), MyTuple)
+class Concrete:
+    def __init__(self, name: str, value: int) -> None:
+        self.name = name
+        self.value = value
+
+    def method(self) -> None:
+        return
+
+var: Template = Concrete('value', 42)  # OK

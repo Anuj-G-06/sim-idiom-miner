@@ -1,2 +1,2 @@
-# Wrong:
-import sys, os
+# Correct:
+from subprocess import Popen, PIPE

@@ -1,4 +1,5 @@
-def new_user(user_class):
-    user = user_class()
-    # (Here we could write the user object to a database)
-    return user
+from typing import Union
+
+class bytes:
+    ...
+    def __getitem__(self, a: Union[int, slice]) -> Union[int, bytes]: ...

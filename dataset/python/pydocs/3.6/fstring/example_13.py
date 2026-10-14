@@ -1,7 +1,7 @@
-x = 10
-y = 'hi'
-'a' 'b' f'{x}' '{c}' f'str<{y:^4}>' 'd' 'e'
+d = {'a': 10, 'b': 20}
+'a={d[a]}'.format(d=d)
 
-'ab10{c}str< hi >de'
+f'a={d["a"]}'
 
-'ab' + format(x) + '{c}' + 'str<' + format(y, '^4') + '>de'
+a = 'b'
+f'a={d[a]}'

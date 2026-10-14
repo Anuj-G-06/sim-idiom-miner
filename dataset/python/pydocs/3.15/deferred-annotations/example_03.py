@@ -1,7 +1,4 @@
-class Meta(type):
-    a: str
-
-class X(metaclass=Meta):
-    pass
-
-assert X.__annotations__ == {}, X.__annotations__  # fails: {'a': <class 'str'>}
+def __annotate__(self, format):
+    if format != 1:
+        raise NotImplementedError()
+    return { ... }

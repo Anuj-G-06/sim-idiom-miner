@@ -1,2 +1,3 @@
-# Closest equivalent is "p: Optional[int]" as a separate declaration
-p: Optional[int] = None
+def f():
+    global TARGET
+    a = [TARGET := EXPR for VAR in ITERABLE]

@@ -1,2 +1,2 @@
-MyType = "ClassName"
+MyType: TypeAlias = "ClassName"
 def foo() -> MyType: ...

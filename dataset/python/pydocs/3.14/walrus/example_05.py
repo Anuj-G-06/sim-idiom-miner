@@ -1,1 +1,5 @@
-i = j = count = nerrors = 0
+def g():
+    TARGET = ...
+    def f():
+        nonlocal TARGET
+        a = [TARGET := EXPR for VAR in ITERABLE]

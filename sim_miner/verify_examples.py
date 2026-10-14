@@ -1,9 +1,7 @@
-"""Execute every curated example under sim_miner/examples/; all must exit 0.
+"""Execute every curated example under dataset/python/synthetic examples/; all must exit 0.
 
-Also cross-checks the directory against the taxonomy: every minable static
-idiom must have a modern.py, and a legacy.py iff the taxonomy defines a legacy
-form. (py-typed is exempt: it is a repo-level marker, not expressible as a
-script; inlined-comprehensions is exempt: no surface syntax.)
+Also cross-checks the directory against the taxonomy: every static idiom must
+have a modern.py, and a legacy.py iff the taxonomy defines a legacy form.
 
     python -m sim_miner.verify_examples
 """
@@ -14,10 +12,9 @@ import subprocess
 import sys
 
 from sim_miner import paths
-from sim_miner.mining.taxonomy import ALL_IDIOMS
+from sim_miner.schemas.taxonomy import ALL_IDIOMS
 
 EXAMPLES = paths.SYNTHETIC
-NOT_SCRIPTABLE = {"py-typed", "inlined-comprehensions"}
 
 
 def main() -> int:
@@ -39,7 +36,7 @@ def main() -> int:
     # coverage against the taxonomy (static idioms for now)
     missing: list[str] = []
     for spec in ALL_IDIOMS:
-        if spec.kind != "static" or spec.idiom_id in NOT_SCRIPTABLE:
+        if spec.kind != "static":
             continue
         d = EXAMPLES / spec.idiom_id
         if not (d / "modern.py").exists():

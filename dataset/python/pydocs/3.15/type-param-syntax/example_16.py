@@ -1,1 +1,6 @@
-type Alias1[K, V] = Mapping[K, V] | Sequence[K]
+class ClassA[T1, T2, T3](list[T1]):
+    def method1(self, a: T2) -> None:
+        ...
+
+    def method2(self) -> T3:
+        ...

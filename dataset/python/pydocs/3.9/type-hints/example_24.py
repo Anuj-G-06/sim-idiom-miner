@@ -1,6 +1,4 @@
-from typing import TypeVar, Iterable, Container
+from typing import Mapping
 
-T = TypeVar('T')
-
-class LinkedList(Iterable[T], Container[T]):
+def use_map(m: Mapping) -> None:  # Same as Mapping[Any, Any]
     ...

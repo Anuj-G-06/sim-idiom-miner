@@ -1,8 +1,9 @@
 from typing import TypeVar, Generic
-...
 
 T = TypeVar('T')
-S = TypeVar('S')
 
-class Pair(Generic[T, S]):
-    ...
+def fun_1(x: T) -> T: ... # T here
+def fun_2(x: T) -> T: ... # and here could be different
+
+fun_1(1)                  # This is OK, T is inferred to be int
+fun_2('a')                # This is aslo OK, now T is str

@@ -1,14 +1,7 @@
-from typing import Sized, Protocol
+from typing import NewType, Protocol, Iterator
 
-class SizedAndClosable(Sized, Protocol):
-    def close(self) -> None:
-        ...
+class Id(Protocol):
+    code: int
+    secrets: Iterator[bytes]
 
-from typing import Sized
-
-class SupportsClose(Protocol):
-    def close(self) -> None:
-        ...
-
-class SizedAndClosable(Sized, SupportsClose, Protocol):
-    pass
+UserId = NewType('UserId', Id)  # Error, can't provide distinct type

@@ -132,17 +132,6 @@
     "notes": "Legacy (message munging on re-raise) too varied to pair."
   },
   {
-    "idiom_id": "inlined-comprehensions",
-    "pep": 709,
-    "title": "Inlined Comprehensions",
-    "bucket": "comprehensions",
-    "introduced_in": "3.12",
-    "modern": "(no surface syntax — interpreter optimization)",
-    "legacy": null,
-    "superseded_by": null,
-    "notes": "NOT MINABLE: changes comprehension semantics/performance, not source form. Kept for taxonomy completeness; excluded from mining."
-  },
-  {
     "idiom_id": "template-strings",
     "pep": 750,
     "title": "Template Strings",

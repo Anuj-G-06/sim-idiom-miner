@@ -1,17 +1,5 @@
-from typing import Union
-from enum import Enum
+def quux(__x: int) -> None: ...
 
-class Empty(Enum):
-    token = 0
-_empty = Empty.token
+quux(3)  # This call is fine.
 
-def func(x: Union[int, None, Empty] = _empty) -> int:
-
-    boom = x * 42  # This fails type check
-
-    if x is _empty:
-        return 0
-    elif x is None:
-        return 1
-    else:  # At this point typechecker knows that x can only have type int
-        return x * 2
+quux(__x=3)  # This call is an error.

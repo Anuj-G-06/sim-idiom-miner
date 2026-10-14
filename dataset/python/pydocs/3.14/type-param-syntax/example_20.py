@@ -1,1 +1,2 @@
-type Alias = int
+def f[T](x: T) -> T:
+    return x

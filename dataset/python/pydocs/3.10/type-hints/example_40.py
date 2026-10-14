@@ -1,8 +1,6 @@
-import typing
+from __future__ import annotations
 
-if typing.TYPE_CHECKING:
-    import expensive_mod
+class ImSet:
+    def add(self, a: ImSet) -> List[ImSet]: ...
 
-def a_func(arg: 'expensive_mod.SomeClass') -> None:
-    a_var = arg  # type: expensive_mod.SomeClass
-    ...
+assert ImSet.add.__annotations__ == {'a': 'ImSet', 'return': 'List[ImSet]'}

@@ -1,4 +1,4 @@
-"""Return a foobang
-
-Optional plotz says to frobnicate the bizbaz first.
-"""
+try:
+    import platform_specific_module
+except ImportError:
+    platform_specific_module = None

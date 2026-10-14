@@ -1,1 +1,2 @@
-f'mapping is { {a:b for (a, b) in ((1, 2), (3, 4))} }'
+a = 'some string'
+f'{a!r}'

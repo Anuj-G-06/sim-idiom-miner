@@ -1,3 +1,1 @@
-a = ["hello", "world"]
-joined = '\n'.join(a)
-f"{joined}"
+f"{f"{f"{f"{f"{f"{1+1}"}"}"}"}"}"

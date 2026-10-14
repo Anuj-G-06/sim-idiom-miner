@@ -1,18 +1,25 @@
-from typing import Protocol, List
+from typing import Union, Optional, Protocol
 
-class Template(Protocol):
-    name: str        # This is a protocol member
-    value: int = 0   # This one too (with default)
+class Exitable(Protocol):
+    def exit(self) -> int:
+        ...
+class Quittable(Protocol):
+    def quit(self) -> Optional[int]:
+        ...
 
-    def method(self) -> None:
-        self.temp: List[int] = [] # Error in type checker
+def finish(task: Union[Exitable, Quittable]) -> int:
+    ...
+class DefaultJob:
+    ...
+    def quit(self) -> int:
+        return 0
+finish(DefaultJob()) # OK
 
-class Concrete:
-    def __init__(self, name: str, value: int) -> None:
-        self.name = name
-        self.value = value
+from typing import Iterable, Hashable
 
-    def method(self) -> None:
-        return
+class HashableFloats(Iterable[float], Hashable, Protocol):
+    pass
 
-var: Template = Concrete('value', 42)  # OK
+def cached_func(args: HashableFloats) -> float:
+    ...
+cached_func((1, 2, 3)) # OK, tuple is both hashable and iterable

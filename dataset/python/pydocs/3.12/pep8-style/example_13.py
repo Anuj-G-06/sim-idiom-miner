@@ -1,4 +1,12 @@
-"""Return a foobang
+# Correct:
 
-Optional plotz says to frobnicate the bizbaz first.
-"""
+def foo(x):
+    if x >= 0:
+        return math.sqrt(x)
+    else:
+        return None
+
+def bar(x):
+    if x < 0:
+        return None
+    return math.sqrt(x)

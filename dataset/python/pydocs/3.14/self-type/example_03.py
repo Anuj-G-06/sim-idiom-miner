@@ -1,22 +1,20 @@
+from typing import Self
+
 class Shape:
-    def set_scale(self, scale: float):
+    def set_scale(self, scale: float) -> Self:
         self.scale = scale
         return self
 
-Shape().set_scale(0.5)  # => should be Shape
+from typing import TypeVar
+
+SelfShape = TypeVar("SelfShape", bound="Shape")
 
 class Shape:
-    def set_scale(self, scale: float) -> Shape:
+    def set_scale(self: SelfShape, scale: float) -> SelfShape:
         self.scale = scale
         return self
-
-Shape().set_scale(0.5)  # => Shape
 
 class Circle(Shape):
-    def set_radius(self, r: float) -> Circle:
-        self.radius = r
+    def set_radius(self, radius: float) -> Self:
+        self.radius = radius
         return self
-
-Circle().set_scale(0.5)  # *Shape*, not Circle
-Circle().set_scale(0.5).set_radius(2.7)
-# => Error: Shape has no attribute set_radius

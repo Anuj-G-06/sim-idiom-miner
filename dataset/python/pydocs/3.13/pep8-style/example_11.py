@@ -1,2 +1,2 @@
 # Correct:
-FILES = ('setup.cfg',)
+def f(x): return 2*x

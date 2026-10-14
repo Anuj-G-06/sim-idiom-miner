@@ -1,11 +1,5 @@
-class Starship:
-    captain = 'Picard'
-    stats = {}
+code:int  # No space after colon
+code : int  # Space before colon
 
-    def __init__(self, damage, captain=None):
-        self.damage = damage
-        if captain:
-            self.captain = captain  # Else keep the default
-
-    def hit(self):
-        Starship.stats['hits'] = Starship.stats.get('hits', 0) + 1
+class Test:
+    result: int=0  # No spaces around equality sign

@@ -1,9 +1,4 @@
-# 'primes' is a list of integers
-primes = []  # type: List[int]
-
-# 'captain' is a string (Note: initial value is a problem)
-captain = ...  # type: str
-
-class Starship:
-    # 'stats' is a class variable
-    stats = {}  # type: Dict[str, int]
+my_var: int
+my_var = 5  # Passes type check.
+other_var: int  = 'a'  # Flagged as error by type checker,
+                       # but OK at runtime.

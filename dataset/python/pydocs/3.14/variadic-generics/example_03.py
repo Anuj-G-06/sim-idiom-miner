@@ -1,2 +1,4 @@
-x: Tuple[int, *Ts, str, *Ts2]  # Error
-y: Tuple[int, *Tuple[int, ...], str, *Tuple[str, ...]]  # Error
+def foo(*args: *Tuple[int, ...]) -> None: ...
+
+# equivalent to:
+def foo(*args: int) -> None: ...

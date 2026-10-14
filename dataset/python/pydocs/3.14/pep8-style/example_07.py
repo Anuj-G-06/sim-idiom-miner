@@ -1,4 +1,2 @@
 # Correct:
-x = 1
-y = 2
-long_variable = 3
+FILES = ('setup.cfg',)

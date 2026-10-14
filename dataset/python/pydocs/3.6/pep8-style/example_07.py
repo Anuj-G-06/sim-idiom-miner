@@ -1,4 +1,1 @@
-"""Return a foobang
-
-Optional plotz says to frobnicate the bizbaz first.
-"""
+def f(x): return 2*x

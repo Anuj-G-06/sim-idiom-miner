@@ -1,2 +1,4 @@
-some_number: int           # variable without initial value
-some_list: List[int] = []  # variable with initial value
+def f():
+    a: int
+    print(a)  # raises UnboundLocalError
+    # Commenting out the a: int makes it a NameError.

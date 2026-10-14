@@ -1,14 +1,12 @@
-from collections.abc import Awaitable
-from typing import Any, TypeIs, assert_type
-import inspect
+from typing import TypeIs, Literal
 
-def isawaitable(x: object) -> TypeIs[Awaitable[Any]]:
-    return inspect.isawaitable(x)
+type Direction = Literal["N", "E", "S", "W"]
 
-def f(x: Awaitable[int] | int) -> None:
-    if isawaitable(x):
-        # Type checkers may also infer the more precise type
-        # "Awaitable[int] | (int & Awaitable[Any])"
-        assert_type(x, Awaitable[int])
+def is_direction(x: str) -> TypeIs[Direction]:
+    return x in {"N", "E", "S", "W"}
+
+def maybe_direction(x: str) -> None:
+    if is_direction(x):
+        print(f"{x} is a cardinal direction")
     else:
-        assert_type(x, int)
+        print(f"{x} is not a cardinal direction")

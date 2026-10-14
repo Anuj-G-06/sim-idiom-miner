@@ -55,28 +55,6 @@
     "notes": "ABC->Protocol migration is real but a judgement call; pair is measurable, rewrite is not mechanical."
   },
   {
-    "idiom_id": "class-getitem",
-    "pep": 560,
-    "title": "Core support for typing module and generic types",
-    "bucket": "typing",
-    "introduced_in": "3.7",
-    "modern": "__class_getitem__ / __mro_entries__",
-    "legacy": null,
-    "superseded_by": null,
-    "notes": "Language plumbing; user-facing occurrences are rare. Usage count only."
-  },
-  {
-    "idiom_id": "py-typed",
-    "pep": 561,
-    "title": "Distributing and Packaging Type Information",
-    "bucket": "packaging",
-    "introduced_in": "3.7",
-    "modern": "py.typed marker / stub package shipped",
-    "legacy": null,
-    "superseded_by": null,
-    "notes": "REPO-level, not file-level: detector is a file-presence check. Excluded from instance mining; reported per repo."
-  },
-  {
     "idiom_id": "positional-only-params",
     "pep": 570,
     "title": "Python Positional-Only Parameters",
@@ -364,8 +342,8 @@
   },
   {
     "idiom_id": "deferred-annotations",
-    "pep": 749,
-    "title": "Implementing PEP 649 (deferred annotations)",
+    "pep": 649,
+    "title": "Deferred Evaluation Of Annotations Using Descriptors",
     "bucket": "typing",
     "introduced_in": "3.14",
     "modern": "bare annotations under deferred evaluation",

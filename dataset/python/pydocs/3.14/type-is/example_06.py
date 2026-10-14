@@ -1,12 +1,15 @@
-from typing import TypeIs, Literal
+from typing import TypedDict, TypeIs
 
-type Direction = Literal["N", "E", "S", "W"]
+class Point(TypedDict):
+    x: int
+    y: int
 
-def is_direction(x: str) -> TypeIs[Direction]:
-    return x in {"N", "E", "S", "W"}
-
-def maybe_direction(x: str) -> None:
-    if is_direction(x):
-        print(f"{x} is a cardinal direction")
-    else:
-        print(f"{x} is not a cardinal direction")
+def is_point(x: object) -> TypeIs[Point]:
+    return (
+        isinstance(x, dict)
+        and all(isinstance(key, str) for key in x)
+        and "x" in x
+        and "y" in x
+        and isinstance(x["x"], int)
+        and isinstance(x["y"], int)
+    )

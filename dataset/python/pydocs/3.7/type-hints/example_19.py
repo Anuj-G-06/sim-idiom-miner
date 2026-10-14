@@ -1,12 +1,11 @@
-from typing import TypeVar, Generic
+from typing import TypeVar
 
-T = TypeVar('T')
+class Employee: ...
 
-class Node(Generic[T]):
-    x = None  # type: T  # Instance attribute (see below)
-    def __init__(self, label: T = None) -> None:
-        ...
+class Manager(Employee): ...
 
-x = Node('')  # Inferred type is Node[str]
-y = Node(0)   # Inferred type is Node[int]
-z = Node()    # Inferred type is Node[Any]
+E = TypeVar('E', bound=Employee)
+
+def dump_employee(e: E) -> None: ...
+
+dump_employee(Manager())  # OK

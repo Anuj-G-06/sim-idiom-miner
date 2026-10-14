@@ -1,9 +1,5 @@
-_empty = object()
+def foo(*args: str, **kwds: int): ...
 
-def func(x=_empty):
-    if x is _empty:  # default argument value
-        return 0
-    elif x is None:  # argument was provided and it's None
-        return 1
-    else:
-        return x * 2
+foo('a', 'b', 'c')
+foo(x=1, y=2)
+foo('', z=0)

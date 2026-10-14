@@ -1,5 +1,6 @@
-def foo(*args: str, **kwds: int): ...
+from __future__ import annotations
 
-foo('a', 'b', 'c')
-foo(x=1, y=2)
-foo('', z=0)
+class ImSet:
+    def add(self, a: ImSet) -> List[ImSet]: ...
+
+assert ImSet.add.__annotations__ == {'a': 'ImSet', 'return': 'List[ImSet]'}

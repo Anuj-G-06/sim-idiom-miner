@@ -1,1 +1,4 @@
-f'{"quoted string"}'
+def foo():
+  return 20
+
+f'result={foo()}'

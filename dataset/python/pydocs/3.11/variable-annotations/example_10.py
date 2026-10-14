@@ -1,10 +1,9 @@
-class Cls:
-    pass
+from typing import Dict
+class Player:
+    ...
+players: Dict[str, Player]
+__points: int
 
-c = Cls()
-c.x: int = 0  # Annotates c.x with int.
-c.y: int      # Annotates c.y with int.
-
-d = {}
-d['a']: int = 0  # Annotates d['a'] with int.
-d['b']: int      # Annotates d['b'] with int.
+print(__annotations__)
+# prints: {'players': typing.Dict[str, __main__.Player],
+#          '_Player__points': <class 'int'>}

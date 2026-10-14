@@ -1,11 +1,8 @@
-from typing import TypeVar
+import typing
 
-class Employee: ...
+if typing.TYPE_CHECKING:
+    import expensive_mod
 
-class Manager(Employee): ...
-
-E = TypeVar('E', bound=Employee)
-
-def dump_employee(e: E) -> None: ...
-
-dump_employee(Manager())  # OK
+def a_func(arg: 'expensive_mod.SomeClass') -> None:
+    a_var = arg  # type: expensive_mod.SomeClass
+    ...

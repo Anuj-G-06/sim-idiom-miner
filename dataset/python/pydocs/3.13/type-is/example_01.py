@@ -1,10 +1,10 @@
-from typing import assert_type, TypeGuard
+from typing import TypeIs, assert_type
 
-def is_str(x: object) -> TypeGuard[str]:
+def is_str(x: object) -> TypeIs[str]:
     return isinstance(x, str)
 
-def f(x: object) -> None:
+def f(x: str | int) -> None:
     if is_str(x):
         assert_type(x, str)
     else:
-        assert_type(x, object)
+        assert_type(x, int)

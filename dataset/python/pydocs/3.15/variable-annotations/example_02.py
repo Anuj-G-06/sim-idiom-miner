@@ -1,1 +1,2 @@
-path = None  # type: Optional[str]  # Path to module source
+some_number: int           # variable without initial value
+some_list: List[int] = []  # variable with initial value

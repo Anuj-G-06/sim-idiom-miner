@@ -1,2 +1,4 @@
-# Wrong:
-FILES = 'setup.cfg',
+try:
+    import platform_specific_module
+except ImportError:
+    platform_specific_module = None

@@ -1,6 +1,7 @@
-def foo():
-  return 20
+x = 10
+y = 'hi'
+'a' 'b' f'{x}' '{c}' f'str<{y:^4}>' 'd' 'e'
 
-f'result={foo()}'
+'ab10{c}str< hi >de'
 
-'result=' + str(foo())
+'ab' + format(x) + '{c}' + 'str<' + format(y, '^4') + '>de'

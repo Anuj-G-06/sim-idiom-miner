@@ -1,1 +1,2 @@
-f"{f"{f"{f"{f"{f"{1+1}"}"}"}"}"}"
+def py2c(source):
+    return f"{source.removesuffix(".py")}.c"

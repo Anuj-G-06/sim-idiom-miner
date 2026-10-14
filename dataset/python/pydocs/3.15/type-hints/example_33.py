@@ -1,4 +1,5 @@
-from typing import Mapping
+def foo(*args: str, **kwds: int): ...
 
-def use_map(m: Mapping) -> None:  # Same as Mapping[Any, Any]
-    ...
+foo('a', 'b', 'c')
+foo(x=1, y=2)
+foo('', z=0)

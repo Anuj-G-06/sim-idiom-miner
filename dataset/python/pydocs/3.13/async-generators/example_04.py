@@ -1,6 +1,16 @@
-async def coro():      # a coroutine function
-    await smth()
+# asyncio/base_events.py
 
-async def asyncgen():  # an asynchronous generator function
-    await smth()
-    yield 42
+class BaseEventLoop:
+
+    def run_forever(self):
+        ...
+        old_hooks = sys.get_asyncgen_hooks()
+        sys.set_asyncgen_hooks(finalizer=self._finalize_asyncgen)
+        try:
+            ...
+        finally:
+            sys.set_asyncgen_hooks(*old_hooks)
+            ...
+
+    def _finalize_asyncgen(self, gen):
+        self.create_task(gen.aclose())

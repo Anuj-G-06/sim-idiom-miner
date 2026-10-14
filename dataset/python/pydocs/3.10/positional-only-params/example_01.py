@@ -1,2 +1,2 @@
-def as_my_type(x):
-    ...
+def foo(name, /, **kwds):
+    return 'name' in kwds

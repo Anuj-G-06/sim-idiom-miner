@@ -1,4 +1,10 @@
-def f():
-    a: int
-    print(a)  # raises UnboundLocalError
-    # Commenting out the a: int makes it a NameError.
+class Cls:
+    pass
+
+c = Cls()
+c.x: int = 0  # Annotates c.x with int.
+c.y: int      # Annotates c.y with int.
+
+d = {}
+d['a']: int = 0  # Annotates d['a'] with int.
+d['b']: int      # Annotates d['b'] with int.

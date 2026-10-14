@@ -1,2 +1,1 @@
-msg = 'disk failure'
-'error: %s' % msg
+f'{"quoted string"}'

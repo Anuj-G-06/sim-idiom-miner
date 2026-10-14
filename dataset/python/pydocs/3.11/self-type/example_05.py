@@ -1,8 +1,6 @@
-from typing import TypeVar
-
-SelfShape = TypeVar("SelfShape", bound="Shape")
+from typing import Self
 
 class Shape:
-    def set_scale(self: SelfShape, scale: float) -> SelfShape:
-        self.scale = scale
-        return self
+    @classmethod
+    def from_config(cls, config: dict[str, float]) -> Self:
+        return cls(config["scale"])

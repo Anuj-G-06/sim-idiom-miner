@@ -1,9 +1,12 @@
-_empty = object()
+class User: ...  # Abstract base for User classes
+class BasicUser(User): ...
+class ProUser(User): ...
+class TeamUser(User): ...
 
-def func(x=_empty):
-    if x is _empty:  # default argument value
-        return 0
-    elif x is None:  # argument was provided and it's None
-        return 1
-    else:
-        return x * 2
+def new_user(user_class):
+    user = user_class()
+    # (Here we could write the user object to a database)
+    return user
+
+def new_user(user_class: type) -> User:
+    ...

@@ -1,13 +1,4 @@
-from typing import TypeVar, Sized
+from typing import NoReturn
 
-ST = TypeVar('ST', bound=Sized)
-
-def longer(x: ST, y: ST) -> ST:
-    if len(x) > len(y):
-        return x
-    else:
-        return y
-
-longer([1], [1, 2])  # ok, return type List[int]
-longer({1}, {1, 2})  # ok, return type Set[int]
-longer([1], {1, 2})  # ok, return type Collection[int]
+def stop() -> NoReturn:
+    raise RuntimeError('no way')

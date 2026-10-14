@@ -1,12 +1,14 @@
-first = "Eat"
-second = "Red Leicester"
-template = t"{first}{second}"
-contents = list(template)
-assert len(contents) == 2
-assert contents[0].value == "Eat"
-assert contents[0].expression == "first"
-assert contents[1].value == "Red Leicester"
-assert contents[1].expression == "second"
+from string.templatelib import Template, Interpolation
 
-# However, the strings attribute contains empty strings:
-assert template.strings == ("", "", "")
+def lower_upper(template: Template) -> str:
+    """Render static parts lowercased and interpolations uppercased."""
+    parts: list[str] = []
+    for item in template:
+        if isinstance(item, Interpolation):
+            parts.append(str(item.value).upper())
+        else:
+            parts.append(item.lower())
+    return "".join(parts)
+
+name = "world"
+assert lower_upper(t"HELLO {name}") == "hello WORLD"

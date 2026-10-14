@@ -1,6 +1,8 @@
-from typing import Self
+from typing import Protocol, Self
 
-class Shape:
+class ShapeProtocol(Protocol):
+    scale: float
+
     def set_scale(self, scale: float) -> Self:
         self.scale = scale
         return self

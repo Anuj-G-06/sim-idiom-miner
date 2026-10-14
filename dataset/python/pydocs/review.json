@@ -1,0 +1,2070 @@
+{
+ "how": "Each distinct example was read by hand and judged on whether it uses the idiom's modern form: the construct the PEP introduces. Legacy-form illustrations, implementation sketches and code that only mentions the idiom in comments are marked false. Keyed by idiom, then by the SHA-256 of the example's text.",
+ "reviewed_at": "2026-10-13",
+ "idioms": {
+  "async-generators": {
+   "1ad75759be871c61905f5691e2e0d61ecf585213f0d3cc678eb25cc2d4f75be0": {
+    "uses_idiom": false,
+    "note": "a hand-written __aiter__/__anext__ class; the legacy form"
+   },
+   "3ed25ee7abe67d762b43a4b45a3b9872061cb2810d93ffbf6bf9781cb1b88d80": {
+    "uses_idiom": true,
+    "note": "an async def that yields"
+   },
+   "c5e79df5e31e06c13f3115adc06c48c80fff373289f758c1e6ec8bff1fde01d9": {
+    "uses_idiom": false,
+    "note": "a plain function and a sync generator"
+   },
+   "05506b8a599aa6e2a87bf092a2855224bb6c82ea61c5df3c2a74e76436991318": {
+    "uses_idiom": true,
+    "note": "an async generator function next to a coroutine"
+   },
+   "bcdc0c499cd1cb6dd09cbeb66b1f96ba9107b7c38f97e01156c1085e3fa54d30": {
+    "uses_idiom": true,
+    "note": "an async generator with await in finally"
+   },
+   "1ba082dc718e2cba9e54039b63ad4e65df574a911912dd039849fc4ce5f450db": {
+    "uses_idiom": true,
+    "note": "sys.get_asyncgen_hooks / set_asyncgen_hooks, an API PEP 525 adds; no async generator"
+   },
+   "a3fe53abd93dc6a2992460e3c93d31c7d36b5cedd0dc543820724d0259ec96ec": {
+    "uses_idiom": false,
+    "note": "a synchronous generator benchmark"
+   },
+   "6b77f3d5b6b7af0028cec8fd6453e928a85d59ebb2aaf722574a162e44840f93": {
+    "uses_idiom": true,
+    "note": "an async generator, benchmarked against the legacy __anext__ class"
+   },
+   "ec1b56e0190f48989ad513a29a33d0e22ab3743d547094b82382f2e533329a81": {
+    "uses_idiom": true,
+    "note": "async generators, one consuming the other with async for"
+   }
+  },
+  "breakpoint": {
+   "474956cdf27f9ce6229e471f86b0dbb5d9b4702cbe1d205ab9c53ca58aa56e87": {
+    "uses_idiom": false,
+    "note": "the implementation of breakpoint() and sys.breakpointhook; never calls breakpoint()"
+   },
+   "08f2a59b779bf9a613d4e72fa28d14bb40d2b4431908a3f1acc5eaba1fa5188b": {
+    "uses_idiom": false,
+    "note": "the implementation of breakpoint() and sys.breakpointhook; never calls breakpoint()"
+   }
+  },
+  "buffer-protocol": {
+   "317072efb0401cff3e1384652eb27fd393831be4b237fc3e0524b9859b777da1": {
+    "uses_idiom": true,
+    "note": "isinstance/issubclass checks against collections.abc.Buffer"
+   },
+   "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64": {
+    "uses_idiom": true,
+    "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)"
+   }
+  },
+  "builtin-generics": {
+   "38a98fe0cc5e77aefac5d873609ceae4d739ce929cd26cdbc7e541051a5f5c01": {
+    "uses_idiom": true,
+    "note": "dict[str, list[int]] annotation"
+   },
+   "4ff6798cfaf5362869ea3ff5e817d5b23daf9ffd15816ac50576d1c11dc01d27": {
+    "uses_idiom": true,
+    "note": "list[str] variable annotation"
+   },
+   "e9e957d0efbfe6d67cfc1b87bdb901988c3a955a21baa6f41f16ac1b792a1c50": {
+    "uses_idiom": true,
+    "note": "list[str]() as a runtime generic alias"
+   },
+   "658b4f5a0a0090072d65d498990a3d2afbd24e5a86262385d241786c18dfd616": {
+    "uses_idiom": false,
+    "note": "typing.List, Tuple and ChainMap; the legacy form"
+   },
+   "9deb31728a4e911ad6b1a6645dd861656836a33fa67a13da2d486aaa7aaf5c7f": {
+    "uses_idiom": false,
+    "note": "indexes the list type; no generics"
+   }
+  },
+  "class-creation-hooks": {
+   "5758299ee023b4ab57238c34cb4f91a82b19bf4fcf1b12b25cc0e67c1475ba74": {
+    "uses_idiom": true,
+    "note": "__init_subclass__ with a class keyword"
+   },
+   "50f485f96aab885a3a11a4bd6c06fd09718147c00b987d6d0b56186a307048d8": {
+    "uses_idiom": true,
+    "note": "__set_name__ in a descriptor"
+   },
+   "5c110d49287f3e965d36eadfb7be131594e9634ff09c7cfeb702c35047d83bb4": {
+    "uses_idiom": true,
+    "note": "both __init_subclass__ and __set_name__"
+   },
+   "9df1d0872b05d30bbaae274df2486ecaf6f0d03a3039e3324df9e7ceae5311a4": {
+    "uses_idiom": true,
+    "note": "__init_subclass__ registering plugins"
+   },
+   "e2f68355e17866d6d8307d3d3afc944af9ed19c915658412c0d9d8c786759ea1": {
+    "uses_idiom": true,
+    "note": "__set_name__ in a descriptor"
+   },
+   "86e66660d022b8a7391d4604b201f5f16811098d83315092c4342aa668afd4cf": {
+    "uses_idiom": false,
+    "note": "a metaclass that emulates the new hooks; the legacy route"
+   },
+   "a35fffed39a0117f42a3c3df391e1fb809684ab0e152e52952325cde144725d3": {
+    "uses_idiom": false,
+    "note": "a custom metaclass; the legacy form"
+   }
+  },
+  "comprehension-unpacking": {
+   "174c41cb12391963c912944ceb7058498d4d22fd16b55a3dbedea48f526fd020": {
+    "uses_idiom": false,
+    "note": "the generator that *x unpacking is equivalent to; the syntax appears only in a comment"
+   },
+   "260cec3eaf995ce0bc79a1e19af532a92aeaf95a37f19aff21f09980295a4c39": {
+    "uses_idiom": false,
+    "note": "a nested-loop generator; no unpacking in a comprehension"
+   },
+   "425eea27680a4ad5662944e27ae50998362a18ef9d85de900da1d194ca31c2cb": {
+    "uses_idiom": false,
+    "note": "equivalent generators; the syntax appears only in comments"
+   },
+   "a0ad378c4eb8a63a3d893c1d104830c59eb73222f1203ff4da7b0640fe1d14a3": {
+    "uses_idiom": false,
+    "note": "compares yield from with an explicit loop; no comprehension unpacking"
+   }
+  },
+  "context-vars": {
+   "b0ccc742e3b321f45a02b8d8766378c91cf70adf8d2d89a46fb47d78a1a40f65": {
+    "uses_idiom": true,
+    "note": "contextvars.copy_context() and Context.run (the event-loop side of PEP 567); no ContextVar"
+   },
+   "ca942f12057ed665e63bf6503e026ec487b679117275ab366fd93db720891970": {
+    "uses_idiom": true,
+    "note": "contextvars.copy_context() inside a Task (the event-loop side of PEP 567); no ContextVar"
+   },
+   "70817fb4ffd523e1ec69501cca31d90e282e40a376d5ba893f110c6510a35fb4": {
+    "uses_idiom": false,
+    "note": "a sketch of the internal mapping behind contexts; never uses contextvars"
+   },
+   "397326bedd6a5e2d6026b22fdb9b66247a109d8803f888d273f3eb75d1e74a1c": {
+    "uses_idiom": false,
+    "note": "C-level pseudocode for copy_context"
+   },
+   "53382aa3d79e368ed42b16bd48ced33214c7bf8860fb69281ba81d5489f3169b": {
+    "uses_idiom": false,
+    "note": "a sketch of how Token is implemented; never uses contextvars"
+   }
+  },
+  "dataclass-transform": {
+   "499caf8919048c63673a20292ddcacbda9d83a40ff14ded2d4c4a3c8f94319c1": {
+    "uses_idiom": false,
+    "note": "a dict of dataclass_transform's default parameters; no decorator"
+   }
+  },
+  "dataclasses": {
+   "e0b77ecb07b4d8012df94c37163950bb72698c58e77e6cfb7572b0f68137ff06": {
+    "uses_idiom": false,
+    "note": "the methods @dataclass generates, written out by hand; this is the legacy form"
+   },
+   "3524b2482fbf9fbb80cc17d1fb842e1004726e5ea43de84a15fce4b6295c3786": {
+    "uses_idiom": false,
+    "note": "a hand-written class showing the mutable-default pitfall; no @dataclass"
+   },
+   "752daea447108b271b66885da2254935cc5229af0cc382a58d8792d39963b2d8": {
+    "uses_idiom": false,
+    "note": "calls is_dataclass on an object; no @dataclass"
+   },
+   "b300260100fadf25e47bd686ec159b05e91540b6ce8e8faeb55179e3a7b45d58": {
+    "uses_idiom": false,
+    "note": "a hand-written __init__/__repr__ class; the legacy form"
+   }
+  },
+  "deferred-annotations": {
+   "101d8018b0b7def391fea3a3150ec954e1e5cbd0fde4ec8692454a3dfa446915": {
+    "uses_idiom": true,
+    "note": "an annotation that refers to MyType before it is defined, with no quotes or __future__ import"
+   },
+   "b71fb176cdac755ed44a178c3d7686d06d1ec78aa40cf687c73b2464fc29b55b": {
+    "uses_idiom": true,
+    "note": "starts with the unquoted forward reference; then shows manual __annotations__"
+   },
+   "754b116e26ec88139bb1949ba3fa41de613a70df387e8791581c2bb8e3da0009": {
+    "uses_idiom": false,
+    "note": "a hand-built dict of string annotations; the stringized (legacy) form"
+   },
+   "5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f": {
+    "uses_idiom": false,
+    "note": "from __future__ import annotations; the legacy form"
+   },
+   "c2473168811803a370a4c66a2e69d8241be5bbd1dc9cf01e5775b7a53c11beec": {
+    "uses_idiom": false,
+    "note": "a sketch of how get_annotations is implemented"
+   },
+   "18722a4e6fca4b290505cb252cb0ad187912c2e4cc9335f79bc534c22f91df4f": {
+    "uses_idiom": true,
+    "note": "defines __annotate__(format), the mechanism PEP 649 adds (a fragment)"
+   },
+   "e71844279a94822792b12e1a23abb1ac06f02a0af50dad1b0c164cd771209992": {
+    "uses_idiom": true,
+    "note": "defines __annotate__ for a wrapper, using get_annotations with a format"
+   },
+   "6352fe87895b6936941078cdaf9445c6c988ed1cc06a7b8bd49376e9ece51473": {
+    "uses_idiom": true,
+    "note": "shows the annotation evaluated lazily (prints int, not str)"
+   }
+  },
+  "dict-union": {
+   "2bbde25e688baecce593e50c5850968a22edebed2e581cf0367fc9a4e2d71bc6": {
+    "uses_idiom": true,
+    "note": "d | e on dicts"
+   },
+   "303294057e2e7934d0a6be9d7e4bd42f4510049598ce09fea06252c39f459068": {
+    "uses_idiom": true,
+    "note": "d | e and d |= e on dicts"
+   },
+   "b317c31e384207e847892a579e87a44657820550b5e475cfb02a78f23793b8bf": {
+    "uses_idiom": false,
+    "note": "the operator methods implemented with update(); the legacy form"
+   },
+   "92b98e014a3a5e298ad0de0df1b6ac860ecfb3934d32d744d1cb5cf604eba515": {
+    "uses_idiom": false,
+    "note": "set union, not dict union"
+   },
+   "8144489b2651671f4b4d233de3ae408a890637cc70efa09f5685048e21cbfd1b": {
+    "uses_idiom": false,
+    "note": "two dict literals; no operator"
+   },
+   "df84f467074598b9343b5dee7426314885785efe7d39e94a5e8cc2a63c661d75": {
+    "uses_idiom": true,
+    "note": "dict | dict with list values"
+   },
+   "39b7294b05f4f522ecb48b38aed82ec0051c2750d7280a504f31fff19fca2a09": {
+    "uses_idiom": false,
+    "note": "a merged() helper using update(); the legacy form"
+   },
+   "0ba593b0eaea385f50316230b1eb61067042541326a9c1189cac984497d25885": {
+    "uses_idiom": false,
+    "note": "a merged() helper using copy and update(); the legacy form"
+   },
+   "375e00ba0e92b4e3185a7a2fd76027559b15da58078289631de4368dc0dd615e": {
+    "uses_idiom": false,
+    "note": "a merged() helper using copy and update(); the legacy form"
+   }
+  },
+  "disjoint-base": {
+   "aaab5fd00b8361e5e48fc0b6c7add38bd16d52d77935824367e959ba5d0e7d64": {
+    "uses_idiom": false,
+    "note": "isinstance narrowing; no disjoint_base"
+   },
+   "843ed7151658c94bdda58c22432d041bc1021cdb5d5ad9d40536b87d248bfd31": {
+    "uses_idiom": false,
+    "note": "isinstance narrowing on two classes; no disjoint_base"
+   },
+   "239710b1714157ce0fe714f7f1f49d7481203d3cf30ea44f2e66e283086716ee": {
+    "uses_idiom": false,
+    "note": "isinstance narrowing; no disjoint_base"
+   },
+   "1e20499b3cda4030929f032734fea9754c0d17077cf995916750b0144df2fca5": {
+    "uses_idiom": false,
+    "note": "match-based narrowing; no disjoint_base"
+   },
+   "668d8a5e193757660a55705dfe0d37c3d3e4b30fb92325642d13d7d4f3f58b12": {
+    "uses_idiom": false,
+    "note": "overloads on two classes; no disjoint_base"
+   },
+   "43da6a4579e0160115702a6519bf077a90a07773057f1826305a5c2871630d85": {
+    "uses_idiom": true,
+    "note": "@disjoint_base on several classes, with valid and invalid subclasses"
+   },
+   "27fccd31695b0599fb54208c36206975e3fa444f60510d6d3ab5f6398989d3ab": {
+    "uses_idiom": false,
+    "note": "a sketch of how the decorator is implemented; not typing.disjoint_base"
+   },
+   "c1637f799aeaa162b692c1f4b434e4c3561029a30f046098e44b52d493adfe62": {
+    "uses_idiom": false,
+    "note": "a class with incompatible bases resolved by hand; no disjoint_base"
+   },
+   "04177e76bf6348aa0226f7064f6caa91bca1b769ebc7a1b4bad3be745e3deeff": {
+    "uses_idiom": false,
+    "note": "the incompatible-subclass problem the PEP addresses; no disjoint_base"
+   }
+  },
+  "except-without-parens": {
+   "1afc5a54bed68000d76cd6e6e52c8746201acfad96f7626e456e61884f9c4957": {
+    "uses_idiom": false,
+    "note": "except with parentheses; the legacy form"
+   },
+   "0ced945c38bb8c63aeded315009c9a920914151ce43a306536511b074400ea6d": {
+    "uses_idiom": true,
+    "note": "except A, B, C: without parentheses"
+   },
+   "629bdcd8bc8c306492ba0c4b838b506d5956b8a16acec6d2584477364c50571d": {
+    "uses_idiom": true,
+    "note": "except* A, B, C: without parentheses"
+   },
+   "a2fe6032dd72bc27af8be92ffacdc7d83485773f7ab96151bc46ab1b2319ac8b": {
+    "uses_idiom": false,
+    "note": "parenthesised except with 'as', which still requires parentheses"
+   },
+   "736d1932a1356f490372bb275b510dcadd1d496e957e6416a1649c1958a24570": {
+    "uses_idiom": true,
+    "note": "the new unparenthesised form, next to the old ones"
+   },
+   "584beeb2f5b331a556262a72e8168b09ac6a8e37187782380858e543609b3c60": {
+    "uses_idiom": true,
+    "note": "an unparenthesised except list whose first element is a parenthesised group"
+   }
+  },
+  "exception-groups": {
+   "c9d387861d39efbcc018a09508891a4ac40771aaa2612181cec4f052340fda8d": {
+    "uses_idiom": true,
+    "note": "builds a nested ExceptionGroup and calls subgroup()"
+   },
+   "8b5a0155aec7ab7eaa0ac346735424f0057c3704395268647d5f64931561f2cc": {
+    "uses_idiom": true,
+    "note": "an ExceptionGroup with subgroup() and split()"
+   },
+   "c5775b68457bd6235bb66a50767aac1fb6b8cf52706b20b387cfe98f0ab4ca32": {
+    "uses_idiom": true,
+    "note": "an ExceptionGroup with subgroup() and split()"
+   },
+   "3e8061f759ad7c221674e00b27c60ed44d7c8f0801263f4defeb5f1ead58801b": {
+    "uses_idiom": true,
+    "note": "subclasses ExceptionGroup and overrides derive()"
+   },
+   "41ee76647d0f97b5b4a82a647ffa668e087c7eb1d4fb5ea807e3b2fa9665e847": {
+    "uses_idiom": true,
+    "note": "an ExceptionGroup subclass and split()"
+   },
+   "2a041a0370b1fda799c13e665548bc3977f7f9186bbc9241b050a407fedb0351": {
+    "uses_idiom": true,
+    "note": "subclasses BaseExceptionGroup and calls split()"
+   },
+   "f22a3a9f46e9fc0a57ceaeac593d3e93b784b829de17b7d4714736f37b706d1f": {
+    "uses_idiom": true,
+    "note": "walks a BaseExceptionGroup to its leaf exceptions"
+   },
+   "59dcb8c4d8f4985b167551d3a552c418764715d1941a6d4981bde11c73ae712d": {
+    "uses_idiom": true,
+    "note": "except* clauses"
+   },
+   "19b062d1f0c8bf932c259695b0d972d7e1384b19f1eca73fb221fd9b7383626f": {
+    "uses_idiom": false,
+    "note": "a list of exception class names"
+   },
+   "8ac451d1894d8c649e7fc5a397701e32e4cfea9da166507b5aaef5e58c779d7f": {
+    "uses_idiom": true,
+    "note": "raising an ExceptionGroup and catching with except*"
+   },
+   "0df6ae9ba084dee94932d96b8d24962a36553a2e3b37f5ebcabc05275accf132": {
+    "uses_idiom": true,
+    "note": "a nested ExceptionGroup caught with except*"
+   },
+   "dc4d93d886c9c7f352b92a492d4bd9bdec1bc67d1fcc368bc2502ffc8fdbe65b": {
+    "uses_idiom": true,
+    "note": "except* with the unhandled part propagating"
+   },
+   "e3d3ac9dcb1bd4959f08d32f83cb23389ed6f24cc1d0882c74b67c872f800a31": {
+    "uses_idiom": true,
+    "note": "except* catching a bare exception"
+   },
+   "4e467391cb63420b9ba87a4c0a0a57038c173561f79b2620266aabdbeea53056": {
+    "uses_idiom": true,
+    "note": "except* that doesn't match, with an outer except"
+   },
+   "4e52ec8e6672129be4dcb762435747c8f706c2bc00569a00c644f6c5e8a48a9d": {
+    "uses_idiom": true,
+    "note": "except* that re-raises"
+   },
+   "1c505fe61881d10e00ebda52c20f9399d705bb6ffbdaab185f08c780a098ca92": {
+    "uses_idiom": true,
+    "note": "attributes on an ExceptionGroup caught by except*"
+   },
+   "f02b6b3e0e99f08a7df3e8f86188a7033d6ae14384508d58aa368b1c07cc7811": {
+    "uses_idiom": true,
+    "note": "except* with ExceptionGroup, which is a runtime error"
+   },
+   "4aa6b06b82783d9d86595c3013c85398dcd28df7f2b96284b7512bb173b931a0": {
+    "uses_idiom": false,
+    "note": "the rejected 'except group' spelling; it parses only as a call to a function named group"
+   }
+  },
+  "explicit-encoding": {
+   "8c9acdd2fa420398caacd1f5bd6d650c73e27628abf870fd05c53f48617e985e": {
+    "uses_idiom": false,
+    "note": "the implementation of io.text_encoding; never passes encoding to open()"
+   },
+   "0fff40f99eda9f47f1e020a93a2eefef1966ba691cc43d7ea002a8a4ae45775c": {
+    "uses_idiom": true,
+    "note": "library-API form of the idiom: passes encoding explicitly via io.text_encoding"
+   }
+  },
+  "final-qualifier": {
+   "a0a55ee0d93854bc4e390c30b6a2da297f0e43c8daeb7d5288ca99235bfbe7a2": {
+    "uses_idiom": true,
+    "note": "@final on a class"
+   },
+   "e1fce441a1c8be771d5a4c94acf449c59fb0bed029f48e5117d9e94f501ef667": {
+    "uses_idiom": true,
+    "note": "@final on a method"
+   },
+   "9e88f4270e832adb70f49dd3ee176ba7eeb2c732a409901a2886cb652ad29dce": {
+    "uses_idiom": true,
+    "note": "@final on classes, methods and overloads"
+   },
+   "036a5febb174d274426be4c707629a3844fb0624c1f1b03e6ad2623975a6f0c7": {
+    "uses_idiom": true,
+    "note": "Final module and class constants"
+   },
+   "0975e71cdf305cd82682ad6acdeb1b5cd875a1d215378daadc44a214829ace40": {
+    "uses_idiom": true,
+    "note": "a Final class attribute"
+   },
+   "9165f5f1455df7fa23d82cdb83bca1da11acf7ff5d92c996442bd4ad59b66fd8": {
+    "uses_idiom": true,
+    "note": "Final in several positions, including errors"
+   },
+   "8e48d7e4dbd82d5141b2741b9cb1f1689429e7e31c08d3dd6796943e0725c252": {
+    "uses_idiom": true,
+    "note": "Final constants used as NamedTuple field names"
+   },
+   "6b0f9aa28cb674cf0d63356788fdd431872d9e2c8c1a04d652b339b28f9c5662": {
+    "uses_idiom": true,
+    "note": "ID: Final[float]; Final is not imported, so it runs only because 3.14+ annotations are lazy"
+   },
+   "0a9819aa01414018c090a5acd3e18d213bce8bc499e728701d7f6a868dc4b089": {
+    "uses_idiom": true,
+    "note": "ID: Final; Final is not imported, so it runs only because 3.14+ annotations are lazy"
+   },
+   "7549bcd3a6dc74a46925e714e341a5cd610b4e4c2914bcdbe402b0916212730a": {
+    "uses_idiom": true,
+    "note": "Final on lists and tuples; Final is not imported, so it runs only because 3.14+ annotations are lazy"
+   }
+  },
+  "frozendict": {
+   "3cbdf0aa3895a903a1fbf74862b6e5fbe79949ba7c9faf3ea6fc417088cabcca": {
+    "uses_idiom": true,
+    "note": "frozendict construction, hashing and equality"
+   },
+   "fca71802b54e6c3e4d6c855a13849374bdae328dc71f42fa0606dee9ef2a2c84": {
+    "uses_idiom": true,
+    "note": "frozendict compared with dict"
+   },
+   "dfd65c435555d55b6a77aefb36afe9c1b95b42458af310645b7f3796fe19be84": {
+    "uses_idiom": true,
+    "note": "the | operator on frozendict"
+   },
+   "6e270df74b33b4096b350bd7aa50077f068ef1071e64bca724ab438ad759e70a": {
+    "uses_idiom": true,
+    "note": "the | operator on frozendict"
+   },
+   "848111f650b0705e3a5ab10aa44a2470b3a8688cba25e68065b6a8a3628a08a6": {
+    "uses_idiom": true,
+    "note": "|= on a frozendict rebinding the name"
+   },
+   "16fbe5c80541c03627ee54aed11b2993813e130f2f35fc75e54fa49a059644d2": {
+    "uses_idiom": true,
+    "note": "copy and deepcopy of a frozendict"
+   },
+   "103407f598511926be17606e1d41a9d0880c3ad034e124e351bd4e1786902ad0": {
+    "uses_idiom": true,
+    "note": "frozendict[str, int] annotation"
+   }
+  },
+  "fstring": {
+   "2a9fd62e6c5b387225e6e5ce579a54e908745add581df5510702a67387b3442b": {
+    "uses_idiom": true,
+    "note": "f-strings with expressions, a format spec and !r"
+   },
+   "b6cbd965c1486588a17732c9516b4fb384adca0d7a0080b8a83fbd32502a415c": {
+    "uses_idiom": false,
+    "note": "%-formatting; the legacy form"
+   },
+   "41644aa46c32fce3876ac39eebfd5b1e24b03b0861d60c4e4ea91f7592736f9d": {
+    "uses_idiom": false,
+    "note": "str.format; the legacy form"
+   },
+   "04cb2065809424ff28c332d42829aa073f4473aa3737dbc6da2b20c964d92c42": {
+    "uses_idiom": false,
+    "note": "str.format_map; the legacy form"
+   },
+   "bddd820d950669bcd691046cd768418aacf0b9acf0e76d763a7fca5980ea819f": {
+    "uses_idiom": true,
+    "note": "an f-string containing a string literal"
+   },
+   "d8456fce4c40eb7f4199e61e92cabfcd81d5c95bd327917ecd70032240b0a9d3": {
+    "uses_idiom": true,
+    "note": "f-strings with escaped braces"
+   },
+   "183eb0c51a49347bea18dfdf6ee60766728892fb6fe666c47e7b77e6d4bf316c": {
+    "uses_idiom": true,
+    "note": "a raw f-string"
+   },
+   "e01562357ea7eac23ecde2cff7108c15633c096a42077d41b5d076122cc03cab": {
+    "uses_idiom": true,
+    "note": "an f-string calling a function"
+   },
+   "28aa9814b1c4668b4432d2ec8e57fa02d9c46cfda7ec66cf89e4bb1694504c9b": {
+    "uses_idiom": true,
+    "note": "an f-string next to string concatenation"
+   },
+   "3f142d7e81a6433df4aa29bedcb081ba72b6534740aa40546520ede29edc2ed4": {
+    "uses_idiom": true,
+    "note": "triple-quoted f-strings with expressions across lines"
+   },
+   "fcf1be78eabf6168d94881c0c593ccbbf02830a53f601d1d980991e938a067d7": {
+    "uses_idiom": true,
+    "note": "f-strings concatenated with plain literals"
+   },
+   "33e5d8bcaefbaf069f68161d9d022d09d7c2f67a6a3be4dae0820f726af3f198": {
+    "uses_idiom": false,
+    "note": "the plain-string result of an evaluation; no f-string"
+   },
+   "89ee96d1b78a439f58bacb5e7c4257b7eab7a2aed498868a9094600b56abf762": {
+    "uses_idiom": true,
+    "note": "f-strings next to their concatenation equivalent"
+   },
+   "fc894b928ebaaa39117e79e28de83eb5d2dd342941cb9facb028e228af327236": {
+    "uses_idiom": true,
+    "note": "f-strings showing evaluation order"
+   },
+   "ed4798a77d18693ae1a06d439c2e0866cc7ea9ee0ca88e486e330de264ceba20": {
+    "uses_idiom": true,
+    "note": "an f-string containing a dict comprehension"
+   },
+   "e0cc71d837bac74839747ee311ba28f31989bf1e24ba0827170c20c0ca87739c": {
+    "uses_idiom": false,
+    "note": "str.format; the legacy form"
+   },
+   "c3b9930b3f442101c5c42f865452ce7c14f0b9cc345c961c9137b37be4e285b7": {
+    "uses_idiom": true,
+    "note": "str.format, then the f-string equivalent"
+   },
+   "5ff187c6f3e79a0828054a7744c90e4ab485a1746cc2b83abf09eeca80827cf9": {
+    "uses_idiom": true,
+    "note": "str.format, then the f-string equivalents"
+   },
+   "435dac6a38c65cceb9e77dc51eb4000b20ed086ffbe48b741782b18bcdd833f5": {
+    "uses_idiom": false,
+    "note": "str.format; the legacy form"
+   },
+   "f69efa6083c60d7383ca56c8f85113a16c9a8faba5fda09d9ac2ed9224605c2f": {
+    "uses_idiom": true,
+    "note": "a raw f-string"
+   },
+   "63f100f662a5fb3c18f3b9c9d53b1bd26de311691109a309ff634cd73e2a6691": {
+    "uses_idiom": true,
+    "note": "an f-string with !r"
+   },
+   "d88ff16364ebf1dcbf28accd02cdef235834a488ad39a96bb67623a446adffb7": {
+    "uses_idiom": true,
+    "note": "an f-string with !r and with repr()"
+   },
+   "2a26d10cfe16520bfcd178a6283b69c121ace7c5f3e0de1ddb654dddefa4340f": {
+    "uses_idiom": true,
+    "note": "an f-string calling a parenthesised lambda"
+   },
+   "61af44aaaf5b2e24e40dfd584dd0ecc09b0cfd9c14300fc01fd4cf4236c8a809": {
+    "uses_idiom": true,
+    "note": "an f-string with a format spec"
+   }
+  },
+  "fstring-grammar": {
+   "9353eb9c52f9b717b8117f661a40ea967a88bcded8bbf7c40c915cdd6fc1ad67": {
+    "uses_idiom": true,
+    "note": "a backslash inside the f-string expression, new in 3.12"
+   },
+   "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd": {
+    "uses_idiom": false,
+    "note": "a temporary variable to avoid a backslash; the legacy form"
+   },
+   "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb": {
+    "uses_idiom": false,
+    "note": "nested f-strings that alternate quote styles; valid before 3.12"
+   },
+   "9473d496f756d2bc685f5dc5256bf48e7ee3b66fbea9259148d9f0d53f821643": {
+    "uses_idiom": true,
+    "note": "f-strings nested with the same quote character"
+   },
+   "d32e117a4ac4473872c8d9784e24ce86c4f3de0255128ccccdebb0ae53fa954c": {
+    "uses_idiom": false,
+    "note": "a nested format spec; valid before 3.12"
+   },
+   "c0674300f28c37a5e621da52e446aab2e769e71d46329dea93d6e53ee841e804": {
+    "uses_idiom": false,
+    "note": "the = specifier (3.8); nothing new in 3.12"
+   },
+   "336aefa088f958594b1155037e96d2c6b1c9d4dcaeaf4799390a81612c0a9d10": {
+    "uses_idiom": true,
+    "note": "a multi-line expression inside a single-quoted f-string, new in 3.12"
+   },
+   "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14": {
+    "uses_idiom": false,
+    "note": "a temporary variable to avoid nested quotes; the legacy form"
+   },
+   "c4053022ae4c1b335cda5806731462e1a17f6af79ac6dc03c95875afa1de2ecb": {
+    "uses_idiom": true,
+    "note": "the same quote character inside the f-string expression"
+   },
+   "96f4b4423a557378bc3df13facf4a6a0881cfbe806814cf01c272334dafcc182": {
+    "uses_idiom": false,
+    "note": "a parenthesised lambda in an f-string; valid before 3.12"
+   }
+  },
+  "lazy-imports": {
+   "2f3afc42e2d93863d33c29590b70bfad3af24ab4dd316f656ae2ec4824448a3b": {
+    "uses_idiom": true,
+    "note": "lazy import and lazy from"
+   },
+   "9352b9e5fc65b7f01deb4fac25f2bc1febf226303e4b856f162d94d5429edcac": {
+    "uses_idiom": true,
+    "note": "lazy import json, showing when it loads"
+   },
+   "75254d1354b977e03aa1a1c244bfaf196ce9e10cc032c87633a68a6829dcc110": {
+    "uses_idiom": true,
+    "note": "lazy from json import, showing when names load"
+   },
+   "b32205ed05e14b7ffbfbc1371af4f039d8702abb9f7ce3e26ca1a24f096f5c7b": {
+    "uses_idiom": true,
+    "note": "both lazy forms, showing when they load"
+   },
+   "a0134b096b0b319f18dd9c666c67e92ccaf0f671c3538331e209e495a0430534": {
+    "uses_idiom": true,
+    "note": "lazy import json"
+   },
+   "bcc1466a7ab00c8a34771624e5a4adb6b97d61da290ad1969aaba45c4e6b9a9f": {
+    "uses_idiom": true,
+    "note": "lazy from json import dumps"
+   },
+   "0ee6082fad587641d79a927cc4aaf1d77497448a57e84bf3d525f3a208d9365b": {
+    "uses_idiom": true,
+    "note": "lazy import accessed at module level"
+   },
+   "acfc2ee1f8a4e54395775f8891a3c59beecfb48ac6c05345fe060d40444bc48a": {
+    "uses_idiom": true,
+    "note": "lazy import used inside a function"
+   },
+   "dbc5c1cd8abe1ea33aeb4d879a2460802c03cb5d725692d0be98900f773bb202": {
+    "uses_idiom": true,
+    "note": "an import inside a function (before) replaced by a lazy import (after)"
+   },
+   "9419f27e8c378adecc5a93b217f236b7389830eaeb5794cf960c8ef901c06c99": {
+    "uses_idiom": true,
+    "note": "lazy from collections.abc for annotations"
+   },
+   "ed0c8b2d252ee41fc48068b548051a4d2d397bbc5c4ca41b1f94515ec7eeadd8": {
+    "uses_idiom": true,
+    "note": "lazy from, compared with the TYPE_CHECKING pattern"
+   },
+   "b27c210b193ddfaf51208b64dfa9c61e1f4299f7c5a05109c786f4cf8717bc6e": {
+    "uses_idiom": true,
+    "note": "sys.set_lazy_imports_filter, an API PEP 810 adds; no lazy statement"
+   },
+   "833a289bb6c857f8de47ba14cf8cc12796f365c316bf767cefeba516cd574fe6": {
+    "uses_idiom": true,
+    "note": "lazy import json, showing what triggers loading"
+   },
+   "e6ae76f478cf5941f0ad04bca1f6ca7d3d9839529fced95fb91690d30fed2683": {
+    "uses_idiom": true,
+    "note": "lazy import used across repeated calls"
+   },
+   "64ca1ae2c326445706285a083ba90fd5522abe12263cb433119eb33c21f28488": {
+    "uses_idiom": true,
+    "note": "lazy import json, showing when it loads"
+   },
+   "95adac592643181165e18a1e73676792d010497d40f48dd1a42adcd5ad824bdf": {
+    "uses_idiom": false,
+    "note": "an import under TYPE_CHECKING; the legacy pattern"
+   }
+  },
+  "literal-string": {
+   "aa5bf359014e68821ff110b87ff59455039cfed8f601350236e908a3f3efe1b5": {
+    "uses_idiom": false,
+    "note": "shows Literal narrowing; no LiteralString"
+   },
+   "da17627c3b6c92835a5afc82619d431874c6f4adac1c120d082b9adeb4734d4a": {
+    "uses_idiom": true,
+    "note": "LiteralString used, but in forms the PEP rejects (a type checker error)"
+   },
+   "388462fb7bb8b5f2e82691123986d455e1ca258fd3fa0c8e9aa5aa160b393017": {
+    "uses_idiom": true,
+    "note": "List[LiteralString] annotation"
+   }
+  },
+  "literal-types": {
+   "13de42ca1b0084b14bd72aa25f8dbcf0477bcad2d6ccb2dd257844298d375010": {
+    "uses_idiom": true,
+    "note": "Literal[4] parameter annotation"
+   },
+   "79819243f40abf053d3e60116f4ecb512af8691004ed33ab9254fbd8b91798fb": {
+    "uses_idiom": false,
+    "note": "Literal appears only in comments"
+   },
+   "ee01534302ceac4a86e7ed2cb12858bdf06dc4ffd943c4f84c58cdc2cb9fa904": {
+    "uses_idiom": false,
+    "note": "Literal appears only in comments"
+   },
+   "f1f928b97f5c80ffc376540790c9b7a4a02c883f5b34a47a8252aee75e972c84": {
+    "uses_idiom": false,
+    "note": "Literal appears only in comments"
+   },
+   "c9880193f5533aaa04f760e4e17ad052cc2ab6993570e252a5b2bbf705b250d8": {
+    "uses_idiom": false,
+    "note": "bare 1/True as annotations, the syntax the PEP rejected; no Literal"
+   },
+   "54e853254c78aa928b08aa6d433c8a22d25e1bbb05e8c8ae5ee4f90c4c3d3d42": {
+    "uses_idiom": false,
+    "note": "Tuple[1, 2], the syntax the PEP rejected; no Literal"
+   },
+   "fd06861047d9034da24fa9c5339e2a1f3632299707be7fb58189da3345fb0442": {
+    "uses_idiom": true,
+    "note": "var: Literal[\"foo\"]"
+   },
+   "6fdbea7e50b44d9aaedc76d9b032cdbae526eafdadce55de02621c22869f416c": {
+    "uses_idiom": false,
+    "note": "about Final; no Literal"
+   }
+  },
+  "numeric-underscores": {
+   "395e08ec2ddce5471f80eefa332f47eb69369ba3e535a99608087b474dba1ccc": {
+    "uses_idiom": true,
+    "note": "underscores in decimal, hex and binary literals"
+   }
+  },
+  "override-decorator": {
+   "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397": {
+    "uses_idiom": false,
+    "note": "an override with no @override; the legacy form"
+   },
+   "51ace866e5e722dd3b083c0223a0f9a990fa32a2214fca8c4d504ee651dfa9e7": {
+    "uses_idiom": false,
+    "note": "the silent-detach bug that @override prevents; no @override"
+   },
+   "2718f3f25153db244e0d2c5165c95f9bf35750ef44ca8c91adb0da3f6c470956": {
+    "uses_idiom": true,
+    "note": "@override on methods, including one the type checker rejects"
+   },
+   "d3294175498b32f45c16379541f35afbeedf771ad5a2a15ecc0c10f010fd898e": {
+    "uses_idiom": false,
+    "note": "a subclass method with no @override"
+   },
+   "de63d7d37f5820c52ba5df87423141b5e18232acb3f90b0738f2b344b2e5f95e": {
+    "uses_idiom": true,
+    "note": "@override on methods, including one the type checker rejects"
+   },
+   "0ae1b837279928763e122882012c54fdb82278facc362c7550c33d413f463862": {
+    "uses_idiom": false,
+    "note": "a subclass method with no @override"
+   },
+   "e2e4622d3aff294e583a03e3f701d15655abf60e8e7c9e9fa8a99a8278da2228": {
+    "uses_idiom": false,
+    "note": "an accidental override with no @override"
+   }
+  },
+  "param-spec": {
+   "e0e63c4ee3d27c982a1079f076176dd2abed2140986c080dabdbcae47f562f95": {
+    "uses_idiom": true,
+    "note": "creates a ParamSpec (minimal, shows the naming rule)"
+   }
+  },
+  "pattern-matching": {
+   "dfa9b047efc691557eaeaf77dd9317c8ba7aca5660eb8fc750f977c9b2018f30": {
+    "uses_idiom": false,
+    "note": "a grammar fragment written as an annotation; no match statement"
+   },
+   "3ff4ccfb66b842789e1991c97f8f3534af7e4e66cd9d8a601b461223c6af86c0": {
+    "uses_idiom": false,
+    "note": "a class with __match_args__; no match statement"
+   }
+  },
+  "pep8-style": {
+   "e397e407f4e6219397530bb2e157f72a60e0aa66d115abc25bb7335bd291592f": {
+    "uses_idiom": true,
+    "note": "conformant: one from-import of several names"
+   },
+   "1b5a936826222884d167ee60c255ab7eefa6279ccc02639f228c57cab67f09c1": {
+    "uses_idiom": true,
+    "note": "conformant module layout: docstring, __future__, dunders, then imports"
+   },
+   "619e405ed4790461dbd161c7b1160a63cca953855449a05c65eb9b5645a177cd": {
+    "uses_idiom": true,
+    "note": "conformant: no alignment whitespace in assignments"
+   },
+   "0defc9073997275a227f6751a04a93808420471927b80524c4fc92090b567344": {
+    "uses_idiom": false,
+    "note": "non-conformant: aligned assignments"
+   },
+   "47647cedab900c4d3367aa29f34a9e77b9d049518feece77b89555818844695f": {
+    "uses_idiom": true,
+    "note": "conformant: no spaces around = for defaults and keywords"
+   },
+   "3edfe81a1cf0a57226985cb180963ff0f906633598fce658608347918f87d09d": {
+    "uses_idiom": false,
+    "note": "non-conformant: spaces around = for defaults and keywords"
+   },
+   "a73cde801a76527b63a9e3cdee82d6b96d43d40d390ab13b04eb94fb4d3ef2b6": {
+    "uses_idiom": true,
+    "note": "conformant multi-line docstring"
+   },
+   "dddf941717b8b5c4288ea0c9a1a9bfca8ec5c7dccb737132ef78391dae11db60": {
+    "uses_idiom": true,
+    "note": "conformant naming for covariant and contravariant TypeVars"
+   },
+   "1d57703540a1c97c6b6999040998f51467e8579d547aa15a85eb064a615eb89e": {
+    "uses_idiom": true,
+    "note": "conformant: def instead of an assigned lambda"
+   },
+   "b199c2be05d2f4b4b30c5f7c20b9c6dd51db292c8b44362487f76df996028b86": {
+    "uses_idiom": false,
+    "note": "non-conformant: a lambda assigned to a name"
+   },
+   "293b2b6a2b48e694a6d23daa310e4e5dbedc0f9d4e5b942f2a690d8c173b6519": {
+    "uses_idiom": true,
+    "note": "conformant: catching a specific exception for an optional import"
+   },
+   "cd74839dcba7718ba65f570d52471368c5fa3eebf609b5cd613215020d7ee39e": {
+    "uses_idiom": true,
+    "note": "conformant: consistent return statements"
+   },
+   "c6ea64ac6fc1d604e6cbb2acb9a7fe7e49cf92512c3b8601f23f6f8de5c8a5ed": {
+    "uses_idiom": false,
+    "note": "non-conformant: inconsistent return statements"
+   },
+   "343e2a36ab40ecf008e80ae80a2df54b5fc911cc31d86385d1385ebd085b24fc": {
+    "uses_idiom": false,
+    "note": "a bare # type: ignore comment; nothing to show"
+   },
+   "fec7c21d9cd307b63be288c37097c985816d60ce4549bd4b7d22abc18adfc42e": {
+    "uses_idiom": true,
+    "note": "conformant: a parenthesised one-element tuple"
+   },
+   "9d2abebcf7469434ed52597d793ca94a97d9e590558a4071e4494dddbac90100": {
+    "uses_idiom": false,
+    "note": "non-conformant: a one-element tuple without parentheses"
+   },
+   "4963f992495b11aea05e059121f4ee1d2f5017450e65767b0c08e26083848c9e": {
+    "uses_idiom": false,
+    "note": "non-conformant: wrong spacing in annotations"
+   },
+   "c18fc8cdd16fa86dd226aa6e7e5f8bffbbf23f396381682572653313e355f7ea": {
+    "uses_idiom": false,
+    "note": "non-conformant: return inside finally"
+   },
+   "723e3fe11cb186f02f1a7335cabe75f4261fcb225cf455c781f901f5b1aaf627": {
+    "uses_idiom": true,
+    "note": "marked Correct: one import per line"
+   },
+   "66fd149ff913ab8a8b1822c7ebd0a433a588de5a6a044a49b4e44c32d0ebcfd3": {
+    "uses_idiom": false,
+    "note": "marked Wrong: several imports on one line"
+   },
+   "1dee7b6b745eddafdfe3541efae46f075ccf70995483efc8d69cbd65425ff6ac": {
+    "uses_idiom": true,
+    "note": "marked Correct: a from-import of several names"
+   },
+   "08c311806349518afe2ebb1a9b36ea5e9d23f7d0024ca0cdd9b213fb8b721c5d": {
+    "uses_idiom": true,
+    "note": "marked Correct: a one-element tuple"
+   },
+   "567c8f75802a7abec9971f01b9cb9e1f5e03d6fe3a1c1bfbad537ef60e6d86a2": {
+    "uses_idiom": false,
+    "note": "marked Wrong: a space before the closing parenthesis"
+   },
+   "40ab6128552eba891baf837c27b17ee2cd167e7d5ceb2d029f34068e998bf071": {
+    "uses_idiom": true,
+    "note": "marked Correct: no alignment whitespace"
+   },
+   "95a2f4415540cb404404ca84601e3d712c76246902136bd501e9278525de88c1": {
+    "uses_idiom": false,
+    "note": "marked Wrong: aligned assignments"
+   },
+   "9f82e140a47da1b85fa8df126ba1ba865889078908ad412840680de738e8bbcb": {
+    "uses_idiom": true,
+    "note": "marked Correct: no spaces around = for defaults and keywords"
+   },
+   "55d76c5f8f9a796626fde0433b13340fef221467476bb6c80e07c153b0f3f09b": {
+    "uses_idiom": false,
+    "note": "marked Wrong: spaces around = for defaults and keywords"
+   },
+   "68fc4f94aac4f0b4f0c6c6f37ff7872007d511f09680f39d90c9cd20762496d6": {
+    "uses_idiom": true,
+    "note": "marked Correct: a parenthesised one-element tuple"
+   },
+   "0cf3fb20d3f15a71bf2bd2c10090bd2d3f45f0ecd84852c82e090d09b7883d09": {
+    "uses_idiom": false,
+    "note": "marked Wrong: a one-element tuple without parentheses"
+   },
+   "ca7388864494ff8e6bda4b629f00a19c6abe295f75ca0ea2c40591f299ace931": {
+    "uses_idiom": true,
+    "note": "marked Correct: def instead of an assigned lambda"
+   },
+   "a6157dc97e660a3ca406223c02eb3c2cd1dbdfb870249cadaa7609c7f3c0c55a": {
+    "uses_idiom": false,
+    "note": "marked Wrong: a lambda assigned to a name"
+   },
+   "d74f42a6d5bdac0ccff5a411d721e0b24b82043debb7bc3d8ab9e25b415e0745": {
+    "uses_idiom": true,
+    "note": "marked Correct: consistent return statements"
+   },
+   "3abf5b803da8d0ba5b4635f0bf114004393a7e7aa15c9b7f48f5aa682791fbc1": {
+    "uses_idiom": false,
+    "note": "marked Wrong: inconsistent return statements"
+   },
+   "b94ac4ac5c4d7578d9f5135f22fee0322f56b92679e94c1899eb5fd5e35e0e57": {
+    "uses_idiom": false,
+    "note": "marked Wrong: return inside finally"
+   },
+   "a81ba090b15f06778e6488c0ad24c0cba4775299f5b19294e836600e11b29886": {
+    "uses_idiom": false,
+    "note": "marked Wrong: wrong spacing in annotations"
+   },
+   "67257d237817c64dfc53cc63cfaad44b61ffc814eb88e32d114c87e944745914": {
+    "uses_idiom": true,
+    "note": "conformant one-line docstring"
+   }
+  },
+  "positional-only-params": {
+   "22674f5db748365f046937f95d94359035163368d8d21ee1d2febd3968d699a8": {
+    "uses_idiom": false,
+    "note": "a plain one-parameter function; no /"
+   },
+   "0738283c86fadc41cfe7f7e67d462102fbdd509506c71f9d72d551745451fb47": {
+    "uses_idiom": false,
+    "note": "the keyword-collision problem that / solves; no /"
+   },
+   "5eb86787104cdc665359075421bead427db975426ba3358ca3ecae5c026d8bd1": {
+    "uses_idiom": true,
+    "note": "def foo(name, /, **kwds)"
+   },
+   "3d88f31f19b7e37932ea71fda507516951f991e6abc317fa4287733bd84db1c8": {
+    "uses_idiom": true,
+    "note": "positional-only, standard and keyword-only parameters side by side"
+   },
+   "0d56d12f776b2cfe37d313c44bdca6da9c23505810ebbd6956535c1abfe3462c": {
+    "uses_idiom": true,
+    "note": "positional-only, standard and keyword-only parameters, with calls"
+   }
+  },
+  "protocol": {
+   "f2f04f6ee0d8a32906cc127e1e80a43b95fe1ab32cac7b726f1d9780563c8924": {
+    "uses_idiom": false,
+    "note": "explicitly subclasses Sized and Iterable; the nominal (legacy) style"
+   },
+   "f15eb09625ae23834a8c09393ec185e13adf460b7ef145f871db962e7f538503": {
+    "uses_idiom": false,
+    "note": "relies on the built-in Iterable protocol; no Protocol class"
+   },
+   "d8bf68ffe7c0016924f22782c0d6a6f88180cd361350b16afbb310bd8b85f162": {
+    "uses_idiom": false,
+    "note": "ABC.register; the legacy form"
+   },
+   "337309eadcbe038efbf0ae74c99f0eeb76847046246db268098ca23be4c945f6": {
+    "uses_idiom": false,
+    "note": "a collections.abc isinstance check; no Protocol class"
+   },
+   "aa1bf236b39fcff45854dc3dc45d5ea1ea1a59ec47dcd114b92268dfd4632eb7": {
+    "uses_idiom": true,
+    "note": "class SupportsClose(Protocol)"
+   },
+   "5ac7a30ae39ba8f73c02d7df2e703b34576ee615adc17ae46860f3442e1defef": {
+    "uses_idiom": false,
+    "note": "a plain class with close(); no Protocol"
+   },
+   "8d8515a0997ca58c956c466775266baa54bfda394f2356ec53460f583a24ddb7": {
+    "uses_idiom": true,
+    "note": "a Protocol with default and abstract members"
+   },
+   "5dfe1c706d43207b53d0ef03fa18a87f6359ad6ac2ddf6974b1b4de007a3b7f3": {
+    "uses_idiom": true,
+    "note": "a Protocol with attributes, satisfied structurally"
+   },
+   "0a171522ca598ab2035b8bd069f0eaf12ba5857aaa1f274045757f062f389851": {
+    "uses_idiom": true,
+    "note": "a Protocol combined with Sized"
+   },
+   "5b42dcdbcecad76612768a6d93abc7bf43dd52c75efaeabd335369257ae8b412": {
+    "uses_idiom": true,
+    "note": "composed Protocols"
+   },
+   "87b8b954bd83417c39d899b1c3ad07b9e6d4ea5376ef482523fa755d2137f938": {
+    "uses_idiom": true,
+    "note": "a callback Protocol with __call__"
+   },
+   "b1c52204a02a529176eacb438170bfc966a8bce9e8ba9e9fc6fcff9abf90941b": {
+    "uses_idiom": true,
+    "note": "a union of two Protocols"
+   },
+   "d5693d367c3dcfef6a1e14184954e1dc69f72bffba492507451eb5a88295bc29": {
+    "uses_idiom": true,
+    "note": "unions of Protocols and a combined Protocol"
+   },
+   "5b18c4d6059285062c9ef1a278c2d39a0d53fea0385b815857fc965054d1b78f": {
+    "uses_idiom": true,
+    "note": "Protocols matched against a class object"
+   },
+   "bca384d23c6b8a73fd6b7561e96395671dc5a1dfea252c1a093ab6b0c3a56a89": {
+    "uses_idiom": true,
+    "note": "a Protocol passed to NewType (rejected)"
+   },
+   "822ebc7bda25e9fcf384b0e29a8bde82568fe1bae56c7ce408966da5bcb02f60": {
+    "uses_idiom": false,
+    "note": "a property versus an annotation; no Protocol"
+   },
+   "7be39abc415667ce64f92b16e33a1ee25e354f4ed20b268503c736d9e198e010": {
+    "uses_idiom": false,
+    "note": "uses the built-in Sized protocol, not imported; no Protocol class"
+   }
+  },
+  "readonly-items": {
+   "cc54a8e61fa1dc25661de24de04226ecb9cdd6255ca3b8ff99fbc9600210d6be": {
+    "uses_idiom": false,
+    "note": "a TypedDict with NotRequired; no ReadOnly"
+   },
+   "29d4916753470e692a15c6db2a037bac108712a001268cb9c8c0c4fccb7e68d4": {
+    "uses_idiom": false,
+    "note": "a Protocol with overloads; no ReadOnly"
+   },
+   "9cfa407700be394deb1b9fce3247a868c67d1848eda962556c9a76b4fd9cbfd3": {
+    "uses_idiom": true,
+    "note": "ReadOnly[...] TypedDict items"
+   },
+   "621b5fc3fa492fd6ec9a60da20c7371caa428aeaa2f7af0a0ba1ba7187aeaa23": {
+    "uses_idiom": true,
+    "note": "ReadOnly[...] TypedDict items, including nested ones"
+   },
+   "07f01dba311b08ebdc9dc85d62926631628ce65f8fc8957fb7425eac3cc2b265": {
+    "uses_idiom": false,
+    "note": "TypedDicts with no ReadOnly"
+   }
+  },
+  "required-notrequired": {
+   "674ac5d4cc81326175873ae1aba770827cf057ed9a7cee1f4944257b55ccf1df": {
+    "uses_idiom": true,
+    "note": "NotRequired[str | None] in a TypedDict"
+   },
+   "ccd6a918675025d924340d0a11cb35fb6f15604a0ffb75645a50476835de9f0a": {
+    "uses_idiom": false,
+    "note": "a tuple of TypeVars; nothing about Required/NotRequired"
+   },
+   "6db93ce3277470b472ab1ee587bad759fa743758d9131a2ebcda5ffe4ba934da": {
+    "uses_idiom": false,
+    "note": "variable narrowing; nothing about TypedDict items"
+   },
+   "eb4c302fd99dc2b0150ae36a78c771b39d2618a021095642598cc3ff2a3eac94": {
+    "uses_idiom": true,
+    "note": "NotRequired in a TypedDict, imported from typing_extensions"
+   }
+  },
+  "secrets-module": {
+   "1378ea13c8c0331643701e4c94f2acc36b06cf9e5313dee32c9c4e3a68a13aed": {
+    "uses_idiom": false,
+    "note": "sketch of how the secrets module is implemented (random.SystemRandom); never uses secrets"
+   }
+  },
+  "self-type": {
+   "e54cb761e961337705fd761bf3091a8149985396762dbaebdc4df9e60251757a": {
+    "uses_idiom": false,
+    "note": "an unannotated method returning self"
+   },
+   "00a4d751b183d79e6069a155f977463e38973184f6d7ea6572ffaa675f861f39": {
+    "uses_idiom": false,
+    "note": "unannotated, then annotated with the class name; no Self"
+   },
+   "16fbda685fed09e49f9fada8c56a0ccb99aa80c3aecde6355822078243b90db4": {
+    "uses_idiom": true,
+    "note": "-> Self on a base and a subclass"
+   },
+   "86a82db03f9decbf619dcca3c5f70e31e86b72559ddfee4c517739bfd8f1e2f1": {
+    "uses_idiom": true,
+    "note": "-> Self"
+   },
+   "f000cd83d6a701cef95c67eb8c4222f9dba7f14ea1d0192f7694cfb0c013aac8": {
+    "uses_idiom": false,
+    "note": "TypeVar(bound=...) self-typing; the legacy form"
+   },
+   "6d208259e4b37f0b87dacdcf5b7819ae68c6ed7418cd504d622f9528b8dd7cca": {
+    "uses_idiom": true,
+    "note": "Self alongside the TypeVar workaround"
+   },
+   "da365c1e57d4d9cc81f1982b607141a3a550a2addb096331633bc394a40fabbf": {
+    "uses_idiom": true,
+    "note": "Self alongside the TypeVar workaround"
+   },
+   "7a25f17a4b13ad3e9f4bf173160fa758db17fc4f676226d8aa23f4a92a6682d3": {
+    "uses_idiom": true,
+    "note": "-> Self on a classmethod"
+   },
+   "d972f601edd0671019111688369877c1293c5465c1b8d421a42bf5302fa765c0": {
+    "uses_idiom": false,
+    "note": "a TypeVar named Self; the legacy workaround"
+   },
+   "67bf5b8d4d758f10f9b74f1aeb250590d99254cdc686f70b1730f9bef9bb6e7c": {
+    "uses_idiom": true,
+    "note": "Self in a Protocol"
+   },
+   "4ebc95186415589f3f9fd8f9861e6c31c5259ea11f6e7eda3063f5a54ab1d3c4": {
+    "uses_idiom": true,
+    "note": "Self in a Protocol, alongside the TypeVar workaround"
+   },
+   "a0fa3f86ea1cb771ab7c9f18e4311f46bd5cb1114d51b67173864e128dff717d": {
+    "uses_idiom": false,
+    "note": "an unannotated method returning self"
+   },
+   "f2861de7b59953edd44488eafb0f2bf0ae7e9141cfd9bc4f65e2b8eaf746f785": {
+    "uses_idiom": false,
+    "note": "annotated with the class name; no Self"
+   },
+   "8b45661cd4780de1f667a7972fa79befa591eb02b7214cec49de1c87fe85c3bf": {
+    "uses_idiom": false,
+    "note": "class-name annotations and the subclass problem; no Self"
+   },
+   "d23694ba0c279f2fca2e50a5d6c15781df791611860555498d225f0710f35535": {
+    "uses_idiom": false,
+    "note": "TypeVar(bound=...) self-typing; the legacy form"
+   },
+   "4cb85b3f4c3d7e3419d07450cd17bea418fb24c7926d548e7ddd40fd9d4f47a0": {
+    "uses_idiom": false,
+    "note": "a classmethod annotated with the class name; no Self"
+   },
+   "aefc567a515d5e7d3dbb7fa5c90699798d7c683f0d3a45fa5263ed15c69876d3": {
+    "uses_idiom": false,
+    "note": "the class-name problem for subclasses; no Self"
+   },
+   "a3949a8cc2967002eb9e67fa9a52a49c02d8db5294f68488a1273816b92ddf82": {
+    "uses_idiom": false,
+    "note": "a generic dataclass linked list; no Self"
+   },
+   "b6dd7569185fc216cbe85e5e82df296db0a23ea8ff080cffb8ef62b99d767eac": {
+    "uses_idiom": true,
+    "note": "Self in Protocols, among other forms"
+   },
+   "bbff97b3a3d4a59eb3d03fa385a1b891df3b6517a4394e97c756afea020d14ea": {
+    "uses_idiom": true,
+    "note": "Self in places the PEP rejects; Self is not imported, so it runs only because 3.14+ annotations are lazy"
+   }
+  },
+  "sentinel": {
+   "41f7590dc2baede414a299089528d959921f25d58ae57e1d005774e73965aed5": {
+    "uses_idiom": false,
+    "note": "a None default; no sentinel"
+   },
+   "39c3d16caa445e24e538c39ff278f56358eab78e0750a7bd7c8442d96fe57ba0": {
+    "uses_idiom": false,
+    "note": "str.find returning -1; no sentinel"
+   },
+   "ed23d0de64aa9a561953db533c3683c0e6c302b3a61981775bae368636bd9d25": {
+    "uses_idiom": false,
+    "note": "_sentinel = object(); the legacy form"
+   },
+   "f70a5bf67de45ef3f7b5b8f0450f7dad01bd15aea75e36bee6ceaa1983153a03": {
+    "uses_idiom": true,
+    "note": "MISSING = sentinel('MISSING') as a default"
+   },
+   "c669183129fd6934de48305216d24e2f5addbce7d16eb9f788f59aaadde925c9": {
+    "uses_idiom": true,
+    "note": "creates and displays a sentinel"
+   },
+   "936cf75800ba3f2be83e94b7c9a6605bda5a8176d1eb0518e102112ca1df2373": {
+    "uses_idiom": true,
+    "note": "a sentinel used both as a type and as a default"
+   },
+   "5d5f85646a81abbdb859d40e2888daa9562d01a04ed7bec4dc70e9ce7dff9687": {
+    "uses_idiom": true,
+    "note": "a sentinel narrowed with an is check"
+   },
+   "310d8eba6002ccf3ec808e6fab2a46e053371912c9ad43a7071e3d46e0513f46": {
+    "uses_idiom": false,
+    "note": "a placeholder class; no sentinel"
+   },
+   "85a5f0bb315dbd8fee7d375e50d84f414096ccfcd6528f4c76fedec309914a93": {
+    "uses_idiom": true,
+    "note": "a sentinel as a class attribute"
+   }
+  },
+  "str-affix-removal": {
+   "dbd8ff79a95f676feee00ef885a49196a41edfe79b295cb2f9624ddf22b0a23d": {
+    "uses_idiom": false,
+    "note": "a reference implementation using startswith and slicing; the legacy form"
+   },
+   "e25745d9456f8d1bfa7a02f6e6fec7554138ffbc16d4956565c19fa853072e6e": {
+    "uses_idiom": false,
+    "note": "strips quotes with startswith and slicing; the legacy form"
+   },
+   "f5c1c94ad1c4132bf7bdc6e52d5c826fd7fe64eabb0ee700132e3701db5c3000": {
+    "uses_idiom": true,
+    "note": "removeprefix and removesuffix"
+   },
+   "bcebff19026fb433c9b9fab7ad94f3e6c202e9052b1871d67f6305e55159ba65": {
+    "uses_idiom": true,
+    "note": "removeprefix in a loop"
+   }
+  },
+  "template-strings": {
+   "f38f2ea94c28329d2d898910b5e5a8fd1cc4afa570c11990d5cdfe85c0245f32": {
+    "uses_idiom": true,
+    "note": "a t-string checked against Template"
+   },
+   "1b47fa11f54d86bd98abb6ecdf765fec37ace9a0b851c13e9c9e2b7192d62efa": {
+    "uses_idiom": true,
+    "note": "a t-string's strings and interpolations"
+   },
+   "cf8fd3cb4b80c335f9876ba1287843f1eb204742cb9e2fa2cd85c5b3c16a070c": {
+    "uses_idiom": true,
+    "note": "a t-string interpolation value"
+   },
+   "13b38d827f2cc4497da09d1a208b308b4728c005e72a900df893d81a60cb4db7": {
+    "uses_idiom": true,
+    "note": "a t-string interpolation expression"
+   },
+   "fb97955b469607c4114dcaa4a09290ffe6af846f78c58734578e0464d2065825": {
+    "uses_idiom": true,
+    "note": "a t-string with a !r conversion"
+   },
+   "40df35f337ca40a1eb268054f081ab6f0375d6f371773cd52bed43e473377925": {
+    "uses_idiom": true,
+    "note": "a t-string with a format spec"
+   },
+   "c68c4b3106dc7f8eaa841cb97a2d258c4267304c6359474ed2540d74bf7c55ab": {
+    "uses_idiom": true,
+    "note": "a t-string with a nested format spec"
+   },
+   "2166babe7c31e3309d2ee7b562750dde486a14a8ffe488a2d0d8403082629110": {
+    "uses_idiom": false,
+    "note": "a sketch of a property on Template; no t-string"
+   },
+   "c0b2d959467cf9c79eedb1f755567e19f486341d4a10e056522afd08c3df4367": {
+    "uses_idiom": true,
+    "note": "iterating over t-strings"
+   },
+   "b62da33ccfd2017cc6ac29dcba569132797c2dfd41a5db2afb19ec8ecadc1f9b": {
+    "uses_idiom": true,
+    "note": "a t-string with adjacent interpolations"
+   },
+   "c54709051f976554e8bcd41fb77b02953b672831707bdc476fce791e68a7b72a": {
+    "uses_idiom": true,
+    "note": "a function that renders a Template, called with a t-string"
+   },
+   "63a7801084f36c2fcf83a5e1515eafd0dcbe4dc3e69b40b8090266789245dbea": {
+    "uses_idiom": true,
+    "note": "a t-string with the = specifier"
+   },
+   "87aafc223f23ebf149a356f9cad8e2810b21fc6a1127daa3aa70b1f77aebb730": {
+    "uses_idiom": true,
+    "note": "a raw t-string (rt'...')"
+   },
+   "80ea92f07048060eb699fdf29ff28110c6bc727528bd8aa41cefefbccfc20195": {
+    "uses_idiom": true,
+    "note": "a logging formatter that handles Template messages"
+   },
+   "82b26b5e1cb983b70d554c34d1a7fadc9e932d30cd85f7b81e551ee7c441d7f8": {
+    "uses_idiom": true,
+    "note": "a logging formatter that handles Template messages, used with t-strings"
+   },
+   "3dcc4a7e6fa74f25408a4dc472159cb6db1c0d347b468e0ba544edc30f53611c": {
+    "uses_idiom": true,
+    "note": "a t-string interpolating a lambda"
+   },
+   "48ee7a03a4a469e13f228cc4fb006674c431b6a0814bb3e367a34f0e633b57cd": {
+    "uses_idiom": true,
+    "note": "a t-string with await inside an async function"
+   },
+   "6932ec53296a89bf7dc9a762d8d27f75ba8f595491f89a2e98d18e9cab91aac2": {
+    "uses_idiom": true,
+    "note": "a t-string interpolating a coroutine function"
+   },
+   "183994c127b517442199b1c0af5375134f4309df188596acf7c5869712c95b63": {
+    "uses_idiom": false,
+    "note": "str.format; the legacy form"
+   },
+   "acb65de97b6d382cebd2e3f98fbdbc4284fb72ec1efc8f3e557db1d8f82771da": {
+    "uses_idiom": true,
+    "note": "t-strings with empty format specs"
+   },
+   "1dcb40ec81169ff54a6fa1f42eebc0ea7e717844122b6ee11946bd797c7293b9": {
+    "uses_idiom": true,
+    "note": "t-strings with = and !r"
+   },
+   "aaf8e1ec5e56022f29c03ba1928ac593eafa41278849dd4574946e92362fa867": {
+    "uses_idiom": true,
+    "note": "t-strings with plain and nested format specs"
+   }
+  },
+  "type-alias": {
+   "2ae0e37ae014d458b741737048f3bf9fbc1a231733465e896844aac4c1f9e692": {
+    "uses_idiom": false,
+    "note": "a bare-assignment alias; the legacy form"
+   },
+   "9c692bdbad459235caa6bd89a802c6de739dc5051e47b6affa177229c3453917": {
+    "uses_idiom": true,
+    "note": "MyType: TypeAlias = \"ClassName\""
+   },
+   "a12941516905fc0963486b6d13c17727f2b8ee5f0de5b7607b6fb30f80274508": {
+    "uses_idiom": false,
+    "note": "shows implicit aliases next to typed globals; no TypeAlias"
+   },
+   "76ae831157c983dd5fb5e25f933846eb4232f9518c1cc8fff08c19ea17cfc7df": {
+    "uses_idiom": true,
+    "note": "x: TypeAlias = int alongside other assignments"
+   },
+   "f211fe9a4f90c6a344653aeb0c663e7aa9747f0ac0e20a03210d045285e0b3e8": {
+    "uses_idiom": true,
+    "note": "TypeAlias, but subscripted, which the PEP disallows"
+   }
+  },
+  "type-form": {
+   "55eaf3336227fc70c466e85d4e3dbe8ee26fb91323e7ed3ba714d05cc551e00c": {
+    "uses_idiom": true,
+    "note": "TypeForm annotations"
+   },
+   "9ae1c0d6f465c96bd70ebd81f4eff2a93211834701e8c8ebbc4717dd928e2c09": {
+    "uses_idiom": true,
+    "note": "TypeForm assigned a string annotation"
+   },
+   "9b4bd8c6fcc6ab100cdaab9f8369977d5989ddaeedacabc01619bc210db79734": {
+    "uses_idiom": true,
+    "note": "TypeForm annotations, one of which is a type checker error"
+   },
+   "b05b4a51dab39f63432bde8881ac7ddc432ee7676bd1a27f10963363499b8818": {
+    "uses_idiom": true,
+    "note": "a function taking and returning TypeForm[T]"
+   },
+   "a716aa5ec5f621620c8bfa5af338390fe31d6b5a8dbb6c867a626ace636c9ad6": {
+    "uses_idiom": true,
+    "note": "a function taking TypeForm and returning a tuple of them"
+   }
+  },
+  "type-hints": {
+   "1732d8116959eda493913e7953d8cb94679c483e3cc312ac1738d0ce6571e8b0": {
+    "uses_idiom": true,
+    "note": "an annotated function signature"
+   },
+   "3c7513d463ce1cea72226c755379dceec34b3e773910acb5f8fad16039fa9373": {
+    "uses_idiom": true,
+    "note": "an annotated signature using a type alias"
+   },
+   "aa877681abf27e19e9408684d5505983852ece21f0ca33029da5a504da55b069": {
+    "uses_idiom": true,
+    "note": "annotated generic functions (and one # type: comment)"
+   },
+   "14192600b3f1dd7bc78c7f19bde2659fd642d851b1481736290dbb5729e08cf3": {
+    "uses_idiom": true,
+    "note": "annotated generic functions (and one # type: comment)"
+   },
+   "fbaf9eae5d324ada4925aa409ca3fcbd85278421a634428287c44ebb3dd9c521": {
+    "uses_idiom": true,
+    "note": "an annotated generic function"
+   },
+   "16305529939056dd8d0f0142f272e06c4b6343e5b9477bd2e5607f06d5eaec7d": {
+    "uses_idiom": true,
+    "note": "an annotated function with a constrained TypeVar"
+   },
+   "df45aca6aded31713b53e322fb72a0781711b12a355e4ac542745676ae8f9dd0": {
+    "uses_idiom": false,
+    "note": "a generic class with no annotated signature"
+   },
+   "54227520a195dcaf9419f260216ed4af84ae1e2d538e471a94f76a0513d1e31f": {
+    "uses_idiom": false,
+    "note": "a generic class with no annotated signature"
+   },
+   "22c394709536ac5e753069bb7028ec9091fa49f380cdf1b44a1812293a0f0d88": {
+    "uses_idiom": false,
+    "note": "generic classes with no annotated signature"
+   },
+   "1b8b808f18bb2a8324f1a838a2e4204aee37484c052ee6d5a3d58b031e892acb": {
+    "uses_idiom": false,
+    "note": "a class subclassing Iterable; no annotated signature"
+   },
+   "84786ad91719c6811caeedd74ae39957d972f74458d39dc6d022f18829be6953": {
+    "uses_idiom": true,
+    "note": "annotated generic functions"
+   },
+   "157441feebae1b4763fddc3f95a7fc43273fafe7b16b17dc44316cd220d5a3e3": {
+    "uses_idiom": true,
+    "note": "annotated generic methods (and a # type: comment)"
+   },
+   "519c0f59d20fe7cebf523034bea455d1a9b8960d9c3fc655caa7df67d1fceecd": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "a3d9722319e7ce1eb0977204e90735b8cf539ab2eed30941379705beaffbb229": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "ba883d0fb58be95db88da49bee3439c71ddbd51083fca06b5076135ae9d61e6b": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "258a3137cadefc7abe3770fe08f6ae3c4ac585a070fe5c81e576de2cc380becd": {
+    "uses_idiom": false,
+    "note": "a generic class with no annotated signature"
+   },
+   "2bc378f4e45e426f5dbc97c10d47c6cb047792fa738a3517cf5fe34fb7674104": {
+    "uses_idiom": true,
+    "note": "an annotated __init__"
+   },
+   "6b2f9c6a2af8722ce2ed53193b1d4770dd57b7fdddf3ceb97f61c77c3daf1b28": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "b4fb514fbe64cd8bd89df0d2681280e803476656858c07d6447cb41a539b14df": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "be954b2915d15b602ee0927daf252ce83ddd99d9ad56835c833ea309e307b2fb": {
+    "uses_idiom": true,
+    "note": "annotated methods"
+   },
+   "9b94b79ed5d8d5b2fe2510c62d4a124405153199393257346e28cbc418cf7f96": {
+    "uses_idiom": false,
+    "note": "a generic class with no annotated signature"
+   },
+   "b444f2e34159e9de518539955373e2fc53160ea4ed962d54ff7f4e1d4f7dd520": {
+    "uses_idiom": false,
+    "note": "a generic class with no annotated signature"
+   },
+   "f8e1ab96bc42cc1b8ccea03a98a05d6b873c1bd124ae129d76bce4b9e779bd04": {
+    "uses_idiom": true,
+    "note": "an annotated function with a bound TypeVar"
+   },
+   "6659a1cb5a45ca53a4ec33105a671dc658970c3fd36148656159bcfa77f1b2f8": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ with forward references"
+   },
+   "363cc5a89ae3c411f089eb2df475ae816ba0b697d97a122332847bf528856326": {
+    "uses_idiom": false,
+    "note": "an unannotated function; the legacy form"
+   },
+   "1a24ab4e0b75b8123814394fb0e19d0a40d3d200ccfbe4181ac3a36119dbca3f": {
+    "uses_idiom": true,
+    "note": "an annotated function signature"
+   },
+   "acdd6b42d93dc6ff48e3a6e84fe77ae197a91896be5afb72bc77bcfa79aebf3b": {
+    "uses_idiom": true,
+    "note": "an unannotated function followed by its annotated version"
+   },
+   "5caa2a7f802a0a5a5ca5f2c49a66e8f9e15984356cc8971ef7f907e4697637e6": {
+    "uses_idiom": true,
+    "note": "an annotated function signature"
+   },
+   "01347a5187491b18d8a4256c1060cdebb84f912b2cac50b16fee33cc6ecdb471": {
+    "uses_idiom": true,
+    "note": "annotated function signatures"
+   },
+   "5a963084eaf65d2b35cd5d49d934c8c0ff3a18591bf028465b23e4080146b002": {
+    "uses_idiom": false,
+    "note": "class definitions only"
+   },
+   "9d7dffbe423f625f00222ec8e1227bed0fff72093fd1c4f017281be1288331cf": {
+    "uses_idiom": false,
+    "note": "an unannotated function; the legacy form"
+   },
+   "cdf38c2483502f69613a04560c69e1562b1e5af61403b6d9b22b153b17e5a0c0": {
+    "uses_idiom": true,
+    "note": "an unannotated function followed by its annotated version"
+   },
+   "518ee9d2a2718bd9fbf3b1e014048889f91bdcd67ede0aa25d8a177e0955463d": {
+    "uses_idiom": true,
+    "note": "a string-annotated signature under TYPE_CHECKING (and a # type: comment)"
+   },
+   "9bcdbc14d7dbc32613086de0176f52cf04013cdddc7e01cfa2c9c47d1b08d6be": {
+    "uses_idiom": true,
+    "note": "annotated *args and **kwds"
+   },
+   "d5b8f66bb29f8e9acf2da5c9b50fce3e87ef37a49d396441dcff7112db1d4336": {
+    "uses_idiom": true,
+    "note": "annotated *args and **kwds, with calls"
+   },
+   "457059286978b34a7769d0245e22e321992138d3f9861099289be13a920436fc": {
+    "uses_idiom": true,
+    "note": "an annotated positional-only-by-convention parameter"
+   },
+   "376ae8997d34b78abaff85a57c690b8b730a9a31d9d01ca8844c494770bf43fd": {
+    "uses_idiom": true,
+    "note": "annotated async functions (and a # type: comment)"
+   },
+   "8e0b3fb0b65bd27c675d2a396edfb62f61bf7a28c7e1e93b7fd158b1fab9a6cf": {
+    "uses_idiom": false,
+    "note": "# type: comments only; the legacy form"
+   },
+   "3b10bd03efffbd5a3aa4c5438f15ec438bcf90bd5ca78812c15f266a183f4de8": {
+    "uses_idiom": false,
+    "note": "a # type: comment only; the legacy form"
+   },
+   "746de3feb8ec179f5cab74094808cc75ff5827eb576de0cc01b2b20667f26b58": {
+    "uses_idiom": false,
+    "note": "a # type: comment only; the legacy form"
+   },
+   "c5be91c1a5c1b2c6ecb2b7f581ec7644a845867b469b4fa00a96a21c56aaf32c": {
+    "uses_idiom": false,
+    "note": "a # type: ignore comment; no annotations"
+   },
+   "294e7d58276a0058442f17b1aefd281579ddb10ae05e47a9d6a4d476e7757260": {
+    "uses_idiom": true,
+    "note": "an annotated function using cast"
+   },
+   "073d9894fc6289cc3b78e74a4a748dbe40924942956340eb9bfd4a5a537c4053": {
+    "uses_idiom": true,
+    "note": "annotated overloads"
+   },
+   "7e361557d1b5dd05ac8aeec3db998521256710afde2bdee381f7cc8c374a25d7": {
+    "uses_idiom": true,
+    "note": "an annotated method using Union"
+   },
+   "9b3ef11e2d671dbfa3b34bc58ec815267349e5d48ac60a2ef54093ee51442501": {
+    "uses_idiom": false,
+    "note": "a # type: function comment; the legacy form"
+   },
+   "4d8f194e91de6bc26d81715ade8de0fb1078ce90544326f1dd4ce9df7556e252": {
+    "uses_idiom": false,
+    "note": "# type: function comments in docstrings; the legacy form"
+   },
+   "5cde7b4833843fea3ddb2c58fdaa5204c5f69b514dd4a027df54296269c236fc": {
+    "uses_idiom": true,
+    "note": "an annotated method with the __future__ import"
+   },
+   "4f0456da6b844150fb59f6ce141658d74bdecd31566f9f8446a6c6cd8cbfaeeb": {
+    "uses_idiom": true,
+    "note": "annotated methods in a generic class"
+   },
+   "416654d3dffa0801c83d88a8dfd0426438438617066b1eeedb68c769533e523e": {
+    "uses_idiom": true,
+    "note": "annotated methods in a generic class"
+   },
+   "22fb7405411bfd9c7b92b0a3ff6e1c706a90be91387b58c9b20bb64c6635178c": {
+    "uses_idiom": true,
+    "note": "annotated generic functions"
+   },
+   "1e0d843faa899057f6736bc32263ac91b493e41e40f6ff3a0be41670a5f7c29b": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "b42dfae1bafd7344f4b4e9878c0c32a0a89ea050ab3cf306d332cf049149d664": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "3ea47de03103b745dafe8c13a8d3b0b1a6c9e15d845a4a365b52fb5911a55f45": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "03961e1530cfd22d791cd0e050aaf2a3e9162d28ac0c1c28adfbcaf2c31da972": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ (and a # type: comment)"
+   },
+   "d93e3160165292e0574fdd437c4a7c1145281b055c3fbb9bd0d0c1f7596413c3": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "ba0dd3cf7c34a42aa0b6cc5396c0b391b69acc034e0c665acbe64f1166c19cf6": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "584651ce7e74a2903ef686a0aaaf9ee61998a49243c3543e58b912235fadfd96": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "f97b5dfc9c5bd9e25b2cd8d13581386446d5fd32a0bb925df0b22deb8d4c0ed8": {
+    "uses_idiom": true,
+    "note": "-> NoReturn"
+   },
+   "6c0e22421c1655360d7f57eb7664db223988035d4dce39c4f981e630de50794f": {
+    "uses_idiom": true,
+    "note": "an annotated function signature"
+   },
+   "cdd9174286b4c7377c903f2dc0f9bafa8ffadf83439c419107546edc3e3e2b20": {
+    "uses_idiom": true,
+    "note": "annotated signatures, in forms the PEP rejects"
+   },
+   "8518f0fa3a8f22ade4afc81fe8291e6495d30755bdc3b0dc49fcace256fe365c": {
+    "uses_idiom": true,
+    "note": "annotated parameters with double-underscore names"
+   },
+   "c40fe4e115bbad4f42950f0444849fd2689e176fdf13e0f10c2d7d6b9cda5852": {
+    "uses_idiom": false,
+    "note": "# type: comments only; the legacy form"
+   },
+   "915837e663e2644d23d15ac0b0c98ca30d5768aad8fd1aa8144d83fcbb2d7521": {
+    "uses_idiom": false,
+    "note": "a variable annotation only; no annotated function"
+   },
+   "ef2fb801243ddba26345f8895e64601c311412e001decb14e02998e0fbd90ad0": {
+    "uses_idiom": true,
+    "note": "an annotated function with a constrained TypeVar"
+   },
+   "3cab618c0404e3c34f5322f3d4521c48401b158278afcd4178dd30c8587cf3aa": {
+    "uses_idiom": true,
+    "note": "annotated generic functions"
+   },
+   "a3f17f83c5c850e3aa2d5b01a483b028f27b7b05e94c95a04115348f20be5fd4": {
+    "uses_idiom": true,
+    "note": "annotated generic methods (and a # type: comment)"
+   },
+   "e6e101d8d544c86f41b9cf4d3369441b47d6a78a24208cb0da157d70ae13d690": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "41249342372ab62568b7779799e2c57436b25780fd4ff5525055213889c5af29": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "2bc499b4b2a3b96d8a8dc38e1b746dcd3982aab6c004c73d7fbe1c1967d21f66": {
+    "uses_idiom": true,
+    "note": "annotated generic functions and methods"
+   },
+   "d213fc9e0e26fc972924e60162e396a9869cd94aa97e9c6a1421ca422acc3ff6": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ (and a # type: comment)"
+   },
+   "3da216fe5f4681735176bea82272cb5caf0a86ef8feedb1ed296eb5698bfefeb": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "6aebea9ec769d41efac877d9ed761c1b88efd2e4069feb2b0b94b4719998f966": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "329cf86f82178ae44c909df74049cbf25135afca7dbc49cadef52d6e8c017564": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ in a generic class"
+   },
+   "c1eb597ec6e675530ea6eb240da43894886ad8e970bbba23ee0ebed605cb5bce": {
+    "uses_idiom": false,
+    "note": "# type: function comments in docstrings; the legacy form"
+   },
+   "db34fef7c3c2603ff9a7640e3b291999b50993e5e1a56acee7de19f28a6507b7": {
+    "uses_idiom": true,
+    "note": "an annotated function with a bound TypeVar"
+   },
+   "f9a072b7d69378c184a17e64d604a3effc4920970663e4a4260dd5dd8e9400c9": {
+    "uses_idiom": true,
+    "note": "annotated overloads"
+   },
+   "bb5c904e743f65db1517e7798508853c23debdcb034a3ca7b76a825667f2b7f3": {
+    "uses_idiom": true,
+    "note": "annotated overloads and a Union method"
+   },
+   "f64c8b2dce256ce4151b5e5a7e8552d28f8ef0132cc311065c92f6ef8a234775": {
+    "uses_idiom": true,
+    "note": "an annotated parameter"
+   },
+   "616a7046d25062e76d8629496f24378b81edebd4b72e0bb26eeac045f445d4a2": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
+   },
+   "ec60c7949c397fa11781e0c7cf355c6a7b193da3a9f938207a68d69eaea7ab7d": {
+    "uses_idiom": true,
+    "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
+   }
+  },
+  "type-is": {
+   "7bbd419aa42b9e0e1680461791f75bc1c5e033fdb29a5bc14769fb1a3630684f": {
+    "uses_idiom": false,
+    "note": "TypeGuard; the legacy form"
+   },
+   "d80f5332ff5615f5dca068e408531e194075bb882c3de7a1244387e6a3569a95": {
+    "uses_idiom": false,
+    "note": "narrowing with inspect.isawaitable; no TypeIs"
+   },
+   "c0b087b991376e4ec6300719943e11eba0a02190aaf9e6d443112df85f52b5f7": {
+    "uses_idiom": true,
+    "note": "-> TypeIs[str] narrowing both branches"
+   },
+   "60d897726ae9314484fc7f5671e21d43ae84c1d490c89f0abd5cded5e9d1a3f1": {
+    "uses_idiom": true,
+    "note": "-> TypeIs[Awaitable[Any]]"
+   },
+   "b7dfb82c50410ea6a7dbbebd1a35ef61de08254b3626359e56623c2b54759f32": {
+    "uses_idiom": true,
+    "note": "TypeIs in a form the type checker rejects"
+   },
+   "459fe8628d8130d9760c0145763013df1442ae54866301876d1ecad85e7ab962": {
+    "uses_idiom": true,
+    "note": "-> TypeIs[Direction]"
+   },
+   "1920ddc60b2137dab38682a7a8deabfc36d4cceaaeab182b316593706be0ce4e": {
+    "uses_idiom": true,
+    "note": "correct and incorrect TypeIs functions"
+   },
+   "5a389f8204ebdafda816d8a51a323ba95f67e84357cf0f8b3a8032f90b74a7b4": {
+    "uses_idiom": false,
+    "note": "call sites of TypeIs functions defined elsewhere; no TypeIs in the file"
+   },
+   "2d2912d52f352011c74e116cbc442716e79ee87cf4041a506f4f228b0f6f221d": {
+    "uses_idiom": true,
+    "note": "-> TypeIs[Point] for a TypedDict"
+   },
+   "7713217c17e95ecf94c2d89f6a623e72215281ccb0d1c39e3dadbe097549c572": {
+    "uses_idiom": true,
+    "note": "TypeIs compared with TypeGuard"
+   }
+  },
+  "type-param-syntax": {
+   "2354178ba8a39f3d5664455ee2a7a297336af560e8bec789b0ae5a59cec07c98": {
+    "uses_idiom": false,
+    "note": "TypeVar plus Generic; the legacy form"
+   },
+   "4ddf1154a00dd7cf741cabd03b8bf37c4aaa754dfc845b3f307ad7d62d0cdaf4": {
+    "uses_idiom": true,
+    "note": "class ClassA[T: str]"
+   },
+   "92b52ecddb07a139eae9b3d6543f2e08f16af575ad5813253c12b33ceb22cd10": {
+    "uses_idiom": false,
+    "note": "a TypeVar-based generic function; the legacy form"
+   },
+   "77a70cb9837b7c87790da3409c08d36d71cb6aeed5911d7d295cd8cc742c0f2c": {
+    "uses_idiom": true,
+    "note": "def func[T]"
+   },
+   "493716452e26bd4438e9eafdb2bfee3d839b360717bc23e5856e7b5a32bd5ea6": {
+    "uses_idiom": true,
+    "note": "both forms side by side"
+   },
+   "856bf5cf641ac2a21c3ac085f660ca2d938fa7fbbf9fdf9790b39fb263cb0bd2": {
+    "uses_idiom": true,
+    "note": "a generic type statement"
+   },
+   "e761479091f39fc342195732617f297cc5c6992bb2f20c938fcbdf34da7811d6": {
+    "uses_idiom": true,
+    "note": "class with T, *Ts and **P parameters"
+   },
+   "33b67bf935c29289837dde5888352b3c5c829220ece9b941fb927f83be08660c": {
+    "uses_idiom": true,
+    "note": "class ClassA[T: str]"
+   },
+   "d94c8692bfa63755eebb03b5878d27a6547771aaee6f3ffdda0c66c094ef844d": {
+    "uses_idiom": true,
+    "note": "type-parameter bounds, valid and invalid"
+   },
+   "61310835ad98753260480fa41f3c5c64be19cbc975504e3c16e20faf4d97f1be": {
+    "uses_idiom": true,
+    "note": "type-parameter constraints, valid and invalid"
+   },
+   "932162c161bc8e38199f5413e19b512fd165913876140782c2305dda0e886e50": {
+    "uses_idiom": true,
+    "note": "an invalid type-parameter constraint"
+   },
+   "cd9946a86c8acadb3cd6aa7d951119748e38d31a1dbcc113d48d13d07bcc96bc": {
+    "uses_idiom": true,
+    "note": "an invalid generic constraint"
+   },
+   "38a459a0c169101dd7dcdc7b480914a392acf8ec83eabb9f016e8d7b67afdeb8": {
+    "uses_idiom": true,
+    "note": "non-generic and generic type statements"
+   },
+   "0640615bf510b36746a6ef06f2a63da059e46205fb85f3944be78801e54dcd74": {
+    "uses_idiom": true,
+    "note": "type statements with a forward and a recursive reference"
+   },
+   "8c046389be7ddd2bdc242ec896ff53dbbaf04eec6dbbdda7d23780c804569886": {
+    "uses_idiom": true,
+    "note": "type-parameter bounds the type checker rejects"
+   },
+   "07741e16313b0d99b28e8f34da4fc82e9b9db05a3b7073b91a28f0c082283670": {
+    "uses_idiom": true,
+    "note": "type Alias1[K, V]"
+   },
+   "74bf0b8cde042b6d9a0070973f8fd0301a994787e9d0f7450032d59b57709c49": {
+    "uses_idiom": true,
+    "note": "type-parameter scoping in nested classes"
+   },
+   "37a4cc95f013f2a91b810ce77f82abd41aea6098a2f8e537c16c71d4380433a0": {
+    "uses_idiom": true,
+    "note": "a generic class with several type parameters"
+   },
+   "b64a6d657789e6a6e8ec1c0596a14ae33cc25d14a3d8962e84caa0b980aca6b7": {
+    "uses_idiom": true,
+    "note": "lazily evaluated type-parameter bounds"
+   },
+   "23eadc23712d5b7ffdb65b8faae3da8dd95a9e46eedaa4c22916cea8324d29a7": {
+    "uses_idiom": true,
+    "note": "type Alias = int"
+   },
+   "26979a8cfca631f8021d77de34bd98e1549a588d873a9baba8f2f2ba99a96026": {
+    "uses_idiom": true,
+    "note": "type Alias[T: int]"
+   },
+   "5e083287f2800023b23ee299b0d92c8fc69ee36948545b371f2b674bd93c3108": {
+    "uses_idiom": true,
+    "note": "def f[T]"
+   },
+   "aff06cbc3cc2bb4a1d4cb952e668938f3bf3dfb6942b7a3a52fc7533c2463e40": {
+    "uses_idiom": true,
+    "note": "a generic method"
+   }
+  },
+  "typed-dict": {
+   "58a4ae247f4ad8d919b5f911a80de4f9592d28cad6e0e1763981c107e2a129ad": {
+    "uses_idiom": false,
+    "note": "a plain dict literal; no TypedDict"
+   },
+   "e6c3623ff55ebaf7b1bd959d8c47bd34112bb977ae18f8af27834d4d9a41a714": {
+    "uses_idiom": true,
+    "note": "class Movie(TypedDict)"
+   },
+   "4d145927bc0b7c2bca1337b388c11e136146f33902fdefe4e4a7dc8185e58b7b": {
+    "uses_idiom": true,
+    "note": "a plain dict, then class Movie(TypedDict) and a typed variable"
+   },
+   "d1a156bd1ada116e4fb3edfb4c2cfef5e3e59118c09a077ee8dd6f52a00f62a1": {
+    "uses_idiom": true,
+    "note": "class Movie(TypedDict) and an empty TypedDict"
+   },
+   "8060e427a8e25970268df70874243a7f8ce013cd77ef349638f2b2a055364c4a": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   },
+   "4997d108ae7335aef1dad1a9941799c5643059f05b4ec922536e38239137e06b": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   },
+   "122f053e5475b7a689c3aea15ee979b88659e0c9fe47cb318e663e7206ed62bb": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   },
+   "0aed136a7d67b53f7206ccb77831967afad7e2f6a4d1bac965d812547c8850dd": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   },
+   "3f5ccd3e0b45bcab7035fb20d67d37c2edea5cdb0c0e79a6d05cbca70815d734": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   },
+   "1195aa26d3eb9d2202560e0a2b9e0d6e4941e705c3565f931286eb30304c7375": {
+    "uses_idiom": false,
+    "note": "annotates with Movie, which is defined elsewhere; no TypedDict in the file"
+   }
+  },
+  "typed-kwargs": {
+   "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5": {
+    "uses_idiom": false,
+    "note": "**kwargs: str, the pre-PEP 692 form"
+   },
+   "59c358751c67965f789a351be82430ef1ad6122aedafb6d1206af868d670c149": {
+    "uses_idiom": false,
+    "note": "plain keyword parameters; no **kwargs"
+   },
+   "84fb8837be91eba3ad1a58f968fc49eaf5bdee298723c08a2012102c7f99f408": {
+    "uses_idiom": true,
+    "note": "**kwargs: Unpack[Movie]; Movie and Unpack are undefined, so it runs only because 3.14+ annotations are lazy"
+   }
+  },
+  "typeddict-extra-items": {
+   "31b9e235eb386cc22cecde7a1c163f621252586575e37ba2c3466682dda08458": {
+    "uses_idiom": false,
+    "note": "about dict subclasses; no closed=True or extra_items"
+   }
+  },
+  "union-syntax": {
+   "416eadc940fef978735ca95a60163d8e16aa81c954eca5dad1d43610eecaa79d": {
+    "uses_idiom": true,
+    "note": "int | str in isinstance and issubclass"
+   },
+   "bbcf579816640c79c5c821c824d17b3a8c337bad6948db5061cdb8ac6b8558ef": {
+    "uses_idiom": true,
+    "note": "int | None in isinstance"
+   },
+   "9d05cc811d7554d32b2ab45234b5c889875ed3407b1ad59c8f4c6c2b56277c4b": {
+    "uses_idiom": true,
+    "note": "builds union objects with |"
+   },
+   "b73f547e5cc43ce6b13fb7e582ab37fc72217fac4a51bbc14857a4c49130e957": {
+    "uses_idiom": true,
+    "note": "int | str return annotation (with the __future__ import)"
+   }
+  },
+  "variable-annotations": {
+   "57ee71e633d22cd89c2a82662e221e9ce544df48d41a3e48157fd4c46e2ed3b3": {
+    "uses_idiom": false,
+    "note": "# type: comments; the legacy form"
+   },
+   "e9da0543f45631282f2738acff4c4a2f190cd7d4b535b578bf3fabb73ef512e3": {
+    "uses_idiom": false,
+    "note": "a # type: comment; the legacy form"
+   },
+   "14e097ed5a0ac1a8dcb85a67ff12e3c941f58b6bc02691bea48afb8017398780": {
+    "uses_idiom": true,
+    "note": "variable annotations with and without a value"
+   },
+   "38a72705aea0b56b012ccb6eb0b2cfb54a56e9f2ca736574f0eaae3456cc4432": {
+    "uses_idiom": true,
+    "note": "sane_world: bool declared before assignment"
+   },
+   "efb5f7e1df10c71861541221092ae814e4cb55166487979f8377e0c441dfba4b": {
+    "uses_idiom": true,
+    "note": "a local annotation without a value"
+   },
+   "34fafb301d9117d8bb478758f2bfcdd7ded38426df3abf42330ddc763eee82cd": {
+    "uses_idiom": false,
+    "note": "an unbound local with no annotation"
+   },
+   "276e24e75c76bc8ec2667ca43663de48ec5dce7eafe0615135b96e3ea8837b0f": {
+    "uses_idiom": true,
+    "note": "the same name annotated twice"
+   },
+   "785995bddeaf9ebde6343efda0ac19821cefaaf56afecc25e9e7d71221c264ba": {
+    "uses_idiom": false,
+    "note": "a class with unannotated attributes"
+   },
+   "ea34487cc985c4f3f1eb80729232c3f2c8f70fdf96b45b87ae3ac29ed8cc0438": {
+    "uses_idiom": true,
+    "note": "annotations on attribute and subscript targets"
+   },
+   "0a1b716d720c0b9f1356166021e4a410d8cb99ec0ec9edd038f2f57d3b207ece": {
+    "uses_idiom": true,
+    "note": "annotations on parenthesised targets"
+   },
+   "2f46ad7e8ea77a50d66b243df0aaf0205945e26e659e63bbe708a3b6e2642c77": {
+    "uses_idiom": true,
+    "note": "a local annotation naming an undefined type"
+   },
+   "b3278129430f5a0becad2708d7af00727e9bf8b6ffdaff898f2485efefa52805": {
+    "uses_idiom": true,
+    "note": "module-level annotations and __annotations__"
+   },
+   "71321130c7bfa12e31af18f68008e803bfe8cf986e71c709f170020a47cb774d": {
+    "uses_idiom": true,
+    "note": "annotations that are plain strings"
+   },
+   "5bfbcb6675c342bc3fe969fb89bf51f0600a83e1a1609bfd78f208ded2b7353e": {
+    "uses_idiom": true,
+    "note": "an attribute annotation inside a method (with a typo; the method never runs)"
+   },
+   "b998d2cd6d00f4c6906ffc8451242520322f6455feb49699d505cb56a86b9669": {
+    "uses_idiom": true,
+    "note": "self.content: T = content"
+   },
+   "4963f992495b11aea05e059121f4ee1d2f5017450e65767b0c08e26083848c9e": {
+    "uses_idiom": true,
+    "note": "annotation spacing variants"
+   },
+   "c2cd6de60bfc46e6bd0e29720dbadfc5c9ad46fd0d7cb08ece254ef7f820b650": {
+    "uses_idiom": true,
+    "note": "annotations with and without a value; List is not imported, so it runs only because 3.14+ annotations are lazy"
+   }
+  },
+  "variadic-generics": {
+   "5da95f8758cec98d29b624896306f5ae42dddceb0a8ce182c8059a8e4bb56e34": {
+    "uses_idiom": true,
+    "note": "creates a TypeVarTuple"
+   },
+   "2a68589ab7e0bf35f9ab2335692499e2a842f6ecd3e97435f3b5f2c051d97cb9": {
+    "uses_idiom": false,
+    "note": "a sketch of how TypeVarTuple is implemented; never uses typing.TypeVarTuple"
+   },
+   "5c31e8dc833f647d476953894bc142c7c4eb8988370722bd05989d5f21e612bc": {
+    "uses_idiom": false,
+    "note": "a plain function; nothing variadic"
+   },
+   "a333ec7e0b99fb3c3010578387d631a5987280db29ab4b4203581dbbe5112514": {
+    "uses_idiom": false,
+    "note": "Array[int, str, bool] with no TypeVarTuple in sight"
+   },
+   "a0bcfa909660d0922d8e22553fc44ca5568ae729dbd97ac4f7fc49c69e41cda8": {
+    "uses_idiom": true,
+    "note": "*Ts unpacking in Tuple, in forms the PEP rejects (errors)"
+   },
+   "ad5b3c5bf0960d5fe8d2294d7697576bd37b779a1aaab5ff31f3cc4603250587": {
+    "uses_idiom": true,
+    "note": "*args: *Tuple[int, ...] unpacking"
+   }
+  },
+  "walrus": {
+   "fb167ab47fa701fd242e737f0ef9b672749a90b13036674b07d7d583846474e4": {
+    "uses_idiom": true,
+    "note": ":= inside an f-string"
+   },
+   "6208ad3870801db5fd9343504536822e5ee5a50af7903df14621c71589ff3fca": {
+    "uses_idiom": false,
+    "note": "chained assignment; := appears only in a comment"
+   },
+   "c4fa5adc589d7496450f5e24ccabc1449f5b02ffee373468735feefaccafc920": {
+    "uses_idiom": true,
+    "note": "(x := 1, 2) next to a tuple assignment"
+   },
+   "4cba314345a2b768b24fb054243206254e6fabc01c3a18ac5af179450208039a": {
+    "uses_idiom": false,
+    "note": "chained assignment; no :="
+   },
+   "7246e5c36513d034bfc214d04e5918f0cbe84bd5da3fce3458117e0c5a43361c": {
+    "uses_idiom": false,
+    "note": "plain assignments; no :="
+   },
+   "ae414fb912a9524fa668364838fe0cdbb57f82e6a1a089ee6be07ef7c6d217bb": {
+    "uses_idiom": false,
+    "note": "a placeholder comprehension; no :="
+   },
+   "a8a33dcce3589001bb1395675a7a710c3e583610f3d384d4cea20a6800c18af0": {
+    "uses_idiom": false,
+    "note": "the generator a comprehension expands to; no :="
+   },
+   "3050841c465c7c1d9b32cc9b0b24a72d30631e1dfa814be5c703ec495c9a8978": {
+    "uses_idiom": true,
+    "note": ":= inside a list comprehension"
+   },
+   "b2f193076bc9b961f25f0df793091977972aa4478cec348af467abe8ed058f5f": {
+    "uses_idiom": false,
+    "note": "the generator that := in a comprehension is equivalent to; no :="
+   },
+   "3a503bec2c50b284e873b2441a739f04e2fe5c31a17d7f3e72e7f90edc93402f": {
+    "uses_idiom": true,
+    "note": ":= in a comprehension, binding a global"
+   },
+   "c840bef41b6670763538e1ab5328c248a9158a47dc745c5c5d94e532163b1061": {
+    "uses_idiom": false,
+    "note": "the equivalent expansion with a global; no :="
+   },
+   "e69709e3f5e50f53c2c8e854fc9a2b8239a3a6d9472f0e6fa406460a65df956b": {
+    "uses_idiom": true,
+    "note": ":= in a comprehension, binding a nonlocal"
+   },
+   "79eff0beba87a0e23d03495981941f2a3a6e4ff0b3748493ba5ecbf13004d3c5": {
+    "uses_idiom": false,
+    "note": "the equivalent expansion with a nonlocal; no :="
+   },
+   "3db2972fa8fa347cd3c738954992d0619ba6d0ed294f96c16169877ae2fc7c94": {
+    "uses_idiom": true,
+    "note": ":= in nested comprehensions"
+   },
+   "a2d2121aa04711bcb1b8058d15b2668216bd0f568631fed77c1f65b5fd5aafd6": {
+    "uses_idiom": false,
+    "note": "the equivalent nested expansion; no :="
+   },
+   "ad2702efb671f7f93f7053a91c4de82c1d1ca546b245a976d2735eb5b37746fb": {
+    "uses_idiom": true,
+    "note": ":= in a generator expression, showing scoping"
+   },
+   "03e2e90c67309f11b29408f97298ebf639e64c51060d9e58add59f56bdc9f9ff": {
+    "uses_idiom": true,
+    "note": ":= in a generator expression, showing scoping, with calls"
+   },
+   "965b30b4bdb3aeda4da20401464e5e78395c4f1bef9f4f4921c37b325847e375": {
+    "uses_idiom": false,
+    "note": "an Optional annotation; := appears only in a comment"
+   }
+  },
+  "zip-strict": {
+   "9041faced3a0cd352a45f4fd69835e38006cb7017815e8b25e15b06b1b22bbcb": {
+    "uses_idiom": false,
+    "note": "bare zip(); the legacy form the PEP motivates against"
+   },
+   "8b0577be856c7d270937ce9ea7ea45b0d10ac9364739706fd14ea55bbaccf294": {
+    "uses_idiom": false,
+    "note": "zip(*x) with no strict="
+   },
+   "5124700dac2c04fdd5697a1fe046532443cf71fcd350124ff9f2c76b4edc6963": {
+    "uses_idiom": false,
+    "note": "zip(*[iter(x)] * n) with no strict="
+   },
+   "f4f3af51de8a8b15b92eb46b1aa7de5ced6508b2e2db8294c6820998f8e8015d": {
+    "uses_idiom": false,
+    "note": "a pure-Python implementation of zip with a strict parameter; never calls zip(strict=True)"
+   }
+  },
+  "zoneinfo": {
+   "93fb0a997447f41b2c72703a1c9d415e0473548e6a9bbdc2f2e860b7ee12a4bc": {
+    "uses_idiom": false,
+    "note": "a TZPATH tuple of directories; no ZoneInfo"
+   },
+   "bbe4f4f4392dfbafe5ff3c8bede30fe8290ebc5db5d063120e8e87b84c6ac979": {
+    "uses_idiom": false,
+    "note": "a TZPATH tuple of directories; no ZoneInfo"
+   }
+  }
+ }
+}

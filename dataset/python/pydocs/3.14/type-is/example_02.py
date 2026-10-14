@@ -1,9 +1,14 @@
-import inspect
 from collections.abc import Awaitable
-from typing import reveal_type
+from typing import Any, TypeIs, assert_type
+import inspect
 
-async def f(t: Awaitable[int] | int) -> None:
-    if inspect.isawaitable(t):
-        reveal_type(t)  # Awaitable[Any]
+def isawaitable(x: object) -> TypeIs[Awaitable[Any]]:
+    return inspect.isawaitable(x)
+
+def f(x: Awaitable[int] | int) -> None:
+    if isawaitable(x):
+        # Type checkers may also infer the more precise type
+        # "Awaitable[int] | (int & Awaitable[Any])"
+        assert_type(x, Awaitable[int])
     else:
-        reveal_type(t)  # Awaitable[int] | int
+        assert_type(x, int)

@@ -1,2 +1,1 @@
-def func[T](a: T, b: T) -> T:
-    ...
+type ListOrSet[T] = list[T] | set[T]

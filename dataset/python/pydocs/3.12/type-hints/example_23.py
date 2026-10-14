@@ -1,17 +1,40 @@
-from typing import Dict, List, Optional
+_empty = object()
 
-class Node:
-    ...
+def func(x=_empty):
+    if x is _empty:  # default argument value
+        return 0
+    elif x is None:  # argument was provided and it's None
+        return 1
+    else:
+        return x * 2
 
-class SymbolTable(Dict[str, List[Node]]):
-    def push(self, name: str, node: Node) -> None:
-        self.setdefault(name, []).append(node)
+from typing import Union
+from enum import Enum
 
-    def pop(self, name: str) -> Node:
-        return self[name].pop()
+class Empty(Enum):
+    token = 0
+_empty = Empty.token
 
-    def lookup(self, name: str) -> Optional[Node]:
-        nodes = self.get(name)
-        if nodes:
-            return nodes[-1]
-        return None
+def func(x: Union[int, None, Empty] = _empty) -> int:
+
+    boom = x * 42  # This fails type check
+
+    if x is _empty:
+        return 0
+    elif x is None:
+        return 1
+    else:  # At this point typechecker knows that x can only have type int
+        return x * 2
+
+class Reason(Enum):
+    timeout = 1
+    error = 2
+
+def process(response: Union[str, Reason] = '') -> str:
+    if response is Reason.timeout:
+        return 'TIMEOUT'
+    elif response is Reason.error:
+        return 'ERROR'
+    else:
+        # response can be only str, all other possible values exhausted
+        return 'PROCESSED: ' + response

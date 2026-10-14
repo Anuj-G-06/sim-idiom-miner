@@ -1,5 +1,9 @@
-def func():            # a function
-    return
+async def gen():
+    try:
+        yield
+    finally:
+        await asyncio.sleep(1)   # Can use 'await'.
 
-def genfunc():         # a generator function
-    yield
+        yield                    # Cannot use 'yield',
+                                 # this line will trigger a
+                                 # RuntimeError.

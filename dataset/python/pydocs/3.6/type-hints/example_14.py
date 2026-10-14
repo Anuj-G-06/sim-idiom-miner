@@ -2,45 +2,29 @@ from typing import TypeVar, Generic
 
 T = TypeVar('T')
 
-def fun_1(x: T) -> T: ... # T here
-def fun_2(x: T) -> T: ... # and here could be different
-
-fun_1(1)                  # This is OK, T is inferred to be int
-fun_2('a')                # This is aslo OK, now T is str
+class Node(Generic[T]):
+    ...
 
 from typing import TypeVar, Generic
 
 T = TypeVar('T')
 
-class MyClass(Generic[T]):
-    def meth_1(self, x: T) -> T: ... # T here
-    def meth_2(self, x: T) -> T: ... # and here are always the same
-
-a = MyClass() # type: MyClass[int]
-a.meth_1(1)   # OK
-a.meth_2('a') # This is an error!
-
-T = TypeVar('T')
-S = TypeVar('S')
-class Foo(Generic[T]):
-    def method(self, x: T, y: S) -> S:
+class Node(Generic[T]):
+    def __init__(self, label: T = None) -> None:
         ...
 
-x = Foo() # type: Foo[int]
-y = x.method(0, "abc") # inferred type of y is str
+x = Node('')  # Inferred type is Node[str]
+y = Node(0)   # Inferred type is Node[int]
+z = Node()    # Inferred type is Node[Any]
 
-T = TypeVar('T')
-S = TypeVar('S')
+# (continued from previous example)
+a = Node()  # type: Node[int]
+b = Node()  # type: Node[str]
 
-def a_fun(x: T) -> None:
-    # this is OK
-    y = [] # type: List[T]
-    # but below is an error!
-    y = [] # type: List[S]
-
-class Bar(Generic[T]):
-    # this is also an error
-    an_attr = [] # type: List[S]
-
-    def do_something(x: S) -> S: # this is OK though
-        ...
+# (continued from previous example)
+IntNode = Node[int]
+StrNode = Node[str]
+p = IntNode()    # Inferred type is Node[str]
+q = StrNode()    # Inferred type is Node[int]
+r = IntNode('')  # Error
+s = StrNode(0)   # Error

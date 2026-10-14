@@ -1,4 +1,5 @@
-from typing import NoReturn
+async def spam(ignored: int) -> str:
+    return 'spam'
 
-def stop() -> NoReturn:
-    raise RuntimeError('no way')
+async def foo() -> None:
+    bar = await spam(42)  # type: str

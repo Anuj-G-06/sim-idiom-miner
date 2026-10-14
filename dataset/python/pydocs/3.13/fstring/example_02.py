@@ -1,2 +1,2 @@
-msg = 'disk failure'
-'error: %s' % msg
+value = 1234
+f'input={value:#06x}'

@@ -1,11 +1,7 @@
-from typing import TypeVar
-
-class Employee: ...
-
-class Manager(Employee): ...
-
-E = TypeVar('E', bound=Employee)
-
-def dump_employee(e: E) -> None: ...
-
-dump_employee(Manager())  # OK
+# continue from first example
+def g(x: int) -> int:
+    if x > 0:
+        return x
+    stop()
+    return 'whatever works'  # Error might be not reported by some checkers
+                             # that ignore errors in unreachable blocks

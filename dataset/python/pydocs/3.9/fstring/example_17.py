@@ -1,2 +1,4 @@
-d = {'a': 10, 'b': 20}
-'a={d[a]}'.format(d=d)
+a = 'some string'
+f'{a!r}'
+
+f'{repr(a)}'

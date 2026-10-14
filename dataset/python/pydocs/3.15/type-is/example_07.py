@@ -1,13 +1,24 @@
-from typing import TypeIs
+from typing import TypeGuard, TypeIs, reveal_type, final
 
-# Correct
-def good_typeis(x: object) -> TypeIs[int]:
-    return isinstance(x, int)
+class Base: ...
+class Child(Base): ...
+@final
+class Unrelated: ...
 
-# Incorrect: does not return True for all ints
-def bad_typeis1(x: object) -> TypeIs[int]:
-    return isinstance(x, int) and x > 0
+def is_base_typeguard(x: object) -> TypeGuard[Base]:
+    return isinstance(x, Base)
 
-# Incorrect: returns True for some non-ints
-def bad_typeis2(x: object) -> TypeIs[int]:
-    return isinstance(x, (int, float))
+def is_base_typeis(x: object) -> TypeIs[Base]:
+    return isinstance(x, Base)
+
+def use_typeguard(x: Child | Unrelated) -> None:
+    if is_base_typeguard(x):
+        reveal_type(x)  # Base
+    else:
+        reveal_type(x)  # Child | Unrelated
+
+def use_typeis(x: Child | Unrelated) -> None:
+    if is_base_typeis(x):
+        reveal_type(x)  # Child
+    else:
+        reveal_type(x)  # Unrelated

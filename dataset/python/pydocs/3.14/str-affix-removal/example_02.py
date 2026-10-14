@@ -1,6 +1,4 @@
-def strip_quotes(text):
-    if text.startswith('"'):
-        text = text[1:]
-    if text.endswith('"'):
-        text = text[:-1]
-    return text
+s = 'Foo' * 100 + 'Bar'
+prefix = 'Foo'
+while s.startswith(prefix): s = s.removeprefix(prefix)
+s

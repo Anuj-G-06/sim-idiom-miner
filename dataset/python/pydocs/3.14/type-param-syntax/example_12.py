@@ -1,1 +1,5 @@
-class ClassG[T: (list[S], str)]: ...  # Type checker error: generic type
+# A type alias that includes a forward reference
+type AnimalOrVegetable = Animal | "Vegetable"
+
+# A generic self-referential type alias
+type RecursiveList[T] = T | list[RecursiveList[T]]

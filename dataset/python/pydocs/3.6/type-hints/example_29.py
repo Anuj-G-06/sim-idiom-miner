@@ -1,12 +1,8 @@
-from typing import Tuple, List, Callable
+from typing import overload
 
-def check_args(args: Tuple) -> bool:
+class bytes:
     ...
-
-check_args(())           # OK
-check_args((42, 'abc'))  # Also OK
-check_args(3.14)         # Flagged as error by a type checker
-
-# A list of arbitrary callables is accepted by this function
-def apply_callbacks(cbs: List[Callable]) -> None:
-    ...
+    @overload
+    def __getitem__(self, i: int) -> int: ...
+    @overload
+    def __getitem__(self, s: slice) -> bytes: ...

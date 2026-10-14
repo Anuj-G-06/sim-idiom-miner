@@ -1,13 +1,17 @@
+from typing import override
+
 class Parent:
-    def foo(self, x: int) -> int:
+    def foo(self) -> int:
+        return 1
+
+    def bar(self, x: str) -> str:
         return x
 
 class Child(Parent):
-    def foo(self, x: int) -> int:
-        return x + 1
+    @override
+    def foo(self) -> int:
+        return 2
 
-def parent_callsite(parent: Parent) -> None:
-    parent.foo(1)
-
-def child_callsite(child: Child) -> None:
-    child.foo(1)
+    @override
+    def baz(self) -> int:  # Type check error: no matching signature in ancestor
+        return 1
