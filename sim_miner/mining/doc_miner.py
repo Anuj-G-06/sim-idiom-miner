@@ -13,9 +13,10 @@ code blocks that are valid Python for that version, verbatim, and the manifest
 marks them "runs": false.
 
 Whether an example actually uses its idiom was judged by reading it, and is
-recorded in dataset/python/pydocs/review.json (keyed by the example's SHA-256).
-Examples judged not to use their idiom are not written, so the rule writer is
-never shown them. An example nobody has read yet is written with null.
+recorded in dataset/python/pydocs/review.json: a verdict per example file, and
+per idiom the code blocks judged not to use it, each with the SHA-256 of its
+text. Those are not written, so the rule writer is never shown them. An
+example nobody has read yet is written with null.
 
     python -m sim_miner.mining.doc_miner              # 3.6 ... 3.15
     python -m sim_miner.mining.doc_miner --python 3.15
@@ -208,7 +209,18 @@ def export(version: str) -> dict:
     p, python = pin(version), interpreter(version)
     out = OUT / version
     shutil.rmtree(out, ignore_errors=True)
-    review = json.loads(REVIEW.read_text())["idioms"] if REVIEW.exists() else {}
+    review = json.loads(REVIEW.read_text()) if REVIEW.exists() else {}
+    reviewed = {  # (idiom, sha256) -> verdict
+        **{
+            (f.split("/")[1], x["sha256"]): x
+            for f, x in review.get("examples", {}).items()
+        },
+        **{
+            (i, x["sha256"]): {**x, "uses_idiom": False}
+            for i, xs in review.get("rejected", {}).items()
+            for x in xs
+        },
+    }
     pep_files = {
         f.rsplit("/", 1)[-1]: f
         for f in git("ls-tree", "-r", "--name-only", p["peps"]).split()
@@ -243,9 +255,8 @@ def export(version: str) -> dict:
         for name in names:
             rsts.append(git("show", f"{p['peps']}:{pep_files[name]}"))
             (folder / name).write_text(rsts[-1])
-        verdicts = review.get(spec.idiom_id, {})
-        verdict = lambda code: verdicts.get(
-            hashlib.sha256(code.encode()).hexdigest(), {}
+        verdict = lambda code: reviewed.get(
+            (spec.idiom_id, hashlib.sha256(code.encode()).hexdigest()), {}
         )
         unique = lambda codes: list(dict.fromkeys(codes))
         chosen = [

@@ -1247,27 +1247,55 @@
       "examples": [
         {
           "file": "typed-kwargs/example_01.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Movie]"
+          "note": "**kwargs: Unpack[Movie]",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_02.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Movie] with assert_type"
+          "note": "**kwargs: Unpack[Movie] with assert_type",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_03.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Movie] with valid and invalid calls"
+          "note": "**kwargs: Unpack[Movie] with valid and invalid calls",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_04.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "Unpack kwargs with and without a positional-only name"
+          "note": "Unpack kwargs with and without a positional-only name",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_05.py",
@@ -1281,9 +1309,18 @@
         },
         {
           "file": "typed-kwargs/example_06.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "an Unpack[Example] signature assigned to an explicit one"
+          "note": "an Unpack[Example] signature assigned to an explicit one",
+          "imports_added": [
+            "from typing import TypedDict",
+            "from typing import TypedDict",
+            "from typing import Unpack",
+            "from typing import NotRequired"
+          ],
+          "definitions_added": [
+            "class Animal(TypedDict):\n    name: str\n\nclass Dog(Animal):\n    breed: str\n\ndef accept_animal(**kwargs: Unpack[Animal]): ...\ndef accept_dog(**kwargs: Unpack[Dog]): ...\n\naccept_dog = accept_animal  # OK! Expression of type Dog can be\n                            # assigned to a variable of type Animal.\n\naccept_animal = accept_dog  # WRONG! Expression of type Animal\n                            # cannot be assigned to a variable of type Dog.\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_07.py",
@@ -1293,9 +1330,16 @@
         },
         {
           "file": "typed-kwargs/example_08.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Movie]; Movie and Unpack are undefined, so it runs only because 3.14+ annotations are lazy"
+          "note": "**kwargs: Unpack[Movie]; Movie and Unpack are undefined, so it runs only because 3.14+ annotations are lazy",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_09.py",
@@ -1315,33 +1359,77 @@
         },
         {
           "file": "typed-kwargs/example_11.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Animal]"
+          "note": "**kwargs: Unpack[Animal]",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict",
+            "from typing import Unpack"
+          ],
+          "definitions_added": [
+            "class Animal(TypedDict):\n    name: str\n\nclass Dog(Animal):\n    breed: str\n\ndef accept_animal(**kwargs: Unpack[Animal]): ...\ndef accept_dog(**kwargs: Unpack[Dog]): ...\n\naccept_dog = accept_animal  # OK! Expression of type Dog can be\n                            # assigned to a variable of type Animal.\n\naccept_animal = accept_dog  # WRONG! Expression of type Animal\n                            # cannot be assigned to a variable of type Dog.\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_12.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "explicit parameters next to **kwargs: Unpack[Movie]"
+          "note": "explicit parameters next to **kwargs: Unpack[Movie]",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_13.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "Unpack of a union of TypedDicts, which the PEP rejects"
+          "note": "Unpack of a union of TypedDicts, which the PEP rejects",
+          "imports_added": [
+            "from typing import TypedDict",
+            "from typing import TypedDict",
+            "from typing import Unpack"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_14.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "overloads using **kwargs: Unpack[...]"
+          "note": "overloads using **kwargs: Unpack[...]",
+          "imports_added": [
+            "from typing import overload",
+            "from typing import Unpack",
+            "from typing import TypedDict",
+            "from typing import TypedDict",
+            "from typing import TypedDict",
+            "from typing import NotRequired",
+            "from typing import Unpack"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n",
+            "class Book(TypedDict):\n    genre: str\n    pages: int\n\nTypedDictUnion = Movie | Book\n\ndef foo(**kwargs: Unpack[TypedDictUnion]) -> None: ...  # WRONG! Unsupported use\n                                                        # of a union of\n                                                        # TypedDicts to type\n                                                        # **kwargs\n",
+            "class Movie(TypedDict):\n    title: str\n    year: NotRequired[int]\n"
+          ]
         },
         {
           "file": "typed-kwargs/example_15.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "**kwargs: Unpack[Movie]"
+          "note": "**kwargs: Unpack[Movie]",
+          "imports_added": [
+            "from typing import Unpack",
+            "from typing import TypedDict"
+          ],
+          "definitions_added": [
+            "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
+          ]
         }
       ]
     },
@@ -2367,9 +2455,18 @@
         },
         {
           "file": "dataclasses/example_12.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "astuple(), a function PEP 557 adds"
+          "note": "astuple(), a function PEP 557 adds",
+          "imports_added": [
+            "from dataclasses import astuple",
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from dataclasses import asdict"
+          ],
+          "definitions_added": [
+            "@dataclass\nclass Point:\n     x: int\n     y: int\n\n@dataclass\nclass C:\n     l: List[Point]\n\np = Point(10, 20)\nassert asdict(p) == {'x': 10, 'y': 20}\n\nc = C([Point(0, 0), Point(10, 4)])\nassert asdict(c) == {'l': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}\n"
+          ]
         },
         {
           "file": "dataclasses/example_13.py",

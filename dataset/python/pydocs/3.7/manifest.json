@@ -743,9 +743,18 @@
         },
         {
           "file": "dataclasses/example_12.py",
-          "runs": false,
+          "runs": true,
           "uses_idiom": true,
-          "note": "astuple(), a function PEP 557 adds"
+          "note": "astuple(), a function PEP 557 adds",
+          "imports_added": [
+            "from dataclasses import astuple",
+            "from dataclasses import dataclass",
+            "from typing import List",
+            "from dataclasses import asdict"
+          ],
+          "definitions_added": [
+            "@dataclass\nclass Point:\n     x: int\n     y: int\n\n@dataclass\nclass C:\n     l: List[Point]\n\np = Point(10, 20)\nassert asdict(p) == {'x': 10, 'y': 20}\n\nc = C([Point(0, 0), Point(10, 4)])\nassert asdict(c) == {'l': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}\n"
+          ]
         },
         {
           "file": "dataclasses/example_13.py",
