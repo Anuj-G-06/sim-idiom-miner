@@ -1,0 +1,14 @@
+@dataclass
+class Point:
+     x: int
+     y: int
+
+@dataclass
+class C:
+     l: List[Point]
+
+p = Point(10, 20)
+assert asdict(p) == {'x': 10, 'y': 20}
+
+c = C([Point(0, 0), Point(10, 4)])
+assert asdict(c) == {'l': [{'x': 0, 'y': 0}, {'x': 10, 'y': 4}]}

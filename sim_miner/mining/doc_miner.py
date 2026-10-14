@@ -1,13 +1,16 @@
-"""Doc miner: each idiom's PEP, and the runnable examples in it, per Python version.
+"""Doc miner: each idiom's PEP, and the examples in it, per Python version.
 
-    dataset/python/pydocs/<version>/<idiom_id>/pep-NNNN.rst     the PEP as of the release date
-    dataset/python/pydocs/<version>/<idiom_id>/example_NN.py    its runnable examples that use the idiom
+    dataset/python/pydocs/<version>/<idiom_id>/pep-NNNN.rst     the PEP (and any extra_peps) as of the release date
+    dataset/python/pydocs/<version>/<idiom_id>/example_NN.py    its examples that use the idiom
     dataset/python/pydocs/<version>/manifest.json               provenance
 
 The PEPs repo is read at its last commit before the release date
 (data/external/python_releases.json). An example is a code block from the PEP
 that runs, unmodified, under that version's interpreter: on its own, or after
-the earlier blocks of its section.
+the earlier blocks of its section. When no such example uses the idiom (often
+because the PEP never shows its imports), the examples are instead the single
+code blocks that are valid Python for that version, verbatim, and the manifest
+marks them "runs": false.
 
 Whether an example actually uses its idiom was judged by reading it, and is
 recorded in dataset/python/pydocs/review.json (keyed by the example's SHA-256).
@@ -128,6 +131,20 @@ def runs(code: str, python: str) -> bool:
             return False
 
 
+def parses(code: str, python: str) -> bool:
+    """Valid syntax for this interpreter's version (nothing is executed)."""
+    return subprocess.run([python, "-I", "-c", "import sys; compile(sys.stdin.read(), 'x', 'exec')"],
+                          input=code, capture_output=True, text=True, timeout=10).returncode == 0
+
+
+def valid_blocks(rst: str, python: str) -> list[str]:
+    found = []
+    for _, code in code_blocks(rst):
+        if code not in found and parses(code, python):
+            found.append(code)
+    return found
+
+
 def examples(rst: str, python: str) -> list[str]:
     found, earlier = [], {}
     for section, code in code_blocks(rst):
@@ -151,25 +168,34 @@ def export(version: str) -> dict:
     for spec in ALL_IDIOMS:
         if spec.introduced_in and tuple(map(int, spec.introduced_in.split("."))) > tuple(map(int, version.split("."))):
             continue
-        name = next((f"pep-{spec.pep:04d}{ext}" for ext in (".rst", ".txt")
-                     if f"pep-{spec.pep:04d}{ext}" in pep_files), None)
-        if name is None:
-            idioms[spec.idiom_id] = {"pep": spec.pep, "doc": None, "examples": []}
+        names = [n for n in (next((f"pep-{num:04d}{ext}" for ext in (".rst", ".txt")
+                                   if f"pep-{num:04d}{ext}" in pep_files), None)
+                             for num in [spec.pep, *spec.extra_peps]) if n]
+        if not names:
+            idioms[spec.idiom_id] = {"pep": spec.pep, "docs": [], "examples": []}
             continue
-        rst = git("show", f"{p['peps']}:{pep_files[name]}")
         folder = out / spec.idiom_id
         folder.mkdir(parents=True)
-        (folder / name).write_text(rst)
+        rsts = []
+        for name in names:
+            rsts.append(git("show", f"{p['peps']}:{pep_files[name]}"))
+            (folder / name).write_text(rsts[-1])
+        verdicts = review.get(spec.idiom_id, {})
+        verdict = lambda code: verdicts.get(hashlib.sha256(code.encode()).hexdigest(), {})
+        unique = lambda codes: list(dict.fromkeys(codes))
+        chosen = [(c, True) for c in unique(c for rst in rsts for c in examples(rst, python))
+                  if verdict(c).get("uses_idiom") is not False]
+        if not chosen:          # nothing runnable uses the idiom
+            chosen = [(c, False) for c in unique(c for rst in rsts for c in valid_blocks(rst, python))
+                      if verdict(c).get("uses_idiom") is not False]
         files = []
-        for code in examples(rst, python):
-            verdict = review.get(spec.idiom_id, {}).get(hashlib.sha256(code.encode()).hexdigest(), {})
-            if verdict.get("uses_idiom") is False:
-                continue
+        for code, ran in chosen:
             name_ = f"example_{len(files) + 1:02d}.py"
             (folder / name_).write_text(code)
-            files.append({"file": f"{spec.idiom_id}/{name_}",
-                          "uses_idiom": verdict.get("uses_idiom"), "note": verdict.get("note")})
-        idioms[spec.idiom_id] = {"pep": spec.pep, "doc": f"{spec.idiom_id}/{name}", "examples": files}
+            files.append({"file": f"{spec.idiom_id}/{name_}", "runs": ran,
+                          "uses_idiom": verdict(code).get("uses_idiom"), "note": verdict(code).get("note")})
+        idioms[spec.idiom_id] = {"pep": spec.pep, "docs": [f"{spec.idiom_id}/{n}" for n in names],
+                                 "examples": files}
     python_version = subprocess.run([python, "-c", "import sys; print(sys.version.split()[0])"],
                                     capture_output=True, text=True).stdout.strip()
     manifest = {**p, "python": python_version,
@@ -180,16 +206,17 @@ def export(version: str) -> dict:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description="Export each idiom's PEP and its runnable examples, per version.")
+    ap = argparse.ArgumentParser(description="Export each idiom's PEP and its examples, per version.")
     ap.add_argument("--python", nargs="+", default=VERSIONS, choices=VERSIONS)
     for version in ap.parse_args(argv).python:
         m = export(version)
         no_example = sorted(i for i, e in m["idioms"].items() if not e["examples"])
         exs = [x for e in m["idioms"].values() for x in e["examples"]]
         total, unread = len(exs), sum(x["uses_idiom"] is None for x in exs)
+        not_run = sum(not x["runs"] for x in exs)
         note = "" if m["release_state"] == "actual" else f"  (release date is '{m['release_state']}')"
         print(f"Python {version}: peps@{m['peps'][:12]} ({m['release_date']}), interpreter {m['python']}, "
-              f"{total} examples ({unread} not yet reviewed), "
+              f"{total} examples ({not_run} valid but not runnable, {unread} not yet reviewed), "
               f"{len(m['idioms']) - len(no_example)}/{len(m['idioms'])} idioms have one{note}")
         if no_example:
             print(f"  no example that uses the idiom: {', '.join(no_example)}")

@@ -30,6 +30,9 @@
     "modern": "match/case",
     "legacy": "if/elif isinstance chains",
     "superseded_by": null,
+    "extra_peps": [
+      636
+    ],
     "notes": "Legacy detection heuristic (>=2-arm isinstance ladder)."
   },
   {
@@ -62,17 +65,6 @@
     "introduced_in": "3.6",
     "modern": "async def with yield",
     "legacy": "hand-written __aiter__/__anext__ classes",
-    "superseded_by": null,
-    "notes": ""
-  },
-  {
-    "idiom_id": "async-comprehensions",
-    "pep": 530,
-    "title": "Asynchronous Comprehensions",
-    "bucket": "async",
-    "introduced_in": "3.6",
-    "modern": "[x async for x in aiter]",
-    "legacy": "append loop inside async def",
     "superseded_by": null,
     "notes": ""
   },
@@ -110,17 +102,6 @@
     "notes": ""
   },
   {
-    "idiom_id": "zip-strict",
-    "pep": 618,
-    "title": "Add Optional Length-Checking To zip",
-    "bucket": "control-flow",
-    "introduced_in": "3.10",
-    "modern": "zip(a, b, strict=True)",
-    "legacy": "bare zip(a, b)",
-    "superseded_by": null,
-    "notes": "Legacy is only wrong when equal lengths are assumed — strictly a conservative pair."
-  },
-  {
     "idiom_id": "exception-notes",
     "pep": 678,
     "title": "Enriching Exceptions with Notes",
@@ -154,17 +135,6 @@
     "notes": ""
   },
   {
-    "idiom_id": "secrets-module",
-    "pep": 506,
-    "title": "Adding A Secrets Module To The Standard Library",
-    "bucket": "security",
-    "introduced_in": "3.6",
-    "modern": "secrets.token_hex() and friends",
-    "legacy": "random used to generate tokens",
-    "superseded_by": null,
-    "notes": ""
-  },
-  {
     "idiom_id": "dataclasses",
     "pep": 557,
     "title": "Data Classes",
@@ -194,17 +164,6 @@
     "introduced_in": "3.10",
     "modern": "open(p, encoding=\"utf-8\")",
     "legacy": "open(p) with no encoding",
-    "superseded_by": null,
-    "notes": ""
-  },
-  {
-    "idiom_id": "tomllib",
-    "pep": 680,
-    "title": "tomllib: Support for Parsing TOML in the Standard Library",
-    "bucket": "config",
-    "introduced_in": "3.11",
-    "modern": "tomllib",
-    "legacy": "third-party toml / tomli",
     "superseded_by": null,
     "notes": ""
   },

@@ -4,74 +4,89 @@
   "release_state": "actual",
   "peps": "cec9cb6ae57ddb740dc344666866839f5e8eec8c",
   "python": "3.14.7",
-  "exported_at": "2026-10-14T01:09:57+00:00",
+  "exported_at": "2026-10-14T05:15:09+00:00",
   "idioms": {
     "pep8-style": {
       "pep": 8,
-      "doc": "pep8-style/pep-0008.rst",
+      "docs": [
+        "pep8-style/pep-0008.rst"
+      ],
       "examples": [
         {
           "file": "pep8-style/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: one import per line"
         },
         {
           "file": "pep8-style/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: a from-import of several names"
         },
         {
           "file": "pep8-style/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant module layout: docstring, __future__, dunders, then imports"
         },
         {
           "file": "pep8-style/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: a one-element tuple"
         },
         {
           "file": "pep8-style/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: no alignment whitespace"
         },
         {
           "file": "pep8-style/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: no spaces around = for defaults and keywords"
         },
         {
           "file": "pep8-style/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: a parenthesised one-element tuple"
         },
         {
           "file": "pep8-style/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant multi-line docstring"
         },
         {
           "file": "pep8-style/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant one-line docstring"
         },
         {
           "file": "pep8-style/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant naming for covariant and contravariant TypeVars"
         },
         {
           "file": "pep8-style/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: def instead of an assigned lambda"
         },
         {
           "file": "pep8-style/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: catching a specific exception for an optional import"
         },
         {
           "file": "pep8-style/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "marked Correct: consistent return statements"
         }
@@ -79,220 +94,265 @@
     },
     "type-hints": {
       "pep": 484,
-      "doc": "type-hints/pep-0484.rst",
+      "docs": [
+        "type-hints/pep-0484.rst"
+      ],
       "examples": [
         {
           "file": "type-hints/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated signature using a type alias"
         },
         {
           "file": "type-hints/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
           "file": "type-hints/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
           "file": "type-hints/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated generic function"
         },
         {
           "file": "type-hints/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function with a constrained TypeVar"
         },
         {
           "file": "type-hints/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated methods in a generic class"
         },
         {
           "file": "type-hints/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated methods in a generic class"
         },
         {
           "file": "type-hints/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions"
         },
         {
           "file": "type-hints/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic methods (and a # type: comment)"
         },
         {
           "file": "type-hints/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ (and a # type: comment)"
         },
         {
           "file": "type-hints/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ in a generic class"
         },
         {
           "file": "type-hints/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ in a generic class"
         },
         {
           "file": "type-hints/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ in a generic class"
         },
         {
           "file": "type-hints/example_18.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated methods"
         },
         {
           "file": "type-hints/example_19.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function with a bound TypeVar"
         },
         {
           "file": "type-hints/example_20.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function with a bound TypeVar"
         },
         {
           "file": "type-hints/example_21.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
         },
         {
           "file": "type-hints/example_22.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ with forward references"
         },
         {
           "file": "type-hints/example_23.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_24.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an unannotated function followed by its annotated version"
         },
         {
           "file": "type-hints/example_25.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_26.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated function signatures"
         },
         {
           "file": "type-hints/example_27.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> NoReturn"
         },
         {
           "file": "type-hints/example_28.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_29.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated signatures, in forms the PEP rejects"
         },
         {
           "file": "type-hints/example_30.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an unannotated function followed by its annotated version"
         },
         {
           "file": "type-hints/example_31.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a string-annotated signature under TYPE_CHECKING (and a # type: comment)"
         },
         {
           "file": "type-hints/example_32.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated *args and **kwds"
         },
         {
           "file": "type-hints/example_33.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated *args and **kwds, with calls"
         },
         {
           "file": "type-hints/example_34.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated parameters with double-underscore names"
         },
         {
           "file": "type-hints/example_35.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated async functions (and a # type: comment)"
         },
         {
           "file": "type-hints/example_36.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function using cast"
         },
         {
           "file": "type-hints/example_37.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated parameter"
         },
         {
           "file": "type-hints/example_38.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated overloads"
         },
         {
           "file": "type-hints/example_39.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated method using Union"
         },
         {
           "file": "type-hints/example_40.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated overloads"
         },
         {
           "file": "type-hints/example_41.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated overloads and a Union method"
         },
         {
           "file": "type-hints/example_42.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
         },
         {
           "file": "type-hints/example_43.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated method with the __future__ import"
         }
@@ -300,10 +360,13 @@
     },
     "numeric-underscores": {
       "pep": 515,
-      "doc": "numeric-underscores/pep-0515.rst",
+      "docs": [
+        "numeric-underscores/pep-0515.rst"
+      ],
       "examples": [
         {
           "file": "numeric-underscores/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "underscores in decimal, hex and binary literals"
         }
@@ -311,65 +374,79 @@
     },
     "variable-annotations": {
       "pep": 526,
-      "doc": "variable-annotations/pep-0526.rst",
+      "docs": [
+        "variable-annotations/pep-0526.rst"
+      ],
       "examples": [
         {
           "file": "variable-annotations/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "variable annotations with and without a value"
         },
         {
           "file": "variable-annotations/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations with and without a value; List is not imported, so it runs only because 3.14+ annotations are lazy"
         },
         {
           "file": "variable-annotations/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "sane_world: bool declared before assignment"
         },
         {
           "file": "variable-annotations/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a local annotation without a value"
         },
         {
           "file": "variable-annotations/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "the same name annotated twice"
         },
         {
           "file": "variable-annotations/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "self.content: T = content"
         },
         {
           "file": "variable-annotations/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations on attribute and subscript targets"
         },
         {
           "file": "variable-annotations/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations on parenthesised targets"
         },
         {
           "file": "variable-annotations/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotation spacing variants"
         },
         {
           "file": "variable-annotations/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a local annotation naming an undefined type"
         },
         {
           "file": "variable-annotations/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations that are plain strings"
         },
         {
           "file": "variable-annotations/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an attribute annotation inside a method (with a typo; the method never runs)"
         }
@@ -377,55 +454,67 @@
     },
     "protocol": {
       "pep": 544,
-      "doc": "protocol/pep-0544.rst",
+      "docs": [
+        "protocol/pep-0544.rst"
+      ],
       "examples": [
         {
           "file": "protocol/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class SupportsClose(Protocol)"
         },
         {
           "file": "protocol/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a Protocol with default and abstract members"
         },
         {
           "file": "protocol/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a Protocol with attributes, satisfied structurally"
         },
         {
           "file": "protocol/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a Protocol combined with Sized"
         },
         {
           "file": "protocol/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "composed Protocols"
         },
         {
           "file": "protocol/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a callback Protocol with __call__"
         },
         {
           "file": "protocol/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a union of two Protocols"
         },
         {
           "file": "protocol/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "unions of Protocols and a combined Protocol"
         },
         {
           "file": "protocol/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Protocols matched against a class object"
         },
         {
           "file": "protocol/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a Protocol passed to NewType (rejected)"
         }
@@ -433,20 +522,25 @@
     },
     "positional-only-params": {
       "pep": 570,
-      "doc": "positional-only-params/pep-0570.rst",
+      "docs": [
+        "positional-only-params/pep-0570.rst"
+      ],
       "examples": [
         {
           "file": "positional-only-params/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "def foo(name, /, **kwds)"
         },
         {
           "file": "positional-only-params/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "positional-only, standard and keyword-only parameters side by side"
         },
         {
           "file": "positional-only-params/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "positional-only, standard and keyword-only parameters, with calls"
         }
@@ -454,20 +548,25 @@
     },
     "builtin-generics": {
       "pep": 585,
-      "doc": "builtin-generics/pep-0585.rst",
+      "docs": [
+        "builtin-generics/pep-0585.rst"
+      ],
       "examples": [
         {
           "file": "builtin-generics/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "dict[str, list[int]] annotation"
         },
         {
           "file": "builtin-generics/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "list[str] variable annotation"
         },
         {
           "file": "builtin-generics/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "list[str]() as a runtime generic alias"
         }
@@ -475,15 +574,19 @@
     },
     "literal-types": {
       "pep": 586,
-      "doc": "literal-types/pep-0586.rst",
+      "docs": [
+        "literal-types/pep-0586.rst"
+      ],
       "examples": [
         {
           "file": "literal-types/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Literal[4] parameter annotation"
         },
         {
           "file": "literal-types/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "var: Literal[\"foo\"]"
         }
@@ -491,15 +594,19 @@
     },
     "typed-dict": {
       "pep": 589,
-      "doc": "typed-dict/pep-0589.rst",
+      "docs": [
+        "typed-dict/pep-0589.rst"
+      ],
       "examples": [
         {
           "file": "typed-dict/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class Movie(TypedDict)"
         },
         {
           "file": "typed-dict/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class Movie(TypedDict) and an empty TypedDict"
         }
@@ -507,55 +614,67 @@
     },
     "final-qualifier": {
       "pep": 591,
-      "doc": "final-qualifier/pep-0591.rst",
+      "docs": [
+        "final-qualifier/pep-0591.rst"
+      ],
       "examples": [
         {
           "file": "final-qualifier/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "@final on a class"
         },
         {
           "file": "final-qualifier/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "@final on a method"
         },
         {
           "file": "final-qualifier/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "@final on classes, methods and overloads"
         },
         {
           "file": "final-qualifier/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "ID: Final[float]; Final is not imported, so it runs only because 3.14+ annotations are lazy"
         },
         {
           "file": "final-qualifier/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "ID: Final; Final is not imported, so it runs only because 3.14+ annotations are lazy"
         },
         {
           "file": "final-qualifier/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Final module and class constants"
         },
         {
           "file": "final-qualifier/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a Final class attribute"
         },
         {
           "file": "final-qualifier/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Final in several positions, including errors"
         },
         {
           "file": "final-qualifier/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Final on lists and tuples; Final is not imported, so it runs only because 3.14+ annotations are lazy"
         },
         {
           "file": "final-qualifier/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Final constants used as NamedTuple field names"
         }
@@ -563,30 +682,99 @@
     },
     "annotated": {
       "pep": 593,
-      "doc": "annotated/pep-0593.rst",
-      "examples": []
+      "docs": [
+        "annotated/pep-0593.rst"
+      ],
+      "examples": [
+        {
+          "file": "annotated/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated aliases and annotated fields"
+        },
+        {
+          "file": "annotated/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated wrapping a TypedDict"
+        },
+        {
+          "file": "annotated/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated with two metadata items"
+        },
+        {
+          "file": "annotated/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated equality depends on metadata order"
+        },
+        {
+          "file": "annotated/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "nested Annotated flattening"
+        },
+        {
+          "file": "annotated/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated with repeated metadata"
+        },
+        {
+          "file": "annotated/example_07.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "nested Annotated aliases"
+        },
+        {
+          "file": "annotated/example_08.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated with two metadata items"
+        },
+        {
+          "file": "annotated/example_09.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "Annotated fields and get_type_hints(include_extras=...)"
+        },
+        {
+          "file": "annotated/example_10.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a generic Annotated alias on self"
+        }
+      ]
     },
     "union-syntax": {
       "pep": 604,
-      "doc": "union-syntax/pep-0604.rst",
+      "docs": [
+        "union-syntax/pep-0604.rst"
+      ],
       "examples": [
         {
           "file": "union-syntax/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "int | str in isinstance and issubclass"
         },
         {
           "file": "union-syntax/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "int | None in isinstance"
         },
         {
           "file": "union-syntax/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "builds union objects with |"
         },
         {
           "file": "union-syntax/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "int | str return annotation (with the __future__ import)"
         }
@@ -594,10 +782,13 @@
     },
     "param-spec": {
       "pep": 612,
-      "doc": "param-spec/pep-0612.rst",
+      "docs": [
+        "param-spec/pep-0612.rst"
+      ],
       "examples": [
         {
           "file": "param-spec/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "creates a ParamSpec (minimal, shows the naming rule)"
         }
@@ -605,20 +796,25 @@
     },
     "type-alias": {
       "pep": 613,
-      "doc": "type-alias/pep-0613.rst",
+      "docs": [
+        "type-alias/pep-0613.rst"
+      ],
       "examples": [
         {
           "file": "type-alias/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "MyType: TypeAlias = \"ClassName\""
         },
         {
           "file": "type-alias/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "x: TypeAlias = int alongside other assignments"
         },
         {
           "file": "type-alias/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "TypeAlias, but subscripted, which the PEP disallows"
         }
@@ -626,20 +822,25 @@
     },
     "variadic-generics": {
       "pep": 646,
-      "doc": "variadic-generics/pep-0646.rst",
+      "docs": [
+        "variadic-generics/pep-0646.rst"
+      ],
       "examples": [
         {
           "file": "variadic-generics/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "creates a TypeVarTuple"
         },
         {
           "file": "variadic-generics/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "*Ts unpacking in Tuple, in forms the PEP rejects (errors)"
         },
         {
           "file": "variadic-generics/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "*args: *Tuple[int, ...] unpacking"
         }
@@ -647,20 +848,57 @@
     },
     "type-guard": {
       "pep": 647,
-      "doc": "type-guard/pep-0647.rst",
-      "examples": []
+      "docs": [
+        "type-guard/pep-0647.rst"
+      ],
+      "examples": [
+        {
+          "file": "type-guard/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "-> TypeGuard[List[str]]"
+        },
+        {
+          "file": "type-guard/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "-> \"TypeGuard[Person]\" as a string annotation"
+        },
+        {
+          "file": "type-guard/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a generic TypeGuard on tuples"
+        },
+        {
+          "file": "type-guard/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeGuard functions with extra parameters"
+        },
+        {
+          "file": "type-guard/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "-> TypeGuard[str]"
+        }
+      ]
     },
     "required-notrequired": {
       "pep": 655,
-      "doc": "required-notrequired/pep-0655.rst",
+      "docs": [
+        "required-notrequired/pep-0655.rst"
+      ],
       "examples": [
         {
           "file": "required-notrequired/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "NotRequired[str | None] in a TypedDict"
         },
         {
           "file": "required-notrequired/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "NotRequired in a TypedDict, imported from typing_extensions"
         }
@@ -668,50 +906,61 @@
     },
     "self-type": {
       "pep": 673,
-      "doc": "self-type/pep-0673.rst",
+      "docs": [
+        "self-type/pep-0673.rst"
+      ],
       "examples": [
         {
           "file": "self-type/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> Self on a base and a subclass"
         },
         {
           "file": "self-type/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> Self"
         },
         {
           "file": "self-type/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self alongside the TypeVar workaround"
         },
         {
           "file": "self-type/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self alongside the TypeVar workaround"
         },
         {
           "file": "self-type/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> Self on a classmethod"
         },
         {
           "file": "self-type/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self in a Protocol"
         },
         {
           "file": "self-type/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self in a Protocol, alongside the TypeVar workaround"
         },
         {
           "file": "self-type/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self in Protocols, among other forms"
         },
         {
           "file": "self-type/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "Self in places the PEP rejects; Self is not imported, so it runs only because 3.14+ annotations are lazy"
         }
@@ -719,15 +968,19 @@
     },
     "literal-string": {
       "pep": 675,
-      "doc": "literal-string/pep-0675.rst",
+      "docs": [
+        "literal-string/pep-0675.rst"
+      ],
       "examples": [
         {
           "file": "literal-string/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "LiteralString used, but in forms the PEP rejects (a type checker error)"
         },
         {
           "file": "literal-string/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "List[LiteralString] annotation"
         }
@@ -735,20 +988,81 @@
     },
     "dataclass-transform": {
       "pep": 681,
-      "doc": "dataclass-transform/pep-0681.rst",
-      "examples": []
+      "docs": [
+        "dataclass-transform/pep-0681.rst"
+      ],
+      "examples": [
+        {
+          "file": "dataclass-transform/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform() on a decorator function"
+        },
+        {
+          "file": "dataclass-transform/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform() on a base class"
+        },
+        {
+          "file": "dataclass-transform/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform() on a metaclass"
+        },
+        {
+          "file": "dataclass-transform/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform with kw_only_default and order_default"
+        },
+        {
+          "file": "dataclass-transform/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform on a base class with __init_subclass__ options"
+        },
+        {
+          "file": "dataclass-transform/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform on a metaclass with options"
+        },
+        {
+          "file": "dataclass-transform/example_07.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform with field_specifiers"
+        },
+        {
+          "file": "dataclass-transform/example_08.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform on a base class, with a frozen-inheritance error"
+        },
+        {
+          "file": "dataclass-transform/example_09.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass_transform on a metaclass, with a frozen-inheritance error"
+        }
+      ]
     },
     "buffer-protocol": {
       "pep": 688,
-      "doc": "buffer-protocol/pep-0688.rst",
+      "docs": [
+        "buffer-protocol/pep-0688.rst"
+      ],
       "examples": [
         {
           "file": "buffer-protocol/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "isinstance/issubclass checks against collections.abc.Buffer"
         },
         {
           "file": "buffer-protocol/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)"
         }
@@ -756,10 +1070,13 @@
     },
     "typed-kwargs": {
       "pep": 692,
-      "doc": "typed-kwargs/pep-0692.rst",
+      "docs": [
+        "typed-kwargs/pep-0692.rst"
+      ],
       "examples": [
         {
           "file": "typed-kwargs/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "**kwargs: Unpack[Movie]; Movie and Unpack are undefined, so it runs only because 3.14+ annotations are lazy"
         }
@@ -767,110 +1084,133 @@
     },
     "type-param-syntax": {
       "pep": 695,
-      "doc": "type-param-syntax/pep-0695.rst",
+      "docs": [
+        "type-param-syntax/pep-0695.rst"
+      ],
       "examples": [
         {
           "file": "type-param-syntax/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class ClassA[T: str]"
         },
         {
           "file": "type-param-syntax/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "def func[T]"
         },
         {
           "file": "type-param-syntax/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "both forms side by side"
         },
         {
           "file": "type-param-syntax/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a generic type statement"
         },
         {
           "file": "type-param-syntax/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class with T, *Ts and **P parameters"
         },
         {
           "file": "type-param-syntax/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "class ClassA[T: str]"
         },
         {
           "file": "type-param-syntax/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type-parameter bounds, valid and invalid"
         },
         {
           "file": "type-param-syntax/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type-parameter constraints, valid and invalid"
         },
         {
           "file": "type-param-syntax/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an invalid type-parameter constraint"
         },
         {
           "file": "type-param-syntax/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an invalid generic constraint"
         },
         {
           "file": "type-param-syntax/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "non-generic and generic type statements"
         },
         {
           "file": "type-param-syntax/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type statements with a forward and a recursive reference"
         },
         {
           "file": "type-param-syntax/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type-parameter bounds the type checker rejects"
         },
         {
           "file": "type-param-syntax/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type Alias1[K, V]"
         },
         {
           "file": "type-param-syntax/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type-parameter scoping in nested classes"
         },
         {
           "file": "type-param-syntax/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a generic class with several type parameters"
         },
         {
           "file": "type-param-syntax/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "lazily evaluated type-parameter bounds"
         },
         {
           "file": "type-param-syntax/example_18.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type Alias = int"
         },
         {
           "file": "type-param-syntax/example_19.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "type Alias[T: int]"
         },
         {
           "file": "type-param-syntax/example_20.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "def f[T]"
         },
         {
           "file": "type-param-syntax/example_21.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a generic method"
         }
@@ -878,15 +1218,135 @@
     },
     "type-param-defaults": {
       "pep": 696,
-      "doc": "type-param-defaults/pep-0696.rst",
-      "examples": []
+      "docs": [
+        "type-param-defaults/pep-0696.rst"
+      ],
+      "examples": [
+        {
+          "file": "type-param-defaults/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar(\"T\", default=int) with a generic dataclass"
+        },
+        {
+          "file": "type-param-defaults/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVars with default=None"
+        },
+        {
+          "file": "type-param-defaults/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a bound TypeVar with a default"
+        },
+        {
+          "file": "type-param-defaults/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "default TypeVars, with valid and invalid orderings"
+        },
+        {
+          "file": "type-param-defaults/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ParamSpec with a default"
+        },
+        {
+          "file": "type-param-defaults/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVarTuple with a default"
+        },
+        {
+          "file": "type-param-defaults/example_07.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults that refer to other TypeVars"
+        },
+        {
+          "file": "type-param-defaults/example_08.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults with scoping rules"
+        },
+        {
+          "file": "type-param-defaults/example_09.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults combined with bounds"
+        },
+        {
+          "file": "type-param-defaults/example_10.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults combined with constraints"
+        },
+        {
+          "file": "type-param-defaults/example_11.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a TypeVar defaulting to list[T]"
+        },
+        {
+          "file": "type-param-defaults/example_12.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults with bounds, valid and invalid"
+        },
+        {
+          "file": "type-param-defaults/example_13.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar defaults with constraints, valid and invalid"
+        },
+        {
+          "file": "type-param-defaults/example_14.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVar(\"T\", default=int) in a function"
+        },
+        {
+          "file": "type-param-defaults/example_15.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a TypeVar default after a TypeVarTuple (an error)"
+        },
+        {
+          "file": "type-param-defaults/example_16.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a ParamSpec default after a TypeVarTuple"
+        },
+        {
+          "file": "type-param-defaults/example_17.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "class Foo[T = int]"
+        },
+        {
+          "file": "type-param-defaults/example_18.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "TypeVars with default=Any"
+        },
+        {
+          "file": "type-param-defaults/example_19.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "shows the implicit default spelled out as default=int"
+        }
+      ]
     },
     "override-decorator": {
       "pep": 698,
-      "doc": "override-decorator/pep-0698.rst",
+      "docs": [
+        "override-decorator/pep-0698.rst"
+      ],
       "examples": [
         {
           "file": "override-decorator/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "@override on methods, including one the type checker rejects"
         }
@@ -894,25 +1354,31 @@
     },
     "fstring-grammar": {
       "pep": 701,
-      "doc": "fstring-grammar/pep-0701.rst",
+      "docs": [
+        "fstring-grammar/pep-0701.rst"
+      ],
       "examples": [
         {
           "file": "fstring-grammar/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a backslash inside the f-string expression, new in 3.12"
         },
         {
           "file": "fstring-grammar/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings nested with the same quote character"
         },
         {
           "file": "fstring-grammar/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a multi-line expression inside a single-quoted f-string, new in 3.12"
         },
         {
           "file": "fstring-grammar/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "the same quote character inside the f-string expression"
         }
@@ -920,20 +1386,33 @@
     },
     "deprecated-decorator": {
       "pep": 702,
-      "doc": "deprecated-decorator/pep-0702.rst",
-      "examples": []
+      "docs": [
+        "deprecated-decorator/pep-0702.rst"
+      ],
+      "examples": [
+        {
+          "file": "deprecated-decorator/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@deprecated on a class, function, overload, method and property"
+        }
+      ]
     },
     "readonly-items": {
       "pep": 705,
-      "doc": "readonly-items/pep-0705.rst",
+      "docs": [
+        "readonly-items/pep-0705.rst"
+      ],
       "examples": [
         {
           "file": "readonly-items/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "ReadOnly[...] TypedDict items"
         },
         {
           "file": "readonly-items/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "ReadOnly[...] TypedDict items, including nested ones"
         }
@@ -941,40 +1420,49 @@
     },
     "type-is": {
       "pep": 742,
-      "doc": "type-is/pep-0742.rst",
+      "docs": [
+        "type-is/pep-0742.rst"
+      ],
       "examples": [
         {
           "file": "type-is/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> TypeIs[str] narrowing both branches"
         },
         {
           "file": "type-is/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> TypeIs[Awaitable[Any]]"
         },
         {
           "file": "type-is/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "TypeIs in a form the type checker rejects"
         },
         {
           "file": "type-is/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> TypeIs[Direction]"
         },
         {
           "file": "type-is/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "correct and incorrect TypeIs functions"
         },
         {
           "file": "type-is/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "-> TypeIs[Point] for a TypedDict"
         },
         {
           "file": "type-is/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "TypeIs compared with TypeGuard"
         }
@@ -982,30 +1470,37 @@
     },
     "deferred-annotations": {
       "pep": 649,
-      "doc": "deferred-annotations/pep-0649.rst",
+      "docs": [
+        "deferred-annotations/pep-0649.rst"
+      ],
       "examples": [
         {
           "file": "deferred-annotations/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotation that refers to MyType before it is defined, with no quotes or __future__ import"
         },
         {
           "file": "deferred-annotations/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "starts with the unquoted forward reference; then shows manual __annotations__"
         },
         {
           "file": "deferred-annotations/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "defines __annotate__(format), the mechanism PEP 649 adds (a fragment)"
         },
         {
           "file": "deferred-annotations/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "defines __annotate__ for a wrapper, using get_annotations with a format"
         },
         {
           "file": "deferred-annotations/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "shows the annotation evaluated lazily (prints int, not str)"
         }
@@ -1013,25 +1508,31 @@
     },
     "except-without-parens": {
       "pep": 758,
-      "doc": "except-without-parens/pep-0758.rst",
+      "docs": [
+        "except-without-parens/pep-0758.rst"
+      ],
       "examples": [
         {
           "file": "except-without-parens/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except A, B, C: without parentheses"
         },
         {
           "file": "except-without-parens/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* A, B, C: without parentheses"
         },
         {
           "file": "except-without-parens/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "the new unparenthesised form, next to the old ones"
         },
         {
           "file": "except-without-parens/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an unparenthesised except list whose first element is a parenthesised group"
         }
@@ -1039,95 +1540,115 @@
     },
     "fstring": {
       "pep": 498,
-      "doc": "fstring/pep-0498.rst",
+      "docs": [
+        "fstring/pep-0498.rst"
+      ],
       "examples": [
         {
           "file": "fstring/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings with expressions, a format spec and !r"
         },
         {
           "file": "fstring/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string with a format spec"
         },
         {
           "file": "fstring/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string containing a string literal"
         },
         {
           "file": "fstring/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings with escaped braces"
         },
         {
           "file": "fstring/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a raw f-string"
         },
         {
           "file": "fstring/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string calling a function"
         },
         {
           "file": "fstring/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string next to string concatenation"
         },
         {
           "file": "fstring/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "triple-quoted f-strings with expressions across lines"
         },
         {
           "file": "fstring/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings concatenated with plain literals"
         },
         {
           "file": "fstring/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings next to their concatenation equivalent"
         },
         {
           "file": "fstring/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings showing evaluation order"
         },
         {
           "file": "fstring/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string containing a dict comprehension"
         },
         {
           "file": "fstring/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "str.format, then the f-string equivalent"
         },
         {
           "file": "fstring/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "str.format, then the f-string equivalents"
         },
         {
           "file": "fstring/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a raw f-string"
         },
         {
           "file": "fstring/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string with !r"
         },
         {
           "file": "fstring/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string with !r and with repr()"
         },
         {
           "file": "fstring/example_18.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string calling a parenthesised lambda"
         }
@@ -1135,45 +1656,55 @@
     },
     "walrus": {
       "pep": 572,
-      "doc": "walrus/pep-0572.rst",
+      "docs": [
+        "walrus/pep-0572.rst"
+      ],
       "examples": [
         {
           "file": "walrus/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= inside an f-string"
         },
         {
           "file": "walrus/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "(x := 1, 2) next to a tuple assignment"
         },
         {
           "file": "walrus/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= inside a list comprehension"
         },
         {
           "file": "walrus/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= in a comprehension, binding a global"
         },
         {
           "file": "walrus/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= in a comprehension, binding a nonlocal"
         },
         {
           "file": "walrus/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= in nested comprehensions"
         },
         {
           "file": "walrus/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= in a generator expression, showing scoping"
         },
         {
           "file": "walrus/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": ":= in a generator expression, showing scoping, with calls"
         }
@@ -1181,25 +1712,46 @@
     },
     "pattern-matching": {
       "pep": 634,
-      "doc": "pattern-matching/pep-0634.rst",
-      "examples": []
+      "docs": [
+        "pattern-matching/pep-0634.rst",
+        "pattern-matching/pep-0636.rst"
+      ],
+      "examples": [
+        {
+          "file": "pattern-matching/example_01.py",
+          "runs": true,
+          "uses_idiom": true,
+          "note": "match on literal status codes with a wildcard case (PEP 636 tutorial)"
+        },
+        {
+          "file": "pattern-matching/example_02.py",
+          "runs": true,
+          "uses_idiom": true,
+          "note": "match with class patterns on a dataclass (PEP 636 tutorial)"
+        }
+      ]
     },
     "dict-union": {
       "pep": 584,
-      "doc": "dict-union/pep-0584.rst",
+      "docs": [
+        "dict-union/pep-0584.rst"
+      ],
       "examples": [
         {
           "file": "dict-union/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "d | e on dicts"
         },
         {
           "file": "dict-union/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "d | e and d |= e on dicts"
         },
         {
           "file": "dict-union/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "dict | dict with list values"
         }
@@ -1207,85 +1759,103 @@
     },
     "exception-groups": {
       "pep": 654,
-      "doc": "exception-groups/pep-0654.rst",
+      "docs": [
+        "exception-groups/pep-0654.rst"
+      ],
       "examples": [
         {
           "file": "exception-groups/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "builds a nested ExceptionGroup and calls subgroup()"
         },
         {
           "file": "exception-groups/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an ExceptionGroup with subgroup() and split()"
         },
         {
           "file": "exception-groups/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an ExceptionGroup with subgroup() and split()"
         },
         {
           "file": "exception-groups/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "subclasses ExceptionGroup and overrides derive()"
         },
         {
           "file": "exception-groups/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an ExceptionGroup subclass and split()"
         },
         {
           "file": "exception-groups/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "subclasses BaseExceptionGroup and calls split()"
         },
         {
           "file": "exception-groups/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "walks a BaseExceptionGroup to its leaf exceptions"
         },
         {
           "file": "exception-groups/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* clauses"
         },
         {
           "file": "exception-groups/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "raising an ExceptionGroup and catching with except*"
         },
         {
           "file": "exception-groups/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a nested ExceptionGroup caught with except*"
         },
         {
           "file": "exception-groups/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* with the unhandled part propagating"
         },
         {
           "file": "exception-groups/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* catching a bare exception"
         },
         {
           "file": "exception-groups/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* that doesn't match, with an outer except"
         },
         {
           "file": "exception-groups/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* that re-raises"
         },
         {
           "file": "exception-groups/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "attributes on an ExceptionGroup caught by except*"
         },
         {
           "file": "exception-groups/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "except* with ExceptionGroup, which is a runtime error"
         }
@@ -1293,56 +1863,63 @@
     },
     "async-generators": {
       "pep": 525,
-      "doc": "async-generators/pep-0525.rst",
+      "docs": [
+        "async-generators/pep-0525.rst"
+      ],
       "examples": [
         {
           "file": "async-generators/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async def that yields"
         },
         {
           "file": "async-generators/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator function next to a coroutine"
         },
         {
           "file": "async-generators/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator with await in finally"
         },
         {
           "file": "async-generators/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "sys.get_asyncgen_hooks / set_asyncgen_hooks, an API PEP 525 adds; no async generator"
         },
         {
           "file": "async-generators/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator, benchmarked against the legacy __anext__ class"
         },
         {
           "file": "async-generators/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "async generators, one consuming the other with async for"
         }
       ]
     },
-    "async-comprehensions": {
-      "pep": 530,
-      "doc": "async-comprehensions/pep-0530.rst",
-      "examples": []
-    },
     "context-vars": {
       "pep": 567,
-      "doc": "context-vars/pep-0567.rst",
+      "docs": [
+        "context-vars/pep-0567.rst"
+      ],
       "examples": [
         {
           "file": "context-vars/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "contextvars.copy_context() and Context.run (the event-loop side of PEP 567); no ContextVar"
         },
         {
           "file": "context-vars/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "contextvars.copy_context() inside a Task (the event-loop side of PEP 567); no ContextVar"
         }
@@ -1350,136 +1927,187 @@
     },
     "breakpoint": {
       "pep": 553,
-      "doc": "breakpoint/pep-0553.rst",
-      "examples": []
+      "docs": [
+        "breakpoint/pep-0553.rst"
+      ],
+      "examples": [
+        {
+          "file": "breakpoint/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "breakpoint() between two calls"
+        },
+        {
+          "file": "breakpoint/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "breakpoint() with PYTHONBREAKPOINT set"
+        }
+      ]
     },
     "str-affix-removal": {
       "pep": 616,
-      "doc": "str-affix-removal/pep-0616.rst",
+      "docs": [
+        "str-affix-removal/pep-0616.rst"
+      ],
       "examples": [
         {
           "file": "str-affix-removal/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "removeprefix and removesuffix"
         },
         {
           "file": "str-affix-removal/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "removeprefix in a loop"
         }
       ]
     },
-    "zip-strict": {
-      "pep": 618,
-      "doc": "zip-strict/pep-0618.rst",
-      "examples": []
-    },
     "exception-notes": {
       "pep": 678,
-      "doc": "exception-notes/pep-0678.rst",
-      "examples": []
+      "docs": [
+        "exception-notes/pep-0678.rst"
+      ],
+      "examples": [
+        {
+          "file": "exception-notes/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "e.add_note() before re-raising"
+        },
+        {
+          "file": "exception-notes/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a context manager that calls err.add_note()"
+        }
+      ]
     },
     "template-strings": {
       "pep": 750,
-      "doc": "template-strings/pep-0750.rst",
+      "docs": [
+        "template-strings/pep-0750.rst"
+      ],
       "examples": [
         {
           "file": "template-strings/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string checked against Template"
         },
         {
           "file": "template-strings/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string's strings and interpolations"
         },
         {
           "file": "template-strings/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string interpolation value"
         },
         {
           "file": "template-strings/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string interpolation expression"
         },
         {
           "file": "template-strings/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with a !r conversion"
         },
         {
           "file": "template-strings/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with a format spec"
         },
         {
           "file": "template-strings/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with a nested format spec"
         },
         {
           "file": "template-strings/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "iterating over t-strings"
         },
         {
           "file": "template-strings/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with adjacent interpolations"
         },
         {
           "file": "template-strings/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a function that renders a Template, called with a t-string"
         },
         {
           "file": "template-strings/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with the = specifier"
         },
         {
           "file": "template-strings/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a raw t-string (rt'...')"
         },
         {
           "file": "template-strings/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a logging formatter that handles Template messages"
         },
         {
           "file": "template-strings/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a logging formatter that handles Template messages, used with t-strings"
         },
         {
           "file": "template-strings/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string interpolating a lambda"
         },
         {
           "file": "template-strings/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string with await inside an async function"
         },
         {
           "file": "template-strings/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a t-string interpolating a coroutine function"
         },
         {
           "file": "template-strings/example_18.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "t-strings with empty format specs"
         },
         {
           "file": "template-strings/example_19.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "t-strings with = and !r"
         },
         {
           "file": "template-strings/example_20.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "t-strings with plain and nested format specs"
         }
@@ -1487,70 +2115,277 @@
     },
     "class-creation-hooks": {
       "pep": 487,
-      "doc": "class-creation-hooks/pep-0487.rst",
+      "docs": [
+        "class-creation-hooks/pep-0487.rst"
+      ],
       "examples": [
         {
           "file": "class-creation-hooks/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__init_subclass__ with a class keyword"
         },
         {
           "file": "class-creation-hooks/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__set_name__ in a descriptor"
         },
         {
           "file": "class-creation-hooks/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "both __init_subclass__ and __set_name__"
         },
         {
           "file": "class-creation-hooks/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__init_subclass__ registering plugins"
         },
         {
           "file": "class-creation-hooks/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__set_name__ in a descriptor"
         }
       ]
     },
-    "secrets-module": {
-      "pep": 506,
-      "doc": "secrets-module/pep-0506.rst",
-      "examples": []
-    },
     "dataclasses": {
       "pep": 557,
-      "doc": "dataclasses/pep-0557.rst",
-      "examples": []
+      "docs": [
+        "dataclasses/pep-0557.rst"
+      ],
+      "examples": [
+        {
+          "file": "dataclasses/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass on InventoryItem"
+        },
+        {
+          "file": "dataclasses/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with and without arguments"
+        },
+        {
+          "file": "dataclasses/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass fields with and without defaults"
+        },
+        {
+          "file": "dataclasses/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with field(repr=False)"
+        },
+        {
+          "file": "dataclasses/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with field(init=False) and __post_init__"
+        },
+        {
+          "file": "dataclasses/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with an InitVar"
+        },
+        {
+          "file": "dataclasses/example_07.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass inheritance"
+        },
+        {
+          "file": "dataclasses/example_08.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "field(default_factory=list), a function PEP 557 adds"
+        },
+        {
+          "file": "dataclasses/example_09.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with a mutable default, which dataclasses rejects"
+        },
+        {
+          "file": "dataclasses/example_10.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with field(default_factory=list)"
+        },
+        {
+          "file": "dataclasses/example_11.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass classes and asdict()"
+        },
+        {
+          "file": "dataclasses/example_12.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "astuple(), a function PEP 557 adds"
+        },
+        {
+          "file": "dataclasses/example_13.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "make_dataclass()"
+        },
+        {
+          "file": "dataclasses/example_14.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with a method"
+        },
+        {
+          "file": "dataclasses/example_15.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with a classmethod constructor"
+        },
+        {
+          "file": "dataclasses/example_16.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with __post_init__ and replace()"
+        },
+        {
+          "file": "dataclasses/example_17.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass(init=False) with a hand-written __init__"
+        },
+        {
+          "file": "dataclasses/example_18.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "@dataclass with several field() defaults"
+        }
+      ]
     },
     "zoneinfo": {
       "pep": 615,
-      "doc": "zoneinfo/pep-0615.rst",
-      "examples": []
+      "docs": [
+        "zoneinfo/pep-0615.rst"
+      ],
+      "examples": [
+        {
+          "file": "zoneinfo/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo caching"
+        },
+        {
+          "file": "zoneinfo/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo.no_cache"
+        },
+        {
+          "file": "zoneinfo/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo.clear_cache"
+        },
+        {
+          "file": "zoneinfo/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo.clear_cache(only_keys=...)"
+        },
+        {
+          "file": "zoneinfo/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "a ZoneInfo as tzinfo"
+        },
+        {
+          "file": "zoneinfo/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo.from_file"
+        },
+        {
+          "file": "zoneinfo/example_07.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo and pickling"
+        },
+        {
+          "file": "zoneinfo/example_08.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "ZoneInfo and pickling of a no-cache zone"
+        },
+        {
+          "file": "zoneinfo/example_09.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "reset_tzpath with ZoneInfo lookups"
+        }
+      ]
     },
     "explicit-encoding": {
       "pep": 597,
-      "doc": "explicit-encoding/pep-0597.rst",
+      "docs": [
+        "explicit-encoding/pep-0597.rst"
+      ],
       "examples": [
         {
           "file": "explicit-encoding/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "library-API form of the idiom: passes encoding explicitly via io.text_encoding"
         }
       ]
     },
-    "tomllib": {
-      "pep": 680,
-      "doc": "tomllib/pep-0680.rst",
-      "examples": []
-    },
     "tarfile-filter": {
       "pep": 706,
-      "doc": "tarfile-filter/pep-0706.rst",
-      "examples": []
+      "docs": [
+        "tarfile-filter/pep-0706.rst"
+      ],
+      "examples": [
+        {
+          "file": "tarfile-filter/example_01.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "extract(..., filter=...)"
+        },
+        {
+          "file": "tarfile-filter/example_02.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "sets extraction_filter, an attribute PEP 706 adds, to accept everything"
+        },
+        {
+          "file": "tarfile-filter/example_03.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "extraction_filter = tarfile.data_filter with a fallback"
+        },
+        {
+          "file": "tarfile-filter/example_04.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "extractall(filter=tarfile.data_filter)"
+        },
+        {
+          "file": "tarfile-filter/example_05.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "extraction_filter = tarfile.data_filter"
+        },
+        {
+          "file": "tarfile-filter/example_06.py",
+          "runs": false,
+          "uses_idiom": true,
+          "note": "extractall(filter='data') when available"
+        }
+      ]
     }
   }
 }

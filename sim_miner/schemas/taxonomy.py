@@ -28,6 +28,7 @@ class IdiomSpec(BaseModel):
     modern: str                    # the idiomatic form
     legacy: str | None = None      # the form it replaces; None = no counterpart
     superseded_by: int | None = None   # PEP that later makes this form legacy
+    extra_peps: list[int] = []         # further PEPs documenting it, e.g. a tutorial
     notes: str = ""
 
 

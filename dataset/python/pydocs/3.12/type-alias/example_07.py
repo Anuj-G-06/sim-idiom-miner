@@ -1,0 +1,1 @@
+MyType = TypeAlias[int]

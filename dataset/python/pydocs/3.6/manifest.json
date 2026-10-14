@@ -4,54 +4,65 @@
   "release_state": "actual",
   "peps": "e4c4632b001a0832f85245e6f5cc988fd0f72fe0",
   "python": "3.8.20",
-  "exported_at": "2026-10-14T01:03:29+00:00",
+  "exported_at": "2026-10-14T05:05:18+00:00",
   "idioms": {
     "pep8-style": {
       "pep": 8,
-      "doc": "pep8-style/pep-0008.txt",
+      "docs": [
+        "pep8-style/pep-0008.txt"
+      ],
       "examples": [
         {
           "file": "pep8-style/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: one from-import of several names"
         },
         {
           "file": "pep8-style/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant module layout: docstring, __future__, dunders, then imports"
         },
         {
           "file": "pep8-style/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: no alignment whitespace in assignments"
         },
         {
           "file": "pep8-style/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: no spaces around = for defaults and keywords"
         },
         {
           "file": "pep8-style/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant multi-line docstring"
         },
         {
           "file": "pep8-style/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant naming for covariant and contravariant TypeVars"
         },
         {
           "file": "pep8-style/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: def instead of an assigned lambda"
         },
         {
           "file": "pep8-style/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: catching a specific exception for an optional import"
         },
         {
           "file": "pep8-style/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "conformant: consistent return statements"
         }
@@ -59,160 +70,193 @@
     },
     "type-hints": {
       "pep": 484,
-      "doc": "type-hints/pep-0484.txt",
+      "docs": [
+        "type-hints/pep-0484.txt"
+      ],
       "examples": [
         {
           "file": "type-hints/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated signature using a type alias"
         },
         {
           "file": "type-hints/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
           "file": "type-hints/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
           "file": "type-hints/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated generic function"
         },
         {
           "file": "type-hints/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function with a constrained TypeVar"
         },
         {
           "file": "type-hints/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions"
         },
         {
           "file": "type-hints/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic methods (and a # type: comment)"
         },
         {
           "file": "type-hints/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated generic functions and methods"
         },
         {
           "file": "type-hints/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__"
         },
         {
           "file": "type-hints/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ in a generic class"
         },
         {
           "file": "type-hints/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ in a generic class"
         },
         {
           "file": "type-hints/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated methods"
         },
         {
           "file": "type-hints/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function with a bound TypeVar"
         },
         {
           "file": "type-hints/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated __init__ with forward references"
         },
         {
           "file": "type-hints/example_18.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_19.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an unannotated function followed by its annotated version"
         },
         {
           "file": "type-hints/example_20.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function signature"
         },
         {
           "file": "type-hints/example_21.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated function signatures"
         },
         {
           "file": "type-hints/example_22.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an unannotated function followed by its annotated version"
         },
         {
           "file": "type-hints/example_23.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a string-annotated signature under TYPE_CHECKING (and a # type: comment)"
         },
         {
           "file": "type-hints/example_24.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated *args and **kwds"
         },
         {
           "file": "type-hints/example_25.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated *args and **kwds, with calls"
         },
         {
           "file": "type-hints/example_26.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated positional-only-by-convention parameter"
         },
         {
           "file": "type-hints/example_27.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated async functions (and a # type: comment)"
         },
         {
           "file": "type-hints/example_28.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated function using cast"
         },
         {
           "file": "type-hints/example_29.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotated overloads"
         },
         {
           "file": "type-hints/example_30.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated method using Union"
         },
         {
           "file": "type-hints/example_31.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an annotated method with the __future__ import"
         }
@@ -220,10 +264,13 @@
     },
     "numeric-underscores": {
       "pep": 515,
-      "doc": "numeric-underscores/pep-0515.txt",
+      "docs": [
+        "numeric-underscores/pep-0515.txt"
+      ],
       "examples": [
         {
           "file": "numeric-underscores/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "underscores in decimal, hex and binary literals"
         }
@@ -231,55 +278,67 @@
     },
     "variable-annotations": {
       "pep": 526,
-      "doc": "variable-annotations/pep-0526.txt",
+      "docs": [
+        "variable-annotations/pep-0526.txt"
+      ],
       "examples": [
         {
           "file": "variable-annotations/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "variable annotations with and without a value"
         },
         {
           "file": "variable-annotations/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "sane_world: bool declared before assignment"
         },
         {
           "file": "variable-annotations/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a local annotation without a value"
         },
         {
           "file": "variable-annotations/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "the same name annotated twice"
         },
         {
           "file": "variable-annotations/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations on attribute and subscript targets"
         },
         {
           "file": "variable-annotations/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations on parenthesised targets"
         },
         {
           "file": "variable-annotations/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a local annotation naming an undefined type"
         },
         {
           "file": "variable-annotations/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "module-level annotations and __annotations__"
         },
         {
           "file": "variable-annotations/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "annotations that are plain strings"
         },
         {
           "file": "variable-annotations/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an attribute annotation inside a method (with a typo; the method never runs)"
         }
@@ -287,90 +346,109 @@
     },
     "fstring": {
       "pep": 498,
-      "doc": "fstring/pep-0498.txt",
+      "docs": [
+        "fstring/pep-0498.txt"
+      ],
       "examples": [
         {
           "file": "fstring/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings with expressions, a format spec and !r"
         },
         {
           "file": "fstring/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string containing a string literal"
         },
         {
           "file": "fstring/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings with escaped braces"
         },
         {
           "file": "fstring/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a raw f-string"
         },
         {
           "file": "fstring/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string calling a function"
         },
         {
           "file": "fstring/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string next to string concatenation"
         },
         {
           "file": "fstring/example_07.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "triple-quoted f-strings with expressions across lines"
         },
         {
           "file": "fstring/example_08.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings concatenated with plain literals"
         },
         {
           "file": "fstring/example_09.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings next to their concatenation equivalent"
         },
         {
           "file": "fstring/example_10.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "f-strings showing evaluation order"
         },
         {
           "file": "fstring/example_11.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string containing a dict comprehension"
         },
         {
           "file": "fstring/example_12.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "str.format, then the f-string equivalent"
         },
         {
           "file": "fstring/example_13.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "str.format, then the f-string equivalents"
         },
         {
           "file": "fstring/example_14.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "a raw f-string"
         },
         {
           "file": "fstring/example_15.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string with !r"
         },
         {
           "file": "fstring/example_16.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string with !r and with repr()"
         },
         {
           "file": "fstring/example_17.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an f-string calling a parenthesised lambda"
         }
@@ -378,80 +456,85 @@
     },
     "async-generators": {
       "pep": 525,
-      "doc": "async-generators/pep-0525.txt",
+      "docs": [
+        "async-generators/pep-0525.txt"
+      ],
       "examples": [
         {
           "file": "async-generators/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async def that yields"
         },
         {
           "file": "async-generators/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator function next to a coroutine"
         },
         {
           "file": "async-generators/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator with await in finally"
         },
         {
           "file": "async-generators/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "sys.get_asyncgen_hooks / set_asyncgen_hooks, an API PEP 525 adds; no async generator"
         },
         {
           "file": "async-generators/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "an async generator, benchmarked against the legacy __anext__ class"
         },
         {
           "file": "async-generators/example_06.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "async generators, one consuming the other with async for"
         }
       ]
     },
-    "async-comprehensions": {
-      "pep": 530,
-      "doc": "async-comprehensions/pep-0530.txt",
-      "examples": []
-    },
     "class-creation-hooks": {
       "pep": 487,
-      "doc": "class-creation-hooks/pep-0487.txt",
+      "docs": [
+        "class-creation-hooks/pep-0487.txt"
+      ],
       "examples": [
         {
           "file": "class-creation-hooks/example_01.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__init_subclass__ with a class keyword"
         },
         {
           "file": "class-creation-hooks/example_02.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__set_name__ in a descriptor"
         },
         {
           "file": "class-creation-hooks/example_03.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "both __init_subclass__ and __set_name__"
         },
         {
           "file": "class-creation-hooks/example_04.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__init_subclass__ registering plugins"
         },
         {
           "file": "class-creation-hooks/example_05.py",
+          "runs": true,
           "uses_idiom": true,
           "note": "__set_name__ in a descriptor"
         }
       ]
-    },
-    "secrets-module": {
-      "pep": 506,
-      "doc": "secrets-module/pep-0506.txt",
-      "examples": []
     }
   }
 }

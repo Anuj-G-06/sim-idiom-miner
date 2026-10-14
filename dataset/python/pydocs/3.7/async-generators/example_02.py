@@ -1,4 +1,3 @@
-
 async def coro():      # a coroutine function
     await smth()
 
