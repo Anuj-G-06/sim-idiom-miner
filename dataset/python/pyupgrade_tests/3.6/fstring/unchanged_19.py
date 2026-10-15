@@ -1,0 +1,1 @@
+async def c(): return '{}'.format(1 + await 3)

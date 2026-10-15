@@ -1,0 +1,3 @@
+from __future__ import annotations
+async def foo(var: "MyClass") -> "MyClass":
+   ...

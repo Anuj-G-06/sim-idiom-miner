@@ -1,0 +1,1 @@
+[x for a in b for x in a if x % 2 == 0]

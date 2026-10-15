@@ -1,0 +1,1 @@
+open(*args, encoding="utf-8")

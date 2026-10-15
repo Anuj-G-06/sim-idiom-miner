@@ -1,0 +1,1 @@
+u"foo{}".format(1)

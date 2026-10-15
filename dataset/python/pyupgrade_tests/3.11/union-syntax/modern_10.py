@@ -1,0 +1,3 @@
+x: None | (
+    ComplicatedLongType[int]
+)

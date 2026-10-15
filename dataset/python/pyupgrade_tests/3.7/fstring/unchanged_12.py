@@ -1,0 +1,1 @@
+"{a.a[b]}".format(a=a)

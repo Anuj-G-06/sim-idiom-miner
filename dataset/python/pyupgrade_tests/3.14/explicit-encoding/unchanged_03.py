@@ -1,0 +1,1 @@
+open("foo", encoding="latin1")

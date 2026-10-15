@@ -1,0 +1,1 @@
+async def c(): return f'{await 1+foo()}'

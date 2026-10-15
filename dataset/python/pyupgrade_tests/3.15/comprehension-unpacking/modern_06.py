@@ -1,0 +1,1 @@
+{**a.whatever() for a in b}

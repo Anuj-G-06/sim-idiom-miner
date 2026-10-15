@@ -1,0 +1,1 @@
+print(x for a in b for x in a)

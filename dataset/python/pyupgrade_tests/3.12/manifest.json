@@ -1,0 +1,1403 @@
+{
+  "version": "3.12",
+  "source": "https://github.com/asottile/pyupgrade",
+  "commit": "9c75025",
+  "copy": "baselines/pyupgrade",
+  "how": "Cases from pyupgrade's tests (tests/features/), verbatim. legacy: pyupgrade rewrites it when targeting this version; modern: what it rewrites it to; unchanged: pyupgrade leaves it alone at this version. tested_at is the version the test used ('any' = no version setting); extended means the file was placed at another version, since pyupgrade's rewrites switch on at a version and stay on. imports_added lists standard-library imports added on top of the test's text (names the test used without importing); nothing else was changed.",
+  "idioms": {
+    "builtin-generics": [
+      {
+        "file": "builtin-generics/legacy_01.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types[from import of List]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/legacy_02.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types[import of typing + typing.List]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/legacy_03.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types[not in a type annotation context]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/legacy_04.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[variable annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/legacy_05.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[argument annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/legacy_06.py",
+        "kind": "legacy",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[return annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/modern_01.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types[from import of List]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/modern_02.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types[import of typing + typing.List]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/modern_03.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types[not in a type annotation context]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/modern_04.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[variable annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/modern_05.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[argument annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/modern_06.py",
+        "kind": "modern",
+        "test": "typing_pep585_test.py::test_fix_generic_types_future_annotations[return annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "builtin-generics/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "typing_pep585_test.py::test_fix_generic_types_noop[lambdas do not have type annotations]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "typing_pep585_test.py::test_fix_generic_types_noop[not in a type annotation context]",
+        "tested_at": "3.8",
+        "extended": true
+      },
+      {
+        "file": "builtin-generics/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "typing_pep585_test.py::test_fix_generic_types_noop[not a PEP 585 type]",
+        "tested_at": "3.9",
+        "extended": true
+      }
+    ],
+    "explicit-encoding": [
+      {
+        "file": "explicit-encoding/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_noop_before_315",
+        "tested_at": "3.14",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_noop[open(\"foo\")]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_noop[open(\"foo\", encoding=\"latin1\")]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_04.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_noop[open(\"foo\", encoding=\"us-ascii\")]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_05.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_noop[open(\"foo\", \"r\", \"utf-8\")]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_06.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_fix[simple case]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_07.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_fix[alternative spelling]",
+        "tested_at": "3.15",
+        "extended": true
+      },
+      {
+        "file": "explicit-encoding/unchanged_08.py",
+        "kind": "unchanged",
+        "test": "open_encoding_test.py::test_fix[starargs]",
+        "tested_at": "3.15",
+        "extended": true
+      }
+    ],
+    "fstring": [
+      {
+        "file": "fstring/legacy_01.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{} {}\".format(a, b)-f\"{a} {b}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_02.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{1} {0}\".format(a, b)-f\"{b} {a}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_03.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{x.y}\".format(x=z)-f\"{z.y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_04.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{.x} {.y}\".format(a, b)-f\"{a.x} {b.y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_05.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{} {}\".format(a.b, c.d)-f\"{a.b} {c.d}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_06.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a())-f\"{a()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_07.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a.b())-f\"{a.b()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_08.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a.b().c())-f\"{a.b().c()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_09.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"hello {}!\".format(name)-f\"hello {name}!\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_10.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}{{}}{}\".format(escaped, y)-f\"{escaped}{{}}{y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_11.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}{b}{}\".format(a, c, b=b)-f\"{a}{b}{c}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_12.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(0x0)-f\"{0x0}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_13.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[named escape sequences]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_14.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings[u-prefixed format]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_15.py",
+        "kind": "legacy",
+        "test": "fstrings_test.py::test_fix_fstrings_await_py37",
+        "tested_at": "3.7",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_16.py",
+        "kind": "legacy",
+        "test": "format_locals_test.py::test_fix_format_locals[normal case]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_17.py",
+        "kind": "legacy",
+        "test": "format_locals_test.py::test_fix_format_locals[joined strings]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/legacy_18.py",
+        "kind": "legacy",
+        "test": "format_locals_test.py::test_fix_format_locals[joined strings with parens]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_01.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{} {}\".format(a, b)-f\"{a} {b}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_02.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{1} {0}\".format(a, b)-f\"{b} {a}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_03.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{x.y}\".format(x=z)-f\"{z.y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_04.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{.x} {.y}\".format(a, b)-f\"{a.x} {b.y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_05.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{} {}\".format(a.b, c.d)-f\"{a.b} {c.d}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_06.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a())-f\"{a()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_07.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a.b())-f\"{a.b()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_08.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(a.b().c())-f\"{a.b().c()}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_09.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"hello {}!\".format(name)-f\"hello {name}!\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_10.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}{{}}{}\".format(escaped, y)-f\"{escaped}{{}}{y}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_11.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}{b}{}\".format(a, c, b=b)-f\"{a}{b}{c}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_12.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[\"{}\".format(0x0)-f\"{0x0}\"]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_13.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[named escape sequences]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_14.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings[u-prefixed format]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_15.py",
+        "kind": "modern",
+        "test": "fstrings_test.py::test_fix_fstrings_await_py37",
+        "tested_at": "3.7",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_16.py",
+        "kind": "modern",
+        "test": "format_locals_test.py::test_fix_format_locals[normal case]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_17.py",
+        "kind": "modern",
+        "test": "format_locals_test.py::test_fix_format_locals[joined strings]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/modern_18.py",
+        "kind": "modern",
+        "test": "format_locals_test.py::test_fix_format_locals[joined strings with parens]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop['{'.format(a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop['}'.format(a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{}\" . format(x)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_04.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{}\".format(\\n    a,\\n)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_05.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{} {}\".format(*a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_06.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{0} {0}\".format(arg)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_07.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{x} {x}\".format(arg)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_08.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{x.y} {x.z}\".format(arg)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_09.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[b\"{} {}\".format(a, b)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_10.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{:{}}\".format(x, y)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_11.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{a[b]}\".format(a=a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_12.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{a.a[b]}\".format(a=a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_13.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{}{}\".format(a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_14.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{a}{b}\".format(a=a)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_15.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{}\".format(a['\\\\\\\\'])]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_16.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[\"{}\".format(a[\"b\"])]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_17.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop['{}'.format(a['b'])]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_18.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[async def c(): return '{}'.format(await 3)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_19.py",
+        "kind": "unchanged",
+        "test": "fstrings_test.py::test_fix_fstrings_noop[async def c(): return '{}'.format(1 + await 3)]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "fstring/unchanged_20.py",
+        "kind": "unchanged",
+        "test": "format_locals_test.py::test_fix_format_locals_noop[not 3.6+]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "fstring/unchanged_21.py",
+        "kind": "unchanged",
+        "test": "format_locals_test.py::test_fix_format_locals_noop[mixed locals() and params]",
+        "tested_at": "3.6",
+        "extended": true
+      }
+    ],
+    "str-affix-removal": [
+      {
+        "file": "str-affix-removal/legacy_01.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removeprefix literal]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_02.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removeprefix constant]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_03.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removesuffix literal]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_04.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removesuffix constant]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_05.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[with comment]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_06.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[allowed inside if]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_07.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[inside block with other statements]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/legacy_08.py",
+        "kind": "legacy",
+        "test": "removeprefix_removesuffix_test.py::test_fix[if with parens]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_01.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removeprefix literal]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_02.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removeprefix constant]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_03.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removesuffix literal]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_04.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[removesuffix constant]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_05.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[with comment]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_06.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[allowed inside if]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_07.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[inside block with other statements]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/modern_08.py",
+        "kind": "modern",
+        "test": "removeprefix_removesuffix_test.py::test_fix[if with parens]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "removeprefix_removesuffix_test.py::test_noop_before_39",
+        "tested_at": "3.8",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "removeprefix_removesuffix_test.py::test_noop[unrelated]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "removeprefix_removesuffix_test.py::test_noop[cannot prove x is 2]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/unchanged_04.py",
+        "kind": "unchanged",
+        "test": "removeprefix_removesuffix_test.py::test_noop[has else]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "str-affix-removal/unchanged_05.py",
+        "kind": "unchanged",
+        "test": "removeprefix_removesuffix_test.py::test_noop[has elif]",
+        "tested_at": "3.9",
+        "extended": true
+      }
+    ],
+    "typed-dict": [
+      {
+        "file": "typed-dict/legacy_01.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from imported]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_02.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from attribute]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_03.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[TypedDict from dict literal]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_04.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[with Literal of bytes]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_05.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[TypedDict from dict literal with total]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_06.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[preserves comments]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_07.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from typing_extensions]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_08.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[dict TypedDict from typing_extensions]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_09.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from typing_extensions, with total]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_10.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[index unparse error]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_11.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[right after a dedent]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/legacy_12.py",
+        "kind": "legacy",
+        "test": "typing_classes_test.py::test_typing_typed_dict[BitOr unparse error]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_01.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from imported]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_02.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from attribute]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_03.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[TypedDict from dict literal]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_04.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[with Literal of bytes]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_05.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[TypedDict from dict literal with total]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_06.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[preserves comments]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_07.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from typing_extensions]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_08.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[dict TypedDict from typing_extensions]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_09.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[keyword TypedDict from typing_extensions, with total]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_10.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[index unparse error]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_11.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[right after a dedent]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/modern_12.py",
+        "kind": "modern",
+        "test": "typing_classes_test.py::test_typing_typed_dict[BitOr unparse error]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[from imported from elsewhere]",
+        "tested_at": "3.6",
+        "extended": true
+      },
+      {
+        "file": "typed-dict/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[no typed kwargs]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[no typed args]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_04.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[both]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_05.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[not a dict]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_06.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[key is not a string]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_07.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[key is not an identifier]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_08.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[key is a keyword]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_09.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[dictionary splat operator]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_10.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[starargs]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_11.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[starstarkwargs]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "typed-dict/unchanged_12.py",
+        "kind": "unchanged",
+        "test": "typing_classes_test.py::test_typing_typed_dict_noop[kw_typed_dict with total]",
+        "tested_at": "3.6",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      }
+    ],
+    "union-syntax": [
+      {
+        "file": "union-syntax/legacy_01.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union rewrite]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_02.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union of only one value]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_03.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union containing a value with brackets]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_04.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union containing pep585 rewritten type]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_05.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union trailing comma]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_06.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union, parenthesized tuple]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_07.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union multiple lines]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_08.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union multiple lines with trailing commas]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_09.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_10.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite multi-line]",
+        "tested_at": "3.10",
+        "extended": true,
+        "imports_added": [
+          "import typing"
+        ]
+      },
+      {
+        "file": "union-syntax/legacy_11.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite with forward reference]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_12.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[nested unions]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_13.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[union, 3.12: ignore close brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_14.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[union, 3.12: ignore open brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_15.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[optional, 3.12: ignore open brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_16.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[optional, 3.12: ignore close brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/legacy_17.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[variable annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/legacy_18.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[argument annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/legacy_19.py",
+        "kind": "legacy",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[return annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/modern_01.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union rewrite]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_02.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union of only one value]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_03.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union containing a value with brackets]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_04.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union containing pep585 rewritten type]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_05.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union trailing comma]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_06.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union, parenthesized tuple]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_07.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union multiple lines]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_08.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Union multiple lines with trailing commas]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_09.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_10.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite multi-line]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_11.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[Optional rewrite with forward reference]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_12.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[nested unions]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_13.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[union, 3.12: ignore close brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_14.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[union, 3.12: ignore open brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_15.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[optional, 3.12: ignore open brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_16.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_pep604_types[optional, 3.12: ignore close brace in fstring]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/modern_17.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[variable annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/modern_18.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[argument annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/modern_19.py",
+        "kind": "modern",
+        "test": "typing_pep604_test.py::test_fix_generic_types_future_annotations[return annotations]",
+        "tested_at": "any",
+        "extended": false
+      },
+      {
+        "file": "union-syntax/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "typing_pep604_test.py::test_fix_pep604_types_noop[<3.9 not in a type annotation context]",
+        "tested_at": "3.9",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "typing_pep604_test.py::test_fix_pep604_types_noop[3.10+ empty Union]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "typing_pep604_test.py::test_fix_pep604_types_noop[3.10+ Optional of forward reference]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/unchanged_04.py",
+        "kind": "unchanged",
+        "test": "typing_pep604_test.py::test_fix_pep604_types_noop[3.10+ Union of forward reference]",
+        "tested_at": "3.10",
+        "extended": true
+      },
+      {
+        "file": "union-syntax/unchanged_05.py",
+        "kind": "unchanged",
+        "test": "typing_pep604_test.py::test_fix_pep604_types_noop[invalid Union slicing]",
+        "tested_at": "3.10",
+        "extended": true
+      }
+    ],
+    "variadic-generics": [
+      {
+        "file": "variadic-generics/legacy_01.py",
+        "kind": "legacy",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[Unpack[Shape]]):\\n    pass-from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[*Shape]):\\n    pass]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/legacy_02.py",
+        "kind": "legacy",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[Unpack  [Shape]]):\\n    pass-from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[*Shape]):\\n    pass]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/legacy_03.py",
+        "kind": "legacy",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[Unpack for *args]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/modern_01.py",
+        "kind": "modern",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[Unpack[Shape]]):\\n    pass-from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[*Shape]):\\n    pass]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/modern_02.py",
+        "kind": "modern",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[Unpack  [Shape]]):\\n    pass-from typing import Generic, TypeVarTuple, Unpack\\nShape = TypeVarTuple('Shape')\\nclass C(Generic[*Shape]):\\n    pass]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/modern_03.py",
+        "kind": "modern",
+        "test": "typing_pep646_unpack_test.py::test_typing_unpack[Unpack for *args]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/unchanged_01.py",
+        "kind": "unchanged",
+        "test": "typing_pep646_unpack_test.py::test_fix_pep646_noop[Not a subscript]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/unchanged_02.py",
+        "kind": "unchanged",
+        "test": "typing_pep646_unpack_test.py::test_fix_pep646_noop[Not inside a subscript]",
+        "tested_at": "3.11",
+        "extended": true
+      },
+      {
+        "file": "variadic-generics/unchanged_03.py",
+        "kind": "unchanged",
+        "test": "typing_pep646_unpack_test.py::test_fix_pep646_noop[3.12 TypedDict for kwargs]",
+        "tested_at": "3.11",
+        "extended": true
+      }
+    ]
+  }
+}

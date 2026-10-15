@@ -1,0 +1,1 @@
+"{x} {y}".format(x, **locals())

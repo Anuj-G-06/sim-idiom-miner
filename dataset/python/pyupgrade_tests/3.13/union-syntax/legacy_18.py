@@ -1,0 +1,3 @@
+from __future__ import annotations
+from typing import Union
+def f(x: Union[int, str]) -> None: ...

@@ -1,0 +1,1 @@
+{k: v for a in b for k, v in a.items() if x % 2 == 0}
