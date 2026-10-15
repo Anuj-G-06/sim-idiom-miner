@@ -1,0 +1,220 @@
+{
+  "version": "3.15",
+  "how": "Synthetic examples written for this project (not from a third party). legacy: the form the idiom replaces; modern: the idiom. Placed at every version where the idiom exists and the file runs under that version's interpreter.",
+  "idioms": {
+    "annotated": [
+      {
+        "file": "annotated/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "buffer-protocol": [
+      {
+        "file": "buffer-protocol/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "dataclass-transform": [
+      {
+        "file": "dataclass-transform/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "deferred-annotations": [
+      {
+        "file": "deferred-annotations/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "deferred-annotations/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "deprecated-decorator": [
+      {
+        "file": "deprecated-decorator/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "deprecated-decorator/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "final-qualifier": [
+      {
+        "file": "final-qualifier/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "literal-string": [
+      {
+        "file": "literal-string/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "override-decorator": [
+      {
+        "file": "override-decorator/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "override-decorator/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "param-spec": [
+      {
+        "file": "param-spec/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "param-spec/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "pep8-style": [
+      {
+        "file": "pep8-style/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "pep8-style/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "protocol": [
+      {
+        "file": "protocol/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "protocol/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "readonly-items": [
+      {
+        "file": "readonly-items/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "required-notrequired": [
+      {
+        "file": "required-notrequired/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "required-notrequired/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "self-type": [
+      {
+        "file": "self-type/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "self-type/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-alias": [
+      {
+        "file": "type-alias/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-alias/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-guard": [
+      {
+        "file": "type-guard/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-hints": [
+      {
+        "file": "type-hints/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-hints/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-is": [
+      {
+        "file": "type-is/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-is/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-param-defaults": [
+      {
+        "file": "type-param-defaults/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-param-syntax": [
+      {
+        "file": "type-param-syntax/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-param-syntax/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "typed-dict": [
+      {
+        "file": "typed-dict/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "typed-dict/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "typed-kwargs": [
+      {
+        "file": "typed-kwargs/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "typed-kwargs/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "union-syntax": [
+      {
+        "file": "union-syntax/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "union-syntax/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "variable-annotations": [
+      {
+        "file": "variable-annotations/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "variable-annotations/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "variadic-generics": [
+      {
+        "file": "variadic-generics/modern_01.py",
+        "kind": "modern"
+      }
+    ]
+  }
+}

@@ -85,7 +85,7 @@ SPLITS = PROCESSED / "splits"
 LANGUAGE_DIR = REPO / "dataset" / "python"
 IDIOMS_DIR = LANGUAGE_DIR / "idioms"  # static.json, dynamic.json
 PYDOCS = LANGUAGE_DIR / "pydocs"  # examples mined from the docs
-SYNTHETIC = LANGUAGE_DIR / "synthetic examples"  # generated examples
+SYNTHETIC = LANGUAGE_DIR / "synthetic_tests"  # synthetic examples, per version
 RULES = LANGUAGE_DIR / "rules"  # agent-written rules
 
 # Third-party clones. Inside data/ by default so a run touches one tree.

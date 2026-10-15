@@ -1,0 +1,54 @@
+{
+  "version": "3.8",
+  "how": "Synthetic examples written for this project (not from a third party). legacy: the form the idiom replaces; modern: the idiom. Placed at every version where the idiom exists and the file runs under that version's interpreter.",
+  "idioms": {
+    "final-qualifier": [
+      {
+        "file": "final-qualifier/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "pep8-style": [
+      {
+        "file": "pep8-style/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "pep8-style/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "protocol": [
+      {
+        "file": "protocol/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "protocol/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-hints": [
+      {
+        "file": "type-hints/legacy_01.py",
+        "kind": "legacy"
+      }
+    ],
+    "typed-dict": [
+      {
+        "file": "typed-dict/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "variable-annotations": [
+      {
+        "file": "variable-annotations/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "variable-annotations/modern_01.py",
+        "kind": "modern"
+      }
+    ]
+  }
+}

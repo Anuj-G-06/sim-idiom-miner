@@ -1,0 +1,104 @@
+{
+  "version": "3.10",
+  "how": "Synthetic examples written for this project (not from a third party). legacy: the form the idiom replaces; modern: the idiom. Placed at every version where the idiom exists and the file runs under that version's interpreter.",
+  "idioms": {
+    "annotated": [
+      {
+        "file": "annotated/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "final-qualifier": [
+      {
+        "file": "final-qualifier/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "param-spec": [
+      {
+        "file": "param-spec/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "param-spec/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "pep8-style": [
+      {
+        "file": "pep8-style/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "pep8-style/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "protocol": [
+      {
+        "file": "protocol/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "protocol/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-alias": [
+      {
+        "file": "type-alias/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-alias/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-guard": [
+      {
+        "file": "type-guard/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "type-hints": [
+      {
+        "file": "type-hints/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "type-hints/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "typed-dict": [
+      {
+        "file": "typed-dict/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "typed-dict/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "union-syntax": [
+      {
+        "file": "union-syntax/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "union-syntax/modern_01.py",
+        "kind": "modern"
+      }
+    ],
+    "variable-annotations": [
+      {
+        "file": "variable-annotations/legacy_01.py",
+        "kind": "legacy"
+      },
+      {
+        "file": "variable-annotations/modern_01.py",
+        "kind": "modern"
+      }
+    ]
+  }
+}
