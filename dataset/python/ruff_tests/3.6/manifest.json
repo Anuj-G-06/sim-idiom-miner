@@ -1,0 +1,7 @@
+{
+  "version": "3.6",
+  "source": "https://github.com/astral-sh/ruff",
+  "commit": "d1e1b1f69b",
+  "how": "ruff's parser tests and lint fixtures, verbatim; source is the path in the ruff checkout. modern: uses the idiom; unchanged: looks like it but is not it (e.g. `match` as a plain name). Placed where the idiom exists and the file is valid Python for this version. ruff_target_version is the version ruff's test uses, if it sets one.",
+  "idioms": {}
+}

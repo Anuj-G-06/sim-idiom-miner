@@ -1,0 +1,108 @@
+{
+  "version": "3.7",
+  "source": "https://github.com/python/cpython",
+  "tag": "v3.7.0",
+  "how": "CPython's tests at this release tag: one test class (or one method, where the class is broader than the idiom) per file, under the module's top-level imports, verbatim. Each file is a modern use of its idiom; kept where this version's parser accepts it.",
+  "idioms": {
+    "breakpoint": [
+      {
+        "file": "breakpoint/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_builtin.py::TestBreakpoint"
+      }
+    ],
+    "class-creation-hooks": [
+      {
+        "file": "class-creation-hooks/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_subclassinit.py::Test"
+      }
+    ],
+    "async-generators": [
+      {
+        "file": "async-generators/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenSyntaxTest"
+      },
+      {
+        "file": "async-generators/modern_02.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenTest"
+      },
+      {
+        "file": "async-generators/modern_03.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenAsyncioTest"
+      }
+    ],
+    "context-vars": [
+      {
+        "file": "context-vars/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_context.py::ContextTest"
+      }
+    ],
+    "dataclasses": [
+      {
+        "file": "dataclasses/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestFieldNoAnnotation"
+      },
+      {
+        "file": "dataclasses/modern_02.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestDocString"
+      },
+      {
+        "file": "dataclasses/modern_03.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestInit"
+      },
+      {
+        "file": "dataclasses/modern_04.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestRepr"
+      },
+      {
+        "file": "dataclasses/modern_05.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestEq"
+      },
+      {
+        "file": "dataclasses/modern_06.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestOrdering"
+      },
+      {
+        "file": "dataclasses/modern_07.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestHash"
+      },
+      {
+        "file": "dataclasses/modern_08.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestFrozen"
+      },
+      {
+        "file": "dataclasses/modern_09.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestSlots"
+      },
+      {
+        "file": "dataclasses/modern_10.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestDescriptors"
+      },
+      {
+        "file": "dataclasses/modern_11.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestMakeDataclass"
+      },
+      {
+        "file": "dataclasses/modern_12.py",
+        "kind": "modern",
+        "source": "Lib/test/test_dataclasses.py::TestReplace"
+      }
+    ]
+  }
+}

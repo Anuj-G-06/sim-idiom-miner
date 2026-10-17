@@ -1,0 +1,32 @@
+{
+  "version": "3.6",
+  "source": "https://github.com/python/cpython",
+  "tag": "v3.6.0",
+  "how": "CPython's tests at this release tag: one test class (or one method, where the class is broader than the idiom) per file, under the module's top-level imports, verbatim. Each file is a modern use of its idiom; kept where this version's parser accepts it.",
+  "idioms": {
+    "class-creation-hooks": [
+      {
+        "file": "class-creation-hooks/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_subclassinit.py::Test"
+      }
+    ],
+    "async-generators": [
+      {
+        "file": "async-generators/modern_01.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenSyntaxTest"
+      },
+      {
+        "file": "async-generators/modern_02.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenTest"
+      },
+      {
+        "file": "async-generators/modern_03.py",
+        "kind": "modern",
+        "source": "Lib/test/test_asyncgen.py::AsyncGenAsyncioTest"
+      }
+    ]
+  }
+}

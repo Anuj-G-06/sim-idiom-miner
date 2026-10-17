@@ -1,0 +1,610 @@
+{
+  "version": "3.13",
+  "source": "https://github.com/python/typing",
+  "commit": "d06c5dd",
+  "path": "conformance/tests",
+  "how": "The typing conformance suite, verbatim: one feature per file, each file a modern use of its idiom. Placed where the idiom exists and this version's parser accepts the file.",
+  "idioms": {
+    "type-hints": [
+      {
+        "file": "type-hints/modern_01.py",
+        "kind": "modern",
+        "source": "aliases_implicit.py"
+      },
+      {
+        "file": "type-hints/modern_02.py",
+        "kind": "modern",
+        "source": "aliases_newtype.py"
+      },
+      {
+        "file": "type-hints/modern_03.py",
+        "kind": "modern",
+        "source": "annotations_coroutines.py"
+      },
+      {
+        "file": "type-hints/modern_04.py",
+        "kind": "modern",
+        "source": "annotations_generators.py"
+      },
+      {
+        "file": "type-hints/modern_05.py",
+        "kind": "modern",
+        "source": "annotations_methods.py"
+      },
+      {
+        "file": "type-hints/modern_06.py",
+        "kind": "modern",
+        "source": "annotations_typeexpr.py"
+      },
+      {
+        "file": "type-hints/modern_07.py",
+        "kind": "modern",
+        "source": "callables_annotation.py"
+      },
+      {
+        "file": "type-hints/modern_08.py",
+        "kind": "modern",
+        "source": "callables_subtyping.py"
+      },
+      {
+        "file": "type-hints/modern_09.py",
+        "kind": "modern",
+        "source": "classes_classvar.py"
+      },
+      {
+        "file": "type-hints/modern_10.py",
+        "kind": "modern",
+        "source": "directives_cast.py"
+      },
+      {
+        "file": "type-hints/modern_11.py",
+        "kind": "modern",
+        "source": "directives_no_type_check.py"
+      },
+      {
+        "file": "type-hints/modern_12.py",
+        "kind": "modern",
+        "source": "directives_type_checking.py"
+      },
+      {
+        "file": "type-hints/modern_13.py",
+        "kind": "modern",
+        "source": "generics_base_class.py"
+      },
+      {
+        "file": "type-hints/modern_14.py",
+        "kind": "modern",
+        "source": "generics_basic.py"
+      },
+      {
+        "file": "type-hints/modern_15.py",
+        "kind": "modern",
+        "source": "generics_scoping.py"
+      },
+      {
+        "file": "type-hints/modern_16.py",
+        "kind": "modern",
+        "source": "generics_type_erasure.py"
+      },
+      {
+        "file": "type-hints/modern_17.py",
+        "kind": "modern",
+        "source": "generics_upper_bound.py"
+      },
+      {
+        "file": "type-hints/modern_18.py",
+        "kind": "modern",
+        "source": "generics_variance.py"
+      },
+      {
+        "file": "type-hints/modern_19.py",
+        "kind": "modern",
+        "source": "overloads_basic.py"
+      },
+      {
+        "file": "type-hints/modern_20.py",
+        "kind": "modern",
+        "source": "overloads_consistency.py"
+      },
+      {
+        "file": "type-hints/modern_21.py",
+        "kind": "modern",
+        "source": "overloads_definitions.py"
+      },
+      {
+        "file": "type-hints/modern_22.py",
+        "kind": "modern",
+        "source": "overloads_evaluation.py"
+      },
+      {
+        "file": "type-hints/modern_23.py",
+        "kind": "modern",
+        "source": "specialtypes_any.py"
+      },
+      {
+        "file": "type-hints/modern_24.py",
+        "kind": "modern",
+        "source": "specialtypes_none.py"
+      },
+      {
+        "file": "type-hints/modern_25.py",
+        "kind": "modern",
+        "source": "specialtypes_promotions.py"
+      }
+    ],
+    "protocol": [
+      {
+        "file": "protocol/modern_01.py",
+        "kind": "modern",
+        "source": "callables_protocol.py"
+      },
+      {
+        "file": "protocol/modern_02.py",
+        "kind": "modern",
+        "source": "protocols_class_objects.py"
+      },
+      {
+        "file": "protocol/modern_03.py",
+        "kind": "modern",
+        "source": "protocols_definition.py"
+      },
+      {
+        "file": "protocol/modern_04.py",
+        "kind": "modern",
+        "source": "protocols_explicit.py"
+      },
+      {
+        "file": "protocol/modern_05.py",
+        "kind": "modern",
+        "source": "protocols_generic.py"
+      },
+      {
+        "file": "protocol/modern_06.py",
+        "kind": "modern",
+        "source": "protocols_merging.py"
+      },
+      {
+        "file": "protocol/modern_07.py",
+        "kind": "modern",
+        "source": "protocols_modules.py"
+      },
+      {
+        "file": "protocol/modern_08.py",
+        "kind": "modern",
+        "source": "protocols_recursive.py"
+      },
+      {
+        "file": "protocol/modern_09.py",
+        "kind": "modern",
+        "source": "protocols_runtime_checkable.py"
+      },
+      {
+        "file": "protocol/modern_10.py",
+        "kind": "modern",
+        "source": "protocols_self.py"
+      },
+      {
+        "file": "protocol/modern_11.py",
+        "kind": "modern",
+        "source": "protocols_subtyping.py"
+      },
+      {
+        "file": "protocol/modern_12.py",
+        "kind": "modern",
+        "source": "protocols_variance.py"
+      }
+    ],
+    "builtin-generics": [
+      {
+        "file": "builtin-generics/modern_01.py",
+        "kind": "modern",
+        "source": "specialtypes_type.py"
+      },
+      {
+        "file": "builtin-generics/modern_02.py",
+        "kind": "modern",
+        "source": "tuples_type_form.py"
+      }
+    ],
+    "literal-types": [
+      {
+        "file": "literal-types/modern_01.py",
+        "kind": "modern",
+        "source": "literals_interactions.py"
+      },
+      {
+        "file": "literal-types/modern_02.py",
+        "kind": "modern",
+        "source": "literals_parameterizations.py"
+      },
+      {
+        "file": "literal-types/modern_03.py",
+        "kind": "modern",
+        "source": "literals_semantics.py"
+      }
+    ],
+    "typed-dict": [
+      {
+        "file": "typed-dict/modern_01.py",
+        "kind": "modern",
+        "source": "typeddicts_alt_syntax.py"
+      },
+      {
+        "file": "typed-dict/modern_02.py",
+        "kind": "modern",
+        "source": "typeddicts_class_syntax.py"
+      },
+      {
+        "file": "typed-dict/modern_03.py",
+        "kind": "modern",
+        "source": "typeddicts_inheritance.py"
+      },
+      {
+        "file": "typed-dict/modern_04.py",
+        "kind": "modern",
+        "source": "typeddicts_operations.py"
+      },
+      {
+        "file": "typed-dict/modern_05.py",
+        "kind": "modern",
+        "source": "typeddicts_type_consistency.py"
+      },
+      {
+        "file": "typed-dict/modern_06.py",
+        "kind": "modern",
+        "source": "typeddicts_usage.py"
+      }
+    ],
+    "final-qualifier": [
+      {
+        "file": "final-qualifier/modern_01.py",
+        "kind": "modern",
+        "source": "dataclasses_final.py"
+      },
+      {
+        "file": "final-qualifier/modern_02.py",
+        "kind": "modern",
+        "source": "qualifiers_final_annotation.py"
+      },
+      {
+        "file": "final-qualifier/modern_03.py",
+        "kind": "modern",
+        "source": "qualifiers_final_decorator.py"
+      },
+      {
+        "file": "final-qualifier/modern_04.py",
+        "kind": "modern",
+        "source": "typeddicts_final.py"
+      }
+    ],
+    "annotated": [
+      {
+        "file": "annotated/modern_01.py",
+        "kind": "modern",
+        "source": "qualifiers_annotated.py"
+      }
+    ],
+    "param-spec": [
+      {
+        "file": "param-spec/modern_01.py",
+        "kind": "modern",
+        "source": "generics_paramspec_basic.py"
+      },
+      {
+        "file": "param-spec/modern_02.py",
+        "kind": "modern",
+        "source": "generics_paramspec_components.py"
+      },
+      {
+        "file": "param-spec/modern_03.py",
+        "kind": "modern",
+        "source": "generics_paramspec_semantics.py"
+      },
+      {
+        "file": "param-spec/modern_04.py",
+        "kind": "modern",
+        "source": "generics_paramspec_specialization.py"
+      },
+      {
+        "file": "param-spec/modern_05.py",
+        "kind": "modern",
+        "source": "generics_paramspec_variance.py"
+      }
+    ],
+    "type-alias": [
+      {
+        "file": "type-alias/modern_01.py",
+        "kind": "modern",
+        "source": "aliases_explicit.py"
+      },
+      {
+        "file": "type-alias/modern_02.py",
+        "kind": "modern",
+        "source": "aliases_recursive.py"
+      }
+    ],
+    "variadic-generics": [
+      {
+        "file": "variadic-generics/modern_01.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_args.py"
+      },
+      {
+        "file": "variadic-generics/modern_02.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_basic.py"
+      },
+      {
+        "file": "variadic-generics/modern_03.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_callable.py"
+      },
+      {
+        "file": "variadic-generics/modern_04.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_concat.py"
+      },
+      {
+        "file": "variadic-generics/modern_05.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_overloads.py"
+      },
+      {
+        "file": "variadic-generics/modern_06.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_specialization.py"
+      },
+      {
+        "file": "variadic-generics/modern_07.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_unpack.py"
+      },
+      {
+        "file": "variadic-generics/modern_08.py",
+        "kind": "modern",
+        "source": "generics_typevartuple_variance.py"
+      },
+      {
+        "file": "variadic-generics/modern_09.py",
+        "kind": "modern",
+        "source": "tuples_unpacked.py"
+      }
+    ],
+    "type-guard": [
+      {
+        "file": "type-guard/modern_01.py",
+        "kind": "modern",
+        "source": "narrowing_typeguard.py"
+      }
+    ],
+    "required-notrequired": [
+      {
+        "file": "required-notrequired/modern_01.py",
+        "kind": "modern",
+        "source": "typeddicts_required.py"
+      }
+    ],
+    "self-type": [
+      {
+        "file": "self-type/modern_01.py",
+        "kind": "modern",
+        "source": "generics_self_advanced.py"
+      },
+      {
+        "file": "self-type/modern_02.py",
+        "kind": "modern",
+        "source": "generics_self_attributes.py"
+      },
+      {
+        "file": "self-type/modern_03.py",
+        "kind": "modern",
+        "source": "generics_self_basic.py"
+      },
+      {
+        "file": "self-type/modern_04.py",
+        "kind": "modern",
+        "source": "generics_self_protocols.py"
+      },
+      {
+        "file": "self-type/modern_05.py",
+        "kind": "modern",
+        "source": "generics_self_usage.py"
+      }
+    ],
+    "literal-string": [
+      {
+        "file": "literal-string/modern_01.py",
+        "kind": "modern",
+        "source": "literals_literalstring.py"
+      }
+    ],
+    "dataclass-transform": [
+      {
+        "file": "dataclass-transform/modern_01.py",
+        "kind": "modern",
+        "source": "dataclasses_transform_class.py"
+      },
+      {
+        "file": "dataclass-transform/modern_02.py",
+        "kind": "modern",
+        "source": "dataclasses_transform_converter.py"
+      },
+      {
+        "file": "dataclass-transform/modern_03.py",
+        "kind": "modern",
+        "source": "dataclasses_transform_field.py"
+      },
+      {
+        "file": "dataclass-transform/modern_04.py",
+        "kind": "modern",
+        "source": "dataclasses_transform_func.py"
+      },
+      {
+        "file": "dataclass-transform/modern_05.py",
+        "kind": "modern",
+        "source": "dataclasses_transform_meta.py"
+      }
+    ],
+    "typed-kwargs": [
+      {
+        "file": "typed-kwargs/modern_01.py",
+        "kind": "modern",
+        "source": "callables_kwargs.py"
+      },
+      {
+        "file": "typed-kwargs/modern_02.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly_kwargs.py"
+      }
+    ],
+    "type-param-syntax": [
+      {
+        "file": "type-param-syntax/modern_01.py",
+        "kind": "modern",
+        "source": "aliases_type_statement.py"
+      },
+      {
+        "file": "type-param-syntax/modern_02.py",
+        "kind": "modern",
+        "source": "aliases_typealiastype.py"
+      },
+      {
+        "file": "type-param-syntax/modern_03.py",
+        "kind": "modern",
+        "source": "generics_syntax_compatibility.py"
+      },
+      {
+        "file": "type-param-syntax/modern_04.py",
+        "kind": "modern",
+        "source": "generics_syntax_declarations.py"
+      },
+      {
+        "file": "type-param-syntax/modern_05.py",
+        "kind": "modern",
+        "source": "generics_syntax_infer_variance.py"
+      },
+      {
+        "file": "type-param-syntax/modern_06.py",
+        "kind": "modern",
+        "source": "generics_syntax_scoping.py"
+      }
+    ],
+    "type-param-defaults": [
+      {
+        "file": "type-param-defaults/modern_01.py",
+        "kind": "modern",
+        "source": "generics_defaults.py"
+      },
+      {
+        "file": "type-param-defaults/modern_02.py",
+        "kind": "modern",
+        "source": "generics_defaults_referential.py"
+      },
+      {
+        "file": "type-param-defaults/modern_03.py",
+        "kind": "modern",
+        "source": "generics_defaults_specialization.py"
+      }
+    ],
+    "override-decorator": [
+      {
+        "file": "override-decorator/modern_01.py",
+        "kind": "modern",
+        "source": "classes_override.py"
+      }
+    ],
+    "deprecated-decorator": [
+      {
+        "file": "deprecated-decorator/modern_01.py",
+        "kind": "modern",
+        "source": "directives_deprecated.py"
+      }
+    ],
+    "readonly-items": [
+      {
+        "file": "readonly-items/modern_01.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly.py"
+      },
+      {
+        "file": "readonly-items/modern_02.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly_consistency.py"
+      },
+      {
+        "file": "readonly-items/modern_03.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly_inheritance.py"
+      },
+      {
+        "file": "readonly-items/modern_04.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly_kwargs.py"
+      },
+      {
+        "file": "readonly-items/modern_05.py",
+        "kind": "modern",
+        "source": "typeddicts_readonly_update.py"
+      }
+    ],
+    "type-is": [
+      {
+        "file": "type-is/modern_01.py",
+        "kind": "modern",
+        "source": "narrowing_typeis.py"
+      }
+    ],
+    "dataclasses": [
+      {
+        "file": "dataclasses/modern_01.py",
+        "kind": "modern",
+        "source": "dataclasses_descriptors.py"
+      },
+      {
+        "file": "dataclasses/modern_02.py",
+        "kind": "modern",
+        "source": "dataclasses_frozen.py"
+      },
+      {
+        "file": "dataclasses/modern_03.py",
+        "kind": "modern",
+        "source": "dataclasses_hash.py"
+      },
+      {
+        "file": "dataclasses/modern_04.py",
+        "kind": "modern",
+        "source": "dataclasses_inheritance.py"
+      },
+      {
+        "file": "dataclasses/modern_05.py",
+        "kind": "modern",
+        "source": "dataclasses_kwonly.py"
+      },
+      {
+        "file": "dataclasses/modern_06.py",
+        "kind": "modern",
+        "source": "dataclasses_match_args.py"
+      },
+      {
+        "file": "dataclasses/modern_07.py",
+        "kind": "modern",
+        "source": "dataclasses_order.py"
+      },
+      {
+        "file": "dataclasses/modern_08.py",
+        "kind": "modern",
+        "source": "dataclasses_postinit.py"
+      },
+      {
+        "file": "dataclasses/modern_09.py",
+        "kind": "modern",
+        "source": "dataclasses_slots.py"
+      },
+      {
+        "file": "dataclasses/modern_10.py",
+        "kind": "modern",
+        "source": "dataclasses_usage.py"
+      }
+    ]
+  }
+}

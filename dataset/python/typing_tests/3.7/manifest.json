@@ -1,0 +1,178 @@
+{
+  "version": "3.7",
+  "source": "https://github.com/python/typing",
+  "commit": "d06c5dd",
+  "path": "conformance/tests",
+  "how": "The typing conformance suite, verbatim: one feature per file, each file a modern use of its idiom. Placed where the idiom exists and this version's parser accepts the file.",
+  "idioms": {
+    "type-hints": [
+      {
+        "file": "type-hints/modern_01.py",
+        "kind": "modern",
+        "source": "aliases_implicit.py"
+      },
+      {
+        "file": "type-hints/modern_02.py",
+        "kind": "modern",
+        "source": "aliases_newtype.py"
+      },
+      {
+        "file": "type-hints/modern_03.py",
+        "kind": "modern",
+        "source": "annotations_coroutines.py"
+      },
+      {
+        "file": "type-hints/modern_04.py",
+        "kind": "modern",
+        "source": "annotations_generators.py"
+      },
+      {
+        "file": "type-hints/modern_05.py",
+        "kind": "modern",
+        "source": "annotations_methods.py"
+      },
+      {
+        "file": "type-hints/modern_06.py",
+        "kind": "modern",
+        "source": "annotations_typeexpr.py"
+      },
+      {
+        "file": "type-hints/modern_07.py",
+        "kind": "modern",
+        "source": "classes_classvar.py"
+      },
+      {
+        "file": "type-hints/modern_08.py",
+        "kind": "modern",
+        "source": "directives_cast.py"
+      },
+      {
+        "file": "type-hints/modern_09.py",
+        "kind": "modern",
+        "source": "directives_no_type_check.py"
+      },
+      {
+        "file": "type-hints/modern_10.py",
+        "kind": "modern",
+        "source": "directives_type_checking.py"
+      },
+      {
+        "file": "type-hints/modern_11.py",
+        "kind": "modern",
+        "source": "generics_base_class.py"
+      },
+      {
+        "file": "type-hints/modern_12.py",
+        "kind": "modern",
+        "source": "generics_basic.py"
+      },
+      {
+        "file": "type-hints/modern_13.py",
+        "kind": "modern",
+        "source": "generics_scoping.py"
+      },
+      {
+        "file": "type-hints/modern_14.py",
+        "kind": "modern",
+        "source": "generics_type_erasure.py"
+      },
+      {
+        "file": "type-hints/modern_15.py",
+        "kind": "modern",
+        "source": "generics_upper_bound.py"
+      },
+      {
+        "file": "type-hints/modern_16.py",
+        "kind": "modern",
+        "source": "generics_variance.py"
+      },
+      {
+        "file": "type-hints/modern_17.py",
+        "kind": "modern",
+        "source": "overloads_basic.py"
+      },
+      {
+        "file": "type-hints/modern_18.py",
+        "kind": "modern",
+        "source": "overloads_consistency.py"
+      },
+      {
+        "file": "type-hints/modern_19.py",
+        "kind": "modern",
+        "source": "overloads_definitions.py"
+      },
+      {
+        "file": "type-hints/modern_20.py",
+        "kind": "modern",
+        "source": "overloads_evaluation.py"
+      },
+      {
+        "file": "type-hints/modern_21.py",
+        "kind": "modern",
+        "source": "specialtypes_any.py"
+      },
+      {
+        "file": "type-hints/modern_22.py",
+        "kind": "modern",
+        "source": "specialtypes_none.py"
+      },
+      {
+        "file": "type-hints/modern_23.py",
+        "kind": "modern",
+        "source": "specialtypes_promotions.py"
+      }
+    ],
+    "dataclasses": [
+      {
+        "file": "dataclasses/modern_01.py",
+        "kind": "modern",
+        "source": "dataclasses_descriptors.py"
+      },
+      {
+        "file": "dataclasses/modern_02.py",
+        "kind": "modern",
+        "source": "dataclasses_frozen.py"
+      },
+      {
+        "file": "dataclasses/modern_03.py",
+        "kind": "modern",
+        "source": "dataclasses_hash.py"
+      },
+      {
+        "file": "dataclasses/modern_04.py",
+        "kind": "modern",
+        "source": "dataclasses_inheritance.py"
+      },
+      {
+        "file": "dataclasses/modern_05.py",
+        "kind": "modern",
+        "source": "dataclasses_kwonly.py"
+      },
+      {
+        "file": "dataclasses/modern_06.py",
+        "kind": "modern",
+        "source": "dataclasses_match_args.py"
+      },
+      {
+        "file": "dataclasses/modern_07.py",
+        "kind": "modern",
+        "source": "dataclasses_order.py"
+      },
+      {
+        "file": "dataclasses/modern_08.py",
+        "kind": "modern",
+        "source": "dataclasses_postinit.py"
+      },
+      {
+        "file": "dataclasses/modern_09.py",
+        "kind": "modern",
+        "source": "dataclasses_slots.py"
+      },
+      {
+        "file": "dataclasses/modern_10.py",
+        "kind": "modern",
+        "source": "dataclasses_usage.py"
+      }
+    ]
+  }
+}

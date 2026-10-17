@@ -1,0 +1,60 @@
+{
+  "version": "3.7",
+  "source": "https://github.com/astral-sh/ruff",
+  "commit": "d1e1b1f69b",
+  "how": "ruff's parser tests and lint fixtures, verbatim; source is the path in the ruff checkout. modern: uses the idiom; unchanged: looks like it but is not it (e.g. `match` as a plain name). Placed where the idiom exists and the file is valid Python for this version. ruff_target_version is the version ruff's test uses, if it sets one.",
+  "idioms": {
+    "dataclasses": [
+      {
+        "file": "dataclasses/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF008.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF008_deferred.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF009.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF009_deferred.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF045.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF049.py",
+        "ruff_target_version": null
+      }
+    ],
+    "context-vars": [
+      {
+        "file": "context-vars/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B039.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "context-vars/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B039_extended.py",
+        "ruff_target_version": null
+      }
+    ]
+  }
+}

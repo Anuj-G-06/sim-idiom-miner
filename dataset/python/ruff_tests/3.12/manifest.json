@@ -1,0 +1,634 @@
+{
+  "version": "3.12",
+  "source": "https://github.com/astral-sh/ruff",
+  "commit": "d1e1b1f69b",
+  "how": "ruff's parser tests and lint fixtures, verbatim; source is the path in the ruff checkout. modern: uses the idiom; unchanged: looks like it but is not it (e.g. `match` as a plain name). Placed where the idiom exists and the file is valid Python for this version. ruff_target_version is the version ruff's test uses, if it sets one.",
+  "idioms": {
+    "walrus": [
+      {
+        "file": "walrus/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/decorator_named_expression_py37.py",
+        "ruff_target_version": "3.7"
+      },
+      {
+        "file": "walrus/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/invalid_annotation_py314.py",
+        "ruff_target_version": "3.14"
+      },
+      {
+        "file": "walrus/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/invalid_annotation_function_py314.py",
+        "ruff_target_version": "3.14"
+      },
+      {
+        "file": "walrus/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/unparenthesized_named_expr_index_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/unparenthesized_named_expr_set_comp_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/unparenthesized_named_expr_set_literal_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_07.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/walrus_py37.py",
+        "ruff_target_version": "3.7"
+      },
+      {
+        "file": "walrus/modern_08.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/decorator_expression_py39.py",
+        "ruff_target_version": "3.9"
+      },
+      {
+        "file": "walrus/modern_09.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_stmt_subject_expr.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_10.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_stmt_valid_guard_expr.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_11.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/non_rebound_comprehension_variable.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_12.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/parenthesized_named_expr_index_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_13.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/parenthesized_named_expr_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_14.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/unparenthesized_named_expr_index_py39.py",
+        "ruff_target_version": "3.9"
+      },
+      {
+        "file": "walrus/modern_15.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/unparenthesized_named_expr_py39.py",
+        "ruff_target_version": "3.9"
+      },
+      {
+        "file": "walrus/modern_16.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/valid_annotation_class.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_17.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/valid_annotation_function_py313.py",
+        "ruff_target_version": "3.13"
+      },
+      {
+        "file": "walrus/modern_18.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/valid_annotation_py313.py",
+        "ruff_target_version": "3.13"
+      },
+      {
+        "file": "walrus/modern_19.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/walrus_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "walrus/modern_20.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/arguments.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_21.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/dictionary.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_22.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/generator.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_23.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/list.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_24.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/named.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_25.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/parenthesized.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_26.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/set.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_27.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/slice.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_28.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/subscript.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_29.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/tuple.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_30.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/unary_op.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_31.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/yield.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_32.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/yield_from.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_33.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/other/decorator.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_34.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/ambiguous_lpar_with_items.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_35.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/if.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_36.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/match.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_37.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/return.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "walrus/modern_38.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/while.py",
+        "ruff_target_version": null
+      }
+    ],
+    "positional-only-params": [
+      {
+        "file": "positional-only-params/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/pos_only_py38.py",
+        "ruff_target_version": "3.8"
+      },
+      {
+        "file": "positional-only-params/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/lambda.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "positional-only-params/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/function.py",
+        "ruff_target_version": null
+      }
+    ],
+    "pattern-matching": [
+      {
+        "file": "pattern-matching/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/match_before_py310.py",
+        "ruff_target_version": "3.9"
+      },
+      {
+        "file": "pattern-matching/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/class_keyword_in_case_pattern.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/different_match_pattern_bindings.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/duplicate_match_key_attr.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/irrefutable_case_pattern_at_end.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_after_py310.py",
+        "ruff_target_version": "3.10"
+      },
+      {
+        "file": "pattern-matching/modern_07.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_as_pattern.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_08.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_as_pattern_soft_keyword.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_09.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_attr_pattern_soft_keyword.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_10.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_classify_as_keyword_1.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_11.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_classify_as_keyword_2.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_12.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_classify_as_keyword_or_identifier.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_13.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_sequence_pattern_parentheses_terminator.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_14.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_sequence_pattern_terminator.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_15.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_stmt_subject_expr.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_16.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_stmt_valid_guard_expr.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_17.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/multiple_assignment_in_case_pattern.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_18.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/nested_alternative_patterns.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_19.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/f_string.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/modern_20.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/match.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/unchanged_01.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_annotated_assignment.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/unchanged_02.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_classify_as_identifier_1.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/unchanged_03.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/match_classify_as_identifier_2.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "pattern-matching/unchanged_04.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/name.py",
+        "ruff_target_version": null
+      }
+    ],
+    "exception-groups": [
+      {
+        "file": "exception-groups/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/except_star_py310.py",
+        "ruff_target_version": "3.10"
+      },
+      {
+        "file": "exception-groups/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/except_star_py311.py",
+        "ruff_target_version": "3.11"
+      }
+    ],
+    "variadic-generics": [
+      {
+        "file": "variadic-generics/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/param_with_star_annotation_py310.py",
+        "ruff_target_version": "3.10"
+      },
+      {
+        "file": "variadic-generics/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/star_index_py310.py",
+        "ruff_target_version": "3.10"
+      },
+      {
+        "file": "variadic-generics/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/param_with_star_annotation.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "variadic-generics/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/param_with_star_annotation_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "variadic-generics/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/star_index_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "variadic-generics/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/starred.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "variadic-generics/modern_07.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/subscript.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "variadic-generics/modern_08.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/function.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "variadic-generics/unchanged_01.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/parenthesized_star_index_py310.py",
+        "ruff_target_version": "3.10"
+      }
+    ],
+    "type-param-syntax": [
+      {
+        "file": "type-param-syntax/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/type_stmt_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "type-param-syntax/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/class_type_params_py312.py",
+        "ruff_target_version": "3.12"
+      },
+      {
+        "file": "type-param-syntax/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/function_type_params_py312.py",
+        "ruff_target_version": "3.12"
+      },
+      {
+        "file": "type-param-syntax/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/simple_stmts_with_semicolons.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "type-param-syntax/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/type_stmt_py312.py",
+        "ruff_target_version": "3.12"
+      },
+      {
+        "file": "type-param-syntax/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/statement/function.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "type-param-syntax/unchanged_01.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/name.py",
+        "ruff_target_version": null
+      }
+    ],
+    "fstring-grammar": [
+      {
+        "file": "fstring-grammar/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/pep701_f_string_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "fstring-grammar/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/err/pep701_nested_interpolation_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "fstring-grammar/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/inline/ok/pep701_f_string_py312.py",
+        "ruff_target_version": "3.12"
+      },
+      {
+        "file": "fstring-grammar/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_python_parser/resources/valid/expressions/f_string.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "fstring-grammar/unchanged_01.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/fstring_format_spec_terminator.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "fstring-grammar/unchanged_02.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/non_nested_quote_in_format_spec_py311.py",
+        "ruff_target_version": "3.11"
+      },
+      {
+        "file": "fstring-grammar/unchanged_03.py",
+        "kind": "unchanged",
+        "source": "crates/ruff_python_parser/resources/inline/ok/pep701_f_string_py311.py",
+        "ruff_target_version": "3.11"
+      }
+    ],
+    "dataclasses": [
+      {
+        "file": "dataclasses/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF008.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF008_deferred.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF009.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_04.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF009_deferred.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_05.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF045.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "dataclasses/modern_06.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/ruff/RUF049.py",
+        "ruff_target_version": null
+      }
+    ],
+    "context-vars": [
+      {
+        "file": "context-vars/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B039.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "context-vars/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_bugbear/B039_extended.py",
+        "ruff_target_version": null
+      }
+    ],
+    "literal-types": [
+      {
+        "file": "literal-types/modern_01.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_pyi/PYI030.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "literal-types/modern_02.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_pyi/PYI051.py",
+        "ruff_target_version": null
+      },
+      {
+        "file": "literal-types/modern_03.py",
+        "kind": "modern",
+        "source": "crates/ruff_linter/resources/test/fixtures/flake8_pyi/PYI062.py",
+        "ruff_target_version": null
+      }
+    ]
+  }
+}
