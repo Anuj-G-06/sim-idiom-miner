@@ -1,7 +1,9 @@
 # One image per Python version: the rule-writing agent at that release.
 #
 #   /usr/local/bin/python<v>   the release's own interpreter (python_tool runs code with it)
-#   /opt/agent                 the agent's runtime: Python 3.12.15 via uv (same in every image), Strands, boto3, ast-grep
+#   /opt/agent                 the agent's runtime: Python 3.12.15 via uv (same in every image), Strands, boto3, ast-grep (Python and CLI)
+#   /opt/interpreters.json     interpreters python_tool may use: this release and earlier ones
+#   /opt/app                   the agent's tools (sim_miner/agent/tools.py)
 #   /pydocs                    that release's PEPs and examples, and nothing else
 #   /rules                     where the agent writes its rules (mounted at run time)
 #
@@ -16,11 +18,24 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.0 /uv /usr/local/bin/uv
 ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python UV_NO_CACHE=1
 RUN uv venv --managed-python --python 3.12.15 /opt/agent \
  && uv pip install --python /opt/agent/bin/python \
-      strands-agents==1.59.0 boto3==1.43.111 ast-grep-py==0.50.0 pydantic==2.13.5 pyyaml==6.0.3
+      strands-agents==1.59.0 boto3==1.43.111 ast-grep-py==0.50.0 ast-grep-cli==0.50.0 pydantic==2.13.5 pyyaml==6.0.3
+
+# The interpreters python_tool may use: this release's, and every earlier one
+# uv provides (3.8 and later; it has no 3.6 or 3.7). Never a later one.
+ARG EARLIER=""
+RUN set -e; \
+    printf '{"%s": "/usr/local/bin/python%s"' "$PYTHON_VERSION" "$PYTHON_VERSION" > /opt/interpreters.json; \
+    for v in $EARLIER; do \
+      uv python install "$v"; \
+      printf ', "%s": "%s"' "$v" "$(uv python find --managed-python "$v")" >> /opt/interpreters.json; \
+    done; \
+    echo '}' >> /opt/interpreters.json
 
 COPY pydocs/ /pydocs/
 
 RUN useradd --create-home agent && mkdir /rules && chown agent /rules
+COPY app/ /opt/app/
 USER agent
 WORKDIR /home/agent
-ENV PYTHON_VERSION=${PYTHON_VERSION} TARGET_PYTHON=/usr/local/bin/python${PYTHON_VERSION}
+ENV PYTHON_VERSION=${PYTHON_VERSION} TARGET_PYTHON=/usr/local/bin/python${PYTHON_VERSION} \
+    PYDOCS_DIR=/pydocs INTERPRETERS=/opt/interpreters.json PYTHONPATH=/opt/app PATH=$PATH:/opt/agent/bin

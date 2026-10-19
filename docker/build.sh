@@ -4,26 +4,39 @@
 #   docker/build.sh            # 3.6 ... 3.15
 #   docker/build.sh 3.12       # one version
 #
-# Each build context holds only dataset/python/pydocs/<v>, so nothing else in
-# the repo (validation sets, later versions) can end up in an image. Each base
-# image is resolved to a digest first and built FROM that digest; the digests
-# are recorded in docker/images.lock.
+# Each build context holds only dataset/python/pydocs/<v> and the agent's
+# tools, so nothing else in the repo (validation sets, later versions) can end
+# up in an image. Base images are pinned by digest in docker/images.lock: a
+# version already listed there is rebuilt from that digest; a new one is
+# resolved and added.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+all=(3.6 3.7 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.15)
 versions=("$@")
-[ ${#versions[@]} -eq 0 ] && versions=(3.6 3.7 3.8 3.9 3.10 3.11 3.12 3.13 3.14 3.15)
+[ ${#versions[@]} -eq 0 ] && versions=("${all[@]}")
+touch docker/images.lock
 
 for v in "${versions[@]}"; do
+  # interpreters for every earlier version uv provides (3.8+)
+  earlier=()
+  for e in "${all[@]}"; do
+    [ "$e" = "$v" ] && break
+    [ "${e#3.}" -ge 8 ] && earlier+=("$e")
+  done
+
+  base=$(awk -v t="idiom-agent:py$v" '$1 == t {print $2}' docker/images.lock)
+  if [ -z "$base" ]; then
+    base="python:$v-slim@$(docker buildx imagetools inspect "python:$v-slim" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+    echo "idiom-agent:py$v $base" >> docker/images.lock
+    sort -V docker/images.lock -o docker/images.lock
+  fi
+
   ctx=$(mktemp -d)
   trap 'rm -rf "$ctx"' EXIT
   cp -r "dataset/python/pydocs/$v" "$ctx/pydocs"
-  base="python:$v-slim@$(docker buildx imagetools inspect "python:$v-slim" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+  mkdir "$ctx/app" && cp sim_miner/agent/tools.py "$ctx/app/tools.py"
   docker build --file docker/Dockerfile --build-arg "BASE=$base" --build-arg "PYTHON_VERSION=$v" \
-    --tag "idiom-agent:py$v" "$ctx"
+    --build-arg "EARLIER=${earlier[*]}" --tag "idiom-agent:py$v" "$ctx"
   rm -rf "$ctx"
-  touch docker/images.lock
-  grep -v "^idiom-agent:py$v " docker/images.lock > docker/images.lock.tmp || true
-  echo "idiom-agent:py$v $base" >> docker/images.lock.tmp
-  sort -V docker/images.lock.tmp > docker/images.lock && rm docker/images.lock.tmp
 done
