@@ -4,8 +4,8 @@
 #   docker/build.sh            # 3.6 ... 3.15
 #   docker/build.sh 3.12       # one version
 #
-# Each build context holds only dataset/python/pydocs/<v> and the agent's
-# tools, so nothing else in the repo (validation sets, later versions) can end
+# Each build context holds only dataset/python/pydocs/<v> and the project's
+# code (sim_miner, no data), so nothing else in the repo (validation sets, later versions) can end
 # up in an image. Base images are pinned by digest in docker/images.lock: a
 # version already listed there is rebuilt from that digest; a new one is
 # resolved and added.
@@ -35,7 +35,10 @@ for v in "${versions[@]}"; do
   ctx=$(mktemp -d)
   trap 'rm -rf "$ctx"' EXIT
   cp -r "dataset/python/pydocs/$v" "$ctx/pydocs"
-  mkdir "$ctx/app" && cp sim_miner/agent/tools.py "$ctx/app/tools.py"
+  # the project's code, installed as a package: tracked or new files, never ignored ones
+  mkdir "$ctx/src"
+  git ls-files -z --cached --others --exclude-standard -- pyproject.toml README.md LICENSE sim_miner |
+    while IFS= read -r -d '' f; do [ -e "$f" ] && cp --parents "$f" "$ctx/src"; done
   docker build --file docker/Dockerfile --build-arg "BASE=$base" --build-arg "PYTHON_VERSION=$v" \
     --build-arg "EARLIER=${earlier[*]}" --tag "idiom-agent:py$v" "$ctx"
   rm -rf "$ctx"

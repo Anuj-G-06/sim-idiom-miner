@@ -3,7 +3,7 @@
 #   /usr/local/bin/python<v>   the release's own interpreter (python_tool runs code with it)
 #   /opt/agent                 the agent's runtime: Python 3.12.15 via uv (same in every image), Strands, boto3, ast-grep (Python and CLI)
 #   /opt/interpreters.json     interpreters python_tool may use: this release and earlier ones
-#   /opt/app                   the agent's tools (sim_miner/agent/tools.py)
+#   /opt/src                   this project's code, installed into /opt/agent as the sim_miner package
 #   /pydocs                    that release's PEPs and examples, and nothing else
 #   /rules                     where the agent writes its rules (mounted at run time)
 #
@@ -34,8 +34,11 @@ RUN set -e; \
 COPY pydocs/ /pydocs/
 
 RUN useradd --create-home agent && mkdir /rules && chown agent /rules
-COPY app/ /opt/app/
+# the project itself, so the agent imports sim_miner.agent.*; its dependencies
+# are the pinned ones above (--no-deps keeps them exactly as pinned)
+COPY src/ /opt/src/
+RUN uv pip install --python /opt/agent/bin/python --no-deps /opt/src
 USER agent
 WORKDIR /home/agent
 ENV PYTHON_VERSION=${PYTHON_VERSION} TARGET_PYTHON=/usr/local/bin/python${PYTHON_VERSION} \
-    PYDOCS_DIR=/pydocs INTERPRETERS=/opt/interpreters.json PYTHONPATH=/opt/app PATH=$PATH:/opt/agent/bin
+    PYDOCS_DIR=/pydocs INTERPRETERS=/opt/interpreters.json PATH=$PATH:/opt/agent/bin

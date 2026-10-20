@@ -8,7 +8,7 @@ def make(**over):
     base = dict(
         rule_id="optional-subscript",
         idiom_id="union-syntax",
-        pep=484,
+        pep="484",
         description="Optional[X] or Union[...] in an annotation",
         modern_from="3.5",
         derived_from=["typing.rst: Optional, Union"],
@@ -46,3 +46,39 @@ def test_the_detection_engine_loads_the_yaml_it_writes(tmp_path):
         load_rules(tmp_path),
     )
     assert [h.matched_code for h in hits] == ["Optional[int]"]
+
+
+def test_the_pep_enum_is_the_taxonomys_peps():
+    from sim_miner.schemas.rule import Pep
+    from sim_miner.schemas.taxonomy import ALL_IDIOMS
+
+    assert {int(p.value) for p in Pep} == {
+        n for s in ALL_IDIOMS for n in (s.pep, *s.extra_peps)
+    }
+
+
+def test_versions_are_python_3_0_to_3_15():
+    from sim_miner.schemas.rule import PythonVersion
+
+    assert [v.value for v in PythonVersion][:2] == ["3.0", "3.1"]
+    assert PythonVersion("3.15") is PythonVersion.PY3_15
+    assert len(PythonVersion) == 16
+
+
+def test_a_rule_names_a_real_version_and_a_taxonomy_pep():
+    import pydantic
+    import pytest
+
+    for bad in (dict(pep="9999"), dict(modern_from="3.99"), dict(legacy_from="4.0")):
+        with pytest.raises(pydantic.ValidationError):
+            make(**bad)
+
+
+def test_an_unquoted_version_in_yaml_is_rejected():
+    # YAML reads 3.10 as the number 3.1, so versions must be quoted
+    import pydantic
+    import pytest
+
+    text = make().to_yaml().replace("modern_from: '3.5'", "modern_from: 3.10")
+    with pytest.raises(pydantic.ValidationError):
+        Rule.from_yaml(text)

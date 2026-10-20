@@ -1,19 +1,21 @@
-"""The rule-writing agent's tools (the notebook is Strands' vended one).
+"""The rule-writing agent's tools for reading and running things.
 
 The agent runs inside the image for one Python version (docker/Dockerfile),
 where everything a tool can reach is that version's: /pydocs holds the
-release's PEPs and examples, and /opt/interpreters.json lists the
-interpreters for that version and every earlier one (never a later one).
+release's PEPs and examples, /rules the agent's rules, and
+/opt/interpreters.json the interpreters for that version and every earlier
+one (never a later one). Rule changes are in rule_tools.py; the notebook is
+Strands' vended one.
 
 Locations come from the environment, so the same tools run in tests:
 
     PYTHON_VERSION   the version being worked on, e.g. "3.12"
     PYDOCS_DIR       default /pydocs
+    RULES_DIR        default /rules
     INTERPRETERS     default /opt/interpreters.json: {"3.8": "/path/to/python3.8", ...}
 
 Outputs are returned in full; the agent's conversation manager keeps the
-context in bounds. This module is copied into the image on its own, so it
-imports nothing from sim_miner.
+context in bounds.
 """
 
 from __future__ import annotations
@@ -33,6 +35,10 @@ def _pydocs() -> Path:
     return Path(os.environ.get("PYDOCS_DIR", "/pydocs")).resolve()
 
 
+def _rules() -> Path:
+    return Path(os.environ.get("RULES_DIR", "/rules")).resolve()
+
+
 def _ver(v: str) -> tuple[int, ...]:
     return tuple(int(p) for p in v.split("."))
 
@@ -44,22 +50,27 @@ def _result(r: subprocess.CompletedProcess) -> str:
 # ---------------------------------------------------------------- file_read
 @tool
 def file_read(path: str) -> str:
-    """Read a file, or list a directory, under /pydocs.
+    """Read a file, or list a directory, under /pydocs or /rules.
 
     /pydocs holds, per idiom, the PEP(s) as of this Python release
     (pep-NNNN.rst) and the examples taken from them (example_NN.py), plus
-    manifest.json describing every example.
+    manifest.json describing every example. /rules holds your rules, one
+    <rule_id>.yml each.
 
     Args:
-        path: a path under /pydocs, e.g. "walrus/pep-0572.rst" or "walrus".
+        path: e.g. "/pydocs/walrus/pep-0572.rst", "/pydocs/walrus" or "/rules";
+            a relative path is taken to be under /pydocs.
 
     Returns:
         The file's text, or the directory's entries.
     """
-    root = _pydocs()
-    target = (root / path.removeprefix("/pydocs").lstrip("/")).resolve()
+    if path == "/rules" or path.startswith("/rules/"):
+        root, rel = _rules(), path.removeprefix("/rules")
+    else:
+        root, rel = _pydocs(), path.removeprefix("/pydocs")
+    target = (root / rel.lstrip("/")).resolve()
     if not target.is_relative_to(root):
-        return f"error: {path} is outside /pydocs"
+        return f"error: {path} is outside /pydocs and /rules"
     if not target.exists():
         return f"error: {path} does not exist"
     if target.is_dir():

@@ -1,11 +1,19 @@
-"""The agent's file_read, python_tool and ast_grep, run on the host with a stand-in /pydocs."""
+"""The agent's tools, run on the host with a stand-in /pydocs and /rules."""
 
 import json
 
 import pytest
 
-from sim_miner.agent.tools import ast_grep, file_read, python_tool
+from sim_miner.agent.rule_tools import (
+    add_rule,
+    compile_rules,
+    delete_rule,
+    modify_rule,
+    run_rules,
+)
+from sim_miner.agent.run_tools import ast_grep, file_read, python_tool
 from sim_miner.mining.doc_miner import interpreter
+from sim_miner.schemas.rule import Action
 
 
 @pytest.fixture(autouse=True)
@@ -20,6 +28,8 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setenv("PYTHON_VERSION", "3.10")
     monkeypatch.setenv("PYDOCS_DIR", str(pydocs))
     monkeypatch.setenv("INTERPRETERS", str(interpreters))
+    monkeypatch.setenv("RULES_DIR", str(tmp_path / "rules"))
+    return tmp_path
 
 
 # ---------------------------------------------------------------- file_read
@@ -28,8 +38,15 @@ def test_reads_a_file_and_lists_a_directory():
     assert file_read("/pydocs/walrus") == "example_01.py\nexample_02.py"
 
 
-def test_cannot_read_outside_pydocs():
-    assert file_read("../secret.py") == "error: ../secret.py is outside /pydocs"
+def test_reads_the_saved_rules():
+    add_rule(WALRUS)
+    assert file_read("/rules") == "walrus.yml"
+    assert file_read("/rules/walrus.yml") == WALRUS
+
+
+def test_cannot_read_outside_pydocs_and_rules():
+    assert file_read("../secret.py") == "error: ../secret.py is outside /pydocs and /rules"
+    assert file_read("/rules/../secret.py").endswith("is outside /pydocs and /rules")
 
 
 # ---------------------------------------------------------------- python_tool
@@ -50,7 +67,7 @@ def test_a_version_without_an_interpreter_is_refused():
 
 
 def test_a_run_that_does_not_finish_is_stopped(monkeypatch):
-    monkeypatch.setattr("sim_miner.agent.tools.TIMEOUT", 1)
+    monkeypatch.setattr("sim_miner.agent.run_tools.TIMEOUT", 1)
     assert python_tool("while True: pass") == "error: timed out after 1s"
 
 
@@ -74,3 +91,78 @@ def test_shows_how_tree_sitter_parses_a_pattern():
 def test_reports_ast_grep_errors():
     out = ast_grep(["scan", "--inline-rules", "rule: {kind: no_such_kind}", "walrus/"])
     assert not out.startswith("exit code 0")
+
+
+# ---------------------------------------------------------------- rules
+WALRUS = """\
+id: walrus
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: an assignment expression
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule: {kind: named_expression}
+"""
+
+
+def test_the_actions_are_add_delete_extend_repair_supersede():
+    assert [a.value for a in Action] == ["add", "delete", "extend", "repair", "supersede"]
+
+
+def test_adding_a_rule_saves_it_as_written(env):
+    assert add_rule(WALRUS) == "add: walrus"
+    assert (env / "rules" / "walrus.yml").read_text() == WALRUS
+
+
+def test_a_rule_is_added_once():
+    add_rule(WALRUS)
+    assert add_rule(WALRUS).startswith("error: a rule walrus already exists")
+
+
+def test_a_rule_without_its_metadata_is_refused():
+    assert add_rule("id: x\nrule: {kind: named_expression}\n").startswith("error: a rule needs")
+    no_pep = WALRUS.replace('  pep: "572"\n', '')
+    assert add_rule(no_pep).startswith("error: the metadata is not valid")
+
+
+def test_a_rule_ast_grep_rejects_is_refused(env):
+    bad = WALRUS.replace("kind: named_expression", "kind: no_such_kind")
+    assert add_rule(bad).startswith("error: ast-grep rejected the rule")
+    assert not (env / "rules" / "walrus.yml").exists()
+
+
+def test_modifying_a_rule_replaces_it(env):
+    add_rule(WALRUS)
+    superseded = WALRUS.replace('modern_from: "3.8"', 'modern_from: "3.8"\n  legacy_from: "3.10"')
+    assert modify_rule("walrus", superseded, Action.SUPERSEDE) == "supersede: walrus"
+    assert (env / "rules" / "walrus.yml").read_text() == superseded
+
+
+def test_modify_takes_extend_repair_or_supersede_and_keeps_the_id():
+    add_rule(WALRUS)
+    assert modify_rule("walrus", WALRUS, Action.ADD).startswith("error: use add_rule for add")
+    assert modify_rule("walrus", WALRUS, Action.DELETE).startswith("error: use delete_rule")
+    other = WALRUS.replace("id: walrus", "id: other")
+    assert modify_rule("walrus", other, Action.EXTEND).startswith("error: the new rule's id is other")
+    assert modify_rule("missing", WALRUS, Action.REPAIR).startswith("error: there is no rule missing")
+
+
+def test_deleting_a_rule_removes_it(env):
+    add_rule(WALRUS)
+    assert delete_rule("walrus") == "delete: walrus"
+    assert not (env / "rules" / "walrus.yml").exists()
+
+
+def test_compile_rules_checks_every_saved_rule():
+    assert compile_rules() == "no rules yet"
+    add_rule(WALRUS)
+    assert compile_rules() == "walrus: ok"
+
+
+def test_run_rules_reports_what_the_saved_rules_match():
+    add_rule(WALRUS)
+    out = run_rules("walrus")
+    assert out.startswith("exit code 0") and "[walrus]" in out and "example_01.py" in out
+    assert "example_02.py" not in out
