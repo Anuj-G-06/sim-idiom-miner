@@ -9,45 +9,6 @@ verify with `python scripts/verify_reference.py` (13 checks, no network).
 |---|---|---|
 | `pep_registry.json` | PEP metadata + per-idiom git history, from the official **github.com/python/peps** repo, pinned to an upstream SHA | 744 PEPs, 528 with a Python version |
 | `python_releases.json` | version → release date, from `peps.python.org/api/python-releases.json`, cross-checked against endoflife.date | 26 versions, 1.6 – 3.16 |
-| `corpus-manifest.jsonl` | the mined corpus as **references pinned to a commit SHA**, so anyone can fetch exactly what was measured | 142 repos |
-
-## Fetching the corpus
-
-The manifest is a list of **references, never a copy**. Resolving one fetches code
-from the project that published it, under that project's terms, which is what keeps
-this repository free of any mined licence.
-
-Every row is pinned, so a checkout is reproducible. Without a SHA you get whatever
-HEAD happens to be that day, two people measure different code, and neither can tell.
-`docs/01-literature.md` §7 item 5 pre-registers the requirement.
-
-This file pins. It does not choose. Which repositories to work on is a decision for
-whoever is writing rules against them, and it depends on the idiom, so the manifest
-carries all 142 and any selection happens downstream.
-
-```bash
-uv run sim manifest                   # regenerate
-
-# fetch at exactly the pinned commits
-python - <<'PY'
-import json, pathlib, subprocess
-rows = [json.loads(l) for l in open("data/external/corpus-manifest.jsonl")]
-for r in rows:                        # slice or filter `rows` to take a subset
-    d = pathlib.Path("data/external/repos") / r["full_name"].replace("/", "__")
-    if not d.exists():
-        subprocess.run(["git", "clone", "--filter=blob:none", "--no-checkout",
-                        r["repo_url"], str(d)], check=True)
-    subprocess.run(["git", "-C", str(d), "checkout", "--detach", r["commit_sha"]],
-                   check=True)
-PY
-```
-
-All 142 is roughly 7 GB and takes hours. `--filter=blob:none` keeps each clone small,
-and file contents are backfilled on demand by `sim_miner/corpus/content.py`.
-
-Pinning costs one `git ls-remote` per repository and never clones, so regenerating the
-manifest takes seconds. Where a clone already exists its own HEAD wins, because that is
-the commit this machine actually measured.
 
 ## Why they live here
 
