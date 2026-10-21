@@ -4,6 +4,12 @@ import json
 
 import pytest
 
+# `strands` is an optional extra (`uv sync --extra agent`); the agent normally
+# runs inside docker/Dockerfile. Without this guard an ImportError here aborts
+# COLLECTION for the whole suite, so one absent optional dependency made
+# `pytest` report zero tests rather than skipping these.
+pytest.importorskip("strands", reason="install the 'agent' extra to run these")
+
 from sim_miner.agent.rule_tools import (
     add_rule,
     compile_rules,
