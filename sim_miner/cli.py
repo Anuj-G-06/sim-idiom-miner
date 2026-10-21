@@ -1,6 +1,7 @@
 """One entry point for the whole pipeline.
 
     sim mine        stages 1-2   frame GitHub, apply the hard gates
+    sim manifest    pin the frame to commit SHAs so it can be shared
     sim measure     stages 3-4   clone, read each file at each commit
     sim rank        stages 5-6   rank on the measured columns, cut to N
     sim dataset     find every occurrence, attribute it to a PEP
@@ -45,6 +46,13 @@ def cmd_mine(a) -> int:
             str(a.per_band),
         ],
     )
+
+
+def cmd_manifest(a) -> int:
+    """Pin the frame. Cheap: one `git ls-remote` per repo, never a clone."""
+    argv = ["--candidates", str(paths.CANDIDATES), "--cache", str(paths.CACHE),
+            "--out", str(paths.EXTERNAL / "corpus-manifest.jsonl")]
+    return _corpus("manifest", argv)
 
 
 def cmd_measure(a) -> int:
@@ -165,6 +173,9 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("mine", help="stages 1-2: frame + gate")
     p.add_argument("--per-band", type=int, default=110)
     p.set_defaults(fn=cmd_mine)
+
+    p = sub.add_parser("manifest", help="pin the frame to commit SHAs")
+    p.set_defaults(fn=cmd_manifest)
 
     p = sub.add_parser("measure", help="stages 3-4: clone + measure per commit")
     p.add_argument("--repos", type=int, default=0, help="only the first N")

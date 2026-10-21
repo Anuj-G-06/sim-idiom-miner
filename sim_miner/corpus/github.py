@@ -43,6 +43,52 @@ def gh_api(path: str, *, paginate: bool = False, jq: str | None = None) -> objec
     return json.loads(out)
 
 
+# GitHub allows 30 search requests a minute to an authenticated user, a
+# separate and far tighter budget than the 5,000/hour for everything else.
+# Splitting a band costs one search per probe, so an unthrottled frame run
+# exhausts it in seconds: the first attempt died after about forty calls with
+# "API rate limit exceeded". One shared gate covers every search in this
+# module, because they draw on the same budget.
+SEARCH_INTERVAL = 2.1
+_last_search = 0.0
+
+
+def _throttle_search() -> None:
+    global _last_search
+    wait = SEARCH_INTERVAL - (time.monotonic() - _last_search)
+    if wait > 0:
+        time.sleep(wait)
+    _last_search = time.monotonic()
+
+
+def count_repos(query: str) -> int:
+    """How many repositories match, ignoring the 1,000-result ceiling.
+
+    `total_count` is the only way to learn a band is bigger than one query
+    can show. It costs one search call and decides whether the band has to
+    be split before it can be sampled evenly.
+    """
+    _throttle_search()
+    data = gh_api("search/repositories?q=%s&per_page=1" % query.replace(" ", "+"))
+    return int((data or {}).get("total_count") or 0)
+
+
+def search_page(query: str, page: int, *, pause: float = 1.0) -> list[dict]:
+    """One page of results. Ordered by stars so paging is stable across calls.
+
+    Stable ordering matters more than the order itself: an unsorted search
+    can return the same repository on two pages and miss another entirely,
+    which would quietly bias whatever is sampled from the pool.
+    """
+    path = "search/repositories?q=%s&per_page=100&page=%d&sort=stars&order=desc" % (
+        query.replace(" ", "+"),
+        page,
+    )
+    _throttle_search()
+    data = gh_api(path)
+    return (data or {}).get("items") or []
+
+
 def search_repos(query: str, want: int, *, pause: float = 1.0) -> list[dict]:
     """Search, paging to `want`. GitHub caps any one query at 1,000 results."""
     got: list[dict] = []
