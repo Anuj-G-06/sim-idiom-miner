@@ -187,6 +187,11 @@ def main(argv: list[str] | None = None) -> int:
         help="read files at HEAD instead of at their own commit. "
         "Faster and wrong for any temporal question.",
     )
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="append, skipping repositories already measured",
+    )
     p.set_defaults(fn=cmd_measure)
 
     p = sub.add_parser("rank", help="stages 5-6: rank + cut")
