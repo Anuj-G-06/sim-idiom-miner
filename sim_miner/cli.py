@@ -72,6 +72,8 @@ def cmd_measure(a) -> int:
         argv += ["--repos", str(a.repos)]
     if a.at_head:
         argv += ["--at-head"]
+    if a.resume:
+        argv += ["--resume"]
     return _corpus("measure", argv)
 
 
@@ -211,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--per-band", type=int, default=110)
     p.add_argument("--repos", type=int, default=0)
     p.add_argument("--at-head", action="store_true")
+    p.add_argument("--resume", action="store_true")
     p.add_argument("--target", type=int, default=50)
     p.add_argument("--peps", type=int, nargs="*", default=None)
     p.add_argument("--csv", action="store_true")

@@ -307,6 +307,27 @@ def commit_chain(repo: Path) -> dict[str, list]:
     return parse_commit_chain(log)
 
 
+def already_measured(path: Path) -> set[str]:
+    """Repositories already written to an output file, for --resume.
+
+    A truncated final line is ignored rather than raised on: a run killed
+    mid-write is exactly the case resume exists for, so refusing to parse
+    its leftovers would make the crash break the recovery too.
+    """
+    if not Path(path).exists():
+        return set()
+    done: set[str] = set()
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            done.add(json.loads(line)["full_name"])
+        except (ValueError, KeyError):
+            continue                      # partial last line
+    return done
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="sim_miner.corpus.measure",
@@ -334,6 +355,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
+    ap.add_argument("--resume", action="store_true",
+                    help="append, skipping repositories already measured")
     args = ap.parse_args(argv)
 
     rows = [
@@ -345,9 +368,19 @@ def main(argv: list[str] | None = None) -> int:
         rows = rows[: args.repos]
     workdir = Path(args.workdir).resolve()
 
-    out = Path(args.out).open("w", encoding="utf-8")
-    repos_out = Path(args.repos_out).open("w", encoding="utf-8")
-    commits_out = Path(args.commits_out).open("w", encoding="utf-8")
+    # "w" truncates before the first repo is read, so an interrupted run
+    # used to destroy the measurement it was replacing. --resume appends and
+    # skips what is already there; a fresh run still starts clean.
+    done = already_measured(Path(args.repos_out)) if args.resume else set()
+    if done:
+        before = len(rows)
+        rows = [r for r in rows if r["full_name"] not in done]
+        print("  resuming: %d of %d already measured, %d to go"
+              % (len(done), before, len(rows)))
+    mode = "a" if args.resume else "w"
+    out = Path(args.out).open(mode, encoding="utf-8")
+    repos_out = Path(args.repos_out).open(mode, encoding="utf-8")
+    commits_out = Path(args.commits_out).open(mode, encoding="utf-8")
     manifest = []
     total = 0
     total_commits = 0
