@@ -109,6 +109,7 @@ def python_tool(code: str, version: str | None = None) -> str:
         script = Path(tmp) / "snippet.py"
         script.write_text(code)
         try:
+            # an empty environment: the agent's holds the AWS credentials
             r = subprocess.run(
                 [python, "-I", str(script)],
                 cwd=tmp,
@@ -116,6 +117,7 @@ def python_tool(code: str, version: str | None = None) -> str:
                 text=True,
                 timeout=TIMEOUT,
                 stdin=subprocess.DEVNULL,
+                env={},
             )
         except subprocess.TimeoutExpired:
             return f"error: timed out after {TIMEOUT}s"

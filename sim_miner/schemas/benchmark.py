@@ -21,7 +21,6 @@ from pydantic import BaseModel, Field, model_validator
 
 class CodeFile(BaseModel):
     """One side of an instance: the full file plus where the idiom lives."""
-
     path: str
     content: str
     line_start: int = Field(ge=1)
@@ -56,7 +55,6 @@ class BenchmarkInstance(BaseModel):
     detector_rule: str = ""
     confidence: Literal["high", "medium", "low"] = "high"
     authored_at: datetime
-
     ai_coauthored: bool | None = None
     parses: bool = True
     tests_pass: bool | None = None

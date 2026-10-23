@@ -166,3 +166,9 @@ def test_run_rules_reports_what_the_saved_rules_match():
     out = run_rules("walrus")
     assert out.startswith("exit code 0") and "[walrus]" in out and "example_01.py" in out
     assert "example_02.py" not in out
+
+
+def test_code_cannot_see_the_agents_environment(monkeypatch):
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "do-not-leak")
+    out = python_tool("import os; print(sorted(os.environ))")
+    assert "exit code 0" in out and "AWS_SECRET_ACCESS_KEY" not in out
