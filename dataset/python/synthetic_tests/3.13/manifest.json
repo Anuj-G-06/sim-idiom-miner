@@ -62,16 +62,6 @@
         "kind": "modern"
       }
     ],
-    "pep8-style": [
-      {
-        "file": "pep8-style/legacy_01.py",
-        "kind": "legacy"
-      },
-      {
-        "file": "pep8-style/modern_01.py",
-        "kind": "modern"
-      }
-    ],
     "protocol": [
       {
         "file": "protocol/legacy_01.py",

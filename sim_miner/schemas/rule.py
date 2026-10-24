@@ -57,7 +57,6 @@ class PythonVersion(StrEnum):
 class Pep(StrEnum):
     """The PEPs the taxonomy's idioms come from."""
 
-    PEP_8 = "8"
     PEP_484 = "484"
     PEP_487 = "487"
     PEP_498 = "498"

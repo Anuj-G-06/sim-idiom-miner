@@ -1,16 +1,5 @@
 [
   {
-    "idiom_id": "pep8-style",
-    "pep": 8,
-    "title": "Style Guide for Python Code",
-    "bucket": "style",
-    "introduced_in": null,
-    "modern": "PEP 8-conformant naming/layout",
-    "legacy": "non-conformant style",
-    "superseded_by": null,
-    "notes": "Compliance score, not a modern/legacy pair; reported separately from adoption. Prior work: TypyBench."
-  },
-  {
     "idiom_id": "type-hints",
     "pep": 484,
     "title": "Type Hints",
@@ -151,7 +140,7 @@
     "modern": "X: TypeAlias = ...",
     "legacy": "bare-assignment alias",
     "superseded_by": 695,
-    "notes": "Its modern form is itself legacy under PEP 695 — supersession chain."
+    "notes": "Its modern form is itself legacy under PEP 695 \u2014 supersession chain."
   },
   {
     "idiom_id": "variadic-generics",
@@ -239,7 +228,7 @@
     "modern": "**kwargs: Unpack[M]",
     "legacy": "**kwargs: Any / untyped kwargs",
     "superseded_by": null,
-    "notes": "Migration requires inventing the TypedDict — not mechanical."
+    "notes": "Migration requires inventing the TypedDict \u2014 not mechanical."
   },
   {
     "idiom_id": "type-param-syntax",
@@ -272,7 +261,7 @@
     "modern": "@override on overriding methods",
     "legacy": "overriding method without @override",
     "superseded_by": null,
-    "notes": "Legacy side needs class-hierarchy analysis — a type-checker capability (pyright reportImplicitOverride / mypy explicit-override), not a linter's. Statically: same-file bases only, medium confidence."
+    "notes": "Legacy side needs class-hierarchy analysis \u2014 a type-checker capability (pyright reportImplicitOverride / mypy explicit-override), not a linter's. Statically: same-file bases only, medium confidence."
   },
   {
     "idiom_id": "fstring-grammar",
@@ -349,7 +338,7 @@
     "modern": "bare annotations under deferred evaluation",
     "legacy": "from __future__ import annotations / \"quoted\" annotations",
     "superseded_by": null,
-    "notes": "Modern form is the ABSENCE of workarounds — only the legacy side is minable (UP037 covers quoted annotations; the __future__ import is trivial AST). Adoption blank, legacy count reported."
+    "notes": "Modern form is the ABSENCE of workarounds \u2014 only the legacy side is minable (UP037 covers quoted annotations; the __future__ import is trivial AST). Adoption blank, legacy count reported."
   },
   {
     "idiom_id": "except-without-parens",

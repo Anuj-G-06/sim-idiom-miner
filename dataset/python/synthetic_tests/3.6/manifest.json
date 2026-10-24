@@ -2,16 +2,6 @@
   "version": "3.6",
   "how": "Synthetic examples written for this project (not from a third party). legacy: the form the idiom replaces; modern: the idiom. Placed at every version where the idiom exists and the file runs under that version's interpreter.",
   "idioms": {
-    "pep8-style": [
-      {
-        "file": "pep8-style/legacy_01.py",
-        "kind": "legacy"
-      },
-      {
-        "file": "pep8-style/modern_01.py",
-        "kind": "modern"
-      }
-    ],
     "type-hints": [
       {
         "file": "type-hints/legacy_01.py",

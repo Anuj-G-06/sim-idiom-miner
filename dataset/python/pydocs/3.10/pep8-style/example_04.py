@@ -1,2 +1,0 @@
-# Correct:
-foo = (0,)

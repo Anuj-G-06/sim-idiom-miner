@@ -6,92 +6,6 @@
   "python": "3.14.7",
   "exported_at": "2026-10-14T05:15:09+00:00",
   "idioms": {
-    "pep8-style": {
-      "pep": 8,
-      "docs": [
-        "pep8-style/pep-0008.rst"
-      ],
-      "examples": [
-        {
-          "file": "pep8-style/example_01.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: one import per line"
-        },
-        {
-          "file": "pep8-style/example_02.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: a from-import of several names"
-        },
-        {
-          "file": "pep8-style/example_03.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "conformant module layout: docstring, __future__, dunders, then imports"
-        },
-        {
-          "file": "pep8-style/example_04.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: a one-element tuple"
-        },
-        {
-          "file": "pep8-style/example_05.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: no alignment whitespace"
-        },
-        {
-          "file": "pep8-style/example_06.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: no spaces around = for defaults and keywords"
-        },
-        {
-          "file": "pep8-style/example_07.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: a parenthesised one-element tuple"
-        },
-        {
-          "file": "pep8-style/example_08.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "conformant multi-line docstring"
-        },
-        {
-          "file": "pep8-style/example_09.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "conformant one-line docstring"
-        },
-        {
-          "file": "pep8-style/example_10.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "conformant naming for covariant and contravariant TypeVars"
-        },
-        {
-          "file": "pep8-style/example_11.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: def instead of an assigned lambda"
-        },
-        {
-          "file": "pep8-style/example_12.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "conformant: catching a specific exception for an optional import"
-        },
-        {
-          "file": "pep8-style/example_13.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "marked Correct: consistent return statements"
-        }
-      ]
-    },
     "type-hints": {
       "pep": 484,
       "docs": [
@@ -2530,5 +2444,40 @@
         }
       ]
     }
+  },
+  "docs": {
+    "source": "https://github.com/python/cpython (Doc/)",
+    "tag": "v3.14.0",
+    "files": [
+      "docs/whatsnew/3.6.rst",
+      "docs/whatsnew/3.7.rst",
+      "docs/whatsnew/3.8.rst",
+      "docs/whatsnew/3.9.rst",
+      "docs/whatsnew/3.10.rst",
+      "docs/whatsnew/3.11.rst",
+      "docs/whatsnew/3.12.rst",
+      "docs/whatsnew/3.13.rst",
+      "docs/whatsnew/3.14.rst",
+      "docs/library/typing.rst",
+      "docs/library/stdtypes.rst",
+      "docs/library/functions.rst",
+      "docs/library/exceptions.rst",
+      "docs/library/dataclasses.rst",
+      "docs/library/zoneinfo.rst",
+      "docs/library/tarfile.rst",
+      "docs/library/contextvars.rst",
+      "docs/library/enum.rst",
+      "docs/library/string.rst",
+      "docs/library/string.templatelib.rst",
+      "docs/library/annotationlib.rst",
+      "docs/library/__future__.rst",
+      "docs/library/collections.abc.rst",
+      "docs/library/warnings.rst",
+      "docs/reference/compound_stmts.rst",
+      "docs/reference/simple_stmts.rst",
+      "docs/reference/expressions.rst",
+      "docs/reference/lexical_analysis.rst",
+      "docs/reference/datamodel.rst"
+    ]
   }
 }
