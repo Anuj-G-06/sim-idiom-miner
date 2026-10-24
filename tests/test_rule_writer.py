@@ -1,0 +1,64 @@
+"""The rule-writing agent's task message and tool-call log, without calling Bedrock."""
+
+import json
+from types import SimpleNamespace
+
+import pytest
+
+from sim_miner.agent.rule_writer import TOOLS, ToolCallLog, task
+
+
+@pytest.fixture(autouse=True)
+def env(tmp_path, monkeypatch):
+    pydocs = tmp_path / "pydocs"
+    pydocs.mkdir()
+    manifest = {"idioms": {"walrus": {"pep": 572}, "union-syntax": {"pep": 604}}}
+    (pydocs / "manifest.json").write_text(json.dumps(manifest))
+    monkeypatch.setenv("PYTHON_VERSION", "3.10")
+    monkeypatch.setenv("PYDOCS_DIR", str(pydocs))
+    monkeypatch.setenv("RULES_DIR", str(tmp_path / "rules"))
+    return tmp_path
+
+
+def test_the_task_names_the_release_and_its_idioms():
+    text = task("3.10")
+    assert text.startswith("Python 3.10 has just been released.")
+    assert "- walrus (PEP 572)" in text and "- union-syntax (PEP 604)" in text
+    assert "There are no rules yet" in text
+
+
+def test_the_task_counts_the_rules_carried_over(env):
+    (env / "rules").mkdir()
+    (env / "rules" / "walrus.yml").write_text("id: walrus\n")
+    assert "/rules holds 1 rules from earlier releases." in task("3.10")
+
+
+def test_every_tool_call_is_logged(env):
+    log = env / "logs" / "tool_calls.jsonl"
+    event = SimpleNamespace(
+        tool_use={"name": "add_rule", "input": {"rule_yaml": "id: walrus"}},
+        result={"status": "success", "content": [{"text": "add: walrus"}]},
+    )
+    ToolCallLog(log).log(event)
+    entry = json.loads(log.read_text())
+    assert (entry["python"], entry["tool"], entry["status"], entry["result"]) == (
+        "3.10",
+        "add_rule",
+        "success",
+        "add: walrus",
+    )
+
+
+def test_the_agent_has_its_ten_tools():
+    assert [t.tool_name for t in TOOLS] == [
+        "file_read",
+        "python_tool",
+        "ast_grep",
+        "notebook",
+        "add_rule",
+        "modify_rule",
+        "delete_rule",
+        "compile_rules",
+        "run_rules",
+        "evaluate_rules",
+    ]

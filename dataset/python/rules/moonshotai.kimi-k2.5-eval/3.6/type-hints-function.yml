@@ -1,0 +1,12 @@
+id: type-hints-function
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "PEP 484 type hints in function signatures"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  any:
+    - kind: typed_parameter
+    - pattern: "-> $T"

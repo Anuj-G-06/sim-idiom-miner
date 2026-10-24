@@ -8,6 +8,7 @@ from sim_miner.agent.rule_tools import (
     add_rule,
     compile_rules,
     delete_rule,
+    evaluate_rules,
     modify_rule,
     run_rules,
 )
@@ -172,3 +173,18 @@ def test_code_cannot_see_the_agents_environment(monkeypatch):
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "do-not-leak")
     out = python_tool("import os; print(sorted(os.environ))")
     assert "exit code 0" in out and "AWS_SECRET_ACCESS_KEY" not in out
+
+
+def test_evaluate_rules_reports_coverage_per_idiom(env):
+    (env / "pydocs" / "manifest.json").write_text('{"idioms": {"walrus": {"pep": 572}}}')
+    assert evaluate_rules("walrus") == (
+        "walrus: 0 of 2 examples matched by its 0 rules\n"
+        "  no rule matches walrus/example_01.py: if (n := len(a)) > 10:\n"
+        "  no rule matches walrus/example_02.py: n = len(a)"
+    )
+    add_rule(WALRUS)
+    assert evaluate_rules() == (
+        "walrus: 1 of 2 examples matched by its 1 rules\n"
+        "  walrus matches 1\n"
+        "  no rule matches walrus/example_02.py: n = len(a)"
+    )

@@ -1,0 +1,20 @@
+id: type-is-return
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs return type annotation for type narrowing
+  modern_from: "3.13"
+  legacy_from: null
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^TypeIs$
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^TypeIs$

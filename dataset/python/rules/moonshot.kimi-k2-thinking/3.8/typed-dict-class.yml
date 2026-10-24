@@ -1,0 +1,18 @@
+id: typed-dict-class
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict class definition
+  modern_from: "3.8"
+  legacy_from: null
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: generic_type
+      has:
+        field: name
+        regex: ^TypedDict$

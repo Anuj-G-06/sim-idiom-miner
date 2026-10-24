@@ -1,0 +1,31 @@
+id: deprecated-decorator
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: warnings.deprecated decorator marking functions/classes as deprecated
+  modern_from: "3.13"
+  legacy_from: null
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  kind: decorator
+  any:
+    - has:
+        kind: call
+        has:
+          field: function
+          kind: identifier
+          regex: ^deprecated$
+    - has:
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          all:
+            - has:
+                field: object
+                kind: identifier
+            - has:
+                field: attribute
+                kind: identifier
+                regex: ^deprecated$

@@ -30,6 +30,7 @@ from sim_miner.agent.rule_tools import (
     add_rule,
     compile_rules,
     delete_rule,
+    evaluate_rules,
     modify_rule,
     run_rules,
 )
@@ -46,6 +47,7 @@ TOOLS = [
     delete_rule,
     compile_rules,
     run_rules,
+    evaluate_rules,
 ]
 
 

@@ -1,0 +1,19 @@
+id: tarfile-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Tarfile extraction filters for security
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - pattern: tarfile.extract($$$, filter=$F)
+    - pattern: $TAR.extract($$$, filter=$F)
+    - pattern: tarfile.extractall($$$, filter=$F)
+    - pattern: $TAR.extractall($$$, filter=$F)
+    - kind: attribute
+      regex: extraction_filter
+    - pattern: tarfile.fully_trusted_filter
+    - pattern: tarfile.tar_filter
+    - pattern: tarfile.data_filter

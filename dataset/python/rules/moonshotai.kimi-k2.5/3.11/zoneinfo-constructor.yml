@@ -1,0 +1,15 @@
+id: zoneinfo-constructor
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo constructor call for IANA time zone database
+  modern_from: "3.9"
+  legacy_from: null
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: ^ZoneInfo$

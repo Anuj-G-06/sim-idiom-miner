@@ -1,0 +1,16 @@
+id: final-decorator
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: final decorator on classes and methods to prevent subclassing/overriding
+  modern_from: "3.8"
+  legacy_from: null
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: ^final$

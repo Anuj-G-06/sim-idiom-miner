@@ -1,0 +1,10 @@
+id: variable-annotations
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "PEP 526 variable annotations (x: int)"
+  modern_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  pattern: "$X: $T"

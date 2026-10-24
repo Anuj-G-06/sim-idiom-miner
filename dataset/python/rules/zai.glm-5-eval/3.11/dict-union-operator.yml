@@ -1,0 +1,15 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary union with | operator (d | e)
+  modern_from: "3.9"
+  legacy_from: "3.10"
+  derived_from: [dict-union/pep-0584.rst]
+  note: From 3.10, the | operator is also used for union types.
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: '^\|$'

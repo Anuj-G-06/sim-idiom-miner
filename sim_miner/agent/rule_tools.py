@@ -4,20 +4,23 @@ Rules live in /rules (RULES_DIR), one <rule_id>.yml each, saved exactly as
 the agent wrote them once they are valid: the Rule model accepts the
 metadata and ast-grep accepts the rule. Every change is one of the five
 `Action`s; what changed when is read from the agent's tool calls, not
-recorded here. Reading a rule is file_read's job.
+recorded here. Reading a rule is file_read's job; evaluate_rules shows how
+the rules do on each idiom's examples.
 """
 
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 from pathlib import Path
 
 import yaml
+from ast_grep_py import SgRoot
 from pydantic import ValidationError
 from strands import tool
 
-from sim_miner.agent.run_tools import TIMEOUT, _rules, ast_grep
+from sim_miner.agent.run_tools import TIMEOUT, _pydocs, _rules, ast_grep
 from sim_miner.schemas.rule import Action, Rule
 
 # the actions modify_rule takes; add and delete have their own tools
@@ -26,6 +29,35 @@ CHANGES = (Action.EXTEND, Action.REPAIR, Action.SUPERSEDE)
 
 def _rule_file(rule_id: str) -> Path:
     return _rules() / f"{rule_id}.yml"
+
+
+def idiom_rules(idiom: str) -> list[tuple[str, dict]]:
+    """The saved rules for an idiom: (rule id, ast-grep rule config)."""
+    out = []
+    for f in sorted(_rules().glob("*.yml")):
+        doc = yaml.safe_load(f.read_text())
+        if (doc.get("metadata") or {}).get("idiom_id") == idiom:
+            out.append((doc["id"], {k: doc[k] for k in ("rule", "constraints", "utils") if k in doc}))
+    return out
+
+
+def coverage(idiom: str) -> list[tuple[Path, list[str]]]:
+    """Each example of the idiom in /pydocs, with the ids of the saved rules that match it."""
+    rules = idiom_rules(idiom)
+    out = []
+    for example in sorted((_pydocs() / idiom).glob("example_*.py")):
+        root = SgRoot(example.read_text(), "python").root()
+        out.append((example, [rule_id for rule_id, config in rules if root.find(config)]))
+    return out
+
+
+def first_line(example: Path) -> str:
+    """The example's first line of code, past imports and comments."""
+    for line in example.read_text().splitlines():
+        code = line.strip()
+        if code and not code.startswith(("#", "import ", "from ")):
+            return code[:100]
+    return ""
 
 
 def _problem(rule_yaml: str) -> str | None:
@@ -169,3 +201,29 @@ def run_rules(path: str = ".", rule_ids: list[str] | None = None) -> str:
         return "no rules to run"
     inline = "\n---\n".join(f.read_text() for f in files)
     return ast_grep(["scan", "--inline-rules", inline, path])
+
+
+@tool
+def evaluate_rules(idiom: str | None = None) -> str:
+    """Evaluate the saved rules on the idioms' examples in /pydocs.
+
+    Args:
+        idiom: one idiom, e.g. "union-syntax" (default: every idiom in /pydocs/manifest.json).
+
+    Returns:
+        Per idiom: how many of its examples its rules match, how many each rule
+        matches, and the examples no rule matches.
+    """
+    idioms = [idiom] if idiom else list(json.loads((_pydocs() / "manifest.json").read_text())["idioms"])
+    out = []
+    for i in idioms:
+        cov = coverage(i)
+        rules = [rule_id for rule_id, _ in idiom_rules(i)]
+        if not cov:
+            out.append(f"{i}: no examples in /pydocs")
+            continue
+        out.append(f"{i}: {sum(bool(ids) for _, ids in cov)} of {len(cov)} examples matched by its {len(rules)} rules")
+        for rule_id in rules:
+            out.append(f"  {rule_id} matches {sum(rule_id in ids for _, ids in cov)}")
+        out += [f"  no rule matches {i}/{e.name}: {first_line(e)}" for e, ids in cov if not ids]
+    return "\n".join(out)

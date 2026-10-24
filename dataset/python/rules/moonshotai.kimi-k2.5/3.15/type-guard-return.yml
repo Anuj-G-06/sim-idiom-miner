@@ -1,0 +1,20 @@
+id: type-guard-return
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: TypeGuard return type annotation
+  modern_from: "3.10"
+  legacy_from: null
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^TypeGuard$
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^TypeGuard$

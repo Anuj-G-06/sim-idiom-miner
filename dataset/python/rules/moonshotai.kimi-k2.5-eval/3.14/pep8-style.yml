@@ -1,0 +1,14 @@
+id: pep8-style
+language: python
+metadata:
+  idiom_id: pep8-style
+  pep: "8"
+  description: PEP 8 style conventions including single-element tuples with trailing comma
+  modern_from: "3.0"
+  derived_from: [pep8-style/pep-0008.rst]
+rule:
+  any:
+    - kind: tuple
+      regex: \([^)]*,\)$
+    - pattern: TypeVar($$$)
+      regex: "_(co|contra)"

@@ -1,0 +1,12 @@
+id: type-param-syntax-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Class with type parameter syntax
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  regex: ^class\s+\w+\s*\[

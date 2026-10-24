@@ -1,0 +1,12 @@
+id: buffer-release-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Class implementing __release_buffer__ method
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  regex: __release_buffer__

@@ -1,0 +1,12 @@
+id: template-string-literal
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: template string literal syntax (t"..." or t'...')
+  modern_from: "3.14"
+  legacy_from: null
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: string
+  regex: ^t['\"]

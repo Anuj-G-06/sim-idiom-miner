@@ -1,0 +1,20 @@
+id: variable-annotation-empty
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: variable annotation without value
+  modern_from: "3.6"
+  legacy_from: null
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: assignment
+  has:
+    field: type
+    any:
+      - pattern: $T
+    nthChild: 2
+  not:
+    has:
+      field: right
+      any: []

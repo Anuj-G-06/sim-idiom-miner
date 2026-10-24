@@ -1,0 +1,36 @@
+id: builtin-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin collection types used as generics (list[int], dict[str, int], etc.) in annotations and runtime contexts
+  modern_from: "3.9"
+  legacy_from: null
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type)$
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        any:
+          - has:
+              field: object
+              kind: identifier
+              regex: ^(collections|collections\.abc|contextlib|re)$
+    - kind: generic_type
+      has:
+        kind: attribute
+        has:
+          field: object
+          kind: identifier
+          regex: ^(collections|collections\.abc|contextlib|re)$

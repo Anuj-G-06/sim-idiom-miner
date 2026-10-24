@@ -1,0 +1,13 @@
+id: unpack-typeddict-annotation
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "Unpack[...] annotation for **kwargs"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: ^Unpack$

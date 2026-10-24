@@ -1,0 +1,18 @@
+id: param-spec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec for preserving function parameter types in decorators
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: call
+      pattern: ParamSpec($$$)
+    - kind: subscript
+      pattern: Concatenate[$$$]
+    - kind: attribute
+      pattern: $P.args
+    - kind: attribute
+      pattern: $P.kwargs

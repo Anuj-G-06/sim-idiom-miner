@@ -1,0 +1,11 @@
+id: template-strings
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Template strings with t"..." or rt"..." prefix (PEP 750)
+  modern_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: string
+  regex: ^[rtRT]*t["\']

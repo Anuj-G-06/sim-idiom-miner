@@ -1,0 +1,12 @@
+id: fstring-grammar-new-features
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string with backslash or nested quotes (PEP 701)
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: "^f[^\\n]*\\\\.*}|^f[^\\n]*f[\"'].*}"

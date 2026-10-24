@@ -1,0 +1,14 @@
+id: dict-union
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict union operators (| and |=)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      pattern: $D | $E
+    - kind: augmented_assignment
+      regex: ^\|=

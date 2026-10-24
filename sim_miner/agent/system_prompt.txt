@@ -44,7 +44,8 @@ Every change is one of five actions:
   becomes legacy: set legacy_from to this version.
 - delete (delete_rule): the rule is wrong and cannot be fixed.
 
-compile_rules checks every rule; run_rules shows what your rules match.
+compile_rules checks every rule; run_rules shows what your rules match;
+evaluate_rules shows how they do on each idiom's examples.
 
 ## How to work
 

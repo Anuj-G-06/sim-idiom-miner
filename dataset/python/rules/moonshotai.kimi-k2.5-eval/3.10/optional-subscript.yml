@@ -1,0 +1,12 @@
+id: optional-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional[X] type annotation (legacy form, replaced by X | None)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst, type-hints/pep-0484.txt]
+rule:
+  kind: subscript
+  pattern: Optional[$$$]

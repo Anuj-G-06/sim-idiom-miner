@@ -1,0 +1,19 @@
+id: deprecated-decorator
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: Deprecated decorator from warnings module for marking deprecated classes, functions, methods, and properties
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  kind: decorator
+  any:
+    # @deprecated("message")
+    - has:
+        kind: identifier
+        regex: ^deprecated$
+    # @deprecated("message", category=...)
+    - has:
+        kind: call
+        pattern: deprecated($$$)

@@ -1,0 +1,11 @@
+id: param-spec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec for parameter specification variables
+  modern_from: "3.10"
+  legacy_from: null
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: ParamSpec($S)

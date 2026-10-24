@@ -1,0 +1,11 @@
+id: variable-annotation-with-value
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: variable annotation with value
+  modern_from: "3.6"
+  legacy_from: null
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  pattern: '$X: $T = $Y'

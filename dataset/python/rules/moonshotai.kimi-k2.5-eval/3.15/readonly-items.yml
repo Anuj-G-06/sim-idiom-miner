@@ -1,0 +1,19 @@
+id: readonly-items
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly type qualifier for TypedDict items to indicate read-only keys
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    # ReadOnly[X] subscript form
+    - kind: subscript
+      regex: ^ReadOnly
+    # ReadOnly identifier used in type context
+    - kind: identifier
+      regex: ^ReadOnly$
+    # ReadOnly in string annotations
+    - kind: string
+      regex: ReadOnly\[

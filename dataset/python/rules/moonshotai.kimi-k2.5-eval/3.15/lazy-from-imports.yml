@@ -1,0 +1,16 @@
+id: lazy-from-imports
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: Explicit lazy from import statements (lazy from x import y)
+  modern_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  kind: ERROR
+  has:
+    kind: identifier
+    regex: ^lazy$
+  follows:
+    kind: import_from_statement
+    stopBy: end

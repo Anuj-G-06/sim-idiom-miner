@@ -1,0 +1,17 @@
+id: protocol-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Protocol class definition
+  modern_from: "3.8"
+  legacy_from: null
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: generic_type
+      regex: ^Protocol$
+      any: []

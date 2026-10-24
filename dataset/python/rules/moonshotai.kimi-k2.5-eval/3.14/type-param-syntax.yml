@@ -1,0 +1,19 @@
+id: type-param-syntax
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameter syntax for generic classes, functions, and type aliases
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: type_alias_statement
+    - kind: class_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        field: type_parameters
+        kind: type_parameter

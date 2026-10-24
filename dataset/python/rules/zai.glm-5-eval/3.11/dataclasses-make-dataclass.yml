@@ -1,0 +1,13 @@
+id: dataclasses-make-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: make_dataclass() function call
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: '^make_dataclass$'
