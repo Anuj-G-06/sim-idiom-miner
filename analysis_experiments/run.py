@@ -10,8 +10,10 @@ import argparse
 import copy
 import json
 import sys
+from datetime import datetime
 from html import escape
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from .common import (
     hash_json,
@@ -25,6 +27,7 @@ from .common import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = Path(__file__).with_name("config.json")
+DEFAULT_OUTPUT_BASE = "data/processed/analysis_experiments"
 
 
 def _path(value: str | Path) -> Path:
@@ -32,11 +35,89 @@ def _path(value: str | Path) -> Path:
     return path.resolve() if path.is_absolute() else (ROOT / path).resolve()
 
 
+def _timestamp_name() -> str:
+    """Include the local offset so repeated DST clock hours stay unambiguous."""
+    return datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d_%H-%M-%S_%f%z")
+
+
+def _latest_output(base: Path, *, demo: bool = False) -> Path:
+    pointer = base / ("latest_demo.json" if demo else "latest.json")
+    if pointer.exists():
+        saved = read_json(pointer)
+        if saved.get("schema_version") != 1 or not saved.get("output_root"):
+            raise ValueError(f"Invalid experiment pointer: {pointer}")
+        output = Path(saved["output_root"])
+        output = output.resolve() if output.is_absolute() else (base / output).resolve()
+        if not (output / "experiment_config.json").is_file():
+            raise ValueError(
+                f"Latest experiment is missing its saved configuration: {output}; "
+                "choose an existing run with --output-root"
+            )
+        return output
+    # Existing experiments predate timestamped directories and remain usable.
+    legacy = base / ("demo" if demo else "main")
+    if (legacy / "experiment_config.json").is_file():
+        return legacy.resolve()
+    raise ValueError(
+        f"No existing {'demo' if demo else 'analysis'} experiment in {base}; "
+        "start a new run or supply --output-root"
+    )
+
+
+def _output_directory(args: argparse.Namespace, config: dict, *, demo=False) -> Path:
+    """New experiment commands get new roots; subsequent phases reuse one root."""
+    base = _path(config.get("output_base") or DEFAULT_OUTPUT_BASE)
+    args._output_base = base
+    args._new_timestamped_run = False
+    if args.output_root:
+        output = _path(args.output_root)
+    elif config.get("output_root") and not demo:
+        output = _path(config["output_root"])
+    elif args.resume or args.stage in {"collect", "scan", "report"}:
+        output = _latest_output(base, demo=demo)
+    else:
+        name = ("demo_" if demo else "") + _timestamp_name()
+        output = base / name
+        suffix = 0
+        while output.exists():
+            suffix += 1
+            output = base / f"{name}-{suffix:02d}"
+        args._new_timestamped_run = True
+    if args.resume and not (output / "experiment_config.json").is_file():
+        raise ValueError(f"Cannot resume a run without saved configuration: {output}")
+    return output
+
+
+def _reserve_output(args: argparse.Namespace, output: Path) -> Path:
+    """Atomically reserve a fresh directory, including simultaneous launches."""
+    if not args._new_timestamped_run:
+        output.mkdir(parents=True, exist_ok=True)
+        return output
+    name, suffix = output.name, 0
+    while True:
+        candidate = output if suffix == 0 else output.with_name(f"{name}-{suffix:02d}")
+        try:
+            candidate.mkdir(parents=True, exist_ok=False)
+            return candidate
+        except FileExistsError:
+            suffix += 1
+
+
+def _remember_output(base: Path, output: Path, *, demo=False) -> None:
+    try:
+        value = str(output.relative_to(base))
+    except ValueError:
+        value = str(output)
+    write_json(
+        base / ("latest_demo.json" if demo else "latest.json"),
+        {"schema_version": 1, "output_root": value, "updated_at": now_utc()},
+    )
+
+
 def load_config(args: argparse.Namespace) -> dict:
     config = read_json(_path(args.config) if args.config else DEFAULT_CONFIG)
-    if args.output_root:
-        config["output_root"] = str(_path(args.output_root))
-    output = _path(config["output_root"])
+    output = _output_directory(args, config)
+    config["output_root"] = str(output)
     archive = output / "experiment_config.json"
     # Resume stages use the settings archived for this experiment rather
     # than silently reverting a pilot to the 50-repository defaults.
@@ -44,6 +125,7 @@ def load_config(args: argparse.Namespace) -> dict:
         config = read_json(archive)
         config["output_root"] = str(output)
     config = copy.deepcopy(config)
+    config["output_base"] = str(args._output_base)
     for field in (
         "candidates",
         "cache",
@@ -83,6 +165,7 @@ def load_config(args: argparse.Namespace) -> dict:
     for field in (
         "candidates",
         "output_root",
+        "output_base",
         "cache",
         "rules_root",
         "generation_logs",
@@ -337,7 +420,14 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument(
         "--config", help="JSON configuration; paths are relative to the SIM repo root"
     )
-    ap.add_argument("--output-root", help="separate root for a main run or pilot")
+    ap.add_argument(
+        "--output-root", help="explicit experiment directory to create or resume"
+    )
+    ap.add_argument(
+        "--resume",
+        action="store_true",
+        help="reuse the latest experiment instead of creating a timestamped run",
+    )
     ap.add_argument("--candidates")
     ap.add_argument("--cache")
     ap.add_argument("--rules-root")
@@ -373,16 +463,24 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         if args.stage == "demo":
-            from .demo import run_demo
+            from .demo import prepare_demo, run_demo
 
-            output = (
-                _path(args.output_root)
-                if args.output_root
-                else ROOT / "data/processed/analysis_experiments/demo"
-            )
+            routing = read_json(_path(args.config) if args.config else DEFAULT_CONFIG)
+            output = _reserve_output(args, _output_directory(args, routing, demo=True))
+            print(f"Experiment directory: {output}", flush=True)
+            config = prepare_demo(output)
+            write_json(output / "experiment_config.json", config)
+            _remember_output(args._output_base, output, demo=True)
             run_demo(output)
             return 0
         config = load_config(args)
+        output = _reserve_output(args, Path(config["output_root"]))
+        config["output_root"] = str(output)
+        # Save routing/config before any long phase, so interruptions can resume.
+        if not (output / "experiment_config.json").exists():
+            write_json(output / "experiment_config.json", config)
+        _remember_output(args._output_base, output)
+        print(f"Experiment directory: {output}", flush=True)
         stages = (
             ["select", "collect", "scan", "report"]
             if args.stage == "all"

@@ -1,7 +1,8 @@
 {
   "schema_version": 1,
   "candidates": "data/raw/candidates.jsonl",
-  "output_root": "data/processed/analysis_experiments/main",
+  "output_base": "data/processed/analysis_experiments",
+  "output_root": null,
   "cache": "data/external/repos",
   "repo_count": 50,
   "seed": 20260927,

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from unittest.mock import patch
 
 from analysis_experiments.common import read_json, read_jsonl, write_json
 from analysis_experiments.demo import run_demo
@@ -119,7 +120,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_missing_collection_is_a_clear_error(self):
         with tempfile.TemporaryDirectory() as temporary:
-            self.assertEqual(main(["scan", "--output-root", temporary]), 1)
+            with patch("analysis_experiments.run.ROOT", Path(temporary)):
+                self.assertEqual(main(["scan", "--output-root", temporary]), 1)
 
     def test_explicit_config_resumes_its_original_resolved_history_end(self):
         with tempfile.TemporaryDirectory() as temporary:

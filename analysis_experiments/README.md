@@ -31,6 +31,45 @@ historical trees for 10 of the selected repositories. Run the entire chain:
 uv run python -m analysis_experiments.run all
 ```
 
+Each default `all` invocation creates a unique timestamped directory under
+`data/processed/analysis_experiments/`. Timestamps use `America/New_York`.
+The runner prints the selected output directory and archives its effective
+configuration before the first phase. All phases of that experiment share
+the same directory.
+
+To continue the latest real experiment, including an interrupted full run:
+
+```bash
+uv run python -m analysis_experiments.run all --resume
+```
+
+### New experiments and resumed stages
+
+| Command / option | Output selection |
+| --- | --- |
+| `all`, `select`, or `inventory` with default output settings | Create a new timestamped experiment. |
+| `collect`, `scan`, or `report` with default output settings | Use the latest real experiment. |
+| `--resume` on `all`, `select`, or `inventory` | Use the latest real experiment. |
+| `--output-root path/to/run` | Use that exact named experiment directory. |
+| A custom config with a non-null `output_root` | Use that configured directory. |
+| `demo` with default output settings | Create a new `demo_<timestamp>` experiment. |
+| `demo --resume` | Reuse the latest demo experiment. |
+
+`latest.json` and `latest_demo.json` in the configured `output_base` identify
+the latest real and demo experiments separately. A demo does not change which
+real experiment is selected by a later `report` command. For an older or
+specific run, always pass its explicit `--output-root`.
+
+One folder belongs to one experiment, rather than to one phase invocation.
+For example, `report` regenerates report files within its selected run; it
+does not create another timestamped copy. To preserve separate experiment
+results, start a fresh default `all` run.
+
+Existing `main/` and `demo/` directories are retained. If no corresponding
+latest pointer exists, later real stages can fall back to legacy `main/`,
+and `demo --resume` can fall back to legacy `demo/`. Neither legacy directory
+is renamed or migrated automatically.
+
 Acquisition can download substantial repository histories. A smaller first run:
 
 ```bash
@@ -39,18 +78,21 @@ uv run python -m analysis_experiments.run all \
   --repo-count 2 --no-history
 ```
 
-The same stages can be run independently:
+The same experiment can be advanced one stage at a time:
 
 ```bash
 uv run python -m analysis_experiments.run select
-uv run python -m analysis_experiments.run inventory
+uv run python -m analysis_experiments.run inventory --resume
 uv run python -m analysis_experiments.run collect
 uv run python -m analysis_experiments.run scan
 uv run python -m analysis_experiments.run report
 ```
 
 `inventory` checks the rule sets without cloning any repositories. `scan`
-checks them again before mining. On a resumed scan, completed jobs are reused
+checks them again before mining. In the sequence above, `--resume` keeps the
+inventory in the experiment created by `select`. An `inventory` command
+without `--resume` or an explicit output root creates a separate preflight
+experiment. On a resumed scan, completed jobs are reused
 only after verifying the source, rule, parser, inventory, and artifact hashes.
 Partial jobs remain explicitly partial rather than becoming successful zero
 detections. To repeat a stage on a pilot, supply its output root:
@@ -81,6 +123,14 @@ generate or regenerate the reports from those saved results, run:
 caffeinate -i uv run python -m analysis_experiments.run report
 ```
 
+This selects the latest real experiment. To regenerate the earlier `main`
+report explicitly:
+
+```bash
+caffeinate -i uv run python -m analysis_experiments.run report \
+  --output-root data/processed/analysis_experiments/main
+```
+
 Reporting builds `occurrence_store.sqlite3` by streaming the active JSONL
 shards in batches. It commits each imported job and verifies source hashes, so
 an interrupted import resumes its completed jobs. The JSONL files remain the
@@ -109,9 +159,18 @@ all reports, and plots without contacting GitHub or a model:
 uv run python -m analysis_experiments.run demo
 ```
 
-Demo outputs go to `data/processed/analysis_experiments/demo/`. They exercise
+Demo outputs go to a new
+`data/processed/analysis_experiments/demo_<timestamp>/` directory. They exercise
 changed detections, historical later-deleted files, and Python support changes.
 They are pipeline verification data, not findings about the real candidates.
+Resume the latest demo with:
+
+```bash
+uv run python -m analysis_experiments.run demo --resume
+```
+
+An explicit `--output-root` can select an existing demo, including the legacy
+`data/processed/analysis_experiments/demo/` directory.
 
 ## Configuration and frozen inputs
 
@@ -119,11 +178,17 @@ Edit a copy of [config.json](config.json) and pass `--config path/to/config.json
 Paths in configuration files are relative to the SIM repository root. The
 effective configuration is archived in each experiment's output root and reused
 by later stages unless an explicit configuration or CLI override is supplied.
+The default `output_root` is `null`, which enables timestamp/latest routing.
+A non-null configured `output_root` or `--output-root` chooses a named directory
+instead. The Git clone cache remains shared across experiments; a new output
+timestamp does not itself refresh cached repository refs.
 
 Important settings:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
+| `output_base` | `data/processed/analysis_experiments` | Parent directory for timestamped experiments and latest-run pointers |
+| `output_root` | `null` | Automatic new/latest selection; set a path to use a named experiment |
 | `repo_count` | 50 | Number sampled from the gated candidate list |
 | `seed` | 20260927 | Deterministic selection within star bands |
 | `runs` | Four existing rule-run folders | Generation runs, not necessarily four distinct models |
@@ -137,7 +202,7 @@ Important settings:
 | `include_vendored` / `include_generated` | false | Include classified vendored/generated files |
 | `overlap_threshold` | 0.5 | Minimum byte-span intersection-over-union for relaxed agreement |
 
-CLI overrides include `--repo-count`, `--seed`, `--runs`, `--rule-versions`,
+CLI options include `--resume`, `--output-root`, `--repo-count`, `--seed`, `--runs`, `--rule-versions`,
 `--latest-version`, `--history-start`, `--history-end`, `--history-repos`,
 `--interval-months`, `--no-history`, `--include-tests`, `--include-vendored`,
 `--include-generated`, and `--overlap-threshold`. `--no-network` requires
@@ -150,8 +215,9 @@ uv run python -m analysis_experiments.run --help
 Selection balances populated star bands, redistributes shortages, and samples
 without consulting idiom detections. It refuses an undersized candidate frame.
 The selection manifest freezes the candidate frame, sample size, and seed;
-`pins.json` freezes repository commits and collection policy. Use a new output
-root for a different selection or acquisition policy. No failed repository is
+`pins.json` freezes repository commits and collection policy. Start a new
+default experiment or use another output root for a different selection or
+acquisition policy. No failed repository is
 silently replaced by a different candidate.
 
 Support metadata is read at each source snapshot from packaging declarations,
@@ -202,7 +268,21 @@ does not represent all Python projects.
 
 ## Output layout
 
-All paths below are relative to `data/processed/analysis_experiments/main/`:
+The default parent directory contains separate experiments and small pointers:
+
+```text
+data/processed/analysis_experiments/
+  <timestamp>/                  a real experiment
+  demo_<timestamp>/             a demo experiment
+  latest.json                   latest real experiment pointer
+  latest_demo.json              latest demo experiment pointer
+  main/                         earlier named experiment, if present
+  demo/                         earlier named demo, if present
+```
+
+All paths below are relative to the selected experiment directory, such as
+`data/processed/analysis_experiments/<timestamp>/`. The same layout applies
+to an existing named run such as `main/`:
 
 ```text
 experiment_config.json            effective settings
@@ -251,7 +331,7 @@ otherwise those rows remain in the explicit unknown domain group.
 ```bash
 uv run pytest tests/test_analysis_acquisition.py tests/test_analysis_scanner.py \
   tests/test_analysis_reports.py tests/test_analysis_pipeline.py \
-  tests/test_analysis_occurrence_store.py
+  tests/test_analysis_occurrence_store.py tests/test_analysis_run_routing.py
 ```
 
 Tests use local repositories and synthetic rules; they make no paid model calls

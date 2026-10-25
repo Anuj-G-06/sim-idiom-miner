@@ -11,13 +11,52 @@ compliance.
 
 ## Where to find the outputs
 
-For the main experiment, the output root is:
+New real experiments use a unique timestamped output root:
 
 ```text
-data/processed/analysis_experiments/main/
+data/processed/analysis_experiments/<timestamp>/
 ```
 
-All artifact paths below are relative to that root. Open
+The timestamp uses `America/New_York`. The runner prints the chosen directory
+and archives `experiment_config.json` before its first phase. One folder
+contains all stages of an experiment, including its scan artifacts and reports.
+Default `all`, `select`, and `inventory` commands start a new real experiment;
+`collect`, `scan`, and `report` use the latest real experiment. `--resume`
+lets a normally new-run command reuse that latest experiment.
+
+The existing 50-repository experiment remains at
+`data/processed/analysis_experiments/main/`. A supplied `--output-root`, or a
+custom config with a non-null `output_root`, selects a particular named run.
+For example:
+
+```bash
+# Start a separate experiment with its own timestamped directory.
+uv run python -m analysis_experiments.run all
+
+# Continue the latest real experiment, reusing completed work.
+uv run python -m analysis_experiments.run all --resume
+
+# Regenerate reports within the latest real experiment.
+uv run python -m analysis_experiments.run report
+
+# Regenerate the existing main report specifically.
+uv run python -m analysis_experiments.run report \
+  --output-root data/processed/analysis_experiments/main
+```
+
+Rerunning `report` replaces report files in the selected experiment. It does
+not create a new timestamped folder for that phase. The latest real-run pointer
+is `latest.json` under the configured `output_base` (default
+`data/processed/analysis_experiments/`). If that pointer does not yet exist,
+later stages can fall back to the legacy `main/` directory.
+
+Demo runs use separate `demo_<timestamp>/` directories and a
+`latest_demo.json` pointer in the same base. `demo --resume` reuses the latest
+demo, with legacy `demo/` as a fallback when no demo pointer exists. Demo
+activity does not change the latest real experiment. The legacy folders are
+retained without automatic migration.
+
+All artifact paths below are relative to the selected experiment root. Open
 `reports/index.html` to browse the plots and tables. `reports/index.json`
 records the generated artifacts, settings, controls, and interpretation
 policies. `experiment_config.json` records the actual experiment settings.
