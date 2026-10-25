@@ -167,6 +167,13 @@ data/
 every threshold and why, including retired stages and the reason they went.
 [`docs/`](docs/) has the literature review, parameter catalogue and worked example.
 
+Repository experiments across generated rule runs, Python rule snapshots, and
+fixed source commits are in [`analysis_experiments/`](analysis_experiments/README.md).
+The pipeline selects 50 candidates, collects current/historical trees, and
+exports occurrence comparisons, CSV tables, and SVG plots. Run
+`uv run python -m analysis_experiments.run --help` for the stage commands, or
+`uv run python -m analysis_experiments.run demo` for an offline example.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The dataset is **references** (repository,
