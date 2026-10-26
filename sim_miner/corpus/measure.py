@@ -328,6 +328,38 @@ def already_measured(path: Path) -> set[str]:
     return done
 
 
+def purge_incomplete(paths, done: set[str]) -> dict[str, int]:
+    """Before a resume appends, drop what an interrupted run left half-written.
+
+    A repo's rows reach the three tables at different moments, so a kill can
+    leave file and commit rows for a repo whose repo row never landed. On
+    22 Oct 2026 files.jsonl held 21 repos and repos.jsonl 17. Those repos are
+    measured again, so their stale rows go, and so does a truncated last line,
+    which the next append would otherwise glue onto a whole row. Streamed,
+    because files.jsonl runs to hundreds of megabytes.
+    """
+    dropped: dict[str, int] = {}
+    for path in map(Path, paths):
+        if not path.exists():
+            continue
+        tmp = path.with_name(path.name + ".tmp")
+        n = 0
+        with path.open(encoding="utf-8") as src, tmp.open("w", encoding="utf-8") as dst:
+            for line in src:
+                try:
+                    keep = json.loads(line)["full_name"] in done
+                except (ValueError, KeyError, TypeError):
+                    keep = False                  # partial last line
+                if keep:
+                    dst.write(line if line.endswith("\n") else line + "\n")
+                elif line.strip():
+                    n += 1
+        tmp.replace(path)
+        if n:
+            dropped[path.name] = n
+    return dropped
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="sim_miner.corpus.measure",
@@ -372,6 +404,39 @@ def main(argv: list[str] | None = None) -> int:
     # used to destroy the measurement it was replacing. --resume appends and
     # skips what is already there; a fresh run still starts clean.
     done = already_measured(Path(args.repos_out)) if args.resume else set()
+    if args.resume:
+        dropped = purge_incomplete([args.out, args.commits_out, args.repos_out], done)
+        for table, n_dropped in dropped.items():
+            print("  resuming: dropped %d half-written rows from %s" % (n_dropped, table))
+    manifest_path = Path(args.out).with_suffix(".manifest.json")
+    manifest = []
+    if args.resume and manifest_path.exists():
+        try:
+            earlier = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except ValueError:
+            earlier = {}
+        manifest = [m for m in earlier.get("repos_done", []) if m.get("full_name") in done]
+    n_candidates = len(rows)
+
+    def save_manifest() -> None:
+        # The whole table, not this invocation: on --resume the earlier
+        # repos' entries were carried over above. Saved before every repo as
+        # well as at the end, so a killed run still records how each finished
+        # repo was read.
+        manifest_path.write_text(
+            json.dumps(
+                {
+                    "corpus": args.corpus,
+                    "repos": n_candidates,
+                    "file_rows": sum(m.get("file_rows", 0) for m in manifest),
+                    "repos_done": manifest,
+                },
+                indent=1,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
     if done:
         before = len(rows)
         rows = [r for r in rows if r["full_name"] not in done]
@@ -381,10 +446,10 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out).open(mode, encoding="utf-8")
     repos_out = Path(args.repos_out).open(mode, encoding="utf-8")
     commits_out = Path(args.commits_out).open(mode, encoding="utf-8")
-    manifest = []
     total = 0
     total_commits = 0
     for i, r in enumerate(rows, 1):
+        save_manifest()
         name = r["full_name"]
         dest = workdir / name.replace("/", "__")
         try:
@@ -394,147 +459,148 @@ def main(argv: list[str] | None = None) -> int:
             manifest.append({"full_name": name, "error": str(e)[:120]})
             continue
 
-        timeline = build_timeline(floor_history(dest))
-        chain = commit_chain(dest)
-        tracked = set(py_files(dest))
+        try:
+            timeline = build_timeline(floor_history(dest))
+            chain = commit_chain(dest)
+            tracked = set(py_files(dest))
 
-        # ---- every (commit, path) this repo needs, read AT that commit ---
-        # One cat-file process for the whole repo, after a one-off blob
-        # backfill. Measured on this corpus: `git show` per row is 225 ms on
-        # a blobless clone and batching alone does not help, because each
-        # missing blob is its own network round trip. Backfilled first, the
-        # same batched read is 0.1 ms -- about 2000x, and the difference
-        # between a 60-minute run and a 1-second one.
-        if not args.at_head:
-            backfilled = backfill(dest, git)
-        wanted: list[tuple[str, str]] = []
-        for rel in sorted(tracked):
-            for sha_c, _when, _churn in chain.get(rel) or []:
-                wanted.append((sha_c, rel))
-        blobs = {} if args.at_head else read_many(dest, wanted)
+            # ---- every (commit, path) this repo needs, read AT that commit ---
+            # One cat-file process for the whole repo, after a one-off blob
+            # backfill. Measured on this corpus: `git show` per row is 225 ms on
+            # a blobless clone and batching alone does not help, because each
+            # missing blob is its own network round trip. Backfilled first, the
+            # same batched read is 0.1 ms -- about 2000x, and the difference
+            # between a 60-minute run and a 1-second one.
+            if not args.at_head:
+                backfilled = backfill(dest, git)
+            wanted: list[tuple[str, str]] = []
+            for rel in sorted(tracked):
+                for sha_c, _when, _churn in chain.get(rel) or []:
+                    wanted.append((sha_c, rel))
+            blobs = {} if args.at_head else read_many(dest, wanted)
 
-        n = 0
-        missing = 0
-        mine: list[dict] = []  # this repo's rows, for its profile
-        head_text: dict[str, str] = {}
-        for rel in sorted(tracked):
-            entries = chain.get(rel) or []
-            if not entries:
-                continue  # never touched in the window we walked
-            # The chain is newest-first, so the LAST entry is the file's
-            # first appearance in the walked window and `ordinal` counts
-            # forward from it.
-            born = entries[-1][1]
-            n_entries = len(entries)
-            for pos, (sha_c, when, churn) in enumerate(entries):
-                content = blobs.get((sha_c, rel))
-                if content is None:
-                    if not args.at_head:
-                        # The path did not exist at that commit -- renamed in,
-                        # or the commit touched it via a rename git log
-                        # --follow reported. Skipped, and counted, rather
-                        # than silently backfilled with today's bytes.
-                        missing += 1
-                        continue
-                    # Through cat-file, not the working tree: the clone is
-                    # --no-checkout, so there is no file on disk to read.
-                    if rel not in head_text:
-                        got = read_many(dest, [("HEAD", rel)])
-                        head_text[rel] = got.get(("HEAD", rel), "")
-                    content = head_text[rel]
-                row = build_file_row(
-                    full_name=name,
-                    commit_sha=sha_c,
-                    author_date=when,
-                    file_path=rel,
-                    content=content,
-                    floor_at_commit=floor_at(timeline, when),
-                    first_seen=born,
-                    ordinal=n_entries - 1 - pos,
-                    churn=churn,
-                )
-                out.write(json.dumps(row) + "\n")
-                mine.append(row)
-                n += 1
-        total += n
+            n = 0
+            missing = 0
+            mine: list[dict] = []  # this repo's rows, for its profile
+            head_text: dict[str, str] = {}
+            for rel in sorted(tracked):
+                entries = chain.get(rel) or []
+                if not entries:
+                    continue  # never touched in the window we walked
+                # The chain is newest-first, so the LAST entry is the file's
+                # first appearance in the walked window and `ordinal` counts
+                # forward from it.
+                born = entries[-1][1]
+                n_entries = len(entries)
+                for pos, (sha_c, when, churn) in enumerate(entries):
+                    content = blobs.get((sha_c, rel))
+                    if content is None:
+                        if not args.at_head:
+                            # The path did not exist at that commit -- renamed in,
+                            # or the commit touched it via a rename git log
+                            # --follow reported. Skipped, and counted, rather
+                            # than silently backfilled with today's bytes.
+                            missing += 1
+                            continue
+                        # Through cat-file, not the working tree: the clone is
+                        # --no-checkout, so there is no file on disk to read.
+                        if rel not in head_text:
+                            got = read_many(dest, [("HEAD", rel)])
+                            head_text[rel] = got.get(("HEAD", rel), "")
+                        content = head_text[rel]
+                    row = build_file_row(
+                        full_name=name,
+                        commit_sha=sha_c,
+                        author_date=when,
+                        file_path=rel,
+                        content=content,
+                        floor_at_commit=floor_at(timeline, when),
+                        first_seen=born,
+                        ordinal=n_entries - 1 - pos,
+                        churn=churn,
+                    )
+                    mine.append(row)
+                    n += 1
 
-        # ---- one row per (repo, commit) ---------------------------------
-        # The moment-addressable grain. Floors are resolved point-in-time,
-        # once per distinct commit rather than once per row.
-        # One `git log --raw --numstat` pass gives identity, timing, the
-        # message and the churn for EVERY commit -- not only the ones that
-        # touched Python, because the running totals cannot be accumulated
-        # over a history with gaps in it.
-        log_rows = parse_commit_log(git(dest, "log", *LOG_ARGS))
-        crows = build_commit_rows(
-            name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows
-        )
-        for cr in crows:
-            commits_out.write(json.dumps(cr) + "\n")
-        total_commits += len(crows)
-
-        # ---- the repo-level row, from the same pass ---------------------
-        # Built here because this is the only place holding BOTH the
-        # candidate metadata and the floor timeline. The timeline is
-        # otherwise discarded once per-commit floors have been resolved.
-        dates = sorted(x["author_date"] for x in mine) or [None]
-        repos_out.write(
-            json.dumps(
-                build_repo_row(
-                    candidate=r,
-                    profile=repo_profiles(mine).get(name, {}),
-                    timeline=timeline,
-                    pinned_sha=sha,
-                    observed=(dates[0], dates[-1]),
-                    history=history_summary(crows, len(tracked)),
-                )
+            # ---- one row per (repo, commit) ---------------------------------
+            # The moment-addressable grain. Floors are resolved point-in-time,
+            # once per distinct commit rather than once per row.
+            # One `git log --raw --numstat` pass gives identity, timing, the
+            # message and the churn for EVERY commit -- not only the ones that
+            # touched Python, because the running totals cannot be accumulated
+            # over a history with gaps in it.
+            log_rows = parse_commit_log(git(dest, "log", *LOG_ARGS))
+            crows = build_commit_rows(
+                name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows
             )
-            + "\n"
-        )
 
-        manifest.append(
-            {
-                "full_name": name,
-                "head_sha": sha,
-                "file_rows": n,
-                "commit_rows": len(crows),
-                "files": len(tracked),
-                "floor_periods": len(timeline),
-                "blobs_missing_at_commit": missing,
-                "content_read_at": "head" if args.at_head else "commit",
-            }
-        )
-        print(
-            "  %2d/%d  %-28s %s %5d rows %5d commits %3d floors %s"
-            % (
-                i,
-                len(rows),
-                name[:28],
-                sha[:8],
-                n,
-                len(crows),
-                len(timeline),
-                ("(%d absent)" % missing) if missing else "",
-            ),
-            flush=True,
-        )
+            # ---- the repo-level row, from the same pass ---------------------
+            # Built here because this is the only place holding BOTH the
+            # candidate metadata and the floor timeline. The timeline is
+            # otherwise discarded once per-commit floors have been resolved.
+            dates = sorted(x["author_date"] for x in mine) or [None]
+            repo_row = build_repo_row(
+                candidate=r,
+                profile=repo_profiles(mine).get(name, {}),
+                timeline=timeline,
+                pinned_sha=sha,
+                observed=(dates[0], dates[-1]),
+                history=history_summary(crows, len(tracked)),
+            )
 
+            # Written only once the repo is fully measured: files and commits
+            # first, the repo row last, each flushed. A repo row on disk thus
+            # means its other rows are complete, which is what --resume and
+            # purge_incomplete rely on. Unflushed, the repo rows of four
+            # finished repos were lost when the 22 Oct run was killed.
+            out.writelines(json.dumps(x) + "\n" for x in mine)
+            commits_out.writelines(json.dumps(x) + "\n" for x in crows)
+            out.flush()
+            commits_out.flush()
+            repos_out.write(json.dumps(repo_row) + "\n")
+            repos_out.flush()
+            total += n
+            total_commits += len(crows)
+
+            manifest.append(
+                {
+                    "full_name": name,
+                    "head_sha": sha,
+                    "file_rows": n,
+                    "commit_rows": len(crows),
+                    "files": len(tracked),
+                    "floor_periods": len(timeline),
+                    "blobs_missing_at_commit": missing,
+                    "content_read_at": "head" if args.at_head else "commit",
+                }
+            )
+            print(
+                "  %2d/%d  %-28s %s %5d rows %5d commits %3d floors %s"
+                % (
+                    i,
+                    len(rows),
+                    name[:28],
+                    sha[:8],
+                    n,
+                    len(crows),
+                    len(timeline),
+                    ("(%d absent)" % missing) if missing else "",
+                ),
+                flush=True,
+            )
+
+        except Exception as e:  # noqa: BLE001
+            # One repository must not end a run that takes hours. Its rows
+            # are written only once it is fully measured, so nothing of it
+            # reached the tables and a later --resume measures it again.
+            err = "%s: %s" % (type(e).__name__, e)
+            print("  %2d/%d  %-34s FAILED %s" % (i, len(rows), name[:34], err[:120]),
+                  flush=True)
+            manifest.append({"full_name": name, "error": err[:200]})
     out.close()
     repos_out.close()
     commits_out.close()
-    Path(args.out).with_suffix(".manifest.json").write_text(
-        json.dumps(
-            {
-                "corpus": args.corpus,
-                "repos": len(rows),
-                "file_rows": total,
-                "repos_done": manifest,
-            },
-            indent=1,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    save_manifest()
     print("\n  wrote %-20s %7d rows   one per repo" % (args.repos_out, len(manifest)))
     print(
         "  wrote %-20s %7d rows   one per (repo, commit)"
