@@ -76,6 +76,8 @@ REPOS = INTERIM / "repos.jsonl"
 REPO_COMMITS = INTERIM / "repo_commits.jsonl"
 FILES = INTERIM / "files.jsonl"
 FILE_REMOVALS = INTERIM / "file_removals.jsonl"
+# Every rule of every run over every (file, commit): counts, not spans.
+HITS = INTERIM / "hits.jsonl"
 
 # ---- processed: the dataset ----------------------------------------------
 CORPUS = PROCESSED / "corpus.jsonl"
@@ -85,6 +87,8 @@ DATASET = PROCESSED / "instances.jsonl"
 # Spreadsheet views. `cli.cmd_export` has always passed this as --out-dir;
 # it was never defined here, so `sim export` raised AttributeError.
 CSV = PROCESSED / "csv"
+# Run 1's analysis: per time, throughout, by month, and rule coverage.
+PROFILE = PROCESSED / "profile"
 SPLITS = PROCESSED / "splits"
 
 # ---- benchmark assets, one tree per language, committed -------------------
