@@ -34,6 +34,7 @@ def _names(p):
 def _run(tmp_path, *extra):
     return measure.main([
         "--corpus", str(tmp_path / "candidates.jsonl"),
+        "--manifest", str(tmp_path / "manifest.jsonl"),
         "--out", str(tmp_path / "files.jsonl"),
         "--repos-out", str(tmp_path / "repos.jsonl"),
         "--commits-out", str(tmp_path / "repo_commits.jsonl"),
@@ -44,7 +45,7 @@ def _run(tmp_path, *extra):
 
 def _broken(monkeypatch):
     # No network and no git: the clone "succeeds" and the first real step fails.
-    monkeypatch.setattr(measure, "clone", lambda name, dest: "f" * 40)
+    monkeypatch.setattr(measure, "clone", lambda name, dest, pin=None: "f" * 40)
 
     def boom(_repo):
         raise RuntimeError("git log exploded")

@@ -64,6 +64,8 @@ PROCESSED = DATA / "processed"
 PEP_REGISTRY = EXTERNAL / "pep_registry.json"
 IDIOM_SET = EXTERNAL / "idiom_set.json"
 PYTHON_RELEASES = EXTERNAL / "python_releases.json"
+# The commit each candidate is measured at, written by `sim manifest`.
+MANIFEST = EXTERNAL / "corpus-manifest.jsonl"
 
 # ---- raw: pulled, unchanged ---------------------------------------------
 CANDIDATES = RAW / "candidates.jsonl"

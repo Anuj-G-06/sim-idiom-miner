@@ -105,8 +105,14 @@ def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:
     return p.stdout
 
 
-def clone(full_name: str, dest: Path) -> str:
+def clone(full_name: str, dest: Path, pin: str | None = None) -> str:
     """Blobless, working-tree-less clone (or reuse), returning the pinned SHA.
+
+    With `pin`, HEAD is detached at that commit, so every HEAD-relative read
+    that follows (ls-tree, the log walks, the floor history) measures the
+    snapshot the manifest pinned. Without it a reused clone is as old as the
+    run that made it and a fresh one as new as today, and one corpus mixes
+    snapshots from different weeks.
 
     `--no-checkout` because nothing here reads the working tree: file lists
     come from `git ls-files` (the index) and every byte of content comes
@@ -137,6 +143,14 @@ def clone(full_name: str, dest: Path) -> str:
         # this pipeline uses (ls-tree, cat-file, log, show, rev-parse) reads
         # the object store and works unchanged.
         git(dest, "config", "core.bare", "true")
+    if pin:
+        try:
+            git(dest, "cat-file", "-e", pin + "^{commit}")
+        except RuntimeError:
+            # No --filter: a partial clone applies its stored filter, and a
+            # backfilled (full) clone must not be turned partial again.
+            git(dest, "fetch", "--quiet", "origin", pin)
+        git(dest, "update-ref", "--no-deref", "HEAD", pin)
     return git(dest, "rev-parse", "HEAD").strip()
 
 
@@ -385,6 +399,13 @@ def main(argv: list[str] | None = None) -> int:
         "Faster and WRONG for any temporal question; the "
         "manifest records which mode produced each repo.",
     )
+    ap.add_argument(
+        "--manifest",
+        default=str(_D / "external" / "corpus-manifest.jsonl"),
+        help="the commit `sim manifest` pinned per repo; measured instead of "
+        "HEAD. frame.py leaves commit_sha empty in candidates.jsonl, so "
+        "without this every repo is measured at whatever HEAD its clone has.",
+    )
     ap.add_argument("--workdir", default="../../_cache/sim-corpus")
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     ap.add_argument("--resume", action="store_true",
@@ -399,6 +420,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.repos:
         rows = rows[: args.repos]
     workdir = Path(args.workdir).resolve()
+    pins = {}
+    if Path(args.manifest).exists():
+        for line in Path(args.manifest).read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                m = json.loads(line)
+                pins[m["full_name"]] = m.get("commit_sha")
 
     # "w" truncates before the first repo is read, so an interrupted run
     # used to destroy the measurement it was replacing. --resume appends and
@@ -453,7 +480,7 @@ def main(argv: list[str] | None = None) -> int:
         name = r["full_name"]
         dest = workdir / name.replace("/", "__")
         try:
-            sha = clone(name, dest)
+            sha = clone(name, dest, r.get("commit_sha") or pins.get(name))
         except Exception as e:  # noqa: BLE001
             print("  %2d/%d  %-34s CLONE FAILED %s" % (i, len(rows), name[:34], e))
             manifest.append({"full_name": name, "error": str(e)[:120]})

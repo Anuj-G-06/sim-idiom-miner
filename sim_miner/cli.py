@@ -51,7 +51,7 @@ def cmd_mine(a) -> int:
 def cmd_manifest(a) -> int:
     """Pin the frame. Cheap: one `git ls-remote` per repo, never a clone."""
     argv = ["--candidates", str(paths.CANDIDATES), "--cache", str(paths.CACHE),
-            "--out", str(paths.EXTERNAL / "corpus-manifest.jsonl")]
+            "--out", str(paths.MANIFEST)]
     return _corpus("manifest", argv)
 
 
@@ -59,6 +59,8 @@ def cmd_measure(a) -> int:
     argv = [
         "--corpus",
         str(paths.CANDIDATES),
+        "--manifest",
+        str(paths.MANIFEST),
         "--out",
         str(paths.FILES),
         "--repos-out",
