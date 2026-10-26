@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "candidates": "data/raw/candidates.jsonl",
+  "output_base": "data/processed/analysis_experiments",
+  "output_root": null,
+  "cache": "data/external/repos",
+  "repo_count": 50,
+  "seed": 20260927,
+  "rules_root": "dataset/python/rules",
+  "runs": [
+    "moonshot.kimi-k2-thinking",
+    "moonshotai.kimi-k2.5",
+    "moonshotai.kimi-k2.5-eval",
+    "zai.glm-5-eval"
+  ],
+  "rule_versions": ["3.8", "3.10", "3.12", "3.15"],
+  "latest_version": "3.15",
+  "include_tests": false,
+  "include_vendored": false,
+  "include_generated": false,
+  "history": {
+    "enabled": true,
+    "repo_count": 10,
+    "start": "2016-12-31",
+    "end": null,
+    "interval_months": 6
+  },
+  "overlap_threshold": 0.5,
+  "generation_logs": "dataset/python/agent_runs"
+}
