@@ -58,6 +58,7 @@ def test_measure_asks_clone_for_each_candidates_pinned_commit(tmp_path, monkeypa
                   "--out", str(tmp_path / "files.jsonl"),
                   "--repos-out", str(tmp_path / "repos.jsonl"),
                   "--commits-out", str(tmp_path / "repo_commits.jsonl"),
+                  "--removals-out", str(tmp_path / "file_removals.jsonl"),
                   "--workdir", str(tmp_path / "cache")])
     assert seen == [PIN]
 
@@ -82,5 +83,6 @@ def test_the_pin_comes_from_the_manifest_when_the_candidate_has_none(tmp_path, m
                   "--out", str(tmp_path / "files.jsonl"),
                   "--repos-out", str(tmp_path / "repos.jsonl"),
                   "--commits-out", str(tmp_path / "repo_commits.jsonl"),
+                  "--removals-out", str(tmp_path / "file_removals.jsonl"),
                   "--workdir", str(tmp_path / "cache")])
     assert seen == [PIN]

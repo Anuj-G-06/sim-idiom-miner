@@ -44,7 +44,7 @@ _D = Path(__file__).resolve().parents[2] / "data"
 from .content import backfill, read_many
 from .ci_config import CI_PATHS, ci_python_versions
 from .commit_table import LOG_ARGS, build_commit_rows, parse_commit_log
-from .file_table import build_file_row, parse_commit_chain
+from .file_table import build_file_row, parse_commit_chain, removals
 from .floor import FloorChange, build_timeline, floor_at
 from .rank import repo_profiles
 from .repo_table import build_repo_row, history_summary
@@ -393,6 +393,12 @@ def main(argv: list[str] | None = None) -> int:
         help="one row per (repo, commit): the repo's state over time",
     )
     ap.add_argument(
+        "--removals-out",
+        default=str(_D / "interim" / "file_removals.jsonl"),
+        help="one row per .py path deleted or renamed away, so a repo can be "
+        "rebuilt as it stood at any commit",
+    )
+    ap.add_argument(
         "--at-head",
         action="store_true",
         help="read every file at HEAD instead of at its own commit. "
@@ -432,7 +438,9 @@ def main(argv: list[str] | None = None) -> int:
     # skips what is already there; a fresh run still starts clean.
     done = already_measured(Path(args.repos_out)) if args.resume else set()
     if args.resume:
-        dropped = purge_incomplete([args.out, args.commits_out, args.repos_out], done)
+        dropped = purge_incomplete(
+            [args.out, args.commits_out, args.removals_out, args.repos_out], done
+        )
         for table, n_dropped in dropped.items():
             print("  resuming: dropped %d half-written rows from %s" % (n_dropped, table))
     manifest_path = Path(args.out).with_suffix(".manifest.json")
@@ -473,6 +481,7 @@ def main(argv: list[str] | None = None) -> int:
     out = Path(args.out).open(mode, encoding="utf-8")
     repos_out = Path(args.repos_out).open(mode, encoding="utf-8")
     commits_out = Path(args.commits_out).open(mode, encoding="utf-8")
+    removals_out = Path(args.removals_out).open(mode, encoding="utf-8")
     total = 0
     total_commits = 0
     for i, r in enumerate(rows, 1):
@@ -490,6 +499,12 @@ def main(argv: list[str] | None = None) -> int:
             timeline = build_timeline(floor_history(dest))
             chain = commit_chain(dest)
             tracked = set(py_files(dest))
+            # Every .py path the walked history ever touched, not only those
+            # still in the pinned tree. Measuring only survivors made any past
+            # snapshot of a repo show the code that lived, not the code that
+            # was there: sysidentpy added 176 .py files and deleted 17, and
+            # those 17 had no rows at all. `in_pinned_tree` tells them apart.
+            ever = {p for p in chain if p.endswith(".py")} | tracked
 
             # ---- every (commit, path) this repo needs, read AT that commit ---
             # One cat-file process for the whole repo, after a one-off blob
@@ -501,16 +516,17 @@ def main(argv: list[str] | None = None) -> int:
             if not args.at_head:
                 backfilled = backfill(dest, git)
             wanted: list[tuple[str, str]] = []
-            for rel in sorted(tracked):
-                for sha_c, _when, _churn in chain.get(rel) or []:
-                    wanted.append((sha_c, rel))
+            for rel in sorted(ever):
+                for sha_c, _when, churn_c in chain.get(rel) or []:
+                    if churn_c.get("change_kind") != "D":
+                        wanted.append((sha_c, rel))
             blobs = {} if args.at_head else read_many(dest, wanted)
 
             n = 0
             missing = 0
             mine: list[dict] = []  # this repo's rows, for its profile
             head_text: dict[str, str] = {}
-            for rel in sorted(tracked):
+            for rel in sorted(ever):
                 entries = chain.get(rel) or []
                 if not entries:
                     continue  # never touched in the window we walked
@@ -520,6 +536,8 @@ def main(argv: list[str] | None = None) -> int:
                 born = entries[-1][1]
                 n_entries = len(entries)
                 for pos, (sha_c, when, churn) in enumerate(entries):
+                    if churn.get("change_kind") == "D":
+                        continue  # no content: recorded in file_removals
                     content = blobs.get((sha_c, rel))
                     if content is None:
                         if not args.at_head:
@@ -546,6 +564,7 @@ def main(argv: list[str] | None = None) -> int:
                         ordinal=n_entries - 1 - pos,
                         churn=churn,
                     )
+                    row["in_pinned_tree"] = rel in tracked
                     mine.append(row)
                     n += 1
 
@@ -568,7 +587,11 @@ def main(argv: list[str] | None = None) -> int:
             dates = sorted(x["author_date"] for x in mine) or [None]
             repo_row = build_repo_row(
                 candidate=r,
-                profile=repo_profiles(mine).get(name, {}),
+                # The pinned tree only: a profile collapses rows to each path's
+                # latest version, and a deleted file's would count as present.
+                profile=repo_profiles(
+                    [x for x in mine if x["in_pinned_tree"]]
+                ).get(name, {}),
                 timeline=timeline,
                 pinned_sha=sha,
                 observed=(dates[0], dates[-1]),
@@ -582,8 +605,11 @@ def main(argv: list[str] | None = None) -> int:
             # finished repos were lost when the 22 Oct run was killed.
             out.writelines(json.dumps(x) + "\n" for x in mine)
             commits_out.writelines(json.dumps(x) + "\n" for x in crows)
+            gone = removals(name, chain)
+            removals_out.writelines(json.dumps(x) + "\n" for x in gone)
             out.flush()
             commits_out.flush()
+            removals_out.flush()
             repos_out.write(json.dumps(repo_row) + "\n")
             repos_out.flush()
             total += n
@@ -596,6 +622,8 @@ def main(argv: list[str] | None = None) -> int:
                     "file_rows": n,
                     "commit_rows": len(crows),
                     "files": len(tracked),
+                    "files_ever": len(ever),
+                    "removals": len(gone),
                     "floor_periods": len(timeline),
                     "blobs_missing_at_commit": missing,
                     "content_read_at": "head" if args.at_head else "commit",
@@ -627,6 +655,7 @@ def main(argv: list[str] | None = None) -> int:
     out.close()
     repos_out.close()
     commits_out.close()
+    removals_out.close()
     save_manifest()
     print("\n  wrote %-20s %7d rows   one per repo" % (args.repos_out, len(manifest)))
     print(

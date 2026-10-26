@@ -38,6 +38,7 @@ def _run(tmp_path, *extra):
         "--out", str(tmp_path / "files.jsonl"),
         "--repos-out", str(tmp_path / "repos.jsonl"),
         "--commits-out", str(tmp_path / "repo_commits.jsonl"),
+        "--removals-out", str(tmp_path / "file_removals.jsonl"),
         "--workdir", str(tmp_path / "cache"),
         *extra,
     ])

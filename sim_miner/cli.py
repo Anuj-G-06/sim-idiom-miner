@@ -67,6 +67,8 @@ def cmd_measure(a) -> int:
         str(paths.REPOS),
         "--commits-out",
         str(paths.REPO_COMMITS),
+        "--removals-out",
+        str(paths.FILE_REMOVALS),
         "--workdir",
         str(paths.CACHE),
     ]

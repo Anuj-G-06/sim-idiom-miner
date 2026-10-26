@@ -75,6 +75,7 @@ FUNNEL = RAW / "funnel.json"
 REPOS = INTERIM / "repos.jsonl"
 REPO_COMMITS = INTERIM / "repo_commits.jsonl"
 FILES = INTERIM / "files.jsonl"
+FILE_REMOVALS = INTERIM / "file_removals.jsonl"
 
 # ---- processed: the dataset ----------------------------------------------
 CORPUS = PROCESSED / "corpus.jsonl"
