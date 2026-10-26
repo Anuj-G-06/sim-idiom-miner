@@ -397,3 +397,21 @@ def test_removals_date_when_each_path_stopped_existing():
     ]
     assert got[0]["full_name"] == "o/r"
     assert got[0]["author_date"] == "2023-02-01T10:00:00+00:00"
+
+
+def test_numstat_rename_notation_resolves_to_the_new_path():
+    # `--numstat -M` prints a rename as "old => new" or "dir/{a => b}/f.py".
+    # Read literally, each became a path of its own: JohnHammond/katana had
+    # 80 such phantom paths, and the renamed file lost its churn to them.
+    log = (
+        "@@@aa1\t2024-01-01T00:00:00+00:00\n"
+        ":100644 100644 abc1234 def5678 R090\thook.py\tkatana/hook.py\n"
+        ":100644 100644 abc1234 def5678 R100\tunits/binexp/stdin.py\tunits/pwnage/stdin.py\n"
+        "3\t1\thook.py => katana/hook.py\n"
+        "0\t0\tunits/{binexp => pwnage}/stdin.py\n"
+    )
+    chain = parse_commit_chain(log)
+    assert sorted(chain) == ["katana/hook.py", "units/pwnage/stdin.py"]
+    churn = chain["katana/hook.py"][0][2]
+    assert (churn["lines_added"], churn["lines_deleted"]) == (3, 1)
+    assert churn["renamed_from"] == "hook.py"

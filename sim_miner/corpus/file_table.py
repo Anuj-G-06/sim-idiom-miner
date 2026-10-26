@@ -249,7 +249,7 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
             )
             continue
         if len(parts) >= 3:
-            add_s, del_s, path = parts[0], parts[1], parts[-1]
+            add_s, del_s, path = parts[0], parts[1], _numstat_path(parts[-1])
             if not path:
                 continue
             e = pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
@@ -302,3 +302,22 @@ def _removal(full_name, sha, when, path, how, renamed_to) -> dict:
         "how": how,
         "renamed_to": renamed_to,
     }
+
+
+_RENAME_BRACE = re.compile(r"\{([^{}]*) => ([^{}]*)\}")
+
+
+def _numstat_path(p: str) -> str:
+    """The new path, from numstat's rename notation, or the path unchanged.
+
+    With -M, `--numstat` writes a rename as "old => new", or with the common
+    part factored out as "dir/{a => b}/f.py". Read literally, each was a path
+    of its own: 80 phantom paths on JohnHammond/katana, and the renamed file
+    lost its churn to them.
+    """
+    if " => " not in p:
+        return p
+    if "{" in p:
+        p = _RENAME_BRACE.sub(lambda m: m.group(2), p)
+        return re.sub(r"/{2,}", "/", p).strip("/")
+    return p.split(" => ", 1)[1]
