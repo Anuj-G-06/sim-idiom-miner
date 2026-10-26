@@ -34,3 +34,6 @@ include = ["sim_miner*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# analysis_experiments/ sits at the repo root and is not part of the installed
+# package, so a bare `pytest` cannot import it without this.
+pythonpath = ["."]
