@@ -1,0 +1,3 @@
+U = TypeVar('U', bound=User)
+def new_user(user_class: Type[U]) -> U:
+    ...

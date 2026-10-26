@@ -1,0 +1,3 @@
+from typing import Optional
+
+def handle_employee(e: Optional[Employee]) -> None: ...

@@ -1,0 +1,21 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "legacy dict merge patterns (copy+update, {**a,**b}, ChainMap, etc.)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      pattern: $OBJ.update($OTHER)
+    - kind: call
+      pattern: dict($A)
+    - kind: dictionary
+      pattern: '{**$A, **$B}'
+    - kind: call
+      pattern: ChainMap($A, $B)
+    - kind: call
+      pattern: $OBJ.copy()

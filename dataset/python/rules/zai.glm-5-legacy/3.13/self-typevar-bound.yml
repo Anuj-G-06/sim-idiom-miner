@@ -1,0 +1,12 @@
+id: self-typevar-bound
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar with bound to class for self-typing (legacy form replaced by Self)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: assignment
+  regex: TypeVar\([^)]*bound\s*=

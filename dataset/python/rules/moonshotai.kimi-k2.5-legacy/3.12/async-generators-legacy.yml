@@ -1,0 +1,14 @@
+id: async-generators-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Manual __aiter__ method definition (legacy async iterator form)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: identifier
+  regex: "__aiter__"
+  inside:
+    kind: function_definition

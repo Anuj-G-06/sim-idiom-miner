@@ -1,0 +1,3 @@
+class Traversable(Protocol):
+    def leaves(self) -> Iterable['Traversable']:
+        ...

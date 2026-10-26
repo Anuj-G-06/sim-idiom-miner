@@ -1,0 +1,16 @@
+id: typed-kwargs-legacy
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "Homogeneous **kwargs typing (the legacy form before Unpack)"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  all:
+    - kind: typed_parameter
+      has:
+        kind: dictionary_splat_pattern
+    - not:
+        regex: "Unpack\\["

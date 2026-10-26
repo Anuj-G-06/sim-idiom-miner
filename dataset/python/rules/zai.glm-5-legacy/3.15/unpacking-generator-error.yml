@@ -1,0 +1,14 @@
+id: unpacking-generator-error
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Generator expression with * unpacking (workaround for incomplete grammar)
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: ERROR
+  has:
+    kind: list_splat
+    has:
+      kind: generator_expression

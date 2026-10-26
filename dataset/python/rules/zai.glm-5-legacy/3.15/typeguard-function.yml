@@ -1,0 +1,14 @@
+id: typeguard-function
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: Function returning bool (pre-TypeGuard pattern)
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: type
+    regex: 'bool$'

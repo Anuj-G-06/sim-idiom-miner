@@ -1,0 +1,10 @@
+id: buffer-protocol-modern
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "collections.abc.Buffer usage (PEP 688)"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  pattern: Buffer

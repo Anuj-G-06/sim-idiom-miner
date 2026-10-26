@@ -1,0 +1,21 @@
+id: callable-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: 'Callable[..., R] annotation (loses parameter types)'
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  all:
+    - has:
+        kind: identifier
+        regex: '^Callable$'
+    - has:
+        kind: type_parameter
+        has:
+          kind: type
+          has:
+            kind: ellipsis

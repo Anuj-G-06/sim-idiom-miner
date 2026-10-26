@@ -1,0 +1,11 @@
+id: typevar-with-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar/ParamSpec/TypeVarTuple with default= parameter
+  modern_from: "3.12"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: assignment
+  regex: (TypeVar|ParamSpec|TypeVarTuple)\([^)]*default\s*=

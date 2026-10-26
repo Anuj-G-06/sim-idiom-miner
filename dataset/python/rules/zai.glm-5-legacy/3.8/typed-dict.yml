@@ -1,0 +1,21 @@
+id: typed-dict
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict class or functional definition
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          kind: identifier
+          regex: ^TypedDict$
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^TypedDict$

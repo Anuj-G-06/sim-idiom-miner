@@ -1,0 +1,11 @@
+id: type-param-default-syntax-class
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Type parameter with default in class definition (class X[T = default])
+  modern_from: "3.12"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: class_definition
+  regex: \[\s*\w+\s*=

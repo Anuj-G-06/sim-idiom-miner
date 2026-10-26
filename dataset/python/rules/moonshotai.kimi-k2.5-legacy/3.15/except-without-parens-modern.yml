@@ -1,0 +1,16 @@
+id: except-without-parens-modern
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except without mandatory parentheses around exception list (PEP 758)"
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  any:
+    - not:
+        regex: \\([^)]+,[^)]+\\)
+    - has:
+        kind: identifier
+        field: value

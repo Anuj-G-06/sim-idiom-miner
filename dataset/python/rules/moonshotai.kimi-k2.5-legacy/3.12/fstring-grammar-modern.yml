@@ -1,0 +1,22 @@
+id: fstring-grammar-modern
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string with backslash in expression or same-quote nesting (PEP 701)"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: string
+      has:
+        kind: interpolation
+        has:
+          kind: string
+          field: expression
+    - kind: string
+      has:
+        kind: interpolation
+        has:
+          kind: escape_sequence
+          field: expression

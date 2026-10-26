@@ -4,7 +4,7 @@
   "release_state": "actual",
   "peps": "e4c4632b001a0832f85245e6f5cc988fd0f72fe0",
   "python": "3.8.20",
-  "exported_at": "2026-10-14T05:05:18+00:00",
+  "exported_at": "2026-10-25T19:47:14+00:00",
   "idioms": {
     "type-hints": {
       "pep": 484,
@@ -13,190 +13,691 @@
       ],
       "examples": [
         {
-          "file": "type-hints/example_01.py",
+          "file": "type-hints/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:37",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated function signature"
         },
         {
-          "file": "type-hints/example_02.py",
+          "file": "type-hints/modern_02.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:203",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated signature using a type alias"
         },
         {
-          "file": "type-hints/example_03.py",
+          "file": "type-hints/modern_03.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:215",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
-          "file": "type-hints/example_04.py",
+          "file": "type-hints/modern_04.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:229",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated generic functions (and one # type: comment)"
         },
         {
-          "file": "type-hints/example_05.py",
+          "file": "type-hints/modern_05.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:247",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": true,
+          "note": "Callable-annotated function signatures"
+        },
+        {
+          "file": "type-hints/modern_06.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:260",
+          "runs": false,
+          "repaired": true,
+          "note": "annotated partial() signature"
+        },
+        {
+          "file": "type-hints/modern_07.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:287",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Set/Mapping"
+        },
+        {
+          "file": "type-hints/modern_08.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:294",
+          "runs": true,
+          "repaired": false,
           "note": "an annotated generic function"
         },
         {
-          "file": "type-hints/example_06.py",
+          "file": "type-hints/modern_09.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:314",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated function with a constrained TypeVar"
         },
         {
-          "file": "type-hints/example_07.py",
+          "file": "type-hints/modern_10.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:343",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with List[Any]"
+        },
+        {
+          "file": "type-hints/modern_11.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:384",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Iterable[LoggedVar[int]]"
+        },
+        {
+          "file": "type-hints/modern_12.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:467",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated generic functions"
         },
         {
-          "file": "type-hints/example_08.py",
+          "file": "type-hints/modern_13.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:481",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated generic methods (and a # type: comment)"
         },
         {
-          "file": "type-hints/example_09.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "annotated generic functions and methods"
+          "file": "type-hints/modern_14.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:497",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated method signature; plus # type: comment"
         },
         {
-          "file": "type-hints/example_10.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "annotated generic functions and methods"
+          "file": "type-hints/modern_15.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:509",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signatures with TypeVars; plus # type: comments"
         },
         {
-          "file": "type-hints/example_11.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "annotated generic functions and methods"
+          "file": "type-hints/modern_16.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:528",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated a_fun(x: T) -> None"
         },
         {
-          "file": "type-hints/example_12.py",
+          "file": "type-hints/modern_17.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:566",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated __init__"
         },
         {
-          "file": "type-hints/example_13.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "an annotated __init__ in a generic class"
+          "file": "type-hints/legacy_01.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:582",
+          "runs": false,
+          "repaired": false,
+          "note": "# type: comments only; the legacy form"
         },
         {
-          "file": "type-hints/example_14.py",
+          "file": "type-hints/modern_18.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:619",
           "runs": true,
-          "uses_idiom": true,
-          "note": "an annotated __init__ in a generic class"
-        },
-        {
-          "file": "type-hints/example_15.py",
-          "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated methods"
         },
         {
-          "file": "type-hints/example_16.py",
+          "file": "type-hints/modern_19.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:685",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated __lt__ and min signatures"
+        },
+        {
+          "file": "type-hints/modern_20.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:753",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signatures with covariant TypeVar"
+        },
+        {
+          "file": "type-hints/modern_21.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:788",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated function with a bound TypeVar"
         },
         {
-          "file": "type-hints/example_17.py",
+          "file": "type-hints/modern_22.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:802",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature (flagged as error)"
+        },
+        {
+          "file": "type-hints/modern_23.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:840",
+          "runs": false,
+          "repaired": false,
+          "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
+        },
+        {
+          "file": "type-hints/modern_24.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:847",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated __init__ with forward references"
         },
         {
-          "file": "type-hints/example_18.py",
+          "file": "type-hints/modern_25.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:866",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated method with forward reference"
+        },
+        {
+          "file": "type-hints/modern_26.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:877",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated methods foo(self, b: B)"
+        },
+        {
+          "file": "type-hints/modern_27.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:897",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated methods with string forward references"
+        },
+        {
+          "file": "type-hints/modern_28.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:919",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Union"
+        },
+        {
+          "file": "type-hints/modern_29.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:935",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Union[Employee, None]"
+        },
+        {
+          "file": "type-hints/modern_30.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:940",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Optional"
+        },
+        {
+          "file": "type-hints/modern_31.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:947",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated parameter with None default"
+        },
+        {
+          "file": "type-hints/modern_32.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:951",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Optional default"
+        },
+        {
+          "file": "type-hints/legacy_02.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:961",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "an unannotated function; the legacy form"
+        },
+        {
+          "file": "type-hints/modern_33.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:975",
+          "runs": true,
+          "repaired": false,
           "note": "an annotated function signature"
         },
         {
-          "file": "type-hints/example_19.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "an unannotated function followed by its annotated version"
+          "file": "type-hints/modern_34.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:999",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated process() signature"
         },
         {
-          "file": "type-hints/example_20.py",
+          "file": "type-hints/modern_35.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1031",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated function signature"
         },
         {
-          "file": "type-hints/example_21.py",
+          "file": "type-hints/modern_36.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1041",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated function signatures"
         },
         {
-          "file": "type-hints/example_22.py",
+          "file": "type-hints/legacy_03.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:1075",
           "runs": true,
-          "uses_idiom": true,
-          "note": "an unannotated function followed by its annotated version"
+          "repaired": false,
+          "note": "an unannotated function; the legacy form"
         },
         {
-          "file": "type-hints/example_23.py",
+          "file": "type-hints/modern_37.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1083",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated new_user(user_class: type) -> User"
+        },
+        {
+          "file": "type-hints/modern_38.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1089",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signature with Type[U]"
+        },
+        {
+          "file": "type-hints/modern_39.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1107",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated parameter Type[Union[...]]"
+        },
+        {
+          "file": "type-hints/modern_40.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1150",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated parameter Type[ProUser]"
+        },
+        {
+          "file": "type-hints/modern_41.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1166",
+          "runs": false,
+          "repaired": true,
+          "note": "annotated self: T -> T"
+        },
+        {
+          "file": "type-hints/modern_42.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1178",
+          "runs": false,
+          "repaired": true,
+          "note": "annotated classmethod cls: Type[T] -> T"
+        },
+        {
+          "file": "type-hints/modern_43.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1223",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "a string-annotated signature under TYPE_CHECKING (and a # type: comment)"
         },
         {
-          "file": "type-hints/example_24.py",
+          "file": "type-hints/modern_44.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1245",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated *args and **kwds"
         },
         {
-          "file": "type-hints/example_25.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "annotated *args and **kwds, with calls"
+          "file": "type-hints/modern_45.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1261",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated stub signature with AnyStr"
         },
         {
-          "file": "type-hints/example_26.py",
+          "file": "type-hints/modern_46.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1279",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated positional-only-by-convention parameter"
         },
         {
-          "file": "type-hints/example_27.py",
+          "file": "type-hints/modern_47.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1293",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated generator return type"
+        },
+        {
+          "file": "type-hints/modern_48.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1303",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated async functions (and a # type: comment)"
         },
         {
-          "file": "type-hints/example_28.py",
+          "file": "type-hints/modern_49.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1326",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated return type Awaitable[str]"
+        },
+        {
+          "file": "type-hints/legacy_04.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:1370",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "# type: comments only; the legacy form"
+        },
+        {
+          "file": "type-hints/legacy_05.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:1384",
+          "runs": false,
+          "repaired": false,
+          "note": "# type: comments on with/for targets; the legacy form"
+        },
+        {
+          "file": "type-hints/legacy_06.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:1396",
+          "runs": true,
+          "repaired": false,
+          "note": "a # type: comment only; the legacy form"
+        },
+        {
+          "file": "type-hints/legacy_07.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:1402",
+          "runs": true,
+          "repaired": false,
+          "note": "a # type: comment only; the legacy form"
+        },
+        {
+          "file": "type-hints/modern_50.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1437",
+          "runs": true,
+          "repaired": false,
           "note": "an annotated function using cast"
         },
         {
-          "file": "type-hints/example_29.py",
+          "file": "type-hints/modern_51.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1477",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated __init__ signature"
+        },
+        {
+          "file": "type-hints/modern_52.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1486",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated name_by_id signature; NewType"
+        },
+        {
+          "file": "type-hints/modern_53.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1504",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated __init__ signature; NewType"
+        },
+        {
+          "file": "type-hints/modern_54.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1570",
+          "runs": false,
+          "repaired": false,
+          "note": "__getattr__ with annotated return"
+        },
+        {
+          "file": "type-hints/modern_55.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1584",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotated overloads"
         },
         {
-          "file": "type-hints/example_30.py",
+          "file": "type-hints/modern_56.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1597",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an annotated method using Union"
         },
         {
-          "file": "type-hints/example_31.py",
+          "file": "type-hints/modern_57.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1622",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated @overload signatures"
+        },
+        {
+          "file": "type-hints/modern_58.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:1671",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated signatures with AnyStr and overloads"
+        },
+        {
+          "file": "type-hints/legacy_08.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:2042",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "a # type: function comment; the legacy form"
+        },
+        {
+          "file": "type-hints/legacy_09.py",
+          "kind": "legacy",
+          "source": "pep-0484.txt:2048",
+          "runs": true,
+          "repaired": false,
+          "note": "# type: function comments after docstrings; the legacy form"
+        },
+        {
+          "file": "type-hints/modern_59.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:2183",
+          "runs": false,
+          "repaired": false,
+          "note": "an annotated __init__ with unquoted forward references (runs because 3.14+ annotations are lazy)"
+        },
+        {
+          "file": "type-hints/modern_60.py",
+          "kind": "modern",
+          "source": "pep-0484.txt:2209",
+          "runs": true,
+          "repaired": false,
           "note": "an annotated method with the __future__ import"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0484.txt:332",
+          "reason": "reviewed: calls concat, defined elsewhere; no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:356",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:393",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:405",
+          "reason": "reviewed: an invalid Generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:417",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:426",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:431",
+          "reason": "reviewed: generic classes with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:450",
+          "reason": "reviewed: a class subclassing Iterable; no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:551",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:589",
+          "reason": "reviewed: generic alias instantiation; no annotations or type comments"
+        },
+        {
+          "source": "pep-0484.txt:644",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:657",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:1067",
+          "reason": "reviewed: class definitions only; no functions"
+        },
+        {
+          "source": "pep-0484.txt:1096",
+          "reason": "reviewed: a call only; no signature"
+        },
+        {
+          "source": "pep-0484.txt:1114",
+          "reason": "reviewed: calls only; no signature"
+        },
+        {
+          "source": "pep-0484.txt:1198",
+          "reason": "reviewed: sys.version_info/platform checks; no functions"
+        },
+        {
+          "source": "pep-0484.txt:1250",
+          "reason": "reviewed: calls only; no signature"
+        },
+        {
+          "source": "pep-0484.txt:1315",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1417",
+          "reason": "reviewed: a # type: ignore comment; no type declared, no annotations"
+        },
+        {
+          "source": "pep-0484.txt:1465",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1607",
+          "reason": "SyntaxError: EOL while scanning string literal"
+        },
+        {
+          "source": "pep-0484.txt:1641",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1694",
+          "reason": "reviewed: a generic class with no annotated signature"
+        },
+        {
+          "source": "pep-0484.txt:1735",
+          "reason": "reviewed: setup.py data_files snippet; unrelated"
+        },
+        {
+          "source": "pep-0484.txt:1960",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1966",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1975",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1984",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:1999",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:2083",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0484.txt:2088",
+          "reason": "reviewed: a chained comparison expression; unrelated"
+        },
+        {
+          "source": "pep-0484.txt:2092",
+          "reason": "reviewed: a comparison expression; unrelated"
+        },
+        {
+          "source": "pep-0484.txt:2097",
+          "reason": "SyntaxError: invalid syntax"
         }
       ]
     },
@@ -207,10 +708,23 @@
       ],
       "examples": [
         {
-          "file": "numeric-underscores/example_01.py",
+          "file": "numeric-underscores/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0515.txt:27",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "underscores in decimal, hex and binary literals"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0515.txt:54",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0515.txt:67",
+          "reason": "SyntaxError: invalid syntax"
         }
       ]
     },
@@ -221,64 +735,231 @@
       ],
       "examples": [
         {
-          "file": "variable-annotations/example_01.py",
+          "file": "variable-annotations/legacy_01.py",
+          "kind": "legacy",
+          "source": "pep-0526.txt:43",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "# type: comments; the legacy form"
+        },
+        {
+          "file": "variable-annotations/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:57",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated variables and ClassVar"
+        },
+        {
+          "file": "variable-annotations/legacy_02.py",
+          "kind": "legacy",
+          "source": "pep-0526.txt:84",
+          "runs": false,
+          "repaired": false,
+          "note": "a # type: comment; the legacy form"
+        },
+        {
+          "file": "variable-annotations/legacy_03.py",
+          "kind": "legacy",
+          "source": "pep-0526.txt:100",
+          "runs": true,
+          "repaired": false,
+          "note": "a # type: comment; the legacy form"
+        },
+        {
+          "file": "variable-annotations/modern_02.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:139",
+          "runs": true,
+          "repaired": false,
           "note": "variable annotations with and without a value"
         },
         {
-          "file": "variable-annotations/example_02.py",
+          "file": "variable-annotations/modern_03.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:147",
+          "runs": false,
+          "repaired": false,
+          "note": "var: annotation = value alongside the # type: form"
+        },
+        {
+          "file": "variable-annotations/modern_04.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:163",
+          "runs": false,
+          "repaired": false,
+          "note": "annotations with and without a value; List is not imported, so it runs only because 3.14+ annotations are lazy"
+        },
+        {
+          "file": "variable-annotations/modern_05.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:169",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "sane_world: bool declared before assignment"
         },
         {
-          "file": "variable-annotations/example_03.py",
+          "file": "variable-annotations/modern_06.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:178",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated tuple variables"
+        },
+        {
+          "file": "variable-annotations/modern_07.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:189",
+          "runs": false,
+          "repaired": false,
+          "note": "a: int without value"
+        },
+        {
+          "file": "variable-annotations/modern_08.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:195",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "a local annotation without a value"
         },
         {
-          "file": "variable-annotations/example_04.py",
+          "file": "variable-annotations/modern_09.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:210",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "the same name annotated twice"
         },
         {
-          "file": "variable-annotations/example_05.py",
+          "file": "variable-annotations/modern_10.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:223",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated class attributes"
+        },
+        {
+          "file": "variable-annotations/modern_11.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:260",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated class attributes and ClassVar"
+        },
+        {
+          "file": "variable-annotations/modern_12.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:294",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotations on attribute and subscript targets"
         },
         {
-          "file": "variable-annotations/example_06.py",
+          "file": "variable-annotations/modern_13.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:308",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotations on parenthesised targets"
         },
         {
-          "file": "variable-annotations/example_07.py",
+          "file": "variable-annotations/modern_14.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:332",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated loop/with targets declared up front"
+        },
+        {
+          "file": "variable-annotations/modern_15.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:375",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "a local annotation naming an undefined type"
         },
         {
-          "file": "variable-annotations/example_08.py",
+          "file": "variable-annotations/modern_16.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:381",
+          "runs": false,
+          "repaired": false,
+          "note": "annotations with undefined names (errors)"
+        },
+        {
+          "file": "variable-annotations/modern_17.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:391",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "module-level annotations and __annotations__"
         },
         {
-          "file": "variable-annotations/example_09.py",
+          "file": "variable-annotations/modern_18.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:408",
+          "runs": false,
+          "repaired": false,
+          "note": "x: int = 5 in class (raises TypeError)"
+        },
+        {
+          "file": "variable-annotations/modern_19.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:422",
+          "runs": false,
+          "repaired": false,
+          "note": "annotated class attributes; get_type_hints"
+        },
+        {
+          "file": "variable-annotations/modern_20.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:451",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "annotations that are plain strings"
         },
         {
-          "file": "variable-annotations/example_10.py",
+          "file": "variable-annotations/modern_21.py",
+          "kind": "modern",
+          "source": "pep-0526.txt:606",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an attribute annotation inside a method (with a typo; the method never runs)"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0526.txt:202",
+          "reason": "reviewed: an unbound local with no annotation"
+        },
+        {
+          "source": "pep-0526.txt:234",
+          "reason": "reviewed: a class with unannotated attributes; no annotation or # type: comment"
+        },
+        {
+          "source": "pep-0526.txt:280",
+          "reason": "SyntaxError: invalid character in identifier"
+        },
+        {
+          "source": "pep-0526.txt:317",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0526.txt:403",
+          "reason": "reviewed: writes __annotations__ directly; no annotation syntax"
+        },
+        {
+          "source": "pep-0526.txt:490",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0526.txt:508",
+          "reason": "SyntaxError: only single target (not tuple) can be annotated"
+        },
+        {
+          "source": "pep-0526.txt:526",
+          "reason": "SyntaxError: invalid syntax"
         }
       ]
     },
@@ -289,106 +970,355 @@
       ],
       "examples": [
         {
-          "file": "fstring/example_01.py",
+          "file": "fstring/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:36",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "f-strings with expressions, a format spec and !r"
         },
         {
-          "file": "fstring/example_02.py",
+          "file": "fstring/legacy_01.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:62",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "%-formatting; the legacy form"
+        },
+        {
+          "file": "fstring/legacy_02.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:68",
+          "runs": false,
+          "repaired": false,
+          "note": "%-formatting"
+        },
+        {
+          "file": "fstring/legacy_03.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:76",
+          "runs": false,
+          "repaired": false,
+          "note": "%-formatting with a tuple"
+        },
+        {
+          "file": "fstring/legacy_04.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:90",
+          "runs": true,
+          "repaired": false,
+          "note": "str.format; the legacy form"
+        },
+        {
+          "file": "fstring/legacy_05.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:98",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format"
+        },
+        {
+          "file": "fstring/modern_02.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:103",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string"
+        },
+        {
+          "file": "fstring/modern_03.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:118",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with format spec"
+        },
+        {
+          "file": "fstring/modern_04.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:125",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with date format spec"
+        },
+        {
+          "file": "fstring/legacy_06.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:137",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format_map(locals())"
+        },
+        {
+          "file": "fstring/legacy_07.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:152",
+          "runs": true,
+          "repaired": false,
+          "note": "str.format_map; the legacy form"
+        },
+        {
+          "file": "fstring/modern_05.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:250",
+          "runs": true,
+          "repaired": false,
           "note": "an f-string containing a string literal"
         },
         {
-          "file": "fstring/example_03.py",
+          "file": "fstring/modern_06.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:259",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "f-strings with escaped braces"
         },
         {
-          "file": "fstring/example_04.py",
+          "file": "fstring/modern_07.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:267",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "a raw f-string"
         },
         {
-          "file": "fstring/example_05.py",
+          "file": "fstring/modern_08.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:277",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string"
+        },
+        {
+          "file": "fstring/modern_09.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:281",
+          "runs": false,
+          "repaired": false,
+          "note": "triple-quoted f-string"
+        },
+        {
+          "file": "fstring/modern_10.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:293",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with specs and conversion"
+        },
+        {
+          "file": "fstring/modern_11.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:313",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an f-string calling a function"
         },
         {
-          "file": "fstring/example_06.py",
+          "file": "fstring/modern_12.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:330",
           "runs": true,
-          "uses_idiom": true,
-          "note": "an f-string next to string concatenation"
-        },
-        {
-          "file": "fstring/example_07.py",
-          "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "triple-quoted f-strings with expressions across lines"
         },
         {
-          "file": "fstring/example_08.py",
+          "file": "fstring/modern_13.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:346",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with nested format spec"
+        },
+        {
+          "file": "fstring/modern_14.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:364",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "f-strings concatenated with plain literals"
         },
         {
-          "file": "fstring/example_09.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "f-strings next to their concatenation equivalent"
+          "file": "fstring/modern_15.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:409",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string in a loop"
         },
         {
-          "file": "fstring/example_10.py",
+          "file": "fstring/modern_16.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:421",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with format spec"
+        },
+        {
+          "file": "fstring/modern_17.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:443",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "f-strings showing evaluation order"
         },
         {
-          "file": "fstring/example_11.py",
+          "file": "fstring/modern_18.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:517",
+          "runs": false,
+          "repaired": false,
+          "note": "f-strings with expressions"
+        },
+        {
+          "file": "fstring/modern_19.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:522",
+          "runs": false,
+          "repaired": false,
+          "note": "f-strings"
+        },
+        {
+          "file": "fstring/modern_20.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:531",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an f-string containing a dict comprehension"
         },
         {
-          "file": "fstring/example_12.py",
+          "file": "fstring/legacy_08.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:550",
           "runs": true,
-          "uses_idiom": true,
-          "note": "str.format, then the f-string equivalent"
+          "repaired": false,
+          "note": "str.format; the legacy form"
         },
         {
-          "file": "fstring/example_13.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "str.format, then the f-string equivalents"
+          "file": "fstring/modern_21.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:560",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with subscript"
         },
         {
-          "file": "fstring/example_14.py",
+          "file": "fstring/modern_22.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:566",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with subscript"
+        },
+        {
+          "file": "fstring/legacy_09.py",
+          "kind": "legacy",
+          "source": "pep-0498.txt:576",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "str.format; the legacy form"
+        },
+        {
+          "file": "fstring/modern_23.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:596",
+          "runs": true,
+          "repaired": false,
           "note": "a raw f-string"
         },
         {
-          "file": "fstring/example_15.py",
+          "file": "fstring/modern_24.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:631",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an f-string with !r"
         },
         {
-          "file": "fstring/example_16.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "an f-string with !r and with repr()"
+          "file": "fstring/modern_25.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:637",
+          "runs": false,
+          "repaired": false,
+          "note": "f-string with repr call"
         },
         {
-          "file": "fstring/example_17.py",
+          "file": "fstring/modern_26.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:660",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an f-string calling a parenthesised lambda"
+        },
+        {
+          "file": "fstring/modern_27.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:682",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format and f-string rewrite"
+        },
+        {
+          "file": "fstring/modern_28.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:687",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format and f-string rewrite"
+        },
+        {
+          "file": "fstring/modern_29.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:692",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format and f-string rewrite"
+        },
+        {
+          "file": "fstring/modern_30.py",
+          "kind": "modern",
+          "source": "pep-0498.txt:697",
+          "runs": false,
+          "repaired": false,
+          "note": "str.format and f-string rewrite"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0498.txt:222",
+          "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0498.txt:244",
+          "reason": "SyntaxError: f-string expression part cannot include a backslash"
+        },
+        {
+          "source": "pep-0498.txt:297",
+          "reason": "reviewed: how an f-string might be evaluated, via format() concatenation; a desugaring sketch"
+        },
+        {
+          "source": "pep-0498.txt:321",
+          "reason": "reviewed: the concatenation an f-string is equivalent to; a desugaring sketch"
+        },
+        {
+          "source": "pep-0498.txt:370",
+          "reason": "reviewed: a plain-string result of an evaluation; no formatting"
+        },
+        {
+          "source": "pep-0498.txt:375",
+          "reason": "reviewed: how concatenated f-strings might be evaluated; a desugaring sketch"
+        },
+        {
+          "source": "pep-0498.txt:380",
+          "reason": "SyntaxError: f-string: expecting '}'"
+        },
+        {
+          "source": "pep-0498.txt:395",
+          "reason": "SyntaxError: f-string: expecting '}'"
+        },
+        {
+          "source": "pep-0498.txt:401",
+          "reason": "SyntaxError: f-string: empty expression not allowed"
         }
       ]
     },
@@ -399,40 +1329,115 @@
       ],
       "examples": [
         {
-          "file": "async-generators/example_01.py",
+          "file": "async-generators/legacy_01.py",
+          "kind": "legacy",
+          "source": "pep-0525.txt:46",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
+          "note": "a hand-written __aiter__/__anext__ class; the legacy form"
+        },
+        {
+          "file": "async-generators/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:69",
+          "runs": true,
+          "repaired": false,
           "note": "an async def that yields"
         },
         {
-          "file": "async-generators/example_02.py",
+          "file": "async-generators/modern_02.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:101",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an async generator function next to a coroutine"
         },
         {
-          "file": "async-generators/example_03.py",
+          "file": "async-generators/modern_03.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:129",
+          "runs": false,
+          "repaired": false,
+          "note": "async def with yield, driven via __anext__"
+        },
+        {
+          "file": "async-generators/modern_04.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:155",
+          "runs": false,
+          "repaired": false,
+          "note": "async def with yield consumed by async for"
+        },
+        {
+          "file": "async-generators/modern_05.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:191",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an async generator with await in finally"
         },
         {
-          "file": "async-generators/example_04.py",
-          "runs": true,
-          "uses_idiom": true,
-          "note": "sys.get_asyncgen_hooks / set_asyncgen_hooks, an API PEP 525 adds; no async generator"
+          "file": "async-generators/modern_06.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:307",
+          "runs": false,
+          "repaired": false,
+          "note": "async generator driven with asend()"
         },
         {
-          "file": "async-generators/example_05.py",
+          "file": "async-generators/modern_07.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:492",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "an async generator, benchmarked against the legacy __anext__ class"
         },
         {
-          "file": "async-generators/example_06.py",
+          "file": "async-generators/modern_08.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:553",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "async generators, one consuming the other with async for"
+        },
+        {
+          "file": "async-generators/modern_09.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:570",
+          "runs": false,
+          "repaired": false,
+          "note": "async generator used as an async context manager"
+        },
+        {
+          "file": "async-generators/modern_10.py",
+          "kind": "modern",
+          "source": "pep-0525.txt:599",
+          "runs": false,
+          "repaired": false,
+          "note": "async generator ticker consumed by async for"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0525.txt:92",
+          "reason": "reviewed: a plain function and a sync generator"
+        },
+        {
+          "source": "pep-0525.txt:228",
+          "reason": "reviewed: sys.get_asyncgen_hooks/set_asyncgen_hooks, a helper API; no async generator"
+        },
+        {
+          "source": "pep-0525.txt:279",
+          "reason": "reviewed: loop.shutdown_asyncgens(), a helper API; no async generator"
+        },
+        {
+          "source": "pep-0525.txt:327",
+          "reason": "IndentationError: unexpected indent"
+        },
+        {
+          "source": "pep-0525.txt:476",
+          "reason": "reviewed: a synchronous generator benchmark"
         }
       ]
     },
@@ -443,34 +1448,63 @@
       ],
       "examples": [
         {
-          "file": "class-creation-hooks/example_01.py",
+          "file": "class-creation-hooks/modern_01.py",
+          "kind": "modern",
+          "source": "pep-0487.txt:69",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "__init_subclass__ with a class keyword"
         },
         {
-          "file": "class-creation-hooks/example_02.py",
+          "file": "class-creation-hooks/modern_02.py",
+          "kind": "modern",
+          "source": "pep-0487.txt:110",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "__set_name__ in a descriptor"
         },
         {
-          "file": "class-creation-hooks/example_03.py",
+          "file": "class-creation-hooks/modern_03.py",
+          "kind": "modern",
+          "source": "pep-0487.txt:197",
           "runs": true,
-          "uses_idiom": true,
-          "note": "both __init_subclass__ and __set_name__"
-        },
-        {
-          "file": "class-creation-hooks/example_04.py",
-          "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "__init_subclass__ registering plugins"
         },
         {
-          "file": "class-creation-hooks/example_05.py",
+          "file": "class-creation-hooks/modern_04.py",
+          "kind": "modern",
+          "source": "pep-0487.txt:216",
           "runs": true,
-          "uses_idiom": true,
+          "repaired": false,
           "note": "__set_name__ in a descriptor"
+        }
+      ],
+      "unreviewed": [],
+      "dropped": [
+        {
+          "source": "pep-0487.txt:126",
+          "reason": "reviewed: uses WeakAttribute, defined elsewhere with __set_name__; no hook in this block"
+        },
+        {
+          "source": "pep-0487.txt:282",
+          "reason": "reviewed: a reference implementation of the new hooks as a metaclass (old verdict legacy; it is a sketch of the feature itself)"
+        },
+        {
+          "source": "pep-0487.txt:324",
+          "reason": "reviewed: a trivial metaclass showing keyword-argument errors; no class customisation the hooks replace"
+        },
+        {
+          "source": "pep-0487.txt:342",
+          "reason": "reviewed: a metaclass __new__ accepting otherarg; a backward-compatibility demo, not the customisation __init_subclass__ replaces"
+        },
+        {
+          "source": "pep-0487.txt:352",
+          "reason": "reviewed: a metaclass __init__ showing keyword-argument errors; a compatibility demo, not class customisation"
+        },
+        {
+          "source": "pep-0487.txt:364",
+          "reason": "reviewed: a metaclass __new__ showing keyword-argument handling; a compatibility demo, not class customisation"
         }
       ]
     }

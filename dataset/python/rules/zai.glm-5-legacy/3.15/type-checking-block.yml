@@ -1,0 +1,16 @@
+id: type-checking-block
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: 'if TYPE_CHECKING: block for type-only imports'
+  modern_from: "3.5"
+  legacy_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: comparison_operator
+    has:
+      kind: identifier
+      regex: '^TYPE_CHECKING$'

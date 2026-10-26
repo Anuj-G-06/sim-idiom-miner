@@ -1,0 +1,16 @@
+id: deferred-annotations-modern
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "deferred/lazy annotation evaluation (PEP 649)"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  any:
+    - pattern: $OBJ.__annotations__
+    - kind: function_definition
+      has:
+        kind: identifier
+        pattern: __annotate__
+        field: name

@@ -22,11 +22,16 @@ idiomatic:
 So `Optional[X]` has modern_from "3.5" and legacy_from "3.10", and `X | None`
 has modern_from "3.10". Versions and PEP numbers are quoted strings in YAML.
 
+A legacy form belongs to the idiom that replaces it: the `Optional[X]` rule has
+idiom_id union-syntax, and a `typing.List[int]` rule has idiom_id
+builtin-generics, even though both forms first appeared with type-hints.
+
 ## What you have
 
 - /pydocs: for each idiom at this release, its PEP(s) (pep-NNNN.rst) and the
-  code examples taken from them (example_NN.py); /pydocs/manifest.json lists
-  the idioms and their PEPs. Many examples are snippets and do not run.
+  code examples taken from them: modern_NN.py use the idiom's modern form,
+  legacy_NN.py a form it replaces. /pydocs/manifest.json lists the idioms,
+  their PEPs and examples. Many examples are snippets and do not run.
 - /pydocs/docs: Python's own documentation as of this release: What's New for
   this release and every earlier one, and the language and library reference.
 - /rules: your rules from earlier releases, one <rule_id>.yml each.

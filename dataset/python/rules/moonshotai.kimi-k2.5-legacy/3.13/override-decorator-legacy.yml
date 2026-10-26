@@ -1,0 +1,18 @@
+id: override-decorator-legacy
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "Method override without @override decorator (the legacy form)"
+  modern_from: "3.12"
+  legacy_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: function_definition
+  inside:
+    kind: class_definition
+  not:
+    follows:
+      kind: decorator
+      pattern: '@override'
+      stopBy: neighbor

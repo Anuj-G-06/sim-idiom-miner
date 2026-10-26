@@ -1,0 +1,3 @@
+def foo(*args: *Tuple[int, str]) -> None: ...
+
+foo(1, "hello")  # OK

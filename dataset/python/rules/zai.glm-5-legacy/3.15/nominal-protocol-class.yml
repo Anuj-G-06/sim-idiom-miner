@@ -1,0 +1,18 @@
+id: nominal-protocol-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Nominal interface with ABC inheritance
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+  all:
+    - not:
+        has:
+          kind: identifier
+          regex: 'Protocol$'

@@ -1,0 +1,3 @@
+def name(positional_only_parameters, /, positional_or_keyword_parameters,
+         *, keyword_only_parameters):
+             ...

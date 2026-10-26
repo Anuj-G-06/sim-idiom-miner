@@ -1,0 +1,3 @@
+class Container(Generic[T]):
+    value: T
+    def set_value(self, value: T) -> Self: ...

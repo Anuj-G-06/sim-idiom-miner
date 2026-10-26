@@ -1,0 +1,15 @@
+id: final-type-annotation-bare
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final type annotation without type parameter (e.g., x: Final = 1)"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: type
+  has:
+    kind: identifier
+    regex: "^Final$"
+  inside:
+    kind: assignment

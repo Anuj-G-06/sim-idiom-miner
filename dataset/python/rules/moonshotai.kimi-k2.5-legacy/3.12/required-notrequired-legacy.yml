@@ -1,0 +1,22 @@
+id: required-notrequired-legacy
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "Using total=True/total=False with inheritance for mixed required fields - the legacy form replaced by Required/NotRequired"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: identifier
+        pattern: TypedDict
+        field: superclasses
+    - has:
+        kind: keyword_argument
+        has:
+          kind: identifier
+          regex: ^(total=True|total=False)$
+          field: name

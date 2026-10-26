@@ -1,0 +1,2 @@
+class EmptyDict(TypedDict):
+    pass

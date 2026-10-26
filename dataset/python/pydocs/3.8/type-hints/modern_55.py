@@ -1,0 +1,3 @@
+class Derived(Base):
+    def __init__(self, _x: Base) -> None:
+        ...

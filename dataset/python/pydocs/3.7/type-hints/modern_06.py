@@ -1,0 +1,3 @@
+def partial(func: Callable[..., str], *args) -> Callable[..., str]:
+    ...
+    # Body

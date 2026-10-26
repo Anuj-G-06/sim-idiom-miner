@@ -1,0 +1,21 @@
+id: sentinel-object
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: _sentinel = object() pattern
+  modern_from: "3.0"
+  legacy_from: "3.13"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: assignment
+  all:
+    - has:
+        kind: identifier
+        regex: '_sentinel$'
+        stopAt: end
+    - has:
+        kind: call
+        has:
+          kind: identifier
+          regex: '^object$'

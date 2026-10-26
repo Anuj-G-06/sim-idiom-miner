@@ -25,6 +25,7 @@ def test_the_task_names_the_release_and_its_idioms():
     assert text.startswith("Python 3.10 has just been released.")
     assert "- walrus (PEP 572)" in text and "- union-syntax (PEP 604)" in text
     assert "There are no rules yet" in text
+    assert "documentation for this release, including What's New, is in /pydocs/docs" in text
 
 
 def test_the_task_counts_the_rules_carried_over(env):

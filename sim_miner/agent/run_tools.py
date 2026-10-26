@@ -53,7 +53,8 @@ def file_read(path: str) -> str:
     """Read a file, or list a directory, under /pydocs or /rules.
 
     /pydocs holds, per idiom, the PEP(s) as of this Python release
-    (pep-NNNN.rst) and the examples taken from them (example_NN.py), plus
+    (pep-NNNN.rst) and the examples taken from them (modern_NN.py for the
+    idiom's modern form, legacy_NN.py for a form it replaces), plus
     manifest.json describing every example. /rules holds your rules, one
     <rule_id>.yml each.
 

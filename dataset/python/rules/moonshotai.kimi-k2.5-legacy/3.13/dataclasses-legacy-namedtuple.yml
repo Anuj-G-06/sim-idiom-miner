@@ -1,0 +1,12 @@
+id: dataclasses-legacy-namedtuple
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "namedtuple() call (legacy data class alternative)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  pattern: namedtuple($A, $B)

@@ -1,0 +1,13 @@
+id: template-strings-legacy
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: "str.format() or .format_map() string templating; the legacy form"
+  modern_from: "3.14"
+  legacy_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  any:
+    - pattern: $S.format($ARGS)
+    - pattern: $S.format_map($ARGS)

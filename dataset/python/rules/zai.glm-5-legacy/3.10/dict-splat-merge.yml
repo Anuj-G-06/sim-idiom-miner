@@ -1,0 +1,14 @@
+id: dict-splat-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict merge using {**d1, **d2} splat syntax
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  has:
+    kind: dictionary_splat
+    stopAt: nearest

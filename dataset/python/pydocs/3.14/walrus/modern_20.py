@@ -1,0 +1,3 @@
+pos = -1
+while pos := buffer.find(search_term, pos + 1) >= 0:
+    ...

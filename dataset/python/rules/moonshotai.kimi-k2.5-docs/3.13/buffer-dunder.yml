@@ -1,0 +1,11 @@
+id: buffer-dunder
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Python-level buffer protocol with __buffer__ method
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^__buffer__$|__release_buffer__$

@@ -1,0 +1,11 @@
+id: generic-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type from typing module in annotation
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [type-hints/pep-0484.txt, builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type

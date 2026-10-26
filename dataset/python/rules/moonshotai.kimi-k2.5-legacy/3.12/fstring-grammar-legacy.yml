@@ -1,0 +1,14 @@
+id: fstring-grammar-legacy
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string workarounds for backslash/nesting restrictions (the legacy form)"
+  modern_from: "3.12"
+  legacy_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  has:
+    kind: string
+    field: expression

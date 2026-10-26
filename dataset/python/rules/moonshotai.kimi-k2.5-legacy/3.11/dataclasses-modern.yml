@@ -1,0 +1,20 @@
+id: dataclasses-modern
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass decorator on class or make_dataclass function call"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: decorator
+      pattern: "@dataclass($ARGS)"
+    - kind: decorator
+      pattern: "@dataclass"
+    - kind: call
+      pattern: make_dataclass($PARENT, $FIELDS, $NS, $MORE)
+    - kind: call
+      pattern: make_dataclass($PARENT, $FIELDS, $NS)
+    - kind: call
+      pattern: make_dataclass($PARENT, $FIELDS)

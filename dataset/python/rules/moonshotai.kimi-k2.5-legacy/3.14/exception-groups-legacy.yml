@@ -1,0 +1,11 @@
+id: exception-groups-legacy
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "Trio MultiError.catch workaround for handling multiple exceptions before ExceptionGroup"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: MultiError.catch($HANDLER)

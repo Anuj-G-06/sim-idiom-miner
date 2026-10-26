@@ -1,0 +1,12 @@
+id: union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "484"
+  description: Union[X, Y] type annotation (legacy form, replaced by X | Y)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: identifier
+  regex: "^Union$"

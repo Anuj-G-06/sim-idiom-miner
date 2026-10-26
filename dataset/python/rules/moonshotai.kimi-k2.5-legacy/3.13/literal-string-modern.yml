@@ -1,0 +1,18 @@
+id: literal-string-modern
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "LiteralString type for marking string parameters that must be literal"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  any:
+    - pattern: LiteralString
+    - kind: subscript
+      has:
+        kind: identifier
+        pattern: LiteralString
+        field: value
+    - kind: identifier
+      pattern: LiteralString

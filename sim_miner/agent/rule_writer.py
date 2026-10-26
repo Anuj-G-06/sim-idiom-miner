@@ -88,6 +88,8 @@ def task(version: str) -> str:
     return (
         f"Python {version} has just been released. These are its idioms:\n\n"
         f"{listed}\n\n"
+        f"Python's own documentation for this release, including What's New, is in "
+        f"/pydocs/docs.\n\n"
         f"{have} Bring the rule set up to date for Python {version}: every form of "
         "every idiom above should have a correct rule. Add, extend, repair, "
         "supersede or delete rules as this release requires."
