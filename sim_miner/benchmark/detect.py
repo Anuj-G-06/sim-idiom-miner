@@ -138,3 +138,28 @@ def detect(source: str, rules: list[Rule]) -> list[Match]:
             )
     out.sort(key=lambda m: (m.line_start, m.col_start, m.rule_id))
     return out
+
+
+def count(source: str, rules: list[Rule]) -> dict[str, int]:
+    """How many times each rule fires in one file, without building matches.
+
+    The same parse-once, skip-what-fails contract as detect(). Run 1 scans
+    every version of every file with every rule of every run and keeps only a
+    count per rule, so the spans and matched text detect() builds would be
+    made only to be thrown away. Rules that never fire are absent.
+    """
+    if not source.strip() or not rules:
+        return {}
+    try:
+        root = SgRoot(source, LANGUAGE).root()
+    except Exception:  # noqa: BLE001
+        return {}
+    out: dict[str, int] = {}
+    for rule in rules:
+        try:
+            n = len(root.find_all(rule.config))
+        except Exception:  # noqa: BLE001
+            continue
+        if n:
+            out[rule.rule_id] = n
+    return out
