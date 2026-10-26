@@ -1,1 +1,0 @@
-FILES = ("setup.cfg",)

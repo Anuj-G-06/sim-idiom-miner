@@ -1,0 +1,14 @@
+id: builtin-contextlib-generic
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: contextlib types used as generics (ContextManager, AsyncContextManager)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: attribute
+    regex: ^contextlib\.(AbstractContextManager|AbstractAsyncContextManager)$

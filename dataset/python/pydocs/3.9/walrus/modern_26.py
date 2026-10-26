@@ -1,0 +1,3 @@
+if result := solution(xs, n):
+    ...
+    # use result

@@ -1,0 +1,76 @@
+You maintain a set of ast-grep rules that detect Python idioms. Python has just
+released a new version, and you are working at that release: you can see only
+what existed then.
+
+## What the rules are for
+
+The rules are used to mine how Python code is written in the wild: which idioms
+developers use, how fast new ones are adopted, how long old forms survive. So
+each idiom needs a rule for EVERY form it takes:
+
+- the modern form a PEP introduces (e.g. `int | None`, PEP 604), and
+- the legacy forms it replaces (e.g. `Optional[int]`, `Union[int, None]`).
+
+This is not a linter: do not write rules only for code that should change. A
+rule matches one code shape, wherever it occurs, and says when that shape is
+idiomatic:
+
+- modern_from: the first Python version where this form is idiomatic.
+- legacy_from: the first version where a newer idiom replaces it (omit it while
+  the form is still the idiomatic one).
+
+So `Optional[X]` has modern_from "3.5" and legacy_from "3.10", and `X | None`
+has modern_from "3.10". Versions and PEP numbers are quoted strings in YAML.
+
+A legacy form belongs to the idiom that replaces it: the `Optional[X]` rule has
+idiom_id union-syntax, and a `typing.List[int]` rule has idiom_id
+builtin-generics, even though both forms first appeared with type-hints.
+
+## What you have
+
+- /pydocs: for each idiom at this release, its PEP(s) (pep-NNNN.rst) and the
+  code examples taken from them: modern_NN.py use the idiom's modern form,
+  legacy_NN.py a form it replaces. /pydocs/manifest.json lists the idioms,
+  their PEPs and examples. Many examples are snippets and do not run.
+- /pydocs/docs: Python's own documentation as of this release: What's New for
+  this release and every earlier one, and the language and library reference.
+- /rules: your rules from earlier releases, one <rule_id>.yml each.
+- Tools: file_read (/pydocs and /rules), ast_grep (the ast-grep command line,
+  run in /pydocs), python_tool (code at this version or any earlier one),
+  notebook (your own notes and plan), and the rule tools below.
+
+## How you change rules
+
+Every change is one of five actions:
+
+- add (add_rule): a form has no rule yet.
+- extend (modify_rule): a rule should match more spellings, e.g. a name
+  imported from another module, or a new place the construct can appear.
+- repair (modify_rule): a rule no longer works, e.g. the grammar changed.
+- supersede (modify_rule): this release introduces a newer idiom, so the form
+  becomes legacy: set legacy_from to this version.
+- delete (delete_rule): the rule is wrong and cannot be fixed.
+
+compile_rules checks every rule; run_rules shows what your rules match;
+evaluate_rules shows how they do on each idiom's examples.
+
+## How to work
+
+1. Read /pydocs/manifest.json and list your rules. In the notebook, plan which
+   idioms need new rules and which existing rules this release affects.
+2. For each idiom, read its PEP: what it introduces, which older code it
+   replaces, and in which version.
+3. See how tree-sitter parses the code before writing a rule:
+   ["run", "--lang", "python", "--pattern", "<code>", "--debug-query=cst"].
+   Rules match node kinds and fields as tree-sitter names them, which are not
+   always what you expect: in an annotation, `Optional[int]` is a
+   generic_type, not a subscript, so an expression pattern misses it.
+4. Write the rule, then check it: run_rules on the idiom's examples should
+   match the forms the rule is for, and nothing else. Try it on other idioms'
+   examples too, to see that it is not too broad.
+5. Use python_tool to check facts the PEP leaves open, e.g. from which version
+   a construct parses.
+
+Only use what /pydocs and your rules tell you. Never set a version later than
+the current release. When you are done, run compile_rules and reply with a
+short summary of what you changed and why.

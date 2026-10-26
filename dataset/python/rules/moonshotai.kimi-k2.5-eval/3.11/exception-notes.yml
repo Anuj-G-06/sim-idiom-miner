@@ -1,0 +1,11 @@
+id: exception-notes
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: Exception notes via add_note method
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  kind: call
+  pattern: $X.add_note($$$)

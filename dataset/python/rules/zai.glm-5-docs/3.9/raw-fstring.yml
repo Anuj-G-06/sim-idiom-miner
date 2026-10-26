@@ -1,0 +1,11 @@
+id: raw-fstring
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Raw formatted string literal (rf-string)
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: string
+  regex: "^[rR][fF]"

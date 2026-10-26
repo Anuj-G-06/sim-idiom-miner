@@ -1,0 +1,14 @@
+id: type-param-defaults-typevar
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with default and/or bound parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    field: function
+    regex: "^TypeVar$"

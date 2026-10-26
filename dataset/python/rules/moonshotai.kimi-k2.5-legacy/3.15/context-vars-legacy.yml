@@ -1,0 +1,15 @@
+id: context-vars-legacy
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: threading.local usage (legacy thread-local storage)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - kind: attribute
+      pattern: threading.local
+    - kind: identifier
+      regex: "^threading\\.local$"

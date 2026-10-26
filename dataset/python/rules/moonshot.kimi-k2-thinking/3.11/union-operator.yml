@@ -1,0 +1,13 @@
+id: union-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: union type with pipe operator (X | Y)
+  modern_from: "3.10"
+  legacy_from: null
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - pattern: $T1 | $T2
+    - pattern: $T1 | $T2 | $T3

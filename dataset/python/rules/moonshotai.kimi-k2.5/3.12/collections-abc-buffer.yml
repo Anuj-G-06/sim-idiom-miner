@@ -1,0 +1,14 @@
+id: collections-abc-buffer
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Use of collections.abc.Buffer for type checking or isinstance checks
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: from collections.abc import Buffer
+    - pattern: isinstance($X, Buffer)
+    - pattern: issubclass($X, Buffer)

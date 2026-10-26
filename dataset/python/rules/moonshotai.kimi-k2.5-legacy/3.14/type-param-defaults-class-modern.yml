@@ -1,0 +1,15 @@
+id: type-param-defaults-class-modern
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "Generic class with type parameter defaults (class Foo[T = int])"
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: type_parameter
+    field: type_parameters
+    has:
+      kind: ERROR

@@ -1,0 +1,10 @@
+id: type-guard-modern
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard for user-defined type narrowing functions"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  pattern: TypeGuard

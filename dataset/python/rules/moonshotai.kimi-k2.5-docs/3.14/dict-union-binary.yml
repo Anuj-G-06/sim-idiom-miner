@@ -1,0 +1,15 @@
+id: dict-union-binary
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merge operator | on dict operands
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $X | $Y
+  inside:
+    any:
+      - kind: expression_statement
+      - kind: assignment

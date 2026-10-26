@@ -1,0 +1,26 @@
+id: sentinel-legacy
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "Legacy sentinel patterns using object() or Enum"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        kind: call
+        has:
+          kind: identifier
+          pattern: object
+        field: value
+      regex: "_sentinel|SENTINEL| sentinel"
+    - kind: class_definition
+      has:
+        kind: identifier
+        pattern: Enum
+      regex: "NotGiven|Sentinel"
+    - kind: class_definition
+      regex: "class NotGiven:|class SomeSentinel|sentinel"

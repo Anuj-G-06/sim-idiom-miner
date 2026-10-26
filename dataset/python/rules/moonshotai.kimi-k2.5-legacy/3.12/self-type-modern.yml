@@ -1,0 +1,16 @@
+id: self-type-modern
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "Self type annotation imported from typing for methods returning instances of their class"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - pattern: from typing import Self
+    - all:
+        - kind: identifier
+          pattern: Self
+        - not:
+            regex: TypeVar.*bound

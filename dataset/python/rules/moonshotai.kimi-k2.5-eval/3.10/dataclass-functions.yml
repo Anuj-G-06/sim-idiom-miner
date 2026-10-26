@@ -1,0 +1,13 @@
+id: dataclass-functions
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: dataclasses module functions (make_dataclass, asdict, astuple)
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: make_dataclass($$$)
+    - pattern: asdict($$$)
+    - pattern: astuple($$$)

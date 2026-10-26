@@ -1,0 +1,31 @@
+id: comprehension-unpacking
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Unpacking (* and **) in comprehensions
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    # [*expr for ...]  list comprehension with starred expression
+    - kind: list_comprehension
+      has:
+        field: body
+        kind: list_splat
+    # {*expr for ...}  set comprehension with starred expression
+    - kind: set_comprehension
+      has:
+        field: body
+        kind: list_splat
+    # (*expr for ...)  generator expression with starred expression
+    - kind: generator_expression
+      has:
+        field: body
+        kind: list_splat
+    # {**expr for ...} dict comprehension with double starred expression
+    # This looks for dictionary containing dictionary_splat with an expression containing 'for'
+    - kind: dictionary
+      has:
+        kind: dictionary_splat
+      regex: for.*in

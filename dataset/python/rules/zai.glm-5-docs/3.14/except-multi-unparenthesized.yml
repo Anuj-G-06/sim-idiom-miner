@@ -1,0 +1,30 @@
+id: except-multi-unparenthesized
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except clause with multiple exception types without top-level parentheses
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  any:
+    # Case 1: All identifiers, no tuple at all: except A, B, C:
+    - all:
+        - kind: except_clause
+        - not:
+            regex: "^except\\*"
+        - not:
+            has:
+              field: value
+              kind: tuple
+        - regex: ","
+        - not:
+            regex: "as [a-zA-Z_]"
+    # Case 2: Tuple followed by more exceptions: except (A, B), C:
+    - all:
+        - kind: except_clause
+        - not:
+            regex: "^except\\*"
+        - regex: "\\),"
+        - not:
+            regex: "as [a-zA-Z_]"

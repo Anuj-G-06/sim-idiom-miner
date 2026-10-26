@@ -1,0 +1,14 @@
+id: type-is-legacy
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeGuard return (pre-TypeIs pattern)
+  modern_from: "3.10"
+  legacy_from: "3.14"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: type
+    regex: 'TypeGuard$'

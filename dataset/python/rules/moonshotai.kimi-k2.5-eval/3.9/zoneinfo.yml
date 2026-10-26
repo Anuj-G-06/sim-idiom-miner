@@ -1,0 +1,18 @@
+id: zoneinfo
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo timezone class
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      pattern: ZoneInfo($$$)
+    - kind: call
+      pattern: ZoneInfo.no_cache($$$)
+    - kind: call
+      pattern: ZoneInfo.from_file($$$)
+    - kind: call
+      pattern: ZoneInfo.clear_cache($$$)

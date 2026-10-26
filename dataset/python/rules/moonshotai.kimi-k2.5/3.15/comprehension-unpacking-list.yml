@@ -1,0 +1,13 @@
+id: comprehension-unpacking-list
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Unpacking in list comprehensions [*item for item in items]
+  modern_from: "3.15"
+  legacy_from: null
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: list_splat
+  inside:
+    kind: list_comprehension

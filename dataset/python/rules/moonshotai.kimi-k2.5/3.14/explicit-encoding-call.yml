@@ -1,0 +1,15 @@
+id: explicit-encoding-call
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Explicit encoding using io.text_encoding helper
+  modern_from: "3.10"
+  legacy_from: null
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    regex: \.text_encoding$

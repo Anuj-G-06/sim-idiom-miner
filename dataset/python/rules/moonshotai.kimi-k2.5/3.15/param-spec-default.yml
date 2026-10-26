@@ -1,0 +1,24 @@
+id: param-spec-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: ParamSpec with default parameter (e.g., ParamSpec("P", default=[str, int]))
+  modern_from: "3.13"
+  legacy_from: null
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: ^ParamSpec$
+    - has:
+        field: arguments
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            kind: identifier
+            regex: ^default$

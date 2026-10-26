@@ -1,0 +1,18 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Self type annotation from typing module
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        kind: identifier
+        regex: ^Self$
+    - kind: binary_operator
+      has:
+        kind: identifier
+        regex: ^Self$

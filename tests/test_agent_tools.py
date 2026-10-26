@@ -14,6 +14,7 @@ from sim_miner.agent.rule_tools import (
     add_rule,
     compile_rules,
     delete_rule,
+    evaluate_rules,
     modify_rule,
     run_rules,
 )
@@ -26,8 +27,8 @@ from sim_miner.schemas.rule import Action
 def env(tmp_path, monkeypatch):
     pydocs = tmp_path / "pydocs"
     (pydocs / "walrus").mkdir(parents=True)
-    (pydocs / "walrus" / "example_01.py").write_text("if (n := len(a)) > 10:\n    pass\n")
-    (pydocs / "walrus" / "example_02.py").write_text("n = len(a)\n")
+    (pydocs / "walrus" / "modern_01.py").write_text("if (n := len(a)) > 10:\n    pass\n")
+    (pydocs / "walrus" / "modern_02.py").write_text("n = len(a)\n")
     (tmp_path / "secret.py").write_text("x = 1\n")
     interpreters = tmp_path / "interpreters.json"
     interpreters.write_text(json.dumps({v: interpreter(v) for v in ("3.9", "3.10")}))
@@ -40,8 +41,8 @@ def env(tmp_path, monkeypatch):
 
 # ---------------------------------------------------------------- file_read
 def test_reads_a_file_and_lists_a_directory():
-    assert file_read("walrus/example_02.py") == "n = len(a)\n"
-    assert file_read("/pydocs/walrus") == "example_01.py\nexample_02.py"
+    assert file_read("walrus/modern_02.py") == "n = len(a)\n"
+    assert file_read("/pydocs/walrus") == "modern_01.py\nmodern_02.py"
 
 
 def test_reads_the_saved_rules():
@@ -80,7 +81,7 @@ def test_a_run_that_does_not_finish_is_stopped(monkeypatch):
 # ---------------------------------------------------------------- ast_grep
 def test_runs_a_pattern_over_the_examples():
     out = ast_grep(["run", "--lang", "python", "--pattern", "$N := $V", "walrus/"])
-    assert out.startswith("exit code 0") and "example_01.py" in out and "example_02.py" not in out
+    assert out.startswith("exit code 0") and "modern_01.py" in out and "modern_02.py" not in out
 
 
 def test_scans_with_an_inline_rule():
@@ -170,5 +171,59 @@ def test_compile_rules_checks_every_saved_rule():
 def test_run_rules_reports_what_the_saved_rules_match():
     add_rule(WALRUS)
     out = run_rules("walrus")
-    assert out.startswith("exit code 0") and "[walrus]" in out and "example_01.py" in out
-    assert "example_02.py" not in out
+    assert out.startswith("exit code 0") and "[walrus]" in out and "modern_01.py" in out
+    assert "modern_02.py" not in out
+
+
+def test_code_cannot_see_the_agents_environment(monkeypatch):
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "do-not-leak")
+    out = python_tool("import os; print(sorted(os.environ))")
+    assert "exit code 0" in out and "AWS_SECRET_ACCESS_KEY" not in out
+
+
+def test_evaluate_rules_reports_coverage_per_idiom(env):
+    (env / "pydocs" / "manifest.json").write_text('{"idioms": {"walrus": {"pep": 572}}}')
+    assert evaluate_rules("walrus") == (
+        "walrus: 0 of 2 modern examples matched by its 0 modern rules\n"
+        "  no modern rule matches walrus/modern_01.py: if (n := len(a)) > 10:\n"
+        "  no modern rule matches walrus/modern_02.py: n = len(a)\n"
+        "walrus: no legacy examples in /pydocs"
+    )
+    add_rule(WALRUS)
+    assert evaluate_rules() == (
+        "walrus: 1 of 2 modern examples matched by its 1 modern rules\n"
+        "  walrus matches 1\n"
+        "  no modern rule matches walrus/modern_02.py: n = len(a)\n"
+        "walrus: no legacy examples in /pydocs"
+    )
+
+
+ASSIGN_THEN_TEST = """\
+id: assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: an assignment, tested on a later line
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule: {kind: assignment}
+"""
+
+
+def test_evaluate_rules_scores_legacy_rules_on_legacy_examples(env):
+    (env / "pydocs" / "manifest.json").write_text('{"idioms": {"walrus": {"pep": 572}}}')
+    (env / "pydocs" / "walrus" / "legacy_01.py").write_text("n = len(a)\nif n > 10:\n    pass\n")
+    (env / "pydocs" / "walrus" / "legacy_02.py").write_text("while True:\n    break\n")
+    add_rule(WALRUS)
+    add_rule(ASSIGN_THEN_TEST)
+    assert evaluate_rules("walrus") == (
+        "walrus: 1 of 2 modern examples matched by its 1 modern rules\n"
+        "  walrus matches 1\n"
+        "  no modern rule matches walrus/modern_02.py: n = len(a)\n"
+        "  legacy rule assign-then-test matches walrus/modern_02.py: n = len(a)\n"
+        "walrus: 1 of 2 legacy examples matched by its 1 legacy rules\n"
+        "  assign-then-test matches 1\n"
+        "  no legacy rule matches walrus/legacy_02.py: while True:"
+    )

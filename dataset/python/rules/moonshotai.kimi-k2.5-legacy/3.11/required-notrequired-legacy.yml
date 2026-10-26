@@ -1,0 +1,11 @@
+id: required-notrequired-legacy
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "The workaround for mixed required/missing TypedDict fields: using total=True total=False with inheritance"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  pattern: "class Movie(_MovieBase, total=False):"

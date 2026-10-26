@@ -1,0 +1,19 @@
+id: sentinel-class
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: Bare class used as sentinel
+  modern_from: "3.0"
+  legacy_from: "3.13"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: class_definition
+  all:
+    - not:
+        has:
+          kind: argument_list
+    - has:
+        kind: identifier
+        regex: '^NotGiven$'
+        stopAt: end

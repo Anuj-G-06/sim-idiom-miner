@@ -1,0 +1,14 @@
+id: type-param-defaults-legacy
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "TypeVar/ParamSpec/TypeVarTuple with default= (legacy form)"
+  modern_from: "3.13"
+  legacy_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: $FUNC($NAME, default=$VAL)
+constraints:
+  FUNC:
+    regex: ^(TypeVar|ParamSpec|TypeVarTuple)$

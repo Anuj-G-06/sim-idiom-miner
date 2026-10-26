@@ -1,0 +1,11 @@
+id: union-types-or
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types using X | Y syntax
+  modern_from: "3.10"
+  legacy_from: null
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: "$X | $Y"

@@ -1,0 +1,25 @@
+id: variadic-generics-modern
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple and star-unpacking in generic types (*Ts, Generic[*Shape], Tuple[*Ts])"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        pattern: TypeVarTuple
+        field: function
+    - kind: list_splat
+    - kind: generic_type
+      has:
+        kind: list_splat
+        field: type
+    - kind: subscript
+      has:
+        kind: list_splat
+        field: subscript
+    - pattern: Unpack[$A]

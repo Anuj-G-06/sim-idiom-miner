@@ -1,0 +1,23 @@
+id: template-string
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: template string literal (t-string)
+  modern_from: "3.14"
+  legacy_from: null
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  any:
+    - pattern: t"$STRING_CONTENTS"
+    - pattern: T"$STRING_CONTENTS"
+    - pattern: t"""$STRING_CONTENTS"""
+    - pattern: T"""$STRING_CONTENTS"""
+    - pattern: t'$STRING_CONTENTS'
+    - pattern: T'$STRING_CONTENTS'
+    - pattern: t'''$STRING_CONTENTS'''
+    - pattern: T'''$STRING_CONTENTS'''
+    - pattern: rt"$STRING_CONTENTS"
+    - pattern: Rt"$STRING_CONTENTS"
+    - pattern: rT"$STRING_CONTENTS"
+    - pattern: RT"$STRING_CONTENTS"

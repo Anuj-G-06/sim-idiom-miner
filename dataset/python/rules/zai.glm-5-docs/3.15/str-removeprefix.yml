@@ -1,0 +1,17 @@
+id: str-removeprefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: String method removeprefix()
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      kind: identifier
+      regex: "^removeprefix$"

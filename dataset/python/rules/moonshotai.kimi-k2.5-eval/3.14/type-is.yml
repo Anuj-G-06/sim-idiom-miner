@@ -1,0 +1,13 @@
+id: type-is
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs type narrowing special form for user-defined type guards that narrow in both branches
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    # TypeIs[X] subscript form
+    - kind: generic_type
+      regex: ^TypeIs

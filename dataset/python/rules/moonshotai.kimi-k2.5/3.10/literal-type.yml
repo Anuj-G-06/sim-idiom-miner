@@ -1,0 +1,14 @@
+id: literal-type
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal type for specific values like Literal[4] or Literal["foo"]
+  modern_from: "3.8"
+  legacy_from: null
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: ^Literal$

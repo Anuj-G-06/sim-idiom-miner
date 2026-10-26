@@ -1,0 +1,20 @@
+id: walrus-legacy
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Pre-walrus patterns - assign before conditional or repeated evaluation
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - kind: assignment
+      inside:
+        stopBy: end
+        kind: block
+        has:
+          kind: if_statement
+          has:
+            pattern: $VAR
+      pattern: $VAR = $EXPR

@@ -1,0 +1,18 @@
+id: except-star-multi-unparenthesized
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except* clause with multiple exception types without parentheses
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  all:
+    - kind: except_clause
+    - regex: "^except\\*"
+    - regex: ","
+    - not:
+        has:
+          kind: tuple
+    - not:
+        regex: "as [a-zA-Z_]"

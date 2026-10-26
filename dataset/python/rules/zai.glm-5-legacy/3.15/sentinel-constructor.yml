@@ -1,0 +1,13 @@
+id: sentinel-constructor
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: sentinel() constructor call
+  modern_from: "3.13"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: '^sentinel$'

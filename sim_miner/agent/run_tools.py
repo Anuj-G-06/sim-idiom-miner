@@ -53,7 +53,8 @@ def file_read(path: str) -> str:
     """Read a file, or list a directory, under /pydocs or /rules.
 
     /pydocs holds, per idiom, the PEP(s) as of this Python release
-    (pep-NNNN.rst) and the examples taken from them (example_NN.py), plus
+    (pep-NNNN.rst) and the examples taken from them (modern_NN.py for the
+    idiom's modern form, legacy_NN.py for a form it replaces), plus
     manifest.json describing every example. /rules holds your rules, one
     <rule_id>.yml each.
 
@@ -109,6 +110,7 @@ def python_tool(code: str, version: str | None = None) -> str:
         script = Path(tmp) / "snippet.py"
         script.write_text(code)
         try:
+            # an empty environment: the agent's holds the AWS credentials
             r = subprocess.run(
                 [python, "-I", str(script)],
                 cwd=tmp,
@@ -116,6 +118,7 @@ def python_tool(code: str, version: str | None = None) -> str:
                 text=True,
                 timeout=TIMEOUT,
                 stdin=subprocess.DEVNULL,
+                env={},
             )
         except subprocess.TimeoutExpired:
             return f"error: timed out after {TIMEOUT}s"

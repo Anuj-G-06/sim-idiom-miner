@@ -1,0 +1,15 @@
+id: str-affix-removal-legacy
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "legacy str prefix/suffix removal with startswith/endswitch and slicing"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: call
+      pattern: $OBJ.startswith($ARG)
+    - kind: call
+      pattern: $OBJ.endswith($ARG)

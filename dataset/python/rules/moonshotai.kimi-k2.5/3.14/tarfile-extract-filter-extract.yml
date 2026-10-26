@@ -1,0 +1,12 @@
+id: tarfile-extract-filter-extract
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile extract with filter argument
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  pattern: $OBJ.extract($X, filter=$ARG)

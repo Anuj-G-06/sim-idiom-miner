@@ -1,0 +1,20 @@
+id: builtin-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin generics like list[str], dict[str, int]
+  modern_from: "3.9"
+  legacy_from: null
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    any:
+    - regex: ^list$
+    - regex: ^dict$
+    - regex: ^set$
+    - regex: ^frozenset$
+    - regex: ^tuple$
+    - regex: ^type$

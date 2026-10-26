@@ -1,0 +1,21 @@
+id: explicit-encoding-legacy
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "open() without explicit encoding parameter - the legacy form"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    any:
+      - pattern: open
+      - pattern: io.open
+    field: function
+  not:
+    has:
+      kind: keyword_argument
+      pattern: encoding=$X

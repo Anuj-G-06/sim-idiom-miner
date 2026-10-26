@@ -1,0 +1,15 @@
+id: union-typing-legacy
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union[T1, T2] (legacy, replaced by T1 | T2)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - pattern: Union[$T1, $T2]
+    - pattern: Union[$T1, $T2, $T3]
+    - pattern: typing.Union[$T1, $T2]
+    - pattern: typing.Union[$T1, $T2, $T3]

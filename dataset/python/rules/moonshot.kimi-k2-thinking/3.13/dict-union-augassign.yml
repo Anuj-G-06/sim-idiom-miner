@@ -1,0 +1,12 @@
+id: dict-union-augassign
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict union with |= operator
+  modern_from: "3.9"
+  legacy_from: null
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  regex: \|=$

@@ -1,0 +1,12 @@
+id: async-gen-hooks
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Async generator hooks API (sys.get_asyncgen_hooks/set_asyncgen_hooks)
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  any:
+    - pattern: sys.get_asyncgen_hooks($$$)
+    - pattern: sys.set_asyncgen_hooks($$$)

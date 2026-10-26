@@ -25,7 +25,7 @@ class IdiomSpec(BaseModel):
     title: str
     bucket: str
     kind: Literal["static", "dynamic"]
-    introduced_in: str | None  # None = not version-bound (PEP 8)
+    introduced_in: str | None  # None = not tied to a Python version
     modern: str  # the idiomatic form
     legacy: str | None = None  # the form it replaces; None = no counterpart
     superseded_by: int | None = None  # PEP that later makes this form legacy

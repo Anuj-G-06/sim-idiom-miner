@@ -1,0 +1,15 @@
+id: dict-union
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merge (|) and update (|=) operators
+  modern_from: "3.9"
+  legacy_from: null
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      pattern: $X | $Y
+    - kind: augmented_assignment
+      pattern: $X |= $Y

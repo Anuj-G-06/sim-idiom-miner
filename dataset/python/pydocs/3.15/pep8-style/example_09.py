@@ -1,1 +1,0 @@
-"""Return an ex-parrot."""

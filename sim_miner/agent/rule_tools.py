@@ -4,20 +4,23 @@ Rules live in /rules (RULES_DIR), one <rule_id>.yml each, saved exactly as
 the agent wrote them once they are valid: the Rule model accepts the
 metadata and ast-grep accepts the rule. Every change is one of the five
 `Action`s; what changed when is read from the agent's tool calls, not
-recorded here. Reading a rule is file_read's job.
+recorded here. Reading a rule is file_read's job; evaluate_rules shows how
+the rules do on each idiom's examples.
 """
 
 from __future__ import annotations
 
+import json
 import subprocess
 import tempfile
 from pathlib import Path
 
 import yaml
+from ast_grep_py import SgRoot
 from pydantic import ValidationError
 from strands import tool
 
-from sim_miner.agent.run_tools import TIMEOUT, _rules, ast_grep
+from sim_miner.agent.run_tools import TIMEOUT, _pydocs, _rules, ast_grep
 from sim_miner.schemas.rule import Action, Rule
 
 # the actions modify_rule takes; add and delete have their own tools
@@ -26,6 +29,42 @@ CHANGES = (Action.EXTEND, Action.REPAIR, Action.SUPERSEDE)
 
 def _rule_file(rule_id: str) -> Path:
     return _rules() / f"{rule_id}.yml"
+
+
+def idiom_rules(idiom: str) -> list[tuple[str, dict, str]]:
+    """The saved rules for an idiom: (rule id, ast-grep rule config, kind).
+
+    The kind is "legacy" for a rule with legacy_from set, else "modern".
+    """
+    out = []
+    for f in sorted(_rules().glob("*.yml")):
+        doc = yaml.safe_load(f.read_text())
+        metadata = doc.get("metadata") or {}
+        if metadata.get("idiom_id") == idiom:
+            config = {k: doc[k] for k in ("rule", "constraints", "utils") if k in doc}
+            kind = "legacy" if metadata.get("legacy_from") else "modern"
+            out.append((doc["id"], config, kind))
+    return out
+
+
+def coverage(idiom: str, kind: str) -> list[tuple[Path, list[str]]]:
+    """Each example of the idiom of this kind ("modern" or "legacy") in /pydocs,
+    with the ids of the saved rules, of either kind, that match it."""
+    rules = idiom_rules(idiom)
+    out = []
+    for example in sorted((_pydocs() / idiom).glob(f"{kind}_*.py")):
+        root = SgRoot(example.read_text(), "python").root()
+        out.append((example, [rule_id for rule_id, config, _ in rules if root.find(config)]))
+    return out
+
+
+def first_line(example: Path) -> str:
+    """The example's first line of code, past imports and comments."""
+    for line in example.read_text().splitlines():
+        code = line.strip()
+        if code and not code.startswith(("#", "import ", "from ")):
+            return code[:100]
+    return ""
 
 
 def _problem(rule_yaml: str) -> str | None:
@@ -169,3 +208,39 @@ def run_rules(path: str = ".", rule_ids: list[str] | None = None) -> str:
         return "no rules to run"
     inline = "\n---\n".join(f.read_text() for f in files)
     return ast_grep(["scan", "--inline-rules", inline, path])
+
+
+@tool
+def evaluate_rules(idiom: str | None = None) -> str:
+    """Evaluate the saved rules on the idioms' modern and legacy examples in /pydocs.
+
+    A rule with legacy_from set is a legacy rule, and should match the legacy
+    examples; any other rule is a modern rule, and should match the modern ones.
+
+    Args:
+        idiom: one idiom, e.g. "union-syntax" (default: every idiom in /pydocs/manifest.json).
+
+    Returns:
+        Per idiom and kind: how many of its examples of that kind its rules of
+        that kind match, how many each of those rules matches, the examples none
+        of them matches, and every match by a rule of the other kind.
+    """
+    idioms = [idiom] if idiom else list(json.loads((_pydocs() / "manifest.json").read_text())["idioms"])
+    out = []
+    for i in idioms:
+        rules = idiom_rules(i)
+        for kind, other in (("modern", "legacy"), ("legacy", "modern")):
+            cov = coverage(i, kind)
+            if not cov:
+                out.append(f"{i}: no {kind} examples in /pydocs")
+                continue
+            own = [rule_id for rule_id, _, k in rules if k == kind]
+            matched = sum(any(r in own for r in ids) for _, ids in cov)
+            out.append(f"{i}: {matched} of {len(cov)} {kind} examples matched by its {len(own)} {kind} rules")
+            for rule_id in own:
+                out.append(f"  {rule_id} matches {sum(rule_id in ids for _, ids in cov)}")
+            for e, ids in cov:
+                if not any(r in own for r in ids):
+                    out.append(f"  no {kind} rule matches {i}/{e.name}: {first_line(e)}")
+                out += [f"  {other} rule {r} matches {i}/{e.name}: {first_line(e)}" for r in ids if r not in own]
+    return "\n".join(out)

@@ -1,0 +1,6 @@
+if pid := os.fork():
+    ...
+    # Parent code
+else:
+    ...
+    # Child code

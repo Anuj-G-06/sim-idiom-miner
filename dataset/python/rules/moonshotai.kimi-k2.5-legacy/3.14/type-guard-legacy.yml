@@ -1,0 +1,12 @@
+id: type-guard-legacy
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "484"
+  description: "bool-returning type check functions - the legacy form replaced by TypeGuard"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  regex: "-> bool:"

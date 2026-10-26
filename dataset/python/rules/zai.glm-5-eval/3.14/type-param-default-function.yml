@@ -1,0 +1,13 @@
+id: type-param-default-function
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Function with type parameter having a default value
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: type_parameter
+    regex: '='

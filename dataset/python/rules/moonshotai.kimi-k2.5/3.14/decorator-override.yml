@@ -1,0 +1,13 @@
+id: decorator-override
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: Method decorated with @override from typing
+  modern_from: "3.12"
+  legacy_from: null
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  any:
+    - pattern: "@override"
+    - pattern: "@typing.override"

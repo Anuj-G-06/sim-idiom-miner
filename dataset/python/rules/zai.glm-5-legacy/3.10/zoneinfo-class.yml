@@ -1,0 +1,27 @@
+id: zoneinfo-class
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo class or call
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^ZoneInfo$
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        all:
+          - has:
+              field: object
+              kind: identifier
+              regex: ^ZoneInfo$
+          - has:
+              field: attribute
+              regex: ^(no_cache|from_file|clear_cache)$

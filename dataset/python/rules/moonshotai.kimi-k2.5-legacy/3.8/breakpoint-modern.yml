@@ -1,0 +1,16 @@
+id: breakpoint-modern
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: breakpoint() built-in function call
+  modern_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  pattern: $F()
+  all:
+    - has:
+        kind: identifier
+        regex: "^breakpoint$"
+        stopBy: end

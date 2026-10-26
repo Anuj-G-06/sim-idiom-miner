@@ -1,0 +1,15 @@
+id: type-param-defaults-type-alias-modern
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "Type alias statement with type parameter defaults (type Alias[T = int])"
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: type_alias_statement
+  has:
+    kind: type_parameter
+    field: type_parameters
+    has:
+      kind: ERROR

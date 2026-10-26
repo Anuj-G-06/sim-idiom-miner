@@ -1,0 +1,10 @@
+id: type-alias-type-statement
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "695"
+  description: Type alias statement (type X = ...) - modern syntax for type aliases
+  modern_from: "3.12"
+  derived_from: [type-alias/pep-0695.rst]
+rule:
+  kind: type_alias_statement

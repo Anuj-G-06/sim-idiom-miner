@@ -1,0 +1,21 @@
+id: lazy-imports-legacy
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "Legacy forms of lazy loading imports (inline imports inside functions, TYPE_CHECKING blocks)"
+  modern_from: "3.5"
+  legacy_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  any:
+    - kind: if_statement
+      has:
+        kind: identifier
+        pattern: TYPE_CHECKING
+    - kind: function_definition
+      has:
+        kind: import_statement
+    - kind: function_definition
+      has:
+        kind: import_from_statement

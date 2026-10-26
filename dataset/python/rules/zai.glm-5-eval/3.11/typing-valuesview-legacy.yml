@@ -1,0 +1,20 @@
+id: typing-valuesview-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.ValuesView generic (legacy form, use collections.abc.ValuesView instead)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^ValuesView$
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^ValuesView$

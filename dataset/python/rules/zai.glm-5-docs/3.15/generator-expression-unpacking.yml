@@ -1,0 +1,12 @@
+id: generator-expression-unpacking
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Generator expression with star unpacking
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: generator_expression
+  has:
+    kind: list_splat

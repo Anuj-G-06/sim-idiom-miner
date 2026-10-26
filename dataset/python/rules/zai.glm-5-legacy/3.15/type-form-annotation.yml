@@ -1,0 +1,13 @@
+id: type-form-annotation
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: TypeForm[T] annotation
+  modern_from: "3.14"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: '^TypeForm$'

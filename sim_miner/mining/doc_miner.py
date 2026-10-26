@@ -1,22 +1,25 @@
 """Doc miner: each idiom's PEP, and the examples in it, per Python version.
 
     dataset/python/pydocs/<version>/<idiom_id>/pep-NNNN.rst     the PEP (and any extra_peps) as of the release date
-    dataset/python/pydocs/<version>/<idiom_id>/example_NN.py    its examples that use the idiom
+    dataset/python/pydocs/<version>/<idiom_id>/modern_NN.py     examples of the idiom's modern form
+    dataset/python/pydocs/<version>/<idiom_id>/legacy_NN.py     examples of a form the idiom replaces
     dataset/python/pydocs/<version>/manifest.json               provenance
 
 The PEPs repo is read at its last commit before the release date
 (data/external/python_releases.json). An example is a code block from the PEP
-that runs, unmodified, under that version's interpreter: on its own, or after
-the earlier blocks of its section. When no such example uses the idiom (often
-because the PEP never shows its imports), the examples are instead the single
-code blocks that are valid Python for that version, verbatim, and the manifest
-marks them "runs": false.
+that is valid syntax for that version's interpreter, written verbatim on its
+own and named by its kind (modern_NN.py or legacy_NN.py). A block whose only fault is a body holding nothing but comments
+(`def f():` then `# Body`) gets `...` added and is marked "repaired": true.
+Whether the example also runs is recorded as "runs", not required: most PEP
+snippets never show their imports. Every block that is not written is listed
+under "dropped" in the manifest, with its line in the PEP and the reason.
 
-Whether an example actually uses its idiom was judged by reading it, and is
-recorded in dataset/python/pydocs/review.json: a verdict per example file, and
-per idiom the code blocks judged not to use it, each with the SHA-256 of its
-text. Those are not written, so the rule writer is never shown them. An
-example nobody has read yet is written with null.
+Each block's kind was judged by reading it, and is recorded in
+dataset/python/pydocs/review.json: per example file its kind ("modern" or
+"legacy"), and per idiom the blocks judged to be neither, each with the
+SHA-256 of its text. Only modern and legacy blocks are written, so the rule
+writer is never shown the others. A block nobody has judged yet is not
+written either: the manifest lists it under "unreviewed".
 
     python -m sim_miner.mining.doc_miner              # 3.6 ... 3.15
     python -m sim_miner.mining.doc_miner --python 3.15
@@ -95,13 +98,13 @@ def interpreter(version: str) -> str:
 _HEADING = re.compile(r"^[=\-~^\"'`#*+.]{3,}\s*$")
 
 
-def code_blocks(rst: str) -> list[tuple[str, str]]:
-    """(section title, code) for every literal block, doctest prompts removed."""
-    lines, out, section, i = rst.splitlines(), [], "", 0
+def code_blocks(rst: str) -> list[tuple[int, str]]:
+    """(line in the PEP, code) for every literal block, doctest prompts removed."""
+    lines, out, i = rst.splitlines(), [], 0
     while i < len(lines):
         line = lines[i]
         if line.strip() and i + 1 < len(lines) and _HEADING.match(lines[i + 1]):
-            section, i = line.strip(), i + 2
+            i += 2
             continue
         if not (
             line.rstrip().endswith("::") or re.match(r"\s*\.\. code-block::", line)
@@ -113,6 +116,7 @@ def code_blocks(rst: str) -> list[tuple[str, str]]:
             not lines[j].strip() or re.match(r"\s*:\w[\w-]*:", lines[j])
         ):
             j += 1
+        start = j + 1
         indent = len(lines[j]) - len(lines[j].lstrip()) if j < len(lines) else 0
         body = []
         while j < len(lines) and (
@@ -128,7 +132,7 @@ def code_blocks(rst: str) -> list[tuple[str, str]]:
                 if re.match(r"(>>>|\.\.\.)", l)
             )
         if code.strip():
-            out.append((section, code.rstrip() + "\n"))
+            out.append((start, code.rstrip() + "\n"))
         i = max(j, i + 1)
     return out
 
@@ -170,37 +174,50 @@ def runs(code: str, python: str) -> bool:
             return False
 
 
-def parses(code: str, python: str) -> bool:
-    """Valid syntax for this interpreter's version (nothing is executed)."""
-    return (
-        subprocess.run(
-            [python, "-I", "-c", "import sys; compile(sys.stdin.read(), 'x', 'exec')"],
-            input=code,
-            capture_output=True,
-            text=True,
-            timeout=10,
-        ).returncode
-        == 0
+def syntax_error(code: str, python: str) -> str | None:
+    """Why the code is not valid syntax for this interpreter's version, or None.
+
+    Only parsed, never executed. ast.parse, not compile: `return` or `await`
+    outside a function is a fine snippet, and only compile rejects it.
+    """
+    out = subprocess.run(
+        [python, "-I", "-c", "import ast, sys; ast.parse(sys.stdin.read())"],
+        input=code,
+        capture_output=True,
+        text=True,
+        timeout=10,
     )
+    return out.stderr.strip().splitlines()[-1] if out.returncode else None
 
 
-def valid_blocks(rst: str, python: str) -> list[str]:
+def fill_empty_bodies(code: str) -> str:
+    """Add `...` to every block whose body is only comments, e.g. `def f():` then `# Body`."""
+    lines, out = code.splitlines(), []
+    for i, line in enumerate(lines):
+        out.append(line)
+        if not re.sub(r"#.*", "", line).rstrip().endswith(":"):
+            continue
+        indent = len(line) - len(line.lstrip())
+        body = next(
+            (l for l in lines[i + 1 :] if l.strip() and not l.strip().startswith("#")),
+            None,
+        )
+        if body is None or len(body) - len(body.lstrip()) <= indent:
+            out.append(" " * (indent + 4) + "...")
+    return "\n".join(out) + "\n"
+
+
+def blocks(rst: str, python: str) -> list[tuple[int, str | None, bool, str | None]]:
+    """(line, code, repaired, error) for every block: the code to write, or None and why not."""
     found = []
-    for _, code in code_blocks(rst):
-        if code not in found and parses(code, python):
-            found.append(code)
-    return found
-
-
-def examples(rst: str, python: str) -> list[str]:
-    found, earlier = [], {}
-    for section, code in code_blocks(rst):
-        before = earlier.setdefault(section, [])
-        for candidate in (code, "\n".join(before + [code])):
-            if candidate not in found and runs(candidate, python):
-                found.append(candidate)
-                break
-        before.append(code)
+    for line, code in code_blocks(rst):
+        error = syntax_error(code, python)
+        if error is None:
+            found.append((line, code, False, None))
+        elif syntax_error(filled := fill_empty_bodies(code), python) is None:
+            found.append((line, filled, True, None))
+        else:
+            found.append((line, None, False, error))
     return found
 
 
@@ -216,7 +233,7 @@ def export(version: str) -> dict:
             for f, x in review.get("examples", {}).items()
         },
         **{
-            (i, x["sha256"]): {**x, "uses_idiom": False}
+            (i, x["sha256"]): {**x, "kind": "neither"}
             for i, xs in review.get("rejected", {}).items()
             for x in xs
         },
@@ -247,45 +264,58 @@ def export(version: str) -> dict:
             if n
         ]
         if not names:
-            idioms[spec.idiom_id] = {"pep": spec.pep, "docs": [], "examples": []}
+            idioms[spec.idiom_id] = {
+                "pep": spec.pep,
+                "docs": [],
+                "examples": [],
+                "unreviewed": [],
+                "dropped": [],
+            }
             continue
         folder = out / spec.idiom_id
         folder.mkdir(parents=True)
-        rsts = []
-        for name in names:
-            rsts.append(git("show", f"{p['peps']}:{pep_files[name]}"))
-            (folder / name).write_text(rsts[-1])
         verdict = lambda code: reviewed.get(
             (spec.idiom_id, hashlib.sha256(code.encode()).hexdigest()), {}
         )
-        unique = lambda codes: list(dict.fromkeys(codes))
-        chosen = [
-            (c, True)
-            for c in unique(c for rst in rsts for c in examples(rst, python))
-            if verdict(c).get("uses_idiom") is not False
-        ]
-        if not chosen:  # nothing runnable uses the idiom
-            chosen = [
-                (c, False)
-                for c in unique(c for rst in rsts for c in valid_blocks(rst, python))
-                if verdict(c).get("uses_idiom") is not False
-            ]
-        files = []
-        for code, ran in chosen:
-            name_ = f"example_{len(files) + 1:02d}.py"
-            (folder / name_).write_text(code)
-            files.append(
-                {
-                    "file": f"{spec.idiom_id}/{name_}",
-                    "runs": ran,
-                    "uses_idiom": verdict(code).get("uses_idiom"),
-                    "note": verdict(code).get("note"),
-                }
-            )
+        files, unreviewed, dropped, written = [], [], [], set()
+        for name in names:
+            rst = git("show", f"{p['peps']}:{pep_files[name]}")
+            (folder / name).write_text(rst)
+            for line, code, repaired, error in blocks(rst, python):
+                source = f"{name}:{line}"
+                if code is None:
+                    dropped.append({"source": source, "reason": error})
+                    continue
+                if code in written:
+                    continue  # the same block appears earlier
+                kind = verdict(code).get("kind")
+                written.add(code)
+                if kind is None:
+                    sha = hashlib.sha256(code.encode()).hexdigest()
+                    unreviewed.append({"source": source, "sha256": sha})
+                elif kind == "neither":
+                    reason = f"reviewed: {verdict(code).get('note')}"
+                    dropped.append({"source": source, "reason": reason})
+                else:
+                    n = sum(x["kind"] == kind for x in files) + 1
+                    example = f"{kind}_{n:02d}.py"
+                    (folder / example).write_text(code)
+                    files.append(
+                        {
+                            "file": f"{spec.idiom_id}/{example}",
+                            "kind": kind,
+                            "source": source,
+                            "runs": runs(code, python),
+                            "repaired": repaired,
+                            "note": verdict(code).get("note"),
+                        }
+                    )
         idioms[spec.idiom_id] = {
             "pep": spec.pep,
             "docs": [f"{spec.idiom_id}/{n}" for n in names],
             "examples": files,
+            "unreviewed": unreviewed,
+            "dropped": dropped,
         }
     python_version = subprocess.run(
         [python, "-c", "import sys; print(sys.version.split()[0])"],
@@ -309,10 +339,16 @@ def main(argv=None) -> int:
     ap.add_argument("--python", nargs="+", default=VERSIONS, choices=VERSIONS)
     for version in ap.parse_args(argv).python:
         m = export(version)
-        no_example = sorted(i for i, e in m["idioms"].items() if not e["examples"])
         exs = [x for e in m["idioms"].values() for x in e["examples"]]
-        total, unread = len(exs), sum(x["uses_idiom"] is None for x in exs)
+        kinds = {k: sum(x["kind"] == k for x in exs) for k in ("modern", "legacy")}
+        has = lambda k: {
+            i for i, e in m["idioms"].items() for x in e["examples"] if x["kind"] == k
+        }
+        no_example = sorted(set(m["idioms"]) - has("modern"))
+        unread = sum(len(e["unreviewed"]) for e in m["idioms"].values())
         not_run = sum(not x["runs"] for x in exs)
+        repaired = sum(x["repaired"] for x in exs)
+        dropped = sum(len(e.get("dropped", [])) for e in m["idioms"].values())
         note = (
             ""
             if m["release_state"] == "actual"
@@ -320,11 +356,13 @@ def main(argv=None) -> int:
         )
         print(
             f"Python {version}: peps@{m['peps'][:12]} ({m['release_date']}), interpreter {m['python']}, "
-            f"{total} examples ({not_run} valid but not runnable, {unread} not yet reviewed), "
-            f"{len(m['idioms']) - len(no_example)}/{len(m['idioms'])} idioms have one{note}"
+            f"{kinds['modern']} modern and {kinds['legacy']} legacy examples "
+            f"({not_run} valid but not runnable, {repaired} repaired), "
+            f"{unread} blocks not yet reviewed, {dropped} dropped, "
+            f"{len(has('legacy'))}/{len(m['idioms'])} idioms have a legacy example{note}"
         )
         if no_example:
-            print(f"  no example that uses the idiom: {', '.join(no_example)}")
+            print(f"  no modern example: {', '.join(no_example)}")
     return 0
 
 

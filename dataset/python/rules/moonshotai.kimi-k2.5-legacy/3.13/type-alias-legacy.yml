@@ -1,0 +1,18 @@
+id: type-alias-legacy
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "484"
+  description: "bare assignment type aliases (Type = SomeType) - the legacy implicit form"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  has:
+    kind: identifier
+    field: left
+  not:
+    has:
+      kind: type
+      field: type

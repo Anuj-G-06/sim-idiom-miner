@@ -1,0 +1,20 @@
+id: builtin-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin generic type annotations and runtime generic types (e.g., list[str], dict[str, int], list[str]())
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type)$"
+    - kind: type
+      has:
+        kind: subscript
+        has:
+          kind: identifier
+          regex: "^(list|dict|set|frozenset|tuple|type)$"

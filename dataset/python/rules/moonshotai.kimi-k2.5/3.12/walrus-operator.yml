@@ -1,0 +1,11 @@
+id: walrus-operator
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Assignment expression using the := walrus operator
+  modern_from: "3.8"
+  legacy_from: null
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: named_expression

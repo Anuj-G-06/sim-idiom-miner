@@ -1,0 +1,9 @@
+try:
+    try:
+        ...
+    except SomeError:
+        ...
+        # handle the naked exception
+except* SomeError:
+    ...
+    # handle the exception group

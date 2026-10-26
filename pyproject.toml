@@ -29,5 +29,8 @@ sim = "sim_miner.cli:main"
 [tool.setuptools.packages.find]
 include = ["sim_miner*"]
 
+[tool.setuptools.package-data]
+"sim_miner.agent" = ["system_prompt.txt"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

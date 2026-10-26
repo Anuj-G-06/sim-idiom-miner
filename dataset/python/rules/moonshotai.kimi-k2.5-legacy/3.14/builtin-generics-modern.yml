@@ -1,0 +1,41 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "builtin types (list, dict, etc.) used as generic types with [] subscripts"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        any:
+          - pattern: list
+          - pattern: dict
+          - pattern: set
+          - pattern: frozenset
+          - pattern: tuple
+          - pattern: type
+        field: value
+    - kind: generic_type
+      has:
+        kind: identifier
+        any:
+          - pattern: list
+          - pattern: dict
+          - pattern: set
+          - pattern: frozenset
+          - pattern: tuple
+          - pattern: type
+    - pattern: collections.deque[$A]
+    - pattern: collections.ChainMap[$A]
+    - pattern: collections.Counter[$A]
+    - pattern: collections.OrderedDict[$A]
+    - pattern: collections.defaultdict[$A]
+    - pattern: collections.abc.Generator[$A]
+    - pattern: collections.abc.Mapping[$A]
+    - pattern: collections.abc.Iterable[$A]
+    - pattern: re.Pattern[$A]
+    - pattern: re.Match[$A]

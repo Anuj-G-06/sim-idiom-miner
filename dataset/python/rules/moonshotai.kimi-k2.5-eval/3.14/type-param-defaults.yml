@@ -1,0 +1,37 @@
+id: type-param-defaults
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Type parameter defaults with TypeVar, ParamSpec, TypeVarTuple, and new type parameter syntax
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    # TypeVar with default=... argument
+    - kind: call
+      regex: TypeVar\(.*default=.*\)
+    # ParamSpec with default=... argument
+    - kind: call
+      regex: ParamSpec\(.*default=.*\)
+    # TypeVarTuple with default=... argument
+    - kind: call
+      regex: TypeVarTuple\(.*default=.*\)
+    # Type parameters in type_alias_statement with =
+    - kind: type_alias_statement
+      has:
+        field: type_parameters
+        kind: type_parameter
+        regex: '='
+    # Type parameters in functions with =
+    - kind: function_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+        regex: '='
+    # Type parameters in classes with =
+    - kind: class_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+        regex: '='
