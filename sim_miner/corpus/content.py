@@ -76,18 +76,26 @@ def backfill(repo: Path, git) -> bool:
     `fetch --refetch` alone does nothing here: it honours the filter stored
     in the remote config, so it re-fetches with the same blob:none and the
     repository grows by zero bytes. The filter has to come off first.
+
+    With the filter off, a refetch cut short leaves a clone that looks full,
+    so `sim.backfill` is set before it comes off and unset only once the
+    refetch has finished; while it is set, the next call fetches again.
     """
-    try:
-        current = git(
-            repo, "config", "--get", "remote.origin.partialclonefilter"
-        ).strip()
-    except RuntimeError:
+    def get(key: str) -> str:
+        try:
+            return git(repo, "config", "--get", key).strip()
+        except RuntimeError:
+            return ""
+
+    current = get("remote.origin.partialclonefilter")
+    if not current and get("sim.backfill") != "pending":
         return False  # already a full clone
-    if not current:
-        return False
     try:
-        git(repo, "config", "--unset", "remote.origin.partialclonefilter")
+        if current:
+            git(repo, "config", "sim.backfill", "pending")
+            git(repo, "config", "--unset", "remote.origin.partialclonefilter")
         git(repo, "fetch", "--refetch", "--quiet", "origin", timeout=3600)
+        git(repo, "config", "--unset", "sim.backfill")
     except RuntimeError:
         return False
     return True
