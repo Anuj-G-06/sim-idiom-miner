@@ -4,6 +4,15 @@ import ast
 
 import pytest
 
+# `sim_miner/analysis/pilot_tasks.py` was never committed: .gitignore line 8 is
+# `sim_miner/analysis/`, so it only ever existed on its author's disk, and the
+# package holds a 0-byte __init__.py. This file is therefore the ONLY surviving
+# specification of the pilot classifier, which makes it worth keeping rather
+# than deleting: it pins six tasks, a three-way modern/legacy/other label and a
+# leakage guard. Skipped, not deleted, until the module is restored.
+pytest.importorskip("sim_miner.analysis.pilot_tasks",
+                    reason="sim_miner/analysis/pilot_tasks.py was never committed")
+
 from sim_miner.analysis.pilot_tasks import TASKS
 
 BY_ID = {t.task_id: t for t in TASKS}

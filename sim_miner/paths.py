@@ -79,6 +79,9 @@ CORPUS = PROCESSED / "corpus.jsonl"
 # The dataset: every idiom occurrence, located and attributed. Pairing is
 # an evaluation concern and produces its own output later.
 DATASET = PROCESSED / "instances.jsonl"
+# Spreadsheet views. `cli.cmd_export` has always passed this as --out-dir;
+# it was never defined here, so `sim export` raised AttributeError.
+CSV = PROCESSED / "csv"
 SPLITS = PROCESSED / "splits"
 
 # ---- benchmark assets, one tree per language, committed -------------------

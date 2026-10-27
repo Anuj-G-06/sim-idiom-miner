@@ -34,7 +34,18 @@ class Action(StrEnum):
 
 
 class PythonVersion(StrEnum):
-    """Python 3 releases."""
+    """Python 3 releases.
+
+    StrEnum's default `_generate_next_value_` returns the LOWERCASED MEMBER
+    NAME, so plain `auto()` made `PY3_10` the string `"py3_10"`. Every
+    consumer wants `"3.10"`: `_ver` splits it on ".", `verdict_at` orders
+    versions by it, `to_yaml` writes it, and a rule file names it. The
+    generator below is what makes `auto()` mean the release number.
+    """
+
+    @staticmethod
+    def _generate_next_value_(name, start, count, last_values):
+        return name[2:].replace("_", ".")        # PY3_10 -> "3.10"
 
     PY3_0 = "3.0"
     PY3_1 = "3.1"
@@ -55,7 +66,15 @@ class PythonVersion(StrEnum):
 
 
 class Pep(StrEnum):
-    """The PEPs the taxonomy's idioms come from."""
+    """The PEPs the taxonomy's idioms come from.
+
+    Same trap as PythonVersion: plain `auto()` made `PEP_604` the string
+    `"pep_604"`, and `tests/test_rule_model.py` does `int(p.value)`.
+    """
+
+    @staticmethod
+    def _generate_next_value_(name, start, count, last_values):
+        return name.removeprefix("PEP_")            # PEP_604 -> "604"
 
     PEP_484 = "484"
     PEP_487 = "487"

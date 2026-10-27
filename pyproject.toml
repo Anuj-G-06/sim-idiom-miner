@@ -14,6 +14,12 @@ dependencies = [
     "black>=26.10.1",
 ]
 
+[project.optional-dependencies]
+# The rule-writing agent. Optional because the whole mining and detection
+# pipeline runs without it, and because the agent is normally run inside
+# docker/Dockerfile, which pins the same version.
+agent = ["strands-agents==1.59.0"]
+
 [dependency-groups]
 dev = ["pytest>=8.0"]
 
