@@ -496,6 +496,13 @@ def main(argv: list[str] | None = None) -> int:
             continue
 
         try:
+            # Backfilled before the history walks, not just before the reads
+            # below: `log --numstat -M` and each `show <sha>:<manifest>` need
+            # blob contents too, and on a blobless clone git fetches every
+            # missing one as its own round trip. sabnzbd/sabnzbd's 8,988
+            # commits ran past the 30-minute git timeout that way.
+            if not args.at_head:
+                backfilled = backfill(dest, git)
             timeline = build_timeline(floor_history(dest))
             chain = commit_chain(dest)
             tracked = set(py_files(dest))
@@ -512,9 +519,8 @@ def main(argv: list[str] | None = None) -> int:
             # a blobless clone and batching alone does not help, because each
             # missing blob is its own network round trip. Backfilled first, the
             # same batched read is 0.1 ms -- about 2000x, and the difference
-            # between a 60-minute run and a 1-second one.
-            if not args.at_head:
-                backfilled = backfill(dest, git)
+            # between a 60-minute run and a 1-second one. The backfill is at
+            # the top of this block.
             wanted: list[tuple[str, str]] = []
             for rel in sorted(ever):
                 for sha_c, _when, churn_c in chain.get(rel) or []:

@@ -121,3 +121,23 @@ def test_resume_keeps_what_the_manifest_knew_about_earlier_repos(tmp_path, monke
     manifest = json.loads((tmp_path / "files.manifest.json").read_text(encoding="utf-8"))
     assert [m["full_name"] for m in manifest["repos_done"]] == ["a/one", "b/broken"]
     assert manifest["file_rows"] == 5
+
+
+def test_blobs_are_backfilled_before_any_history_walk_reads_them(tmp_path, monkeypatch):
+    # On a blobless clone, `log --numstat -M` and `show <sha>:<manifest>` fetch
+    # each missing blob as its own round trip. Walked before the backfill,
+    # sabnzbd/sabnzbd's 8,988 first-parent commits passed git's 30-minute
+    # timeout; walked after it, the same reads are local.
+    _write(tmp_path / "candidates.jsonl", ["a/repo"])
+    calls = []
+    monkeypatch.setattr(measure, "clone", lambda name, dest, pin=None: "f" * 40)
+    monkeypatch.setattr(measure, "backfill", lambda repo, git: calls.append("backfill"))
+    monkeypatch.setattr(measure, "floor_history", lambda repo: calls.append("floors") or [])
+
+    def chain(_repo):
+        calls.append("chain")
+        raise RuntimeError("stop here")
+
+    monkeypatch.setattr(measure, "commit_chain", chain)
+    assert _run(tmp_path) == 0
+    assert calls == ["backfill", "floors", "chain"]
