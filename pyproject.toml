@@ -9,7 +9,11 @@ requires-python = ">=3.12"
 
 dependencies = [
     "pydantic>=2.10",
-    "ast-grep-py>=0.39",   # structural matching for detection; tree-sitter based
+    # Structural matching, tree-sitter based. Pinned together: `sim hits` runs
+    # the CLI's one-pass scan and detection the Python bindings, and run 1
+    # found their counts identical at 0.45.3 (300 sampled file versions).
+    "ast-grep-py==0.45.3",
+    "ast-grep-cli==0.45.3",
     "pyyaml>=6.0",         # the detection rules are YAML
     "black>=26.10.1",
 ]
@@ -22,6 +26,12 @@ agent = ["strands-agents==1.59.0"]
 
 [dependency-groups]
 dev = ["pytest>=8.0"]
+notebook = [
+    "ipykernel>=7.4.0",
+    "nbclient>=0.11.0",
+    "pandas>=3.1.0",
+    "plotly>=7.1.0",
+]
 
 [project.scripts]
 sim = "sim_miner.cli:main"
