@@ -25,6 +25,13 @@ class RuleMeta:
     pep: str | None
     modern_from: int | None  # packed version key: 3009 for 3.9
     legacy_from: int | None
+    # Which form of its idiom the rule matches, read against the idiom
+    # catalogue: "new" (modern_from is the PEP's version), "old" (legacy_from
+    # is), or "other" when its versions name neither.
+    form: str = "new"
+
+
+FORMS = ("new", "old")
 
 
 def status(meta: RuleMeta, floor_key: int | None) -> int:
@@ -39,9 +46,15 @@ def status(meta: RuleMeta, floor_key: int | None) -> int:
 
 
 def _judge(counts: dict[str, int], rules: dict[str, RuleMeta], floor_key):
-    """Alive hits per rule -> a status vector, and one per idiom."""
+    """Alive hits per rule -> a status vector, one per idiom, and [new, old] form hits per idiom.
+
+    Status says whether a form suits the floor; the form split says whether
+    the PEP's new form is in the code at all, which status cannot: an old form
+    under a floor below the PEP is judged modern too.
+    """
     vec = [0, 0, 0, 0]
     idioms: dict[str, list[int]] = {}
+    forms: dict[str, list[int]] = {}
     for rule_id, n in counts.items():
         m = rules.get(rule_id)
         if m is None or n <= 0:
@@ -49,7 +62,9 @@ def _judge(counts: dict[str, int], rules: dict[str, RuleMeta], floor_key):
         s = status(m, floor_key)
         vec[s] += n
         idioms.setdefault(m.idiom_id, [0, 0, 0, 0])[s] += n
-    return vec, idioms
+        if m.form in FORMS:
+            forms.setdefault(m.idiom_id, [0, 0])[FORMS.index(m.form)] += n
+    return vec, idioms, forms
 
 
 def rebuild(full_name, commits, files, removals, hits, meta, emit=None):
@@ -128,9 +143,9 @@ def rebuild(full_name, commits, files, removals, hits, meta, emit=None):
         floor = c.get("python_floor_key")
         out_runs = {}
         for run in runs:
-            vec, idioms = _judge(counts[run], meta[run], floor)
+            vec, idioms, forms = _judge(counts[run], meta[run], floor)
             out_runs[run] = {"hits": sum(vec), "files_with_hits": with_hits[run],
-                             "status": vec, "idioms": idioms}
+                             "status": vec, "idioms": idioms, "forms": forms}
             for idiom, iv in idioms.items():
                 rec = life_idioms[run].get(idiom)
                 if rec is None:
@@ -158,7 +173,7 @@ def rebuild(full_name, commits, files, removals, hits, meta, emit=None):
     pin = commits[-1] if commits else {}
     life_runs = {}
     for run in runs:
-        vec, idioms = _judge(counts[run], meta[run], pin.get("python_floor_key"))
+        vec, idioms, _forms = _judge(counts[run], meta[run], pin.get("python_floor_key"))
         for idiom, rec in life_idioms[run].items():
             rec["at_pin"] = idioms.get(idiom, [0, 0, 0, 0])
         fired = {rule for (_s, _p), h in hits.items() for rule in h.get(run, {})}

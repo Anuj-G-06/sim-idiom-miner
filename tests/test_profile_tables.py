@@ -36,3 +36,15 @@ def test_a_repository_whose_files_are_all_removed_stops_counting():
     deltas = {}
     add_corpus_deltas(month_ends([_row("2020-01-01", 1, 5), _row("2020-02-01", 0, 0)]), deltas)
     assert corpus_rows(deltas) == [("2020-01", 1, 1, 5), ("2020-02", 0, 0, 0)]
+
+
+def test_pep_use_is_written_where_a_form_appears_or_disappears():
+    from sim_miner.profile.tables import form_events
+
+    def row(date, forms):
+        return {**_row(date, 1), "runs": {"r": {"status": [0, 0, 0, 0], "forms": forms}}}
+
+    points = month_ends([row("2020-01-05", {"g": [1, 0]}), row("2020-02-01", {"g": [3, 0]}),
+                         row("2020-03-01", {"g": [0, 2]}), row("2020-04-01", {})])
+    assert form_events(points) == [("2020-01", "r", "g", 1, 0), ("2020-03", "r", "g", 0, 1),
+                                   ("2020-04", "r", "g", 0, 0)]

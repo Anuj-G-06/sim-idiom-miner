@@ -135,3 +135,42 @@ def test_month_points_fed_a_row_at_a_time_match_month_deltas():
         points.add(r)
     points.into(b)
     assert a == b
+
+
+def test_hits_are_split_by_whether_their_rule_matches_the_new_or_the_old_form():
+    # "Used" in the paper's figures means a PEP's new form is in the code. A
+    # hit's status cannot say that: an old form judged at a floor below the PEP
+    # is modern too. A rule matching neither form stays out of the split.
+    meta = {"run": {
+        "fstring": RuleMeta("f-strings", "498", 3006, None, "new"),
+        "str-format": RuleMeta("f-strings", "498", 3000, 3006, "old"),
+        "odd": RuleMeta("f-strings", "498", 3005, None, "other"),
+    }}
+    hits = {("c1", "a.py"): {"run": {"fstring": 2, "str-format": 1, "odd": 5}}}
+    rows, _ = rebuild("o/r", COMMITS, [_file("c1", "a.py")], [], hits, meta)
+    assert rows[0]["runs"]["run"]["forms"] == {"f-strings": [2, 1]}
+
+
+def test_a_rules_form_is_read_against_the_idiom_catalogue(tmp_path):
+    import json
+    from sim_miner.profile.run import load_meta
+    folder = tmp_path / "rules" / "runA" / "3.15"
+    folder.mkdir(parents=True)
+
+    def rule(name, modern, legacy=None):
+        m = {"idiom_id": "fstring", "pep": "498", "modern_from": modern}
+        if legacy:
+            m["legacy_from"] = legacy
+        (folder / (name + ".yml")).write_text(json.dumps(
+            {"id": name, "language": "python", "metadata": m, "rule": {"kind": "string"}}),
+            encoding="utf-8")
+
+    rule("new", "3.6")
+    rule("old", "3.0", "3.6")
+    rule("odd", "3.5")
+    catalogue = tmp_path / "idioms"
+    catalogue.mkdir()
+    (catalogue / "static.json").write_text(json.dumps(
+        [{"idiom_id": "fstring", "pep": 498, "introduced_in": "3.6"}]), encoding="utf-8")
+    meta, _ = load_meta(tmp_path / "rules", catalogue)
+    assert {k: m.form for k, m in meta["runA"].items()} == {"new": "new", "old": "old", "odd": "other"}

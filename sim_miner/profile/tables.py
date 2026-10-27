@@ -17,6 +17,8 @@ number added by hand:
     rules.csv             (run, rule): where it fired
     repo_months.csv       (repository, month): its state at month end
     repo_month_hits.csv   (repository, month, run): its hits by status at month end
+    pep_use.csv           (repository, month, run, idiom): where its new or old form
+                          appears in or leaves the code, as 0/1 flags
 
 Months follow `month_deltas` in run.py: a commit's month is its committer
 date's, a date that runs backwards joins the month before it, and a
@@ -50,39 +52,65 @@ def _rows(path: Path):
 
 
 def _slim(r: dict) -> dict:
-    """What these tables read from a timeline row; the per-idiom detail is left behind."""
+    """What these tables read from a timeline row; the per-status idiom detail is left behind."""
     return {"committer_date": r.get("committer_date"), "author_date": r["author_date"],
             "alive_files": r["alive_files"], "alive_sloc": r["alive_sloc"],
             "python_floor": r.get("python_floor"),
-            "runs": {run: {"status": v["status"]} for run, v in r["runs"].items()}}
+            "runs": {run: {"status": v["status"], "forms": v.get("forms", {})}
+                     for run, v in r["runs"].items()}}
 
 
-def _by_repo(path: Path):
-    """timeline.jsonl one repository at a time; profile writes each one's rows together.
-
-    Rows are slimmed as they are read: zulip's would be about 20 KB each whole.
-    """
-    name, rows = None, []
-    for r in _rows(path):
-        if r["full_name"] != name:
-            if rows:
-                yield name, rows
-            name, rows = r["full_name"], []
-        rows.append(_slim(r))
-    if rows:
-        yield name, rows
+def _add_point(points: list, r: dict) -> None:
+    mi = _month(r.get("committer_date") or r["author_date"])
+    if points and mi <= points[-1][0]:  # same month, or a date running backwards
+        points[-1] = (points[-1][0], r)
+    else:
+        points.append((mi, r))
 
 
 def month_ends(rows) -> list[tuple[int, dict]]:
     """(month, the state at its end) for each month a repository changed."""
     points: list[tuple[int, dict]] = []
     for r in rows:
-        mi = _month(r.get("committer_date") or r["author_date"])
-        if points and mi <= points[-1][0]:
-            points[-1] = (points[-1][0], r)
-        else:
-            points.append((mi, r))
+        _add_point(points, r)
     return points
+
+
+def _by_repo(path: Path):
+    """(repository, its month ends) from timeline.jsonl, which holds each one's rows together.
+
+    Only month-end rows are kept, slimmed: zulip has tens of thousands of rows
+    at about 20 KB each once loaded.
+    """
+    name, points = None, []
+    for r in _rows(path):
+        if r["full_name"] != name:
+            if points:
+                yield name, points
+            name, points = r["full_name"], []
+        _add_point(points, _slim(r))
+    if points:
+        yield name, points
+
+
+def form_events(points) -> list[tuple]:
+    """(month, run, idiom, new, old) wherever an idiom's new or old form appears or leaves.
+
+    The flags say whether any hit of a rule matching that form is alive at the
+    month's end. Written only where a flag changes; the state holds until the
+    next row, and a repository's last state runs on.
+    """
+    out, prev = [], {}
+    for mi, r in points:
+        for run, v in r["runs"].items():
+            now = {i: (int(f[0] > 0), int(f[1] > 0)) for i, f in v.get("forms", {}).items()}
+            was = prev.get(run, {})
+            for idiom in sorted(set(now) | set(was)):
+                flags = now.get(idiom, (0, 0))
+                if flags != was.get(idiom, (0, 0)):
+                    out.append((_label(mi), run, idiom, *flags))
+            prev[run] = {i: f for i, f in now.items() if f != (0, 0)}
+    return out
 
 
 def add_corpus_deltas(points, deltas: dict) -> None:
@@ -142,17 +170,17 @@ def main(argv: list[str] | None = None) -> int:
     # ---- per repository, from its timeline: month ends and corpus deltas ----
     deltas: dict[int, list[int]] = {}
     sloc_at_pin: dict[str, int] = {}
-    months_rows, hits_rows = [], []
-    for name, rows in _by_repo(prof / "timeline.jsonl"):
-        points = month_ends(rows)
+    months_rows, hits_rows, use_rows = [], [], []
+    for name, points in _by_repo(prof / "timeline.jsonl"):
         add_corpus_deltas(points, deltas)
+        use_rows.extend((name, *e) for e in form_events(points))
         for mi, r in points:
             label = _label(mi)
             months_rows.append((name, label, r["alive_files"], r["alive_sloc"], r["python_floor"] or ""))
             for run in runs:
                 v = r["runs"][run]["status"]
                 hits_rows.append((name, label, run, *v))
-        sloc_at_pin[name] = rows[-1]["alive_sloc"] if rows else 0
+        sloc_at_pin[name] = points[-1][1]["alive_sloc"] if points else 0
 
     n = {}
     n["corpus_monthly.csv"] = _write_csv(out / "corpus_monthly.csv",
@@ -161,6 +189,8 @@ def main(argv: list[str] | None = None) -> int:
                                       ("full_name", "month", "files", "sloc", "floor"), months_rows)
     n["repo_month_hits.csv"] = _write_csv(out / "repo_month_hits.csv",
                                           ("full_name", "month", "run", *STATUS), hits_rows)
+    n["pep_use.csv"] = _write_csv(out / "pep_use.csv",
+                                  ("full_name", "month", "run", "idiom", "new", "old"), use_rows)
 
     # ---- the corpus by month, per idiom: profile's monthly table, long -------
     def idiom_rows():
@@ -216,10 +246,10 @@ def main(argv: list[str] | None = None) -> int:
           *agg[(run, idiom)]["hits"], agg[(run, idiom)]["first"] or "") for run, idiom in keys))
 
     n["rules.csv"] = _write_csv(out / "rules.csv", (
-        "run", "rule_id", "idiom", "pep", "modern_from", "legacy_from", "versions_fired",
+        "run", "rule_id", "idiom", "pep", "modern_from", "legacy_from", "form", "versions_fired",
         "repos_fired", "repos_at_pin", "hits_at_pin"),
         ((c["run"], c["rule_id"], c["idiom_id"] or "", c["pep"] or "",
-          c["modern_from"] or "", c["legacy_from"] or "", c["versions_fired"],
+          c["modern_from"] or "", c["legacy_from"] or "", c.get("form") or "", c["versions_fired"],
           c["repos_fired"], c["repos_at_pin"], c["hits_at_pin"]) for c in coverage))
 
     # ---- one row of totals ---------------------------------------------------

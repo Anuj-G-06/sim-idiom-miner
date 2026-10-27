@@ -69,8 +69,29 @@ def _key(v):
     return pack(parse(v))
 
 
-def load_meta(rules_root) -> tuple[dict, dict]:
+def catalogue_versions(catalogue_dir) -> dict[str, int]:
+    """idiom_id -> packed version that introduced it, from the idiom catalogue's JSON files."""
+    out: dict[str, int] = {}
+    for f in sorted(Path(catalogue_dir).glob("*.json")) if catalogue_dir else []:
+        for d in json.loads(f.read_text(encoding="utf-8")):
+            if d.get("introduced_in"):
+                out[d["idiom_id"]] = _key(str(d["introduced_in"]))
+    return out
+
+
+def _form(idiom: str, modern_from, legacy_from, introduced: dict[str, int]) -> str:
+    """The new form starts at the PEP's version; the old form is superseded there."""
+    v = introduced.get(idiom)
+    if v is not None and modern_from == v:
+        return "new"
+    if v is not None and legacy_from == v:
+        return "old"
+    return "other"
+
+
+def load_meta(rules_root, catalogue_dir=None) -> tuple[dict, dict]:
     """run -> rule_id -> RuleMeta, from the folders the hits scan used, and their fingerprints."""
+    introduced = catalogue_versions(catalogue_dir)
     meta, prints = {}, {}
     for run, folder in newest_folders(rules_root).items():
         files = sorted(folder.glob("*.yml"))
@@ -79,9 +100,10 @@ def load_meta(rules_root) -> tuple[dict, dict]:
         for f in files:
             doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             m = doc.get("metadata") or {}
+            idiom = m.get("idiom_id") or f.stem
+            modern, legacy = _key(m.get("modern_from")), _key(m.get("legacy_from"))
             meta[run][doc.get("id") or f.stem] = RuleMeta(
-                m.get("idiom_id") or f.stem, m.get("pep"),
-                _key(m.get("modern_from")), _key(m.get("legacy_from")))
+                idiom, m.get("pep"), modern, legacy, _form(idiom, modern, legacy, introduced))
     return meta, prints
 
 
@@ -189,13 +211,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--removals", default=str(paths.FILE_REMOVALS))
     ap.add_argument("--hits", default=str(paths.HITS))
     ap.add_argument("--rules-root", default=str(paths.RULES))
+    ap.add_argument("--catalogue", default=str(paths.LANGUAGE_DIR / "idioms"),
+                    help="idiom catalogue, for which form of its idiom each rule matches")
     ap.add_argument("--out-dir", default=str(paths.PROFILE))
     ap.add_argument("--cache", default=str(paths.CACHE))
     ap.add_argument("--verify", type=int, default=3,
                     help="random commits per repository checked against git ls-tree, beside the pin")
     args = ap.parse_args(argv)
 
-    meta, prints = load_meta(args.rules_root)
+    meta, prints = load_meta(args.rules_root, args.catalogue)
     scanned = Path(args.hits).with_name(Path(args.hits).stem + ".rules.json")
     if scanned.exists():
         used = {k: v["sha256"] for k, v in json.loads(scanned.read_text(encoding="utf-8")).items()}
@@ -270,7 +294,8 @@ def main(argv: list[str] | None = None) -> int:
                     "run": run, "rule_id": rule,
                     "idiom_id": m.idiom_id if m else None, "pep": m.pep if m else None,
                     "modern_from": m.modern_from if m else None,
-                    "legacy_from": m.legacy_from if m else None, **c}) + "\n")
+                    "legacy_from": m.legacy_from if m else None,
+                    "form": m.form if m else None, **c}) + "\n")
     if unscanned:
         print("  %d repositories have no hits rows: %s" % (len(unscanned), ", ".join(unscanned[:5])))
     print("  wrote %s" % out_dir)
