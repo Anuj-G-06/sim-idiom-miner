@@ -52,12 +52,15 @@ def _judge(counts: dict[str, int], rules: dict[str, RuleMeta], floor_key):
     return vec, idioms
 
 
-def rebuild(full_name, commits, files, removals, hits, meta):
+def rebuild(full_name, commits, files, removals, hits, meta, emit=None):
     """(per-time rows, the throughout row) for one repository.
 
     `commits` are its repo_commits rows, `files` its file rows, `removals` its
     file_removals rows, `hits` maps (commit_sha, file_path) to {run: {rule: n}},
-    and `meta` maps run -> rule_id -> RuleMeta.
+    and `meta` maps run -> rule_id -> RuleMeta. With `emit`, each per-time row
+    goes to it as it is made instead of into the returned list, so a long
+    history is never held whole: zulip's 72,110 commits would be about 20 KB a
+    row in memory.
     """
     commits = sorted(commits, key=lambda c: c["commit_order"])
     order = {c["commit_sha"]: c["commit_order"] for c in commits}
@@ -111,6 +114,7 @@ def rebuild(full_name, commits, files, removals, hits, meta):
 
     life_idioms = {run: {} for run in runs}
     rows = []
+    n_rows = 0
     for c in commits:
         todo = events.get(c["commit_order"])
         if not todo:
@@ -138,13 +142,18 @@ def rebuild(full_name, commits, files, removals, hits, meta):
                 for s in range(4):
                     if iv[s] and rec["first_by_status"][s] is None:
                         rec["first_by_status"][s] = c["author_date"]
-        rows.append({
+        row = {
             "full_name": full_name, "commit_sha": c["commit_sha"],
             "commit_order": c["commit_order"], "author_date": c["author_date"],
             "committer_date": c.get("committer_date"), "python_floor": c.get("python_floor"),
             "python_floor_key": floor, "alive_files": len(alive), "alive_sloc": sloc,
             "py_files_total": c.get("py_files_total"), "runs": out_runs,
-        })
+        }
+        n_rows += 1
+        if emit:
+            emit(row)
+        else:
+            rows.append(row)
 
     pin = commits[-1] if commits else {}
     life_runs = {}
@@ -163,7 +172,7 @@ def rebuild(full_name, commits, files, removals, hits, meta):
         "full_name": full_name,
         "first_date": commits[0]["author_date"] if commits else None,
         "pin_date": pin.get("author_date"), "pin_sha": pin.get("commit_sha"),
-        "commits": len(commits), "commits_changing_py": len(rows),
+        "commits": len(commits), "commits_changing_py": n_rows,
         "paths_ever": len({f["file_path"] for f in files}),
         "paths_at_pin": len(alive), "removals": len(removals),
         "pin_floor": pin.get("python_floor"), "unordered_rows": unordered,

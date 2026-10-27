@@ -49,15 +49,26 @@ def _rows(path: Path):
                 yield json.loads(line)
 
 
+def _slim(r: dict) -> dict:
+    """What these tables read from a timeline row; the per-idiom detail is left behind."""
+    return {"committer_date": r.get("committer_date"), "author_date": r["author_date"],
+            "alive_files": r["alive_files"], "alive_sloc": r["alive_sloc"],
+            "python_floor": r.get("python_floor"),
+            "runs": {run: {"status": v["status"]} for run, v in r["runs"].items()}}
+
+
 def _by_repo(path: Path):
-    """timeline.jsonl one repository at a time; profile writes each one's rows together."""
+    """timeline.jsonl one repository at a time; profile writes each one's rows together.
+
+    Rows are slimmed as they are read: zulip's would be about 20 KB each whole.
+    """
     name, rows = None, []
     for r in _rows(path):
         if r["full_name"] != name:
             if rows:
                 yield name, rows
             name, rows = r["full_name"], []
-        rows.append(r)
+        rows.append(_slim(r))
     if rows:
         yield name, rows
 

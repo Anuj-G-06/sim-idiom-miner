@@ -113,3 +113,25 @@ def test_a_repository_counts_in_every_month_until_its_state_changes():
     got = {r["month"]: r["idioms"].get("g") for r in monthly_rows(deltas, ["run"])}
     assert got == {"2020-01": [1, 0, 0, 0, 1], "2020-02": [1, 0, 0, 0, 1],
                    "2020-03": [1, 1, 0, 0, 1], "2020-04": [1, 1, 0, 0, 1]}
+
+
+def test_rows_handed_to_emit_are_the_rows_otherwise_returned():
+    # Streamed so a 72,110-commit history need not sit in memory: zulip's
+    # timeline rows are about 20 KB each once loaded.
+    kept, life = rebuild("o/r", COMMITS, FILES, REMOVALS, HITS, META)
+    seen = []
+    none, streamed = rebuild("o/r", COMMITS, FILES, REMOVALS, HITS, META, emit=seen.append)
+    assert seen == kept and none == []
+    assert streamed == life
+
+
+def test_month_points_fed_a_row_at_a_time_match_month_deltas():
+    from sim_miner.profile.run import MonthPoints
+    rows = [_row("2020-01-05", 1, {"g": [1, 0, 0, 0]}), _row("2020-03-01", 1, {"g": [0, 1, 0, 0]})]
+    a, b = defaultdict(int), defaultdict(int)
+    month_deltas(rows, a)
+    points = MonthPoints()
+    for r in rows:
+        points.add(r)
+    points.into(b)
+    assert a == b

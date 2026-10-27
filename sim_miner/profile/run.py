@@ -120,27 +120,40 @@ def _snapshot(row) -> set:
     return out
 
 
-def month_deltas(rows, deltas) -> int | None:
-    """Add one repository's month-end states to `deltas` as +1 / -1 at its change months.
+class MonthPoints:
+    """One repository's month-end states, fed a timeline row at a time."""
 
-    The last state runs on to the end of the series, so a repository whose
-    last commit was years ago still counts with the code it was left with.
-    Returns the repository's first month.
-    """
-    points: list[tuple[int, set]] = []
-    for r in rows:
+    def __init__(self) -> None:
+        self.points: list[tuple[int, set]] = []
+
+    def add(self, r) -> None:
         mi = _month(r.get("committer_date") or r["author_date"])
-        if points and mi <= points[-1][0]:  # same month, or a date running backwards
-            points[-1] = (points[-1][0], _snapshot(r))
+        if self.points and mi <= self.points[-1][0]:  # same month, or a date running backwards
+            self.points[-1] = (self.points[-1][0], _snapshot(r))
         else:
-            points.append((mi, _snapshot(r)))
-    for k, (mi, snap) in enumerate(points):
-        nxt = points[k + 1][0] if k + 1 < len(points) else None
-        for e in snap:
-            deltas[(mi, e)] += 1
-            if nxt is not None:
-                deltas[(nxt, e)] -= 1
-    return points[0][0] if points else None
+            self.points.append((mi, _snapshot(r)))
+
+    def into(self, deltas) -> int | None:
+        """Add the states to `deltas` as +1 / -1 at their change months; returns the first month.
+
+        The last state runs on to the end of the series, so a repository whose
+        last commit was years ago still counts with the code it was left with.
+        """
+        for k, (mi, snap) in enumerate(self.points):
+            nxt = self.points[k + 1][0] if k + 1 < len(self.points) else None
+            for e in snap:
+                deltas[(mi, e)] += 1
+                if nxt is not None:
+                    deltas[(nxt, e)] -= 1
+        return self.points[0][0] if self.points else None
+
+
+def month_deltas(rows, deltas) -> int | None:
+    """Add one repository's month-end states to `deltas`; see MonthPoints."""
+    points = MonthPoints()
+    for r in rows:
+        points.add(r)
+    return points.into(deltas)
 
 
 def monthly_rows(deltas, runs) -> list[dict]:
@@ -161,8 +174,9 @@ def monthly_rows(deltas, runs) -> list[dict]:
             for e, n in running.items():
                 if len(e) == 3 and e[0] == run and n:
                     idioms[e[1]][e[2]] = n
+            # Sorted: the snapshot sets give a different order in every process.
             out.append({"month": label, "run": run, "repos_alive": running[("alive",)],
-                        "idioms": dict(idioms)})
+                        "idioms": dict(sorted(idioms.items()))})
     return out
 
 
@@ -210,14 +224,24 @@ def main(argv: list[str] | None = None) -> int:
                 unscanned.append(name)
             got = {k: read(tables[k], idx[k].get(name, [])) for k in tables}
             hits = {(h["commit_sha"], h["file_path"]): h["hits"] for h in got["hits"]}
-            rows, life = rebuild(name, got["commits"], got["files"], got["removals"], hits, meta)
+            # Each row is written as it is made, keeping only what verify and
+            # the monthly series need: a long history is never held whole.
+            rows, points = [], MonthPoints()
+
+            def emit(r):
+                tl.write(json.dumps(r) + "\n")
+                rows.append({"commit_sha": r["commit_sha"], "alive_files": r["alive_files"]})
+                points.add(r)
+
+            _, life = rebuild(name, got["commits"], got["files"], got["removals"], hits, meta,
+                              emit=emit)
+            del got
             life["hits_scanned"] = name in idx["hits"]
             life["pin_matches_tree"] = life["paths_at_pin"] == pinned_files.get(name)
             life["verify"] = verify(Path(args.cache) / name.replace("/", "__"), rows,
                                     args.verify, name)
-            tl.writelines(json.dumps(r) + "\n" for r in rows)
             lt.write(json.dumps(life) + "\n")
-            month_deltas(rows, deltas)
+            points.into(deltas)
             for run in runs:
                 fired = defaultdict(int)
                 for h in hits.values():
