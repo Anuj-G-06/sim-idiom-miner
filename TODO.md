@@ -3,11 +3,6 @@
 Ordered by priority, and within each priority in the order to work in. Each item links its issue,
 which holds the evidence and a checklist. Updated 2026-10-27, after run 1.
 
-## Waiting on a person
-
-- Merge #19, then #20, then #33 (run 1). All three merge cleanly; `main` has not moved since they
-  branched. The merges were left for review.
-
 ## High: could change run 1's conclusions
 
 1. Audit the agent rules that fire in every repository or disagree between runs, and fix their
@@ -43,6 +38,6 @@ which holds the evidence and a checklist. Updated 2026-10-27, after run 1.
 
 ## Done
 
-- Run 1 (#33): all 188 pinned repositories measured at their pins, scanned with the 671 rules of
+- Run 1 (#33, merged 2026-10-27 after #19 and #20): all 188 pinned repositories measured at their pins, scanned with the 671 rules of
   the eight agent runs, and profiled per time and over each whole history, with every check
   passing. The analysis is in `notebooks/run1_profile.ipynb` and `notebooks/run1_peps.ipynb`.
