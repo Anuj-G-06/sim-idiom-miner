@@ -321,6 +321,29 @@ def commit_chain(repo: Path) -> dict[str, list]:
     return parse_commit_chain(log)
 
 
+# File versions read and turned into rows at a time. One read for the whole
+# repository held every version of every file in memory at once: 2.2 GB for
+# a single repository in run 1, with zulip/zulip's 72,110 commits to come.
+READ_BATCH = 5000
+
+
+def batches(paths: list[str], chain: dict[str, list], size: int):
+    """`paths` in order, grouped so a group holds about `size` versions.
+
+    A path is never split across groups, so one larger than `size` is a group
+    of its own.
+    """
+    group, n = [], 0
+    for rel in paths:
+        group.append(rel)
+        n += len(chain[rel])
+        if n >= size:
+            yield group
+            group, n = [], 0
+    if group:
+        yield group
+
+
 def already_measured(path: Path) -> set[str]:
     """Repositories already written to an output file, for --resume.
 
@@ -520,22 +543,26 @@ def main(argv: list[str] | None = None) -> int:
             # missing blob is its own network round trip. Backfilled first, the
             # same batched read is 0.1 ms -- about 2000x, and the difference
             # between a 60-minute run and a 1-second one. The backfill is at
-            # the top of this block.
-            wanted: list[tuple[str, str]] = []
-            for rel in sorted(ever):
-                for sha_c, _when, churn_c in chain.get(rel) or []:
-                    if churn_c.get("change_kind") != "D":
-                        wanted.append((sha_c, rel))
-            blobs = {} if args.at_head else read_many(dest, wanted)
+            # the top of this block. Read READ_BATCH versions at a time, so
+            # memory holds one batch of contents rather than the history.
+            # Paths the walked window never touched have no versions to read.
+            todo = [rel for rel in sorted(ever) if chain.get(rel)]
+            groups = batches(todo, chain, READ_BATCH)
+            loaded: set[str] = set()
 
             n = 0
             missing = 0
             mine: list[dict] = []  # this repo's rows, for its profile
             head_text: dict[str, str] = {}
-            for rel in sorted(ever):
-                entries = chain.get(rel) or []
-                if not entries:
-                    continue  # never touched in the window we walked
+            for rel in todo:
+                if rel not in loaded:
+                    group = next(groups)
+                    loaded = set(group)
+                    wanted = [(sha_c, p) for p in group
+                              for sha_c, _when, churn_c in chain[p]
+                              if churn_c.get("change_kind") != "D"]
+                    blobs = {} if args.at_head else read_many(dest, wanted)
+                entries = chain[rel]
                 # The chain is newest-first, so the LAST entry is the file's
                 # first appearance in the walked window and `ordinal` counts
                 # forward from it.
