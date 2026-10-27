@@ -5,6 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 
+# Same guard as test_agent_tools.py: `strands` is the optional `agent` extra,
+# and an ImportError here would abort collection for the whole suite.
+pytest.importorskip("strands", reason="install the 'agent' extra to run these")
+
 from sim_miner.agent.rule_writer import TOOLS, ToolCallLog, task
 
 

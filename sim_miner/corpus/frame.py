@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -27,14 +28,46 @@ _D = Path(__file__).resolve().parents[2] / "data"
 from ..runconfig import load_config
 from .gates import apply_gates, gate_config
 from .funnel import Funnel
-from .github import search_repos, to_candidate
+from .github import count_repos, search_page, search_repos, to_candidate
+from .sampling import CAP, band_expr, choose_pages, parse_band, split_band
 
 HERE = Path(__file__).resolve().parent.parent
 
-# Sampling the frame in star bands rather than taking the top N by stars: GitHub
-# caps any single query at 1,000 results, and "top N" would make the corpus even
-# more popularity-skewed than the gate already does.
+# Star bands exist because GitHub caps any single query at 1,000 results. The
+# bands alone are not enough: every one of them holds more than 1,000 Python
+# repositories, so a banded query still returns the band's ceiling. Spreading
+# the draw across each band is `_spread_over_band`, gated on frame.sample.
 DEFAULT_BANDS = ["500..999", "1000..2499", "2500..9999", ">=10000"]
+
+
+def _spread_over_band(band: str, args, seed: int) -> list[dict]:
+    """Sample across a whole star band instead of skimming its top.
+
+    One query cannot do it: GitHub caps a search at 1,000 results and the
+    500-999 band holds over 11,000 Python repositories, so `sort=stars` plus
+    "take the first N" returns the band's ceiling every time. The band is
+    split into sub-ranges small enough to be seen whole, pages are drawn
+    across them in proportion to how many repositories each holds, and the
+    pooled result is sampled down to `--per-band`.
+
+    See sim_miner/corpus/sampling.py for the two pure functions this drives.
+    """
+    lo, hi = parse_band(band)
+    q_of = lambda a, b: "language:%s fork:false stars:%s" % (  # noqa: E731
+        args.language, band_expr(a, b))
+    pieces = split_band(lo, hi, lambda a, b: count_repos(q_of(a, b)))
+    over = sum(1 for _, _, n in pieces if n >= CAP)
+    print("[%d pieces%s] " % (len(pieces), ", %d over cap" % over if over else ""),
+          end="", flush=True)
+
+    pool: list[dict] = []
+    for idx, page in choose_pages(pieces, args.per_band, seed):
+        p_lo, p_hi, _ = pieces[idx]
+        pool.extend(search_page(q_of(p_lo, p_hi), page))
+
+    uniq = list({it["full_name"]: it for it in pool}.values())
+    rng = random.Random("%s:%s" % (seed, band))
+    return rng.sample(uniq, min(args.per_band, len(uniq)))
 
 
 def build_argparser() -> argparse.ArgumentParser:
@@ -94,11 +127,18 @@ def main(argv: list[str] | None = None) -> int:
     # ---- stage 1: frame -------------------------------------------------
     hits: dict[str, dict] = {}
     queries = []
+    seed = run["frame"].get("seed") or 0
+    spread = run["frame"].get("sample") == "random"
     for band in args.bands:
         q = "language:%s fork:false stars:%s" % (args.language, band)
         queries.append(q)
         print("  frame  %-46s " % q, end="", flush=True)
-        items = search_repos(q, args.per_band)
+        if not spread:
+            # `sample: top`: the old behaviour, kept so a published corpus can
+            # still be reproduced by naming the config that produced it.
+            items = search_repos(q, args.per_band)
+        else:
+            items = _spread_over_band(band, args, seed)
         for it in items:
             hits.setdefault(it["full_name"], it)
         print("%d" % len(items))

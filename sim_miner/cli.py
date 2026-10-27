@@ -1,6 +1,7 @@
 """One entry point for the whole pipeline.
 
     sim mine        stages 1-2   frame GitHub, apply the hard gates
+    sim manifest    pin the frame to commit SHAs so it can be shared
     sim measure     stages 3-4   clone, read each file at each commit
     sim rank        stages 5-6   rank on the measured columns, cut to N
     sim dataset     find every occurrence, attribute it to a PEP
@@ -47,6 +48,13 @@ def cmd_mine(a) -> int:
     )
 
 
+def cmd_manifest(a) -> int:
+    """Pin the frame. Cheap: one `git ls-remote` per repo, never a clone."""
+    argv = ["--candidates", str(paths.CANDIDATES), "--cache", str(paths.CACHE),
+            "--out", str(paths.EXTERNAL / "corpus-manifest.jsonl")]
+    return _corpus("manifest", argv)
+
+
 def cmd_measure(a) -> int:
     argv = [
         "--corpus",
@@ -64,6 +72,8 @@ def cmd_measure(a) -> int:
         argv += ["--repos", str(a.repos)]
     if a.at_head:
         argv += ["--at-head"]
+    if a.resume:
+        argv += ["--resume"]
     return _corpus("measure", argv)
 
 
@@ -166,6 +176,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--per-band", type=int, default=110)
     p.set_defaults(fn=cmd_mine)
 
+    p = sub.add_parser("manifest", help="pin the frame to commit SHAs")
+    p.set_defaults(fn=cmd_manifest)
+
     p = sub.add_parser("measure", help="stages 3-4: clone + measure per commit")
     p.add_argument("--repos", type=int, default=0, help="only the first N")
     p.add_argument(
@@ -173,6 +186,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="read files at HEAD instead of at their own commit. "
         "Faster and wrong for any temporal question.",
+    )
+    p.add_argument(
+        "--resume",
+        action="store_true",
+        help="append, skipping repositories already measured",
     )
     p.set_defaults(fn=cmd_measure)
 
@@ -200,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--per-band", type=int, default=110)
     p.add_argument("--repos", type=int, default=0)
     p.add_argument("--at-head", action="store_true")
+    p.add_argument("--resume", action="store_true")
     p.add_argument("--target", type=int, default=50)
     p.add_argument("--peps", type=int, nargs="*", default=None)
     p.add_argument("--csv", action="store_true")
