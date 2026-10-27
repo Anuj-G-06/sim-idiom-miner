@@ -43,7 +43,7 @@ def _git(repo, *args):
     subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
 
 
-def test_a_repository_is_scanned_at_each_commit_and_counted_per_run(tmp_path):
+def _scan_two_versions(tmp_path):
     repo = tmp_path / "cache" / "o__r"
     repo.mkdir(parents=True)
     _git(repo, "init", "-q")
@@ -64,8 +64,33 @@ def test_a_repository_is_scanned_at_each_commit_and_counted_per_run(tmp_path):
                     "--out", str(out), "--workers", "1"])
     assert rc == 0
     rows = [json.loads(l) for l in out.read_text(encoding="utf-8").splitlines()]
+    return rows, (tmp_path / "hits.done").read_text(encoding="utf-8").split()
+
+
+def test_a_repository_is_scanned_at_each_commit_and_counted_per_run(tmp_path):
+    rows, done = _scan_two_versions(tmp_path)
     assert [r["hits"] for r in rows] == [
         {"runA": {"x-name": 1}, "runB": {"x-name": 1}},
         {"runA": {"x-name": 2}, "runB": {"x-name": 2}},
     ]
-    assert (tmp_path / "hits.done").read_text(encoding="utf-8").split() == ["o/r"]
+    assert done == ["o/r"]
+
+
+def test_a_repository_split_over_several_jobs_is_done_once_all_are_written(tmp_path, monkeypatch):
+    # One job per repository left zulip/zulip's versions on a single worker
+    # for hours while the rest sat idle.
+    monkeypatch.setattr(hits, "CHUNK", 1)
+    rows, done = _scan_two_versions(tmp_path)
+    assert [r["hits"]["runA"] for r in rows] == [{"x-name": 1}, {"x-name": 2}]
+    assert done == ["o/r"]
+
+
+def test_a_long_history_is_split_into_jobs_of_at_most_chunk_versions(tmp_path, monkeypatch):
+    files = tmp_path / "files.jsonl"
+    files.write_text("".join(json.dumps({"full_name": n, "commit_sha": s, "file_path": "a.py"}) + "\n"
+                             for n, s in [("o/r", "1"), ("o/r", "2"), ("o/r", "3"), ("p/q", "4")]),
+                     encoding="utf-8")
+    monkeypatch.setattr(hits, "CHUNK", 2)
+    jobs = list(hits._jobs(files, "cache", set()))
+    # (repository, how many jobs it has, versions in this job)
+    assert [(j[0], j[1], len(j[2])) for j in jobs] == [("o/r", 2, 2), ("o/r", 2, 1), ("p/q", 1, 1)]

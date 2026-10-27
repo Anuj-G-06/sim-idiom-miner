@@ -30,7 +30,9 @@ from ..corpus.version import parse as parse_version
 from .build import read_repo_content
 from .detect import count, load_rules
 
-# File versions read from git at once, so a long history need not fit in memory.
+# File versions per job, read from git at once, so a long history need not
+# fit in memory and spreads over the workers. One job per repository left
+# zulip/zulip's history on a single worker for hours while the rest sat idle.
 CHUNK = 2000
 
 
@@ -63,29 +65,34 @@ def _init(rules_root, runs) -> None:
     _RULES = load_runs(rules_root, runs)
 
 
-def _scan(job) -> tuple[str, list[dict]]:
-    full_name, pairs, cache = job
-    repo = Path(cache) / full_name.replace("/", "__")
+def _scan(job) -> tuple[str, int, list[dict]]:
+    full_name, parts, pairs, cache = job
+    blobs = read_repo_content(Path(cache) / full_name.replace("/", "__"), pairs)
     rows = []
-    for i in range(0, len(pairs), CHUNK):
-        part = pairs[i : i + CHUNK]
-        blobs = read_repo_content(repo, part)
-        for sha, path in part:
-            text = blobs.get((sha, path))
-            if text is None:
-                continue
-            by_run: dict[str, dict[str, int]] = {}
-            for key, n in count(text, _RULES).items():
-                run, _, rule_id = key.partition("/")
-                by_run.setdefault(run, {})[rule_id] = n
-            rows.append(
-                {"full_name": full_name, "commit_sha": sha, "file_path": path, "hits": by_run}
-            )
-    return full_name, rows
+    for sha, path in pairs:
+        text = blobs.get((sha, path))
+        if text is None:
+            continue
+        by_run: dict[str, dict[str, int]] = {}
+        for key, n in count(text, _RULES).items():
+            run, _, rule_id = key.partition("/")
+            by_run.setdefault(run, {})[rule_id] = n
+        rows.append(
+            {"full_name": full_name, "commit_sha": sha, "file_path": path, "hits": by_run}
+        )
+    return full_name, parts, rows
 
 
 def _jobs(files: Path, cache: str, skip: set[str]):
-    """One job per repository, streamed: measure writes each repo's rows together."""
+    """Each repository's versions in jobs of at most CHUNK, tagged with how many it has."""
+    for name, pairs in _repos(files, skip):
+        parts = -(-len(pairs) // CHUNK)
+        for i in range(parts):
+            yield name, parts, pairs[i * CHUNK : (i + 1) * CHUNK], cache
+
+
+def _repos(files: Path, skip: set[str]):
+    """(repository, its versions), streamed: measure writes each repo's rows together."""
     name, pairs, seen = None, [], set()
     with files.open(encoding="utf-8") as fh:
         for line in fh:
@@ -94,14 +101,14 @@ def _jobs(files: Path, cache: str, skip: set[str]):
             r = json.loads(line)
             if r["full_name"] != name:
                 if name is not None and name not in skip:
-                    yield name, pairs, cache
+                    yield name, pairs
                 if r["full_name"] in seen:
                     raise ValueError("%s's rows are not contiguous in %s" % (r["full_name"], files))
                 name, pairs = r["full_name"], []
                 seen.add(name)
             pairs.append((r["commit_sha"], r["file_path"]))
     if name is not None and name not in skip:
-        yield name, pairs, cache
+        yield name, pairs
 
 
 def _rule_manifest(dest: Path, rules_root, runs) -> None:
@@ -155,17 +162,27 @@ def main(argv: list[str] | None = None) -> int:
         _init(args.rules_root, args.runs)
         results = map(_scan, jobs)
     n_repos = n_rows = 0
+    left: dict[str, int] = {}
+    got: dict[str, int] = {}
     with out.open(mode, encoding="utf-8") as fh, done_log.open(mode, encoding="utf-8") as dl:
-        for full_name, rows in results:
-            # A repository's rows, then its name in the done log, each flushed:
-            # a name in the log means its rows are complete.
+        for full_name, parts, rows in results:
+            # Each job's rows, flushed, and a repository's name in the done log
+            # once all its jobs' rows are: a name in the log means its rows are
+            # complete. Jobs finish out of order, so a repository's rows need
+            # not be contiguous; resume purges any repository not in the log.
             fh.writelines(json.dumps(r) + "\n" for r in rows)
             fh.flush()
+            n_rows += len(rows)
+            left[full_name] = left.get(full_name, parts) - 1
+            got[full_name] = got.get(full_name, 0) + len(rows)
+            if left[full_name]:
+                continue
+            del left[full_name]
             dl.write(full_name + "\n")
             dl.flush()
             n_repos += 1
-            n_rows += len(rows)
-            print("  %4d  %-40s %7d versions" % (n_repos, full_name[:40], len(rows)), flush=True)
+            print("  %4d  %-40s %7d versions" % (n_repos, full_name[:40], got.pop(full_name)),
+                  flush=True)
     if pool:
         pool.close()
         pool.join()
