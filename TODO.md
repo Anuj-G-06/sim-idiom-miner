@@ -20,21 +20,21 @@ which holds the evidence and a checklist. Updated 2026-10-27, after run 1.
 
 ## Medium: weakens a claim or a figure
 
-8. Check declared floors against a hand-read sample (#27).
-9. Paper figures from run 1's tables; two draft captions disagree with the data (#28).
-10. A citable snapshot id (#12).
-11. Finish the corpus: re-run `sim benchmark` once #29 is fixed, and confirm the funnel (#13).
-12. Corpus gaps: non-software repositories and the unvalidated star gate (#14).
-13. Precision of the earlier rule set (#6), duplicated detection rules (#9), evaluation (#10) and
+1. Check declared floors against a hand-read sample (#27).
+2. Paper figures from run 1's tables; two draft captions disagree with the data (#28).
+3. A citable snapshot id (#12).
+4. Finish the corpus: re-run `sim benchmark` once #29 is fixed, and confirm the funnel (#13).
+5. Corpus gaps: non-software repositories and the unvalidated star gate (#14).
+6. Precision of the earlier rule set (#6), duplicated detection rules (#9), evaluation (#10) and
     the pairing baseline (#5).
 
 ## Low: engineering and process
 
-14. `sim dataset` loads zero rules and would overwrite `processed/instances.jsonl` (#29).
-15. End-to-end tests for profile, tables and the notebooks (#30).
-16. Reproduction steps and a data archive for run 1 (#31).
-17. `[build-system]` in `pyproject.toml` (#32).
-18. Dataset schema (#8) and splits by repository (#11).
+1. `sim dataset` loads zero rules and would overwrite `processed/instances.jsonl` (#29).
+2. End-to-end tests for profile, tables and the notebooks (#30).
+3. Reproduction steps and a data archive for run 1 (#31).
+4. `[build-system]` in `pyproject.toml` (#32).
+5. Dataset schema (#8) and splits by repository (#11).
 
 ## Done
 
