@@ -105,3 +105,39 @@ def test_the_file_list_comes_from_the_tree_not_the_index():
     assert PY_FILES_ARGS[0] == "ls-tree", PY_FILES_ARGS
     assert "ls-files" not in PY_FILES_ARGS
     assert "-r" in PY_FILES_ARGS and "--name-only" in PY_FILES_ARGS
+
+
+def _config_git(config, failures):
+    """A git that keeps config in a dict and fails the next fetch per entry in `failures`."""
+    def git(repo, *args, timeout=None):
+        if args[:2] == ("config", "--get"):
+            if args[2] not in config:
+                raise RuntimeError("")
+            return config[args[2]] + "\n"
+        if args[:2] == ("config", "--unset"):
+            config.pop(args[2], None)
+            return ""
+        if args[0] == "config":
+            config[args[1]] = args[2]
+            return ""
+        if args[0] == "fetch":
+            if failures:
+                failures.pop()
+                raise RuntimeError("interrupted")
+            return ""
+        raise AssertionError(args)
+    return git
+
+
+def test_an_interrupted_backfill_is_fetched_again_next_time(tmp_path):
+    # The filter came off before the refetch, so a refetch cut short left a
+    # clone that looked full: the next run skipped the backfill and fetched
+    # every missing blob as its own round trip. Run 1 hit this on
+    # LMCache/LMCache when its measurement was stopped mid-fetch.
+    from sim_miner.corpus.content import backfill
+    config = {"remote.origin.partialclonefilter": "blob:none"}
+    git = _config_git(config, [True])
+    assert backfill(tmp_path, git) is False      # interrupted
+    assert backfill(tmp_path, git) is True       # so fetched again
+    assert config == {}
+    assert backfill(tmp_path, git) is False      # and a full clone is left alone

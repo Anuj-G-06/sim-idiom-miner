@@ -366,3 +366,52 @@ def test_a_file_at_its_first_commit_is_zero_days_old():
     )
     assert r["file_age_days"] == 0 and r["commit_ordinal"] == 0
     assert r["lines_added"] == 0 and r["change_kind"] is None
+
+
+from sim_miner.corpus.file_table import removals
+
+# A deletion, and an earlier rename, as `git log --raw` prints them.
+CHANGE_LOG = (
+    "@@@cc3\t2024-03-01T10:00:00+00:00\n"
+    ":100644 000000 abc1234 0000000 D\tpkg/gone.py\n"
+    "@@@bb2\t2023-02-01T10:00:00+00:00\n"
+    ":100644 100644 abc1234 def5678 R091\tpkg/old.py\tpkg/new.py\n"
+)
+
+
+def test_a_rename_remembers_the_path_it_came_from():
+    # The chain keys a rename by its NEW name, so without this the old path
+    # never records that it stopped existing.
+    chain = parse_commit_chain(CHANGE_LOG)
+    assert chain["pkg/new.py"][0][2]["renamed_from"] == "pkg/old.py"
+
+
+def test_removals_date_when_each_path_stopped_existing():
+    # Rebuilding a repo as it stood at a past commit needs to know when every
+    # path left it. Without these events a deleted or renamed-away file stays
+    # alive in every later snapshot.
+    got = removals("o/r", parse_commit_chain(CHANGE_LOG))
+    assert [(r["file_path"], r["how"], r["renamed_to"], r["commit_sha"]) for r in got] == [
+        ("pkg/old.py", "renamed", "pkg/new.py", "bb2"),
+        ("pkg/gone.py", "deleted", None, "cc3"),
+    ]
+    assert got[0]["full_name"] == "o/r"
+    assert got[0]["author_date"] == "2023-02-01T10:00:00+00:00"
+
+
+def test_numstat_rename_notation_resolves_to_the_new_path():
+    # `--numstat -M` prints a rename as "old => new" or "dir/{a => b}/f.py".
+    # Read literally, each became a path of its own: JohnHammond/katana had
+    # 80 such phantom paths, and the renamed file lost its churn to them.
+    log = (
+        "@@@aa1\t2024-01-01T00:00:00+00:00\n"
+        ":100644 100644 abc1234 def5678 R090\thook.py\tkatana/hook.py\n"
+        ":100644 100644 abc1234 def5678 R100\tunits/binexp/stdin.py\tunits/pwnage/stdin.py\n"
+        "3\t1\thook.py => katana/hook.py\n"
+        "0\t0\tunits/{binexp => pwnage}/stdin.py\n"
+    )
+    chain = parse_commit_chain(log)
+    assert sorted(chain) == ["katana/hook.py", "units/pwnage/stdin.py"]
+    churn = chain["katana/hook.py"][0][2]
+    assert (churn["lines_added"], churn["lines_deleted"]) == (3, 1)
+    assert churn["renamed_from"] == "hook.py"

@@ -233,6 +233,10 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
             path = paths[-1]  # for a rename, the NEW name
             pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
             pending[path]["change_kind"] = kind
+            if kind == "R" and len(paths) == 2:
+                # Keyed by the new name, so the old one would otherwise never
+                # record that it stopped existing. See removals().
+                pending[path]["renamed_from"] = paths[0]
             continue
 
         parts = line.split("	")
@@ -245,7 +249,7 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
             )
             continue
         if len(parts) >= 3:
-            add_s, del_s, path = parts[0], parts[1], parts[-1]
+            add_s, del_s, path = parts[0], parts[1], _numstat_path(parts[-1])
             if not path:
                 continue
             e = pending.setdefault(path, {"lines_added": 0, "lines_deleted": 0})
@@ -264,3 +268,56 @@ def parse_commit_chain(git_log: str) -> dict[str, list[tuple]]:
 def parse_last_touch(git_log: str) -> dict[str, tuple[str, dt.date]]:
     """Head of each chain - the commit that last touched each file."""
     return {p: entries[0] for p, entries in parse_commit_chain(git_log).items()}
+
+
+def removals(full_name: str, chain: dict[str, list[tuple]]) -> list[dict]:
+    """When each .py path stopped existing: deleted, or renamed to another.
+
+    The file table has a row each time a file's content changed, which says
+    when a path appeared and what it held, but never when it went away.
+    Rebuilding a repository as it stood at a past commit needs both, or a
+    deleted or renamed-away file stays alive in every later snapshot. One row
+    per event, oldest first.
+    """
+    out: list[dict] = []
+    for path, entries in chain.items():
+        for sha, when, churn in entries:
+            event = None
+            if churn.get("change_kind") == "D" and path.endswith(".py"):
+                event = (path, "deleted", None)
+            old = churn.get("renamed_from")
+            if old and old.endswith(".py"):
+                out.append(_removal(full_name, sha, when, old, "renamed", path))
+            if event:
+                out.append(_removal(full_name, sha, when, *event))
+    return sorted(out, key=lambda r: (r["author_date"], r["file_path"]))
+
+
+def _removal(full_name, sha, when, path, how, renamed_to) -> dict:
+    return {
+        "full_name": full_name,
+        "commit_sha": sha,
+        "author_date": when.isoformat() if hasattr(when, "isoformat") else when,
+        "file_path": path,
+        "how": how,
+        "renamed_to": renamed_to,
+    }
+
+
+_RENAME_BRACE = re.compile(r"\{([^{}]*) => ([^{}]*)\}")
+
+
+def _numstat_path(p: str) -> str:
+    """The new path, from numstat's rename notation, or the path unchanged.
+
+    With -M, `--numstat` writes a rename as "old => new", or with the common
+    part factored out as "dir/{a => b}/f.py". Read literally, each was a path
+    of its own: 80 phantom paths on JohnHammond/katana, and the renamed file
+    lost its churn to them.
+    """
+    if " => " not in p:
+        return p
+    if "{" in p:
+        p = _RENAME_BRACE.sub(lambda m: m.group(2), p)
+        return re.sub(r"/{2,}", "/", p).strip("/")
+    return p.split(" => ", 1)[1]

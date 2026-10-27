@@ -51,7 +51,7 @@ def cmd_mine(a) -> int:
 def cmd_manifest(a) -> int:
     """Pin the frame. Cheap: one `git ls-remote` per repo, never a clone."""
     argv = ["--candidates", str(paths.CANDIDATES), "--cache", str(paths.CACHE),
-            "--out", str(paths.EXTERNAL / "corpus-manifest.jsonl")]
+            "--out", str(paths.MANIFEST)]
     return _corpus("manifest", argv)
 
 
@@ -59,12 +59,16 @@ def cmd_measure(a) -> int:
     argv = [
         "--corpus",
         str(paths.CANDIDATES),
+        "--manifest",
+        str(paths.MANIFEST),
         "--out",
         str(paths.FILES),
         "--repos-out",
         str(paths.REPOS),
         "--commits-out",
         str(paths.REPO_COMMITS),
+        "--removals-out",
+        str(paths.FILE_REMOVALS),
         "--workdir",
         str(paths.CACHE),
     ]
@@ -112,6 +116,21 @@ def cmd_dataset(a) -> int:
     if a.csv:
         argv += ["--csv"]
     return runner.main(argv)
+
+
+def cmd_hits(a) -> int:
+    """Every rule of every run over every (file, commit): counts, not spans."""
+    from .benchmark import hits  # noqa: PLC0415
+
+    argv = ["--workers", str(a.workers)] + (["--resume"] if a.resume else [])
+    return hits.main(argv)
+
+
+def cmd_profile(_a) -> int:
+    """Per time, throughout, by month, and rule coverage; see docs/08-run-1.md."""
+    from .profile import run  # noqa: PLC0415
+
+    return run.main([])
 
 
 def cmd_export(a) -> int:
@@ -209,6 +228,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--peps", type=int, nargs="*", default=None)
     p.add_argument("--csv", action="store_true")
     p.set_defaults(fn=cmd_dataset)
+
+    p = sub.add_parser("hits", help="every rule of every run, counted per (file, commit)")
+    p.add_argument("--workers", type=int, default=1)
+    p.add_argument("--resume", action="store_true")
+    p.set_defaults(fn=cmd_hits)
+
+    p = sub.add_parser("profile", help="run 1 analysis: per time, throughout, coverage")
+    p.set_defaults(fn=cmd_profile)
 
     p = sub.add_parser("export", help="spreadsheet views")
     p.add_argument("tables", nargs="*")
