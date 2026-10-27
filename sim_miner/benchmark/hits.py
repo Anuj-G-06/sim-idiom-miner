@@ -10,8 +10,13 @@ the 6 Oct corpus 41 rules had already produced 1.46 million spans.
 
 One row per file version that could be read, hits or not, so a version with
 no hits stays distinguishable from one never scanned. Each run is scanned with
-its newest Python-version folder, which holds that run's complete rule set,
-and every rule of every run shares ONE parse per file version.
+its newest Python-version folder, which holds that run's complete rule set.
+
+The scan is ast-grep's CLI, pinned to the same version as ast-grep-py
+(pyproject.toml). It runs all 671 rules in one pass per file version, where
+detect.count() walks the tree once per rule: on 300 seeded-random versions
+of the run-1 corpus the two gave the same count for every (file, rule), and
+the CLI took 62 ms a file on one thread against 381 ms.
 """
 
 from __future__ import annotations
@@ -20,20 +25,30 @@ import argparse
 import dataclasses
 import hashlib
 import json
+import re
+import shutil
+import subprocess
 import sys
+import tempfile
+from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
+
+import yaml
 
 from .. import paths
 from ..corpus.measure import purge_incomplete
 from ..corpus.version import parse as parse_version
 from .build import read_repo_content
-from .detect import count, load_rules
+from .detect import load_rules
 
 # File versions per job, read from git at once, so a long history need not
 # fit in memory and spreads over the workers. One job per repository left
 # zulip/zulip's history on a single worker for hours while the rest sat idle.
-CHUNK = 2000
+# A job holds its versions' text until they are written out for the scan, and
+# a file version averages 22 KB here with 37,729 over 100 KB, so jobs stay
+# small; the CLI's start with all 671 rules is about 90 ms a job.
+CHUNK = 500
 
 
 def newest_folders(rules_root) -> dict[str, Path]:
@@ -57,24 +72,90 @@ def load_runs(rules_root, runs=None) -> list:
     return rules
 
 
-_RULES: list = []
+def write_cli_rules(rules_root, runs, dest: Path) -> Path:
+    """Each run's newest rules as CLI rule files, ids prefixed with the run.
+
+    Only what detect.load_rules passes to ast-grep-py goes in (`rule`,
+    `constraints`, `utils`), so both engines are given the same rule. Returns
+    the sgconfig.yml that names them. A rule id repeated within a run is
+    refused: count() keeps the last such rule, the CLI would add both.
+    """
+    dest = Path(dest)
+    shutil.rmtree(dest, ignore_errors=True)
+    (dest / "rules").mkdir(parents=True)
+    for run, folder in newest_folders(rules_root).items():
+        if runs and run not in runs:
+            continue
+        seen: set[str] = set()
+        for f in sorted(folder.glob("*.yml")):
+            doc = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            if not doc.get("rule"):
+                continue
+            rule_id = doc.get("id") or f.stem
+            if rule_id in seen:
+                raise ValueError("%s has rule id %s twice" % (folder, rule_id))
+            seen.add(rule_id)
+            out = {"id": "%s/%s" % (run, rule_id), "language": "python",
+                   "severity": "info", "rule": doc["rule"]}
+            for optional in ("constraints", "utils"):
+                if doc.get(optional):
+                    out[optional] = doc[optional]
+            (dest / "rules" / ("%s__%s" % (run, f.name))).write_text(
+                yaml.safe_dump(out, sort_keys=False), encoding="utf-8")
+    config = dest / "sgconfig.yml"
+    config.write_text("ruleDirs:\n  - rules\n", encoding="utf-8")
+    return config
 
 
-def _init(rules_root, runs) -> None:
-    global _RULES
-    _RULES = load_runs(rules_root, runs)
+def _binary() -> str:
+    """The ast-grep CLI installed beside this interpreter, else the one on PATH."""
+    here = Path(sys.executable).parent
+    for name in ("ast-grep.exe", "ast-grep"):
+        if (here / name).exists():
+            return str(here / name)
+    return shutil.which("ast-grep") or "ast-grep"
+
+
+# One `::notice file=…,line=…,endLine=…,title=<rule id>::` line per match: the
+# GitHub format, because --json repeats each match's source text.
+_MATCH = re.compile(r"^::\w+ file=(.*?),line=\d+,endLine=\d+,title=(.*?)::")
+# Nothing in a scan directory may be skipped as hidden or ignored.
+_NO_IGNORE = [x for k in ("hidden", "dot", "vcs", "parent", "global") for x in ("--no-ignore", k)]
+
+
+def cli_counts(config: Path, directory: Path) -> dict[str, Counter]:
+    """file name -> rule id -> matches, for every file in `directory`."""
+    p = subprocess.run(
+        [_binary(), "scan", "-c", str(config), "--format", "github", "-j", "1",
+         *_NO_IGNORE, str(directory)],
+        capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if p.returncode != 0:
+        raise RuntimeError("ast-grep scan exited %d: %s" % (p.returncode, p.stderr[:300]))
+    out: dict[str, Counter] = {}
+    for line in p.stdout.splitlines():
+        m = _MATCH.match(line)
+        if m:
+            out.setdefault(m.group(1).replace("\\", "/").rsplit("/", 1)[-1], Counter())[m.group(2)] += 1
+    return out
 
 
 def _scan(job) -> tuple[str, int, list[dict]]:
-    full_name, parts, pairs, cache = job
+    full_name, parts, pairs, cache, config = job
     blobs = read_repo_content(Path(cache) / full_name.replace("/", "__"), pairs)
+    names: dict[str, tuple[str, str]] = {}
+    with tempfile.TemporaryDirectory(prefix="sim-hits-") as tmp:
+        for i, (sha, path) in enumerate(pairs):
+            text = blobs.get((sha, path))
+            if text is None:
+                continue
+            names["%d.py" % i] = (sha, path)
+            Path(tmp, "%d.py" % i).write_text(text, encoding="utf-8", newline="")
+        del blobs
+        counts = cli_counts(config, Path(tmp)) if names else {}
     rows = []
-    for sha, path in pairs:
-        text = blobs.get((sha, path))
-        if text is None:
-            continue
+    for name, (sha, path) in names.items():
         by_run: dict[str, dict[str, int]] = {}
-        for key, n in count(text, _RULES).items():
+        for key, n in sorted(counts.get(name, {}).items()):
             run, _, rule_id = key.partition("/")
             by_run.setdefault(run, {})[rule_id] = n
         rows.append(
@@ -83,12 +164,12 @@ def _scan(job) -> tuple[str, int, list[dict]]:
     return full_name, parts, rows
 
 
-def _jobs(files: Path, cache: str, skip: set[str]):
+def _jobs(files: Path, cache: str, skip: set[str], config: Path):
     """Each repository's versions in jobs of at most CHUNK, tagged with how many it has."""
     for name, pairs in _repos(files, skip):
         parts = -(-len(pairs) // CHUNK)
         for i in range(parts):
-            yield name, parts, pairs[i * CHUNK : (i + 1) * CHUNK], cache
+            yield name, parts, pairs[i * CHUNK : (i + 1) * CHUNK], cache, config
 
 
 def _repos(files: Path, skip: set[str]):
@@ -149,17 +230,18 @@ def main(argv: list[str] | None = None) -> int:
         done = set(done_log.read_text(encoding="utf-8").split())
         purge_incomplete([out], done)
     _rule_manifest(out.with_name(out.stem + ".rules.json"), args.rules_root, args.runs)
-    n_rules = len(load_runs(args.rules_root, args.runs))
+    # Kept beside the output, so the rules a result was counted with can be read.
+    config = write_cli_rules(args.rules_root, args.runs, out.with_name(out.stem + ".sgrules"))
+    n_rules = len(list((config.parent / "rules").glob("*.yml")))
     print("  %d rules; %d repositories already scanned" % (n_rules, len(done)), flush=True)
 
     mode = "a" if args.resume else "w"
-    jobs = _jobs(Path(args.files), args.cache, done)
+    jobs = _jobs(Path(args.files), args.cache, done, config)
     pool = None
     if args.workers > 1:
-        pool = Pool(args.workers, initializer=_init, initargs=(args.rules_root, args.runs))
+        pool = Pool(args.workers)
         results = pool.imap_unordered(_scan, jobs)
     else:
-        _init(args.rules_root, args.runs)
         results = map(_scan, jobs)
     n_repos = n_rows = 0
     left: dict[str, int] = {}
