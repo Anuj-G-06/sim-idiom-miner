@@ -78,16 +78,42 @@ _REQ = re.compile(
 _CLS = re.compile(r"Programming Language :: Python :: (\d+\.\d+)")
 
 
+_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+
+
+def _poetry_python(text: str) -> str | None:
+    """Poetry's `python = "..."` under [tool.poetry.dependencies], or None.
+
+    The section runs to the next table header, not to the next "[", because
+    dependency entries hold lists.
+    """
+    start = re.search(r"^\[tool\.poetry\.dependencies\][ \t]*$", text, re.M)
+    if not start:
+        return None
+    rest = text[start.end():]
+    end = re.search(r"^\[", rest, re.M)
+    m = re.search(r"""^[ \t]*python[ \t]*=[ \t]*["']([^"']+)["']""", rest[:end.start()] if end else rest, re.M)
+    return m.group(1).strip() if m else None
+
+
 def declared_requires_python(text: str) -> str | None:
-    """The declared requires-python specifier, in either spelling, or None.
+    """The declared requires-python specifier, in any spelling, or None.
 
     Returns the WHOLE specifier. Resolving it to a floor is floor.py's job,
-    because it is a set expression and not a bound.
+    because it is a set expression and not a bound. `python_requires=NAME`
+    resolves when NAME is a literal constant in the same file, and is
+    undeclared otherwise. Poetry's `python` dependency counts when no
+    requires-python is present (#34).
     """
-    m = _REQ.search(text or "")
+    text = text or ""
+    m = _REQ.search(text)
     if not m:
-        return None
-    return next(g for g in m.groups() if g is not None).strip()
+        return _poetry_python(text)
+    value = next(g for g in m.groups() if g is not None).strip()
+    if _IDENTIFIER.match(value):
+        const = re.search(r"""^[ \t]*%s[ \t]*=[ \t]*["']([^"']+)["']""" % re.escape(value), text, re.M)
+        return const.group(1).strip() if const else None
+    return value
 
 
 def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:

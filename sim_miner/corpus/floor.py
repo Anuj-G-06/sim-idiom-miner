@@ -47,16 +47,43 @@ def _excluded(spec: str) -> set[Version]:
     return out
 
 
+_MAJOR_MINOR = re.compile(r"(\d+)(?:\.(\d+))?")
+
+
+def _clause_floor(clause: str) -> Version | None:
+    """The lowest minor version one clause admits, or None if it sets no lower bound.
+
+    PEP 440 (`>=`, `>`, `~=`, `==`, `===`, with `.*` wildcards) and Poetry
+    (`^`, `~`, and a bare version, which Poetry reads as `==`). Run 1 read only
+    `>=` and `>`, so `==3.14.*` was no floor at all and a stale CI floor took
+    its place (#34).
+    """
+    clause = clause.strip()
+    if not clause or clause.startswith(("<", "!=")) or clause == "*":
+        return None
+    op = re.match(r"(===|==|~=|>=|>|\^|~)?\s*", clause)
+    m = _MAJOR_MINOR.match(clause[op.end():])
+    if not m:
+        return None
+    major, minor = int(m.group(1)), m.group(2)
+    if op.group(1) == ">":
+        # "> 3.7" is read as "newer than the 3.7 line", "> 2" as "newer than Python 2".
+        return (major, int(minor) + 1) if minor is not None else (major + 1, 0)
+    return (major, int(minor) if minor is not None else 0)
+
+
 def _lower_bound(spec: str) -> Version | None:
-    for clause in spec.split(","):
-        clause = clause.strip()
-        if clause.startswith(">="):
-            return _parse_version(clause)
-        if clause.startswith(">"):
-            v = _parse_version(clause)
-            if v:
-                return (v[0], v[1] + 1)
-    return None
+    """The lowest minor version a whole specifier admits.
+
+    Comma-joined clauses must all hold, so the tightest bound wins; Poetry's
+    `||` alternatives need only one, so the loosest does.
+    """
+    floors = []
+    for alternative in spec.split("||"):
+        bounds = [b for b in (_clause_floor(c) for c in alternative.split(",")) if b]
+        if bounds:
+            floors.append(max(bounds))
+    return min(floors) if floors else None
 
 
 def effective_floor(
