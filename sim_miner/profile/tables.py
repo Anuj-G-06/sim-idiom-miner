@@ -275,6 +275,8 @@ def main(argv: list[str] | None = None) -> int:
         "rules": sum(r["rules"] for r in rules_used.values()),
         "verify_checked": sum((x.get("verify") or {}).get("checked", 0) for x in life),
         "verify_wrong": sum((x.get("verify") or {}).get("wrong", 0) for x in life),
+        "verify_floor_checked": sum((x.get("verify") or {}).get("floor_checked", 0) for x in life),
+        "verify_floor_wrong": sum((x.get("verify") or {}).get("floor_wrong", 0) for x in life),
         "pin_mismatch": sum(1 for x in life if not x.get("pin_matches_tree")),
         "not_scanned": sum(1 for x in life if not x.get("hits_scanned")),
         "unordered_rows": sum(x.get("unordered_rows", 0) for x in life),

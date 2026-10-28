@@ -115,3 +115,18 @@ def test_measure_writes_those_floors_into_commit_and_file_rows(tmp_path, monkeyp
     files = {name_of[r["commit_sha"]]: r["python_floor_at_commit"]
              for r in map(json.loads, (out / "files.jsonl").read_text(encoding="utf-8").splitlines())}
     assert files == {k: "%d.%d" % EXPECTED[k] for k in ("c1", "c2", "c3", "c4")}
+
+
+def test_the_stored_floor_check_reads_each_sampled_commit_afresh(tmp_path):
+    # The acceptance check for #34, run by every profile: a sampled commit's
+    # stored floor must equal what its own files declare, read independently
+    # of the walk that produced it.
+    from sim_miner.profile.run import verify
+    repo, shas = _repo(tmp_path)
+    rows = [{"commit_sha": shas[n], "alive_files": 1, "python_floor_key": 3000 + EXPECTED[n][1]}
+            for n in EXPECTED]
+    v = verify(repo, rows, 10, "seed")
+    assert (v["floor_checked"], v["floor_wrong"]) == (5, 0)
+    rows[1]["python_floor_key"] = 3008  # c2 stored as 3.8, as run 1 had it
+    v = verify(repo, rows, 10, "seed")
+    assert v["floor_wrong"] == 1 and v["floor_examples"][0][:2] == [shas["c2"], 3008]
