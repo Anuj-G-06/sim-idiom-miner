@@ -196,45 +196,89 @@ def floor_state_at(text: str, when: dt.date, manifest: str) -> FloorChange | Non
     return FloorChange(when, manifest, req, cls)
 
 
-def floor_history(repo: Path) -> list[FloorChange]:
-    """Reconstruct the floor step function from the packaging files' history.
+def main_line_times(repo: Path) -> dict[str, dt.datetime]:
+    """When each first-parent commit landed: its committer date, in first-parent order.
 
-    One `git show <sha>:<manifest>` per commit that touched a manifest. That
-    is more calls than reading `git log -p` once, but manifests change tens of
-    times across a repo's life, not thousands, and it is the only way to see
-    the file STATE rather than the lines one commit happened to edit.
+    The floor is read along the main line in commit order (criterion B4,
+    #34). Committer dates nearly always rise along it; one that runs
+    backwards is moved a microsecond past the commit before, so time order is
+    exactly first-parent order and a lookup by this time finds its commit.
     """
-    changes: list[FloorChange] = []
-    for manifest in MANIFESTS:
-        try:
-            # --reverse so commits arrive OLDEST FIRST. The date is recorded
-            # to the day, so several commits in one day tie, and the stable
-            # sort in build_timeline then preserves whatever order they came
-            # in. Left as git's default -- newest first -- the floor appeared
-            # to flip back and forth within a single day: django-baton read
-            # 3.10 on 2026-07-01, 3.5 on 07-02, 3.10 again on 07-02.
-            # %aI, not --date=short: the timeline's boundaries are moments,
-            # so a commit made before a same-day manifest edit keeps the
-            # floor that was actually in force when it was written.
-            log = git(repo, "log", "--reverse", "--format=%H %aI", "--", manifest)
-        except RuntimeError:
-            continue
-        for line in log.splitlines():
-            sha, _, date_s = line.partition(" ")
-            try:
-                when = dt.datetime.fromisoformat(date_s.strip())
-            except ValueError:
-                continue
-            try:
-                text = git(repo, "show", "%s:%s" % (sha, manifest))
-            except RuntimeError:
-                continue  # deleted at this commit, or renamed in
-            state = floor_state_at(text, when, manifest)
-            if state is not None:
-                changes.append(state)
+    out: dict[str, dt.datetime] = {}
+    last = None
+    for line in git(repo, "log", "--first-parent", "--reverse", "--format=%H %cI").splitlines():
+        sha, _, date_s = line.partition(" ")
+        when = dt.datetime.fromisoformat(date_s.strip())
+        if last is not None and when <= last:
+            when = last + dt.timedelta(microseconds=1)
+        out[sha] = last = when
+    return out
 
-    changes.extend(ci_floor_history(repo))
+
+def floor_history(repo: Path) -> list[FloorChange]:
+    """The floor's sources as each first-parent commit's own files declare them.
+
+    Criterion B4 (#34): every source, the root manifests and every CI file
+    the repository has tracked, is read in each first-parent commit whose
+    change touches one of them, and a change is recorded wherever a source
+    reads differently from the commit before. A source absent from a commit,
+    or declaring nothing in it, is recorded as declaring nothing, so its old
+    floor stops counting. Changes are timed by main_line_times, when they
+    landed. Each read is the whole file, not the lines a commit edited, since
+    classifiers are a set spread over many lines.
+
+    Run 1 walked every branch by author date and only ever added readings,
+    so side-branch edits counted before they landed, commits that landed late
+    took the floor from their author date, and a deleted CI file kept its
+    floor for good: 23% of first-parent commits carried a floor their own
+    files did not declare.
+    """
+    times = main_line_times(repo)
+    sources = list(MANIFESTS) + [p for p in ci_tracked_paths(repo) if p not in MANIFESTS]
+    try:
+        touching = git(repo, "log", "--first-parent", "--reverse", "--format=%H",
+                       "--", *sources).split()
+    except RuntimeError:
+        return []
+    if not touching:
+        return []
+    texts = read_many(repo, [(c, p) for c in touching for p in sources])
+    changes: list[FloorChange] = []
+    last: dict[str, tuple] = {}
+    for sha in touching:
+        when = times.get(sha)
+        if when is None:
+            continue
+        for path in sources:
+            change = _source_reading(path, texts.get((sha, path)), when)
+            key = (change.requires_python, tuple(change.classifiers))
+            if last.get(path, (None, ())) != key:
+                changes.append(change)
+                last[path] = key
     return changes
+
+
+def _source_reading(path: str, text: str | None, when) -> FloorChange:
+    """What one source declares in one commit's files: declaring nothing when absent or silent.
+
+    A CI test matrix saying "we run on 3.9 through 3.12" is a support-policy
+    DECLARATION, the same category of claim as a trove classifier, so it
+    stays on the denominator side of standing rule 3. Inferring the floor
+    from source instead, spotting syntax that needs a version, would read the
+    numerator and make the study circular.
+    """
+    if text is not None:
+        if path in MANIFESTS:
+            state = floor_state_at(text, when, path)
+            if state is not None:
+                return state
+        else:
+            kind = PurePosixPath(path).name
+            versions = ci_python_versions(text, travis=(kind == ".travis.yml"), tox=(kind == "tox.ini"))
+            if versions:
+                # Passed as the classifier list, which effective_floor reduces to its minimum.
+                return FloorChange(when, path, None, ["%d.%d" % v for v in versions])
+    return FloorChange(when, path, None, [])
 
 
 def ci_tracked_paths(repo: Path) -> list[str]:
@@ -269,44 +313,6 @@ def ci_tracked_paths(repo: Path) -> list[str]:
                 continue
     return sorted({p for p in out if p})
 
-
-def ci_floor_history(repo: Path) -> list[FloorChange]:
-    """The floor as CI configuration declared it, over time.
-
-    A test matrix saying "we run on 3.9 through 3.12" is a support-policy
-    DECLARATION, the same category of claim as a trove classifier, so it
-    stays on the denominator side of standing rule 3. Inferring the floor
-    from source instead -- spotting syntax that needs a version -- would
-    read the numerator and make the study circular.
-    """
-    changes: list[FloorChange] = []
-    for path in ci_tracked_paths(repo):
-        kind = PurePosixPath(path).name
-        try:
-            log = git(repo, "log", "--reverse", "--format=%H %aI", "--", path)
-        except RuntimeError:
-            continue
-        for line in log.splitlines():
-            sha, _, date_s = line.partition(" ")
-            try:
-                when = dt.datetime.fromisoformat(date_s.strip())
-            except ValueError:
-                continue
-            try:
-                text = git(repo, "show", "%s:%s" % (sha, path))
-            except RuntimeError:
-                continue
-            versions = ci_python_versions(
-                text, travis=(kind == ".travis.yml"), tox=(kind == "tox.ini")
-            )
-            if versions:
-                # Passed as the classifier list, which effective_floor already
-                # reduces to its minimum. build_timeline labels the confidence
-                # from the source path.
-                changes.append(
-                    FloorChange(when, path, None, ["%d.%d" % v for v in versions])
-                )
-    return changes
 
 
 # ls-tree, not ls-files. `git ls-files` reads the INDEX, and a --no-checkout
@@ -554,6 +560,13 @@ def main(argv: list[str] | None = None) -> int:
                 backfilled = backfill(dest, git)
             timeline = build_timeline(floor_history(dest))
             chain = commit_chain(dest)
+            # A file version and a commit take the floor of the first-parent
+            # commit they belong to, found by when it landed (#34).
+            landing = main_line_times(dest)
+
+            def floor_of(sha_c):
+                return floor_at(timeline, landing[sha_c]) if sha_c in landing else None
+
             tracked = set(py_files(dest))
             # Every .py path the walked history ever touched, not only those
             # still in the pinned tree. Measuring only survivors made any past
@@ -618,7 +631,7 @@ def main(argv: list[str] | None = None) -> int:
                         author_date=when,
                         file_path=rel,
                         content=content,
-                        floor_at_commit=floor_at(timeline, when),
+                        floor_at_commit=floor_of(sha_c),
                         first_seen=born,
                         ordinal=n_entries - 1 - pos,
                         churn=churn,
@@ -636,7 +649,7 @@ def main(argv: list[str] | None = None) -> int:
             # over a history with gaps in it.
             log_rows = parse_commit_log(git(dest, "log", *LOG_ARGS))
             crows = build_commit_rows(
-                name, mine, lambda ts: floor_at(timeline, ts), sha, log_rows
+                name, mine, floor_of, sha, log_rows
             )
 
             # ---- the repo-level row, from the same pass ---------------------

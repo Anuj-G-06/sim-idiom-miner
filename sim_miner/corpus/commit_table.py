@@ -304,12 +304,9 @@ def build_commit_rows(
     out = []
     for lr in log_rows:
         sha = lr["commit_sha"]
-        # The commit's own moment, not its day. Two commits on the day a
-        # manifest was edited sit either side of it and must not both take
-        # the new floor.
-        floor = floor_fn(
-            dt.datetime.fromtimestamp(lr["author_timestamp"], dt.timezone.utc)
-        )
+        # The commit's own floor: what its own files declare, found by the
+        # commit rather than by a moment (#34, criterion B4).
+        floor = floor_fn(sha)
         row = dict(lr)
         row["full_name"] = full_name
         row["is_head"] = sha == head_sha
