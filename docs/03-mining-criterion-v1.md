@@ -104,12 +104,24 @@ provisional.
 | `elig.prerelease_availability_date` | per idiom, **alpha/beta/rc date** | **Dyer ICSE 2014 RQ1.** Required, not optional — see Part 3 |
 | `elig.site_predates_idiom_policy` | exclude, cut at the **pre-release** date | sim age-fair scoring, corrected for the anticipation tension |
 | `elig.future_import_scan` | true, per file | ours — Python-specific, unhandled by any paper reviewed |
-| `elig.floor_sources` | `pyproject` `requires-python`, `setup.py`, `setup.cfg`, `tox.ini`, CI matrix, trove classifiers | ours |
-| `elig.floor_trust` | declared floor **plus** source-level validation | Peng et al. ICSE 2024 — 54% of releases have potential config issues, **68% invisible to version-level checks**. `requires-python` is not ground truth |
-| `elig.floor_at_commit_time` | true | ours — the floor when the line was written, not today |
+| `elig.floor_line` | the default branch's first-parent history up to the pin, the same commits every other measure reads | ours, amended 2026-10-28 (#34) |
+| `elig.floor_read` | from each first-parent commit's own files; a source absent from that commit, or declaring nothing, contributes nothing | ours, amended 2026-10-28 (#34): a deleted CI file kept one repository at 3.8 for six years |
+| `elig.floor_time` | a change takes effect at the first-parent commit whose files first show it; figures place it by that commit's committer date | Flint et al. MSR 2021: author dates suit when code was written, but order needs handling; amended 2026-10-28 (#34) |
+| `elig.floor_sources` | declared: `pyproject` `requires-python`, Poetry's `python` dependency, `setup.cfg` and `setup.py` `python_requires`; advisory: CI workflows, `tox.ini`, `.travis.yml`, `noxfile.py`, `.python-version`, trove classifiers | ours; Poetry added 2026-10-28 (#34) |
+| `elig.floor_precedence` | any declared source beats every advisory one; among declared, `pyproject` over `setup.cfg` over `setup.py`; among advisory, the lowest wins | ours, stated 2026-10-28 (#34): a floor set too high manufactures non-adoption, too low only loses data |
+| `elig.floor_parse` | PEP 440 specifiers in full and Poetry's `^` and `~`; the floor is the lowest minor version the specifier admits (`==3.14.*` gives 3.14, `~=3.8` gives 3.8, `>=3` gives 3.0); a value set in code counts only when it is a literal constant, otherwise the source is undeclared | PEP 440; Poetry; amended 2026-10-28 (#34) |
+| `elig.floor_trust` | declared floor **plus** source-level validation, **plus** a stored-floor check: a seeded sample of first-parent commits per repository, re-read from their own files, must match | Peng et al. ICSE 2024 — 54% of releases have potential config issues, **68% invisible to version-level checks**. `requires-python` is not ground truth. Stored-floor check added 2026-10-28 (#34) |
+| `elig.floor_at_commit_time` | true: a file version is judged against the floor of the first-parent commit it belongs to | ours. Amended 2026-10-28 (#34): it read "the floor when the line was written", and run 1 took that as the floor at the commit's author date, on a history that included side branches |
 | `elig.backport_packages` | per idiom (`typing_extensions`, `dataclasses`, …) | ours — Python-specific: "could have used it" is a *dependency* question |
 | `elig.feature_kind` | per idiom: syntax / stdlib / typing / runtime | ours — syntax is an interpreter gate, libraries are a dependency gate |
 | `elig.test_code_policy` | separate stratum, reported both ways | ours |
+
+Amendment of 2026-10-28 (#34), decided after run 1: the unit is the project's accepted line,
+the default branch's first-parent history up to the pin. Code counts from the commit where it
+lands on that line, and everything about it, its contents, its floor and its rule matches, is
+read from that commit's own files. Run 1 read file contents this way, but placed floors by
+author date on a history that included side branches and never expired a deleted source, so 23%
+of first-parent commits carried a floor their own files did not declare.
 
 ### B5 — What is one data point?
 
