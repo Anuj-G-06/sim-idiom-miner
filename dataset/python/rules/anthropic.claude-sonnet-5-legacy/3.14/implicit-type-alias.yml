@@ -1,0 +1,17 @@
+id: implicit-type-alias
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "a bare 'name = SomeClass' or 'name = builtin_type' assignment used as an implicit type alias, with no TypeAlias annotation marking it as one; the legacy form TypeAlias replaces"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - not: {has: {field: type, kind: type}}
+    - has:
+        field: right
+        kind: identifier
+        regex: '^[A-Z][A-Za-z0-9_]*$|^(int|str|float|bool|bytes|complex|bytearray|list|dict|set|tuple|frozenset|object|type)$'

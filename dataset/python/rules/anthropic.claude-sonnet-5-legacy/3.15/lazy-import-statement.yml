@@ -1,0 +1,20 @@
+id: lazy-import-statement
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "lazy import / lazy from ... import, deferring module loading until the imported name is first used"
+  modern_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  any:
+    - all:
+        - kind: import_statement
+        - follows:
+            kind: ERROR
+            regex: '^lazy$'
+    - all:
+        - kind: import_from_statement
+        - follows:
+            kind: ERROR
+            regex: '^lazy$'

@@ -1,0 +1,13 @@
+id: text-encoding-helper
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "an io.text_encoding(...) call choosing an explicit text encoding (emitting EncodingWarning when none was given), used by APIs that wrap open()/TextIOWrapper()"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)text_encoding$'

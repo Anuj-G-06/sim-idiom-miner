@@ -1,0 +1,13 @@
+id: dataclass-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "a class decorated with @dataclass, generating __init__/__repr__/__eq__ etc. from annotated fields"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorated_definition
+  all:
+    - has: {kind: decorator, regex: 'dataclass'}
+    - has: {field: definition, kind: class_definition}

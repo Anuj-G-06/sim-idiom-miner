@@ -1,0 +1,14 @@
+id: typevar-generic-declaration
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "a TypeVar(...) declaration used to parameterize a generic class, function, or type alias; the pre-695 form the new type parameter syntax replaces"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)TypeVar$'

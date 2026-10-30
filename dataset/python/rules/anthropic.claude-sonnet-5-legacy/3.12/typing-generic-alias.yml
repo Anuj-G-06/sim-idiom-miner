@@ -1,0 +1,21 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "a typing module generic alias (e.g. typing.List, typing.Dict) subscripted as a generic; the legacy form the builtin collections now subscript directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: >-
+          ^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$
+    - kind: subscript
+      has:
+        field: value
+        regex: >-
+          ^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$|typing[.](List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|Counter|OrderedDict|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$

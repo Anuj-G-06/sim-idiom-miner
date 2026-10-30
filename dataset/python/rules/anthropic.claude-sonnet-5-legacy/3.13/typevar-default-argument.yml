@@ -1,0 +1,21 @@
+id: typevar-default-argument
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "a TypeVar(...)/ParamSpec(...)/TypeVarTuple(...) call with a default= argument, giving the type parameter a default used when none is specified"
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: '(^|\.)(TypeVar|ParamSpec|TypeVarTuple)$'
+    - has:
+        field: arguments
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            regex: '^default$'

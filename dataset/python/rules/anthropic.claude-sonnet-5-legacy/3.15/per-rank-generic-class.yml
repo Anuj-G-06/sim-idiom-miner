@@ -1,0 +1,21 @@
+id: per-rank-generic-class
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "one Generic subclass per rank (e.g. Array1(Generic[Axis1]), Array2(Generic[Axis1, Axis2])), the workaround TypeVarTuple replaces for array-like classes generic over an arbitrary number of axes"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: name
+        regex: '^[A-Za-z_][A-Za-z_0-9]*[0-9]$'
+    - has:
+        field: superclasses
+        has:
+          kind: identifier
+          regex: '(^|\.)Generic$'
+          stopBy: end

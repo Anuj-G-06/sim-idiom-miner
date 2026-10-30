@@ -1,0 +1,13 @@
+id: union-type-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "X | Y (or X | None / None | X) written directly as a union type, e.g. in an annotation or passed to isinstance()/issubclass(); replaces Union[X, Y]/Optional[X]"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: '^\|$'

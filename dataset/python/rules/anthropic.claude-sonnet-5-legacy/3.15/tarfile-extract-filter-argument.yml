@@ -1,0 +1,20 @@
+id: tarfile-extract-filter-argument
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "a filter= keyword argument passed to TarFile.extract()/extractall() (or shutil.unpack_archive()), limiting dangerous features during extraction"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: keyword_argument
+  all:
+    - has: {field: name, regex: '^filter$'}
+    - inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            field: function
+            kind: attribute
+            has: {field: attribute, regex: '^(extract|extractall|unpack_archive)$'}

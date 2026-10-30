@@ -1,0 +1,15 @@
+id: literal-string-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "a LiteralString annotation, accepting any literal string type (or one composed from literal strings) without allowing arbitrary str values"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: identifier
+  regex: '^LiteralString$'
+  any:
+    - inside: {kind: type, stopBy: end}
+    - inside: {kind: subscript, stopBy: end}
+    - inside: {kind: generic_type, stopBy: end}

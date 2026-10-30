@@ -1,0 +1,14 @@
+id: raise-from-wrapping-exception
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: "wrapping a caught exception in a new exception and raising it with 'raise ... from e' purely to attach extra explanation; add_note() replaces this for that purpose"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  kind: raise_statement
+  has:
+    field: cause
+    regex: '.*'

@@ -1,0 +1,27 @@
+id: typed-kwargs-homogeneous
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: SomeType, annotating every keyword argument with the same type; the pre-692 form Unpack[TypedDict] replaces for heterogeneous **kwargs"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has: {kind: dictionary_splat_pattern}
+    - has: {field: type, kind: type}
+    - not:
+        has:
+          field: type
+          has:
+            regex: '(^|\.)Unpack$'
+            stopBy: end
+    - not:
+        has:
+          field: type
+          kind: type
+          has:
+            kind: attribute
+            has: {field: attribute, regex: '^(args|kwargs)$'}

@@ -1,0 +1,12 @@
+id: object-sentinel-call
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "obj = object(), the pre-3.15 idiom for a unique sentinel value, with an uninformative repr and no distinct type"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: call
+  regex: '^object\(\)$'

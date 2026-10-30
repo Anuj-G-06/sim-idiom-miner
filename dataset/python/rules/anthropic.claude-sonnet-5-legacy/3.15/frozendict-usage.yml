@@ -1,0 +1,23 @@
+id: frozendict-usage
+language: python
+metadata:
+  idiom_id: frozendict
+  pep: "814"
+  description: "the frozendict builtin type: a constructor call, or frozendict[...] used as a generic type annotation"
+  modern_from: "3.15"
+  derived_from: [frozendict/pep-0814.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^frozendict$'
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^frozendict$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '(^|\.)frozendict$'

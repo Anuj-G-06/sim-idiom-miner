@@ -1,0 +1,15 @@
+id: zope-interface-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "a class deriving from zope.interface.Interface, the legacy interface style Protocol replaces"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      regex: '(^|\.)Interface$'

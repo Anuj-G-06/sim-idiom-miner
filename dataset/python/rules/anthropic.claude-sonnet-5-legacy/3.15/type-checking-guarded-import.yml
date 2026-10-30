@@ -1,0 +1,14 @@
+id: type-checking-guarded-import
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "if TYPE_CHECKING: import ..., the pre-3.15 workaround to avoid a runtime import cost; lazy imports replace it for this purpose"
+  modern_from: "3.5"
+  legacy_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    regex: '(^|\.)TYPE_CHECKING$'

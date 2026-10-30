@@ -1,0 +1,12 @@
+id: except-parenthesized-list
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except with multiple exception types wrapped in a single parenthesized tuple, e.g. except (A, B):"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  regex: '^except\*?\s*\([^()]*,[^()]*\)\s*(as\s+\w+)?\s*:'

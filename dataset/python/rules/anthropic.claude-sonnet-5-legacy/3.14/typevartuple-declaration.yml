@@ -1,0 +1,13 @@
+id: typevartuple-declaration
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "a TypeVarTuple(...) declaration, a stand-in for an arbitrary-length tuple of types"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)TypeVarTuple$'

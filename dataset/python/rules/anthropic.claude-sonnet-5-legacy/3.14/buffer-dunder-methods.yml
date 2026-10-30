@@ -1,0 +1,16 @@
+id: buffer-dunder-methods
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "a Python class implementing __buffer__ (and optionally __release_buffer__), the Python-level buffer protocol PEP 688 adds"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__(buffer|release_buffer)__$'
+  inside:
+    kind: class_definition
+    stopBy: end
