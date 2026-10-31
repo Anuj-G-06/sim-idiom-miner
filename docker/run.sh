@@ -21,6 +21,7 @@
 #   RUN                        output folder name, default MODEL_ID
 #   AWS_REGION                 default us-east-1
 #   MAX_TOKENS                 output cap per reply, default Bedrock's (too small for Claude)
+#   FROM_SCRATCH               set to 1: every release starts with no rules (ablation)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -59,6 +60,7 @@ for v in "${versions[@]}"; do
   # the release before v, whose rules v starts from (3.6 starts empty)
   prev=""
   for e in "${all[@]}"; do [ "$e" = "$v" ] && break; prev=$e; done
+  [ -n "${FROM_SCRATCH:-}" ] && prev=""
   if [ -n "$prev" ] && [ ! -d "dataset/python/rules/$run/$prev" ]; then
     echo "$v starts from $prev's rules, but $prev has not been run yet" >&2
     exit 1
