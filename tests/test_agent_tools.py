@@ -169,6 +169,11 @@ def test_run_rules_reports_what_the_saved_rules_match():
     assert "modern_02.py" not in out
 
 
+def test_run_rules_over_all_of_pydocs_counts_the_matches_per_rule():
+    add_rule(WALRUS)
+    assert run_rules() == "walrus matches 1 examples"
+
+
 def test_code_cannot_see_the_agents_environment(monkeypatch):
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "do-not-leak")
     out = python_tool("import os; print(sorted(os.environ))")

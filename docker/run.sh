@@ -32,7 +32,7 @@ model=${MODEL_ID:-moonshot.kimi-k2-thinking}
 run=${RUN:-$model}
 proxy_image=harbor-prebuilt:harbor-docker-egress-control-sidecar--c08979aaa1949ff7
 net=idiom-agent-net
-proxy=idiom-egress
+proxy=idiom-egress-${run//./-}  # one per run, so runs can go in parallel
 
 # the network with no way out, and the proxy that is its only exit; the proxy is
 # started fresh every run, since a long-lived one keeps stale DNS when the host's

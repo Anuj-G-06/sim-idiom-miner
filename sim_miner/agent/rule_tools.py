@@ -208,13 +208,22 @@ def run_rules(path: str = ".", rule_ids: list[str] | None = None) -> str:
         rule_ids: only these rules (default: all).
 
     Returns:
-        ast-grep's report of every match, with the rule id that matched.
+        ast-grep's report of every match, with the rule id that matched. Over
+        all of /pydocs, only how many examples each rule matches, as every
+        match would not fit in your context: name an idiom or a file to see them.
     """
     files = [
         f for f in sorted(_rules().glob("*.yml")) if rule_ids is None or f.stem in rule_ids
     ]
     if not files:
         return "no rules to run"
+    if (_pydocs() / path).resolve() == _pydocs():
+        rules = [r for r in saved_rules() if rule_ids is None or r[0] in rule_ids]
+        found = matches(rules)
+        return "\n".join(
+            f"{rule_id} matches {sum(rule_id in ids for ids in found.values())} examples"
+            for rule_id, _, _, _ in rules
+        )
     inline = "\n---\n".join(f.read_text() for f in files)
     return ast_grep(["scan", "--inline-rules", inline, path])
 
