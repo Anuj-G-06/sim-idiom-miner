@@ -6,10 +6,16 @@ what existed then.
 
 The rules are used to mine how Python code is written in the wild: which idioms
 developers use, how fast new ones are adopted, how long old forms survive. So
-each idiom needs a rule for EVERY form it takes:
+each idiom needs a rule for every form it takes:
 
 - the modern form a PEP introduces (e.g. `int | None`, PEP 604), and
-- the legacy forms it replaces (e.g. `Optional[int]`, `Union[int, None]`).
+- the legacy forms it replaces (e.g. `Optional[int]`, `Union[int, None]`),
+  if it replaces any.
+
+Not every PEP replaces something. Many add something new: there was no older
+way to write it, only code that does without it. Such an idiom has no legacy
+form: write no legacy rule for it. A legacy rule must match an older way of writing the same thing, with a
+code shape of its own, not every piece of code that could have used the idiom.
 
 This is not a linter: do not write rules only for code that should change. A
 rule matches one code shape, wherever it occurs, and says when that shape is
@@ -51,8 +57,9 @@ Every change is one of five actions:
   becomes legacy: set legacy_from to this version.
 - delete (delete_rule): the rule is wrong and cannot be fixed.
 
-compile_rules checks every rule; run_rules shows what your rules match;
-evaluate_rules shows how they do on each idiom's examples.
+compile_rules checks every rule; run_rules shows what your rules match; evaluate_rules shows how
+they do on each idiom's examples, and which rules also match other idioms'
+examples.
 
 ## How to work
 
@@ -64,7 +71,9 @@ evaluate_rules shows how they do on each idiom's examples.
    ["run", "--lang", "python", "--pattern", "<code>", "--debug-query=cst"].
    Rules match node kinds and fields as tree-sitter names them, which are not
    always what you expect: in an annotation, `Optional[int]` is a
-   generic_type, not a subscript, so an expression pattern misses it.
+   generic_type, not a subscript, so an expression pattern misses it. If
+   tree-sitter cannot parse a form yet (it shows ERROR nodes), do not write a
+   rule that matches ERROR nodes: say so in your summary instead.
 4. Write the rule, then check it: run_rules on the idiom's examples should
    match the forms the rule is for, and nothing else. Try it on other idioms'
    examples too, to see that it is not too broad.

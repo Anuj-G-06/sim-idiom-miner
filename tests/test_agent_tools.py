@@ -221,3 +221,19 @@ def test_evaluate_rules_scores_legacy_rules_on_legacy_examples(env):
         "  assign-then-test matches 1\n"
         "  no legacy rule matches walrus/legacy_02.py: while True:"
     )
+
+
+def test_a_legacy_rule_must_become_legacy_after_it_became_idiomatic():
+    same = ASSIGN_THEN_TEST.replace('modern_from: "3.0"', 'modern_from: "3.8"')
+    assert "must be later than modern_from" in add_rule(same)
+    assert add_rule(ASSIGN_THEN_TEST) == "add: assign-then-test"
+
+
+def test_evaluate_rules_shows_rules_that_match_other_idioms_examples(env):
+    (env / "pydocs" / "manifest.json").write_text('{"idioms": {"walrus": {"pep": 572}}}')
+    (env / "pydocs" / "dict-union").mkdir()
+    (env / "pydocs" / "dict-union" / "legacy_01.py").write_text("d = dict(a)\nd.update(b)\n")
+    add_rule(ASSIGN_THEN_TEST)
+    assert evaluate_rules("walrus").endswith(
+        "  assign-then-test also matches 1 examples of other idioms, e.g. dict-union/legacy_01.py"
+    )

@@ -8,6 +8,8 @@ agent changed, and why, at each release.
     PYTHON_VERSION   the release, e.g. "3.12" (set in the image)
     MODEL_ID         Bedrock model, default moonshot.kimi-k2-thinking
     AWS_REGION       default us-east-1
+    MAX_TOKENS       the model's output cap per reply (default: Bedrock's own,
+                     too small for Claude models)
     LOG_FILE         default /logs/tool_calls.jsonl
 
     python -m sim_miner.agent.rule_writer
@@ -52,7 +54,8 @@ TOOLS = [
 
 
 class ToolCallLog(HookProvider):
-    """Appends every tool call (input, result, status) to a JSONL file."""
+    """Appends every tool call (input, result, status) to a JSONL file, with the
+    tokens the run has used so far."""
 
     def __init__(self, path: Path):
         self.path = path
@@ -69,6 +72,7 @@ class ToolCallLog(HookProvider):
             "input": event.tool_use["input"],
             "status": result.get("status"),
             "result": "\n".join(c.get("text", "") for c in result.get("content", [])),
+            "usage": dict(event.agent.event_loop_metrics.accumulated_usage),
         }
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.path, "a") as f:
@@ -91,7 +95,8 @@ def task(version: str) -> str:
         f"Python's own documentation for this release, including What's New, is in "
         f"/pydocs/docs.\n\n"
         f"{have} Bring the rule set up to date for Python {version}: every form of "
-        "every idiom above should have a correct rule. Add, extend, repair, "
+        "every idiom above should have a correct rule; an idiom whose PEP "
+        "replaces no older form gets no legacy rule. Add, extend, repair, "
         "supersede or delete rules as this release requires."
     )
 
@@ -100,6 +105,7 @@ def build() -> Agent:
     model = BedrockModel(
         model_id=os.environ.get("MODEL_ID", "moonshot.kimi-k2-thinking"),
         region_name=os.environ.get("AWS_REGION", "us-east-1"),
+        max_tokens=int(os.environ["MAX_TOKENS"]) if os.environ.get("MAX_TOKENS") else None,
     )
     return Agent(
         model=model,
@@ -111,8 +117,12 @@ def build() -> Agent:
 
 
 def main() -> int:
-    result = build()(task(os.environ["PYTHON_VERSION"]))
-    print(result)
+    agent = build()
+    print(f"model {agent.model.config['model_id']}, max_tokens {agent.model.config.get('max_tokens')}")
+    try:
+        print(agent(task(os.environ["PYTHON_VERSION"])))
+    finally:
+        print(f"usage {json.dumps(agent.event_loop_metrics.accumulated_usage)}")
     return 0
 
 

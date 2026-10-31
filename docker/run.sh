@@ -20,6 +20,7 @@
 #   MODEL_ID                   default moonshot.kimi-k2-thinking
 #   RUN                        output folder name, default MODEL_ID
 #   AWS_REGION                 default us-east-1
+#   MAX_TOKENS                 output cap per reply, default Bedrock's (too small for Claude)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -67,7 +68,7 @@ for v in "${versions[@]}"; do
   [ -n "$prev" ] && cp "dataset/python/rules/$run/$prev"/*.yml "$rules"/ 2>/dev/null || true
 
   docker run --rm --network "$net" --read-only --tmpfs /tmp \
-    -e AWS_BEARER_TOKEN_BEDROCK -e AWS_REGION="$region" -e MODEL_ID="$model" \
+    -e AWS_BEARER_TOKEN_BEDROCK -e AWS_REGION="$region" -e MODEL_ID="$model" -e MAX_TOKENS \
     -e HTTPS_PROXY="http://$proxy:8080" -e HTTP_PROXY="http://$proxy:8080" -e PYTHONUNBUFFERED=1 \
     --user "$(id -u):$(id -g)" -v "$PWD/$rules:/rules" -v "$PWD/$logs:/logs" \
     "idiom-agent:py$v" /opt/agent/bin/python -m sim_miner.agent.rule_writer |

@@ -1,5 +1,5 @@
 {
-  "how": "Each distinct code block was read by hand and given a kind: 'modern' if the block itself contains the form the idiom's PEP introduces (calls on objects defined elsewhere, or helper APIs alone, do not count); 'legacy' if it uses an older way of writing the same thing that the idiom replaces, as real pre-PEP code, and not the modern form; 'neither' otherwise (implementation sketches, rejected spellings, problem demonstrations without either form, code that mentions the idiom only in comments). A block with both forms is modern, unless the modern part is incidental to a block that shows the legacy form; forms of other idioms do not count. 'examples' holds the kind of every written file, keyed by its path. 'rejected' holds, per idiom, the blocks judged neither; these are never written. sha256 is the hash of the text, which the miner uses to match verdicts to code.",
+  "how": "Each distinct code block was read by hand and given a kind: 'modern' if the block itself contains the form the idiom's PEP introduces (calls on objects defined elsewhere, or helper APIs alone, do not count); 'legacy' if it uses an older way of writing the same thing that the idiom replaces, as real pre-PEP code, and not the modern form; 'neither' otherwise (implementation sketches, rejected spellings, problem demonstrations without either form, code that mentions the idiom only in comments). A block with both forms is modern, unless the modern part is incidental to a block that shows the legacy form; forms of other idioms do not count. 'examples' holds the kind of every written file, keyed by its path. 'rejected' holds, per idiom, the blocks judged neither; these are never written. sha256 is the hash of the text, which the miner uses to match verdicts to code. On 2026-10-30, at the user's request, the 15 blocks labelled legacy for idioms whose PEP adds something new (fstring-grammar, typed-kwargs, override-decorator, type-is, type-guard, required-notrequired, type-form, exception-groups, exception-notes, template-strings) were moved to 'rejected': they show code without the idiom, not an older form of it.",
   "reviewed_at": "2026-10-13",
   "examples": {
     "3.6/type-hints/modern_01.py": {
@@ -6557,11 +6557,6 @@
       "note": "TypeAlias, but subscripted, which the PEP disallows",
       "sha256": "9760f12e6b45c0c2810f44558c21b46f5300e3acf2cbd887d880eaefc7b8d0aa"
     },
-    "3.10/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.10/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -9097,11 +9092,6 @@
       "note": "*args: *foo star annotation syntax added by this PEP, on a list",
       "sha256": "3ba1336defbe42585b0facada98f85b9a286228b8ae4bef69f4084c537fa6ea1"
     },
-    "3.11/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.11/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -9126,11 +9116,6 @@
       "kind": "modern",
       "note": "-> TypeGuard[str]",
       "sha256": "26bbf11d6e2da1d99d03ac5dad7535a1f1b4f064798ca6748bf17aed75d652c4"
-    },
-    "3.11/required-notrequired/legacy_01.py": {
-      "kind": "legacy",
-      "note": "base TypedDict plus subclass with total=False; the legacy form",
-      "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd"
     },
     "3.11/required-notrequired/modern_01.py": {
       "kind": "modern",
@@ -10377,11 +10362,6 @@
       "note": "except* ValueError around a trio nursery",
       "sha256": "9b9cee4629c3acb00af92484dc80c3bdfeacac3dfcfe644e4dd32c887a6f8125"
     },
-    "3.11/exception-groups/legacy_01.py": {
-      "kind": "legacy",
-      "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces",
-      "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1"
-    },
     "3.11/async-generators/legacy_01.py": {
       "kind": "legacy",
       "note": "a hand-written __aiter__/__anext__ class; the legacy form",
@@ -10571,11 +10551,6 @@
       "kind": "modern",
       "note": "e.add_note() before re-raising",
       "sha256": "03db2fd270e5aec1af3fb166c3d5342fd71b7e952a1cc6b4d4f6fd7e7ce27018"
-    },
-    "3.11/exception-notes/legacy_01.py": {
-      "kind": "legacy",
-      "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces",
-      "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b"
     },
     "3.11/exception-notes/modern_02.py": {
       "kind": "modern",
@@ -12207,11 +12182,6 @@
       "note": "*args: *foo star annotation syntax added by this PEP, on a list",
       "sha256": "3ba1336defbe42585b0facada98f85b9a286228b8ae4bef69f4084c537fa6ea1"
     },
-    "3.12/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.12/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -12236,11 +12206,6 @@
       "kind": "modern",
       "note": "-> TypeGuard[str]",
       "sha256": "26bbf11d6e2da1d99d03ac5dad7535a1f1b4f064798ca6748bf17aed75d652c4"
-    },
-    "3.12/required-notrequired/legacy_01.py": {
-      "kind": "legacy",
-      "note": "base TypedDict plus subclass with total=False; the legacy form",
-      "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd"
     },
     "3.12/required-notrequired/modern_01.py": {
       "kind": "modern",
@@ -12617,16 +12582,6 @@
       "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)",
       "sha256": "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64"
     },
-    "3.12/typed-kwargs/legacy_01.py": {
-      "kind": "legacy",
-      "note": "**kwargs: str, the pre-PEP 692 homogeneous kwargs annotation",
-      "sha256": "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5"
-    },
-    "3.12/typed-kwargs/legacy_02.py": {
-      "kind": "legacy",
-      "note": "**kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack",
-      "sha256": "d747119907cdf686ff0f1fc024abe12c958093715372bc64c3195d9d5538631f"
-    },
     "3.12/typed-kwargs/modern_01.py": {
       "kind": "modern",
       "note": "**kwargs: Unpack[Movie]",
@@ -12882,11 +12837,6 @@
       "note": "a generic method",
       "sha256": "aff06cbc3cc2bb4a1d4cb952e668938f3bf3dfb6942b7a3a52fc7533c2463e40"
     },
-    "3.12/override-decorator/legacy_01.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397"
-    },
     "3.12/override-decorator/modern_01.py": {
       "kind": "modern",
       "note": "@override on methods, including one the type checker rejects",
@@ -12912,16 +12862,6 @@
       "note": "a backslash inside the f-string expression, new in 3.12",
       "sha256": "9353eb9c52f9b717b8117f661a40ea967a88bcded8bbf7c40c915cdd6fc1ad67"
     },
-    "3.12/fstring-grammar/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid a backslash in the f-string; the legacy form",
-      "sha256": "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd"
-    },
-    "3.12/fstring-grammar/legacy_02.py": {
-      "kind": "legacy",
-      "note": "nested f-strings alternating quote styles; the legacy form",
-      "sha256": "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb"
-    },
     "3.12/fstring-grammar/modern_05.py": {
       "kind": "modern",
       "note": "f-strings nested with the same quote character",
@@ -12931,11 +12871,6 @@
       "kind": "modern",
       "note": "a multi-line expression inside a single-quoted f-string, new in 3.12",
       "sha256": "336aefa088f958594b1155037e96d2c6b1c9d4dcaeaf4799390a81612c0a9d10"
-    },
-    "3.12/fstring-grammar/legacy_03.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid nested quotes; the legacy form",
-      "sha256": "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14"
     },
     "3.12/fstring-grammar/modern_07.py": {
       "kind": "modern",
@@ -13827,11 +13762,6 @@
       "note": "except* ValueError around a trio nursery",
       "sha256": "9b9cee4629c3acb00af92484dc80c3bdfeacac3dfcfe644e4dd32c887a6f8125"
     },
-    "3.12/exception-groups/legacy_01.py": {
-      "kind": "legacy",
-      "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces",
-      "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1"
-    },
     "3.12/async-generators/legacy_01.py": {
       "kind": "legacy",
       "note": "a hand-written __aiter__/__anext__ class; the legacy form",
@@ -14021,11 +13951,6 @@
       "kind": "modern",
       "note": "e.add_note() before re-raising",
       "sha256": "03db2fd270e5aec1af3fb166c3d5342fd71b7e952a1cc6b4d4f6fd7e7ce27018"
-    },
-    "3.12/exception-notes/legacy_01.py": {
-      "kind": "legacy",
-      "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces",
-      "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b"
     },
     "3.12/exception-notes/modern_02.py": {
       "kind": "modern",
@@ -15687,11 +15612,6 @@
       "note": "*args: *foo star annotation syntax added by this PEP, on a list",
       "sha256": "3ba1336defbe42585b0facada98f85b9a286228b8ae4bef69f4084c537fa6ea1"
     },
-    "3.13/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.13/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -15716,11 +15636,6 @@
       "kind": "modern",
       "note": "-> TypeGuard[str]",
       "sha256": "26bbf11d6e2da1d99d03ac5dad7535a1f1b4f064798ca6748bf17aed75d652c4"
-    },
-    "3.13/required-notrequired/legacy_01.py": {
-      "kind": "legacy",
-      "note": "base TypedDict plus subclass with total=False; the legacy form",
-      "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd"
     },
     "3.13/required-notrequired/modern_01.py": {
       "kind": "modern",
@@ -16097,16 +16012,6 @@
       "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)",
       "sha256": "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64"
     },
-    "3.13/typed-kwargs/legacy_01.py": {
-      "kind": "legacy",
-      "note": "**kwargs: str, the pre-PEP 692 homogeneous kwargs annotation",
-      "sha256": "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5"
-    },
-    "3.13/typed-kwargs/legacy_02.py": {
-      "kind": "legacy",
-      "note": "**kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack",
-      "sha256": "d747119907cdf686ff0f1fc024abe12c958093715372bc64c3195d9d5538631f"
-    },
     "3.13/typed-kwargs/modern_01.py": {
       "kind": "modern",
       "note": "**kwargs: Unpack[Movie]",
@@ -16462,20 +16367,10 @@
       "note": "shows the implicit default spelled out as default=int",
       "sha256": "1aced38078272457de79d3bac947a1a52ca46d064778c4c4dd9964a6b2f303a5"
     },
-    "3.13/override-decorator/legacy_01.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397"
-    },
     "3.13/override-decorator/modern_01.py": {
       "kind": "modern",
       "note": "@override on methods, including one the type checker rejects",
       "sha256": "de63d7d37f5820c52ba5df87423141b5e18232acb3f90b0738f2b344b2e5f95e"
-    },
-    "3.13/override-decorator/legacy_02.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "e2e4622d3aff294e583a03e3f701d15655abf60e8e7c9e9fa8a99a8278da2228"
     },
     "3.13/fstring-grammar/modern_01.py": {
       "kind": "modern",
@@ -16497,16 +16392,6 @@
       "note": "a backslash inside the f-string expression, new in 3.12",
       "sha256": "9353eb9c52f9b717b8117f661a40ea967a88bcded8bbf7c40c915cdd6fc1ad67"
     },
-    "3.13/fstring-grammar/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid a backslash in the f-string; the legacy form",
-      "sha256": "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd"
-    },
-    "3.13/fstring-grammar/legacy_02.py": {
-      "kind": "legacy",
-      "note": "nested f-strings alternating quote styles; the legacy form",
-      "sha256": "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb"
-    },
     "3.13/fstring-grammar/modern_05.py": {
       "kind": "modern",
       "note": "f-strings nested with the same quote character",
@@ -16516,11 +16401,6 @@
       "kind": "modern",
       "note": "a multi-line expression inside a single-quoted f-string, new in 3.12",
       "sha256": "336aefa088f958594b1155037e96d2c6b1c9d4dcaeaf4799390a81612c0a9d10"
-    },
-    "3.13/fstring-grammar/legacy_03.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid nested quotes; the legacy form",
-      "sha256": "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14"
     },
     "3.13/fstring-grammar/modern_07.py": {
       "kind": "modern",
@@ -16631,16 +16511,6 @@
       "kind": "modern",
       "note": "field: ReadOnly[Collection[str]] in a @final TypedDict",
       "sha256": "45621a7aed0c370d49df1f65cc70cc5450a603a054cecb48841f2883806e228c"
-    },
-    "3.13/type-is/legacy_01.py": {
-      "kind": "legacy",
-      "note": "TypeGuard with two-way narrowing expected; the legacy form",
-      "sha256": "7bbd419aa42b9e0e1680461791f75bc1c5e033fdb29a5bc14769fb1a3630684f"
-    },
-    "3.13/type-is/legacy_02.py": {
-      "kind": "legacy",
-      "note": "isawaitable returning TypeGuard[Awaitable[Any]]; the legacy form the PEP replaces",
-      "sha256": "f67cdf228b39f0404ffbcb072cdd3e2b20f94864c233b6b16b396546afad4747"
     },
     "3.13/type-is/modern_01.py": {
       "kind": "modern",
@@ -17572,11 +17442,6 @@
       "note": "except* ValueError around a trio nursery",
       "sha256": "9b9cee4629c3acb00af92484dc80c3bdfeacac3dfcfe644e4dd32c887a6f8125"
     },
-    "3.13/exception-groups/legacy_01.py": {
-      "kind": "legacy",
-      "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces",
-      "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1"
-    },
     "3.13/async-generators/legacy_01.py": {
       "kind": "legacy",
       "note": "a hand-written __aiter__/__anext__ class; the legacy form",
@@ -17766,11 +17631,6 @@
       "kind": "modern",
       "note": "e.add_note() before re-raising",
       "sha256": "03db2fd270e5aec1af3fb166c3d5342fd71b7e952a1cc6b4d4f6fd7e7ce27018"
-    },
-    "3.13/exception-notes/legacy_01.py": {
-      "kind": "legacy",
-      "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces",
-      "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b"
     },
     "3.13/exception-notes/modern_02.py": {
       "kind": "modern",
@@ -19437,11 +19297,6 @@
       "note": "*args: *foo star annotation syntax added by this PEP, on a list",
       "sha256": "3ba1336defbe42585b0facada98f85b9a286228b8ae4bef69f4084c537fa6ea1"
     },
-    "3.14/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.14/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -19466,11 +19321,6 @@
       "kind": "modern",
       "note": "-> TypeGuard[str]",
       "sha256": "26bbf11d6e2da1d99d03ac5dad7535a1f1b4f064798ca6748bf17aed75d652c4"
-    },
-    "3.14/required-notrequired/legacy_01.py": {
-      "kind": "legacy",
-      "note": "base TypedDict plus subclass with total=False; the legacy form",
-      "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd"
     },
     "3.14/required-notrequired/modern_01.py": {
       "kind": "modern",
@@ -19847,16 +19697,6 @@
       "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)",
       "sha256": "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64"
     },
-    "3.14/typed-kwargs/legacy_01.py": {
-      "kind": "legacy",
-      "note": "**kwargs: str, the pre-PEP 692 homogeneous kwargs annotation",
-      "sha256": "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5"
-    },
-    "3.14/typed-kwargs/legacy_02.py": {
-      "kind": "legacy",
-      "note": "**kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack",
-      "sha256": "d747119907cdf686ff0f1fc024abe12c958093715372bc64c3195d9d5538631f"
-    },
     "3.14/typed-kwargs/modern_01.py": {
       "kind": "modern",
       "note": "**kwargs: Unpack[Movie]",
@@ -20212,20 +20052,10 @@
       "note": "shows the implicit default spelled out as default=int",
       "sha256": "1aced38078272457de79d3bac947a1a52ca46d064778c4c4dd9964a6b2f303a5"
     },
-    "3.14/override-decorator/legacy_01.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397"
-    },
     "3.14/override-decorator/modern_01.py": {
       "kind": "modern",
       "note": "@override on methods, including one the type checker rejects",
       "sha256": "de63d7d37f5820c52ba5df87423141b5e18232acb3f90b0738f2b344b2e5f95e"
-    },
-    "3.14/override-decorator/legacy_02.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "e2e4622d3aff294e583a03e3f701d15655abf60e8e7c9e9fa8a99a8278da2228"
     },
     "3.14/fstring-grammar/modern_01.py": {
       "kind": "modern",
@@ -20247,16 +20077,6 @@
       "note": "a backslash inside the f-string expression, new in 3.12",
       "sha256": "9353eb9c52f9b717b8117f661a40ea967a88bcded8bbf7c40c915cdd6fc1ad67"
     },
-    "3.14/fstring-grammar/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid a backslash in the f-string; the legacy form",
-      "sha256": "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd"
-    },
-    "3.14/fstring-grammar/legacy_02.py": {
-      "kind": "legacy",
-      "note": "nested f-strings alternating quote styles; the legacy form",
-      "sha256": "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb"
-    },
     "3.14/fstring-grammar/modern_05.py": {
       "kind": "modern",
       "note": "f-strings nested with the same quote character",
@@ -20266,11 +20086,6 @@
       "kind": "modern",
       "note": "a multi-line expression inside a single-quoted f-string, new in 3.12",
       "sha256": "336aefa088f958594b1155037e96d2c6b1c9d4dcaeaf4799390a81612c0a9d10"
-    },
-    "3.14/fstring-grammar/legacy_03.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid nested quotes; the legacy form",
-      "sha256": "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14"
     },
     "3.14/fstring-grammar/modern_07.py": {
       "kind": "modern",
@@ -20381,16 +20196,6 @@
       "kind": "modern",
       "note": "field: ReadOnly[Collection[str]] in a @final TypedDict",
       "sha256": "45621a7aed0c370d49df1f65cc70cc5450a603a054cecb48841f2883806e228c"
-    },
-    "3.14/type-is/legacy_01.py": {
-      "kind": "legacy",
-      "note": "TypeGuard with two-way narrowing expected; the legacy form",
-      "sha256": "7bbd419aa42b9e0e1680461791f75bc1c5e033fdb29a5bc14769fb1a3630684f"
-    },
-    "3.14/type-is/legacy_02.py": {
-      "kind": "legacy",
-      "note": "isawaitable returning TypeGuard[Awaitable[Any]]; the legacy form the PEP replaces",
-      "sha256": "f67cdf228b39f0404ffbcb072cdd3e2b20f94864c233b6b16b396546afad4747"
     },
     "3.14/type-is/modern_01.py": {
       "kind": "modern",
@@ -21377,11 +21182,6 @@
       "note": "except* ValueError around a trio nursery",
       "sha256": "9b9cee4629c3acb00af92484dc80c3bdfeacac3dfcfe644e4dd32c887a6f8125"
     },
-    "3.14/exception-groups/legacy_01.py": {
-      "kind": "legacy",
-      "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces",
-      "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1"
-    },
     "3.14/async-generators/legacy_01.py": {
       "kind": "legacy",
       "note": "a hand-written __aiter__/__anext__ class; the legacy form",
@@ -21577,11 +21377,6 @@
       "note": "e.add_note() before re-raising",
       "sha256": "03db2fd270e5aec1af3fb166c3d5342fd71b7e952a1cc6b4d4f6fd7e7ce27018"
     },
-    "3.14/exception-notes/legacy_01.py": {
-      "kind": "legacy",
-      "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces",
-      "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b"
-    },
     "3.14/exception-notes/modern_02.py": {
       "kind": "modern",
       "note": "a context manager that calls err.add_note()",
@@ -21716,11 +21511,6 @@
       "kind": "modern",
       "note": "function returning a t-string",
       "sha256": "6875b2c0e44260e239c8672f49f76a15df5ce2730b91734f3f5c8a7101256306"
-    },
-    "3.14/template-strings/legacy_01.py": {
-      "kind": "legacy",
-      "note": "str.format with a reusable format string; the older way the PEP compares t-strings to",
-      "sha256": "183994c127b517442199b1c0af5375134f4309df188596acf7c5869712c95b63"
     },
     "3.14/template-strings/modern_27.py": {
       "kind": "modern",
@@ -23407,11 +23197,6 @@
       "note": "*args: *foo star annotation syntax added by this PEP, on a list",
       "sha256": "3ba1336defbe42585b0facada98f85b9a286228b8ae4bef69f4084c537fa6ea1"
     },
-    "3.15/type-guard/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces",
-      "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7"
-    },
     "3.15/type-guard/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeGuard[List[str]]",
@@ -23436,11 +23221,6 @@
       "kind": "modern",
       "note": "-> TypeGuard[str]",
       "sha256": "26bbf11d6e2da1d99d03ac5dad7535a1f1b4f064798ca6748bf17aed75d652c4"
-    },
-    "3.15/required-notrequired/legacy_01.py": {
-      "kind": "legacy",
-      "note": "base TypedDict plus subclass with total=False; the legacy form",
-      "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd"
     },
     "3.15/required-notrequired/modern_01.py": {
       "kind": "modern",
@@ -23817,16 +23597,6 @@
       "note": "implements __buffer__/__release_buffer__, the Python-level protocol PEP 688 adds (no Buffer annotation)",
       "sha256": "7a74e19d69a8c83e28e06ff130abb8b7bbed97284055efce0bb75de938fc4d64"
     },
-    "3.15/typed-kwargs/legacy_01.py": {
-      "kind": "legacy",
-      "note": "**kwargs: str, the pre-PEP 692 homogeneous kwargs annotation",
-      "sha256": "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5"
-    },
-    "3.15/typed-kwargs/legacy_02.py": {
-      "kind": "legacy",
-      "note": "**kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack",
-      "sha256": "d747119907cdf686ff0f1fc024abe12c958093715372bc64c3195d9d5538631f"
-    },
     "3.15/typed-kwargs/modern_01.py": {
       "kind": "modern",
       "note": "**kwargs: Unpack[Movie]",
@@ -24182,20 +23952,10 @@
       "note": "shows the implicit default spelled out as default=int",
       "sha256": "1aced38078272457de79d3bac947a1a52ca46d064778c4c4dd9964a6b2f303a5"
     },
-    "3.15/override-decorator/legacy_01.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397"
-    },
     "3.15/override-decorator/modern_01.py": {
       "kind": "modern",
       "note": "@override on methods, including one the type checker rejects",
       "sha256": "de63d7d37f5820c52ba5df87423141b5e18232acb3f90b0738f2b344b2e5f95e"
-    },
-    "3.15/override-decorator/legacy_02.py": {
-      "kind": "legacy",
-      "note": "Child.foo overrides Parent.foo with no @override; the legacy form",
-      "sha256": "e2e4622d3aff294e583a03e3f701d15655abf60e8e7c9e9fa8a99a8278da2228"
     },
     "3.15/fstring-grammar/modern_01.py": {
       "kind": "modern",
@@ -24217,16 +23977,6 @@
       "note": "a backslash inside the f-string expression, new in 3.12",
       "sha256": "9353eb9c52f9b717b8117f661a40ea967a88bcded8bbf7c40c915cdd6fc1ad67"
     },
-    "3.15/fstring-grammar/legacy_01.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid a backslash in the f-string; the legacy form",
-      "sha256": "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd"
-    },
-    "3.15/fstring-grammar/legacy_02.py": {
-      "kind": "legacy",
-      "note": "nested f-strings alternating quote styles; the legacy form",
-      "sha256": "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb"
-    },
     "3.15/fstring-grammar/modern_05.py": {
       "kind": "modern",
       "note": "f-strings nested with the same quote character",
@@ -24236,11 +23986,6 @@
       "kind": "modern",
       "note": "a multi-line expression inside a single-quoted f-string, new in 3.12",
       "sha256": "336aefa088f958594b1155037e96d2c6b1c9d4dcaeaf4799390a81612c0a9d10"
-    },
-    "3.15/fstring-grammar/legacy_03.py": {
-      "kind": "legacy",
-      "note": "a temporary variable to avoid nested quotes; the legacy form",
-      "sha256": "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14"
     },
     "3.15/fstring-grammar/modern_07.py": {
       "kind": "modern",
@@ -24442,16 +24187,6 @@
       "note": "extra_items=int TypedDict assigned to dict[str, int]",
       "sha256": "342bef549b0b006fa25ff3768005edbdc26857a398a7d6e59a8e8f8d3fd82668"
     },
-    "3.15/type-is/legacy_01.py": {
-      "kind": "legacy",
-      "note": "TypeGuard with two-way narrowing expected; the legacy form",
-      "sha256": "7bbd419aa42b9e0e1680461791f75bc1c5e033fdb29a5bc14769fb1a3630684f"
-    },
-    "3.15/type-is/legacy_02.py": {
-      "kind": "legacy",
-      "note": "isawaitable returning TypeGuard[Awaitable[Any]]; the legacy form the PEP replaces",
-      "sha256": "f67cdf228b39f0404ffbcb072cdd3e2b20f94864c233b6b16b396546afad4747"
-    },
     "3.15/type-is/modern_01.py": {
       "kind": "modern",
       "note": "-> TypeIs[R] with two-way narrowing",
@@ -24506,11 +24241,6 @@
       "kind": "modern",
       "note": "TypeForm[T] parameter in isassignable",
       "sha256": "b7453a48295b593d30455ad0cc006aa23a58ad42a5fe5c570d5e3327a977acd5"
-    },
-    "3.15/type-form/legacy_01.py": {
-      "kind": "legacy",
-      "note": "type[T] parameter where TypeForm is needed; the legacy form",
-      "sha256": "627e30ed8ce0ee1b0b5083dafcaf8bff17e1e3e16a18b83923afcdb355e53c5d"
     },
     "3.15/type-form/modern_03.py": {
       "kind": "modern",
@@ -25547,11 +25277,6 @@
       "note": "except* ValueError around a trio nursery",
       "sha256": "9b9cee4629c3acb00af92484dc80c3bdfeacac3dfcfe644e4dd32c887a6f8125"
     },
-    "3.15/exception-groups/legacy_01.py": {
-      "kind": "legacy",
-      "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces",
-      "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1"
-    },
     "3.15/async-generators/legacy_01.py": {
       "kind": "legacy",
       "note": "a hand-written __aiter__/__anext__ class; the legacy form",
@@ -25747,11 +25472,6 @@
       "note": "e.add_note() before re-raising",
       "sha256": "03db2fd270e5aec1af3fb166c3d5342fd71b7e952a1cc6b4d4f6fd7e7ce27018"
     },
-    "3.15/exception-notes/legacy_01.py": {
-      "kind": "legacy",
-      "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces",
-      "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b"
-    },
     "3.15/exception-notes/modern_02.py": {
       "kind": "modern",
       "note": "a context manager that calls err.add_note()",
@@ -25886,11 +25606,6 @@
       "kind": "modern",
       "note": "function returning a t-string",
       "sha256": "6875b2c0e44260e239c8672f49f76a15df5ce2730b91734f3f5c8a7101256306"
-    },
-    "3.15/template-strings/legacy_01.py": {
-      "kind": "legacy",
-      "note": "str.format with a reusable format string; the older way the PEP compares t-strings to",
-      "sha256": "183994c127b517442199b1c0af5375134f4309df188596acf7c5869712c95b63"
     },
     "3.15/template-strings/modern_27.py": {
       "kind": "modern",
@@ -26924,6 +26639,12 @@
         "note": "calls split() on a group defined elsewhere; no ExceptionGroup or except* in the file",
         "sha256": "c8476b2bd16fce957d50c0012ccaa63a7d3d5ed83534b30132aa7f4eb328fcad",
         "code": "other_errors.split(lambda e: isinstance(e, SyntaxError))\n"
+      },
+      {
+        "pep": 654,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: trio MultiError.catch handler; the pre-PEP way the PEP replaces)",
+        "sha256": "14e4538f38b18bd9efdf9bdaf9ef566a564a5087bc40bdcba5d56b2d41b88df1",
+        "code": "def handle_ValueError(exc):\n    if isinstance(exc, ValueError):\n        return None\n    else:\n        return exc   # reraise exc\n\nwith MultiError.catch(handle_ValueError):\n    async with trio.open_nursery() as nursery:\n        # Make two concurrent calls to child()\n        nursery.start_soon(child)\n        nursery.start_soon(child)\n"
       }
     ],
     "explicit-encoding": [
@@ -27018,6 +26739,24 @@
         "note": "a token listing; not Python code",
         "sha256": "d82e2f59cf3002685a0ae1ca469ec150fb4abd42c1618cca7b9e6f8d7f4d87ac",
         "code": "FSTRING_START - \"f'\"\nFSTRING_MIDDLE - 'some words '\nLBRACE - '{'\nNAME - 'a'\nPLUS - '+'\nNAME - 'b'\nOP - ':'\nFSTRING_MIDDLE - '.3f'\nRBRACE - '}'\nFSTRING_MIDDLE - ' more words '\nLBRACE - '{'\nNAME - 'c'\nPLUS - '+'\nNAME - 'd'\nOP - '='\nRBRACE - '}'\nFSTRING_MIDDLE - ' final words'\nFSTRING_END - \"'\"\n"
+      },
+      {
+        "pep": 701,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: nested f-strings alternating quote styles; the legacy form)",
+        "sha256": "3ce7f862987c09f666648e1f79b5b3ebe299c4b21d079255f0d31d26eeacdbfb",
+        "code": "f\"\"\"{f'''{f'{f\"{1+1}\"}'}'''}\"\"\"\n"
+      },
+      {
+        "pep": 701,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a temporary variable to avoid nested quotes; the legacy form)",
+        "sha256": "79ee326b2f3f7d1c2b04dda2c6fcf2959eac80270d81cc339a8cebb8b2facf14",
+        "code": "def py2c(source):\n    prefix = source.removesuffix(\".py\")\n    return f\"{prefix}.c\"\n"
+      },
+      {
+        "pep": 701,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a temporary variable to avoid a backslash in the f-string; the legacy form)",
+        "sha256": "de2b5f0230e34cc77bc1a91952c9f761f34b54b6059c27d8398c882dc48d99bd",
+        "code": "a = [\"hello\", \"world\"]\njoined = '\\n'.join(a)\nf\"{joined}\"\n"
       }
     ],
     "lazy-imports": [
@@ -27254,6 +26993,18 @@
         "note": "a subclass method that overrides nothing; no @override",
         "sha256": "d3294175498b32f45c16379541f35afbeedf771ad5a2a15ecc0c10f010fd898e",
         "code": "class Parent:\n    pass\n\nclass Child(Parent):\n    def foo() -> int:\n        return 2\n"
+      },
+      {
+        "pep": 698,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: Child.foo overrides Parent.foo with no @override; the legacy form)",
+        "sha256": "de97fcde9e075beaec8be4d0adbb7dcdaf8226fb9915c61f1b6bd28170370397",
+        "code": "class Parent:\n    def foo(self, x: int) -> int:\n        return x\n\nclass Child(Parent):\n    def foo(self, x: int) -> int:\n        return x + 1\n\ndef parent_callsite(parent: Parent) -> None:\n    parent.foo(1)\n\ndef child_callsite(child: Child) -> None:\n    child.foo(1)\n"
+      },
+      {
+        "pep": 698,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: Child.foo overrides Parent.foo with no @override; the legacy form)",
+        "sha256": "e2e4622d3aff294e583a03e3f701d15655abf60e8e7c9e9fa8a99a8278da2228",
+        "code": "class Parent:\n    def foo(self) -> int:   # This method is new\n        return 1\n\nclass Child(Parent):\n    def foo(self) -> int:  # This is now an override!\n        return 2\n\ndef call_foo(parent: Parent) -> int:\n    return parent.foo()  # This could invoke Child.foo, which may be surprising.\n"
       }
     ],
     "param-spec": [
@@ -27692,6 +27443,12 @@
         "note": "str|Missing, a spelling the PEP rejected",
         "sha256": "d81bb0fc7fff9dc933c036a3686252ef143d7cd3d2c6d959b5c61aa8c69dbad0",
         "code": "class MyThing(TypedDict):\n    req1: int\n    opt1: str|Missing\n    req2: float\n"
+      },
+      {
+        "pep": 655,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: base TypedDict plus subclass with total=False; the legacy form)",
+        "sha256": "df5d4f3e6a714f5d15168e8f26add7cb773a469baba55efdc77fcbc46cac65cd",
+        "code": "class _MovieBase(TypedDict):  # implicitly total=True\n    title: str\n\nclass Movie(_MovieBase, total=False):\n    year: int\n"
       }
     ],
     "self-type": [
@@ -27904,6 +27661,12 @@
         "note": "reads .strings/.values of a template defined elsewhere; no t-string in the file",
         "sha256": "ce445f37140247194a40c6176a6ee57056ec0b3a51ebc2998bafe33cc530bc36",
         "code": "strings = template.strings  # Static string parts\nvalues = template.values  # Dynamic interpolated values\n"
+      },
+      {
+        "pep": 750,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: str.format with a reusable format string; the older way the PEP compares t-strings to)",
+        "sha256": "183994c127b517442199b1c0af5375134f4309df188596acf7c5869712c95b63",
+        "code": "alas_fmt = \"We're all out of {cheese}.\"\nassert alas_fmt.format(cheese=\"Red Leicester\") == \"We're all out of Red Leicester.\"\n"
       }
     ],
     "type-form": [
@@ -27924,6 +27687,12 @@
         "note": "calls isassignable with MyTypedDict; no TypeForm in the file",
         "sha256": "ec20ab592d621aa33e68cff4be70325051202fb3830f0abc4aabd34fb4dc28dd",
         "code": "from trycast import isassignable\n\nif isassignable(some_object, MyTypedDict):  # OK: MyTypedDict is a TypeForm[]\n    ...\n"
+      },
+      {
+        "pep": 747,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: type[T] parameter where TypeForm is needed; the legacy form)",
+        "sha256": "627e30ed8ce0ee1b0b5083dafcaf8bff17e1e3e16a18b83923afcdb355e53c5d",
+        "code": "def trycast[T](typx: type[T], value: object) -> T | None: ...\n\ntrycast(str, 'hi')  # OK\ntrycast(Literal['hi'], 'hi')  # Type violation\ntrycast(str | None, 'hi')  # Type violation\ntrycast(MyProtocolClass, obj)  # Type violation\n"
       }
     ],
     "type-guard": [
@@ -27944,6 +27713,12 @@
         "note": "a @type_guard decorator, a spelling the PEP rejected",
         "sha256": "dc464060a8312a4bb0b99ecf8e8474b0b1490a6c50e21f0cbaef3c9fe0cf3335",
         "code": "@type_guard(List[str])\ndef is_str_list(val: List[object]) -> bool: ...\n"
+      },
+      {
+        "pep": 647,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a bool-returning check function, the pre-PEP way TypeGuard replaces)",
+        "sha256": "cbcc976b5810a715c45b1b58cd6ee182c9b0aa82e162ec9159f81b269994ceb7",
+        "code": "def is_str_list(val: List[object]) -> bool:\n    \"\"\"Determines whether all objects in the list are strings\"\"\"\n    return all(isinstance(x, str) for x in val)\n\ndef func1(val: List[object]):\n    if is_str_list(val):\n        print(\" \".join(val)) # Error: invalid type\n"
       }
     ],
     "type-hints": [
@@ -28122,6 +27897,18 @@
         "note": "narrowing with inspect.isawaitable; neither TypeIs nor TypeGuard",
         "sha256": "d80f5332ff5615f5dca068e408531e194075bb882c3de7a1244387e6a3569a95",
         "code": "import inspect\nfrom collections.abc import Awaitable\nfrom typing import reveal_type\n\nasync def f(t: Awaitable[int] | int) -> None:\n    if inspect.isawaitable(t):\n        reveal_type(t)  # Awaitable[Any]\n    else:\n        reveal_type(t)  # Awaitable[int] | int\n"
+      },
+      {
+        "pep": 742,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: TypeGuard with two-way narrowing expected; the legacy form)",
+        "sha256": "7bbd419aa42b9e0e1680461791f75bc1c5e033fdb29a5bc14769fb1a3630684f",
+        "code": "from typing import assert_type, TypeGuard\n\ndef is_str(x: object) -> TypeGuard[str]:\n    return isinstance(x, str)\n\ndef f(x: object) -> None:\n    if is_str(x):\n        assert_type(x, str)\n    else:\n        assert_type(x, object)\n"
+      },
+      {
+        "pep": 742,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: isawaitable returning TypeGuard[Awaitable[Any]]; the legacy form the PEP replaces)",
+        "sha256": "f67cdf228b39f0404ffbcb072cdd3e2b20f94864c233b6b16b396546afad4747",
+        "code": "def isawaitable(object: object) -> TypeGuard[Awaitable[Any]]: ...\n"
       }
     ],
     "type-param-defaults": [
@@ -28286,6 +28073,18 @@
         "note": "calls with a Movie dict; no Unpack",
         "sha256": "d8051194cf1ea5d27e8515d73e260b60c3600d671b6b40ad463624d72341c1b1",
         "code": "kwargs: Movie = {\"name\": \"Life of Brian\", \"year\": 1979}\n\nfoo(**kwargs)                               # OK!\nfoo(name=\"The Meaning of Life\", year=1983)  # OK!\n"
+      },
+      {
+        "pep": 692,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: **kwargs: str, the pre-PEP 692 homogeneous kwargs annotation)",
+        "sha256": "c8f660fd4ac85ab4e7ebaa3f7ef75a38ef5e81ebf1cba15d337eb4ed0f71d3a5",
+        "code": "def foo(**kwargs: str) -> None: ...\n"
+      },
+      {
+        "pep": 692,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: **kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack)",
+        "sha256": "d747119907cdf686ff0f1fc024abe12c958093715372bc64c3195d9d5538631f",
+        "code": "class Movie(TypedDict):\n    name: str\n    year: int\n\ndef foo(**kwargs: Movie) -> None: ...\n"
       }
     ],
     "typeddict-extra-items": [
@@ -28632,6 +28431,14 @@
         "note": "a TZPATH tuple of directories; no ZoneInfo",
         "sha256": "bbe4f4f4392dfbafe5ff3c8bede30fe8290ebc5db5d063120e8e87b84c6ac979",
         "code": "TZPATH = (\n    \"/usr/share/zoneinfo\",\n    \"/usr/lib/zoneinfo\",\n    \"/usr/share/lib/zoneinfo\",\n    \"/etc/zoneinfo\",\n)\n"
+      }
+    ],
+    "exception-notes": [
+      {
+        "pep": 678,
+        "note": "dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces)",
+        "sha256": "fbf16ddd4323809e63034fa57ad5e74d03838c159bfcab32896172c6ba51207b",
+        "code": "class Explanation(Exception):\n    def __str__(self):\n        return \"\\n\" + str(self.args[0])\n\ntry:\n    raise AssertionError(\"Failed!\")\nexcept Exception as e:\n    raise Explanation(\"You can reproduce this error by ...\") from e\n"
       }
     ]
   }

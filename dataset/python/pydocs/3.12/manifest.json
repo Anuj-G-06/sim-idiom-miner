@@ -4,7 +4,7 @@
   "release_state": "actual",
   "peps": "44472d0c0acd55c00b9b55a6ba4a6ea381845c2b",
   "python": "3.12.15",
-  "exported_at": "2026-10-25T19:50:44+00:00",
+  "exported_at": "2026-10-30T20:17:33+00:00",
   "idioms": {
     "type-hints": {
       "pep": 484,
@@ -3126,14 +3126,6 @@
       ],
       "examples": [
         {
-          "file": "type-guard/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0647.rst:78",
-          "runs": false,
-          "repaired": false,
-          "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces"
-        },
-        {
           "file": "type-guard/modern_01.py",
           "kind": "modern",
           "source": "pep-0647.rst:104",
@@ -3181,6 +3173,10 @@
           "reason": "reviewed: the built-in narrowing forms (is None, truthiness, isinstance); no user-defined guard"
         },
         {
+          "source": "pep-0647.rst:78",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a bool-returning check function, the pre-PEP way TypeGuard replaces)"
+        },
+        {
           "source": "pep-0647.rst:220",
           "reason": "reviewed: call sites of a TypeGuard function defined elsewhere; no TypeGuard in the file"
         },
@@ -3196,14 +3192,6 @@
         "required-notrequired/pep-0655.rst"
       ],
       "examples": [
-        {
-          "file": "required-notrequired/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0655.rst:46",
-          "runs": false,
-          "repaired": false,
-          "note": "base TypedDict plus subclass with total=False; the legacy form"
-        },
         {
           "file": "required-notrequired/modern_01.py",
           "kind": "modern",
@@ -3351,6 +3339,10 @@
       ],
       "unreviewed": [],
       "dropped": [
+        {
+          "source": "pep-0655.rst:46",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: base TypedDict plus subclass with total=False; the legacy form)"
+        },
         {
           "source": "pep-0655.rst:89",
           "reason": "SyntaxError: invalid syntax"
@@ -4067,22 +4059,6 @@
       ],
       "examples": [
         {
-          "file": "typed-kwargs/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0692.rst:34",
-          "runs": true,
-          "repaired": false,
-          "note": "**kwargs: str, the pre-PEP 692 homogeneous kwargs annotation"
-        },
-        {
-          "file": "typed-kwargs/legacy_02.py",
-          "kind": "legacy",
-          "source": "pep-0692.rst:86",
-          "runs": false,
-          "repaired": false,
-          "note": "**kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack"
-        },
-        {
           "file": "typed-kwargs/modern_01.py",
           "kind": "modern",
           "source": "pep-0692.rst:116",
@@ -4205,6 +4181,14 @@
       ],
       "unreviewed": [],
       "dropped": [
+        {
+          "source": "pep-0692.rst:34",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: **kwargs: str, the pre-PEP 692 homogeneous kwargs annotation)"
+        },
+        {
+          "source": "pep-0692.rst:86",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: **kwargs: Movie, the pre-PEP homogeneous annotation (each value typed as Movie); not Unpack)"
+        },
         {
           "source": "pep-0692.rst:122",
           "reason": "reviewed: calls with a Movie dict; no Unpack"
@@ -4645,14 +4629,6 @@
       ],
       "examples": [
         {
-          "file": "override-decorator/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0698.rst:47",
-          "runs": true,
-          "repaired": false,
-          "note": "Child.foo overrides Parent.foo with no @override; the legacy form"
-        },
-        {
           "file": "override-decorator/modern_01.py",
           "kind": "modern",
           "source": "pep-0698.rst:184",
@@ -4663,6 +4639,10 @@
       ],
       "unreviewed": [],
       "dropped": [
+        {
+          "source": "pep-0698.rst:47",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: Child.foo overrides Parent.foo with no @override; the legacy form)"
+        },
         {
           "source": "pep-0698.rst:73",
           "reason": "reviewed: after a rename Child.foo no longer overrides anything; no @override and no override"
@@ -4720,22 +4700,6 @@
           "note": "a backslash inside the f-string expression, new in 3.12"
         },
         {
-          "file": "fstring-grammar/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0701.rst:166",
-          "runs": true,
-          "repaired": false,
-          "note": "a temporary variable to avoid a backslash in the f-string; the legacy form"
-        },
-        {
-          "file": "fstring-grammar/legacy_02.py",
-          "kind": "legacy",
-          "source": "pep-0701.rst:184",
-          "runs": true,
-          "repaired": false,
-          "note": "nested f-strings alternating quote styles; the legacy form"
-        },
-        {
           "file": "fstring-grammar/modern_05.py",
           "kind": "modern",
           "source": "pep-0701.rst:191",
@@ -4750,14 +4714,6 @@
           "runs": true,
           "repaired": false,
           "note": "a multi-line expression inside a single-quoted f-string, new in 3.12"
-        },
-        {
-          "file": "fstring-grammar/legacy_03.py",
-          "kind": "legacy",
-          "source": "pep-0701.rst:484",
-          "runs": true,
-          "repaired": false,
-          "note": "a temporary variable to avoid nested quotes; the legacy form"
         },
         {
           "file": "fstring-grammar/modern_07.py",
@@ -4777,6 +4733,14 @@
         {
           "source": "pep-0701.rst:66",
           "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0701.rst:166",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a temporary variable to avoid a backslash in the f-string; the legacy form)"
+        },
+        {
+          "source": "pep-0701.rst:184",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: nested f-strings alternating quote styles; the legacy form)"
         },
         {
           "source": "pep-0701.rst:217",
@@ -4805,6 +4769,10 @@
         {
           "source": "pep-0701.rst:341",
           "reason": "reviewed: a token listing; not Python code"
+        },
+        {
+          "source": "pep-0701.rst:484",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a temporary variable to avoid nested quotes; the legacy form)"
         },
         {
           "source": "pep-0701.rst:574",
@@ -6578,14 +6546,6 @@
           "runs": false,
           "repaired": false,
           "note": "except* ValueError around a trio nursery"
-        },
-        {
-          "file": "exception-groups/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0654.rst:1405",
-          "runs": false,
-          "repaired": false,
-          "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces"
         }
       ],
       "unreviewed": [],
@@ -6629,6 +6589,10 @@
         {
           "source": "pep-0654.rst:1379",
           "reason": "reviewed: the rejected 'except group' spelling; it parses only as a call to a function named group"
+        },
+        {
+          "source": "pep-0654.rst:1405",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: trio MultiError.catch handler; the pre-PEP way the PEP replaces)"
         }
       ]
     },
@@ -7083,14 +7047,6 @@
           "note": "e.add_note() before re-raising"
         },
         {
-          "file": "exception-notes/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0678.rst:248",
-          "runs": false,
-          "repaired": false,
-          "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces"
-        },
-        {
           "file": "exception-notes/modern_02.py",
           "kind": "modern",
           "source": "pep-0678.rst:323",
@@ -7104,6 +7060,10 @@
         {
           "source": "pep-0678.rst:83",
           "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0678.rst:248",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces)"
         },
         {
           "source": "pep-0678.rst:259",

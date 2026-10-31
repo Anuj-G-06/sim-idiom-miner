@@ -4,7 +4,7 @@
   "release_state": "actual",
   "peps": "7ef0449603189a7d7f18026972afe733d99b996d",
   "python": "3.8.20",
-  "exported_at": "2026-10-25T19:47:28+00:00",
+  "exported_at": "2026-10-30T20:15:07+00:00",
   "idioms": {
     "type-hints": {
       "pep": 484,

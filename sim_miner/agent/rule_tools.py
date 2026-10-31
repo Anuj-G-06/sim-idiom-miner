@@ -26,13 +26,12 @@ from sim_miner.schemas.rule import Action, Rule
 # the actions modify_rule takes; add and delete have their own tools
 CHANGES = (Action.EXTEND, Action.REPAIR, Action.SUPERSEDE)
 
-
 def _rule_file(rule_id: str) -> Path:
     return _rules() / f"{rule_id}.yml"
 
 
-def idiom_rules(idiom: str) -> list[tuple[str, dict, str]]:
-    """The saved rules for an idiom: (rule id, ast-grep rule config, kind).
+def saved_rules() -> list[tuple[str, str, str, dict]]:
+    """Every saved rule: (rule id, idiom, kind, ast-grep rule config).
 
     The kind is "legacy" for a rule with legacy_from set, else "modern".
     """
@@ -40,22 +39,24 @@ def idiom_rules(idiom: str) -> list[tuple[str, dict, str]]:
     for f in sorted(_rules().glob("*.yml")):
         doc = yaml.safe_load(f.read_text())
         metadata = doc.get("metadata") or {}
-        if metadata.get("idiom_id") == idiom:
-            config = {k: doc[k] for k in ("rule", "constraints", "utils") if k in doc}
-            kind = "legacy" if metadata.get("legacy_from") else "modern"
-            out.append((doc["id"], config, kind))
+        config = {k: doc[k] for k in ("rule", "constraints", "utils") if k in doc}
+        kind = "legacy" if metadata.get("legacy_from") else "modern"
+        out.append((doc["id"], metadata.get("idiom_id"), kind, config))
     return out
 
 
-def coverage(idiom: str, kind: str) -> list[tuple[Path, list[str]]]:
-    """Each example of the idiom of this kind ("modern" or "legacy") in /pydocs,
-    with the ids of the saved rules, of either kind, that match it."""
-    rules = idiom_rules(idiom)
-    out = []
-    for example in sorted((_pydocs() / idiom).glob(f"{kind}_*.py")):
-        root = SgRoot(example.read_text(), "python").root()
-        out.append((example, [rule_id for rule_id, config, _ in rules if root.find(config)]))
+def matches(rules: list[tuple[str, str, str, dict]]) -> dict[Path, list[str]]:
+    """Every modern and legacy example in /pydocs, with the ids of these rules that match it."""
+    out = {}
+    for example in sorted(_pydocs().glob("*/*.py")):
+        if example.name.startswith(("modern_", "legacy_")):
+            root = SgRoot(example.read_text(), "python").root()
+            out[example] = [rule_id for rule_id, _, _, config in rules if root.find(config)]
     return out
+
+
+def _version(v: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in str(v).split("."))
 
 
 def first_line(example: Path) -> str:
@@ -79,6 +80,14 @@ def _problem(rule_yaml: str) -> str | None:
         Rule.from_yaml(rule_yaml)
     except (ValidationError, TypeError) as e:
         return f"the metadata is not valid: {e}"
+    metadata = doc["metadata"]
+    modern, legacy = metadata.get("modern_from"), metadata.get("legacy_from")
+    if legacy and _version(legacy) <= _version(modern):
+        return (
+            f"legacy_from ({legacy}) must be later than modern_from ({modern}): "
+            "modern_from is when this form first became idiomatic, which for a "
+            "legacy form is before the PEP that replaces it"
+        )
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "x.py").write_text("pass\n")
         r = subprocess.run(
@@ -223,24 +232,40 @@ def evaluate_rules(idiom: str | None = None) -> str:
     Returns:
         Per idiom and kind: how many of its examples of that kind its rules of
         that kind match, how many each of those rules matches, the examples none
-        of them matches, and every match by a rule of the other kind.
+        of them matches, and every match by a rule of the other kind. Then each
+        of its rules that also matches other idioms' examples, which is often a
+        sign the rule is too broad.
     """
     idioms = [idiom] if idiom else list(json.loads((_pydocs() / "manifest.json").read_text())["idioms"])
+    rules = saved_rules()
+    found = matches(rules)
     out = []
     for i in idioms:
-        rules = idiom_rules(i)
+        ids = {
+            kind: [r for r, rule_idiom, k, _ in rules if rule_idiom == i and k == kind]
+            for kind in ("modern", "legacy")
+        }
         for kind, other in (("modern", "legacy"), ("legacy", "modern")):
-            cov = coverage(i, kind)
+            own = ids[kind]
+            cov = [
+                (e, [r for r in rs if r in ids["modern"] + ids["legacy"]])
+                for e, rs in found.items()
+                if e.parent.name == i and e.name.startswith(f"{kind}_")
+            ]
             if not cov:
                 out.append(f"{i}: no {kind} examples in /pydocs")
                 continue
-            own = [rule_id for rule_id, _, k in rules if k == kind]
-            matched = sum(any(r in own for r in ids) for _, ids in cov)
+            matched = sum(any(r in own for r in rs) for _, rs in cov)
             out.append(f"{i}: {matched} of {len(cov)} {kind} examples matched by its {len(own)} {kind} rules")
             for rule_id in own:
-                out.append(f"  {rule_id} matches {sum(rule_id in ids for _, ids in cov)}")
-            for e, ids in cov:
-                if not any(r in own for r in ids):
+                out.append(f"  {rule_id} matches {sum(rule_id in rs for _, rs in cov)}")
+            for e, rs in cov:
+                if not any(r in own for r in rs):
                     out.append(f"  no {kind} rule matches {i}/{e.name}: {first_line(e)}")
-                out += [f"  {other} rule {r} matches {i}/{e.name}: {first_line(e)}" for r in ids if r not in own]
+                out += [f"  {other} rule {r} matches {i}/{e.name}: {first_line(e)}" for r in rs if r not in own]
+        for rule_id in ids["modern"] + ids["legacy"]:
+            elsewhere = [e for e, rs in found.items() if rule_id in rs and e.parent.name != i]
+            if elsewhere:
+                some = ", ".join(f"{e.parent.name}/{e.name}" for e in elsewhere[:3])
+                out.append(f"  {rule_id} also matches {len(elsewhere)} examples of other idioms, e.g. {some}")
     return "\n".join(out)
