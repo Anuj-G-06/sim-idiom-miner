@@ -1,0 +1,12 @@
+id: type-parameter-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameter syntax for generic classes (class MyClass[T]:)
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: type_parameter

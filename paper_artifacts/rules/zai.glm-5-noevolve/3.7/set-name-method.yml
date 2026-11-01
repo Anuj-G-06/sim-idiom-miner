@@ -1,0 +1,11 @@
+id: set-name-method
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Method __set_name__ for descriptor initialization
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  pattern: "def __set_name__($SELF, $OWNER, $NAME)"

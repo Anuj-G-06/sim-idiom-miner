@@ -1,0 +1,16 @@
+id: type-param-defaults
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Type parameter defaults with default=
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: ^(TypeVar|TypeVarTuple|ParamSpec)$
+  all:
+    - regex: "default="

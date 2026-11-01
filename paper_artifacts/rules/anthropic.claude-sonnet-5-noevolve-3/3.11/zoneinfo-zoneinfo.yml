@@ -1,0 +1,17 @@
+id: zoneinfo-zoneinfo
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo(...) IANA time zone construction, including its alternate constructors (PEP 615)"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: identifier
+        regex: '^ZoneInfo$'
+      - kind: attribute
+        regex: 'ZoneInfo'

@@ -1,0 +1,22 @@
+id: protocol-nominal-abc-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "explicit nominal subclassing of a typing/collections.abc structural ABC (Sized, Iterable, ...), superseded by implicit typing.Protocol (PEP 544)"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      stopBy: end
+      regex: '^(Sized|Iterable|Iterator|Hashable|Container|Collection|Reversible|ContextManager|AsyncContextManager|Callable|Awaitable|AsyncIterable|AsyncIterator|Supports\w*)$'
+  not:
+    has:
+      field: superclasses
+      has:
+        stopBy: end
+        regex: '^Protocol$'

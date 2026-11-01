@@ -1,0 +1,332 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: python_tool
+
+Tool #6: file_read
+
+Tool #7: ast_grep
+
+Tool #8: ast_grep
+
+Tool #9: ast_grep
+
+Tool #10: ast_grep
+
+Tool #11: python_tool
+
+Tool #12: ast_grep
+
+Tool #13: python_tool
+
+Tool #14: python_tool
+
+Tool #15: file_read
+
+Tool #16: ast_grep
+
+Tool #17: ast_grep
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: ast_grep
+
+Tool #22: python_tool
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+Good, same `typed_parameter` kind covers these too. Now let's write the type-hints modern rule and test against all type-hints examples plus other idioms for over-broad matching.
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: file_read
+
+Tool #29: python_tool
+
+Tool #30: ast_grep
+
+Tool #31: python_tool
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+Good. Now let's add the first batch of rules (type-hints, numeric-underscores, variable-annotations) and then continue to other idioms.
+Tool #34: add_rule
+
+Tool #35: add_rule
+
+Tool #36: add_rule
+
+Tool #37: add_rule
+
+Tool #38: add_rule
+
+Tool #39: add_rule
+
+Tool #40: add_rule
+
+Tool #41: add_rule
+Now let's check evaluation for these three idioms so far.
+Tool #42: evaluate_rules
+
+Tool #43: evaluate_rules
+
+Tool #44: evaluate_rules
+
+Tool #45: modify_rule
+
+Tool #46: evaluate_rules
+
+Tool #47: python_tool
+
+Tool #48: python_tool
+
+Tool #49: python_tool
+
+Tool #50: python_tool
+
+Tool #51: python_tool
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+Excellent, that covers nearly all 31 modern examples. Now let's add the protocol rules.
+Tool #58: add_rule
+
+Tool #59: add_rule
+
+Tool #60: add_rule
+
+Tool #61: evaluate_rules
+Good - matches as expected (legacy_01 intentionally left unmatched as too generic a shape). Now let's move to positional-only-params.
+Tool #62: file_read
+
+Tool #63: python_tool
+
+Tool #64: ast_grep
+Clean `positional_separator` node kind. Let's add the rule.
+Tool #65: add_rule
+
+Tool #66: evaluate_rules
+Now literal-types.
+Tool #67: file_read
+
+Tool #68: ast_grep
+
+Tool #69: add_rule
+
+Tool #70: ast_grep
+
+Tool #71: modify_rule
+
+Tool #72: evaluate_rules
+
+Tool #73: ast_grep
+
+Tool #74: python_tool
+
+Tool #75: modify_rule
+
+Tool #76: evaluate_rules
+All 18 matched. Now typed-dict.
+Tool #77: file_read
+
+Tool #78: python_tool
+
+Tool #79: add_rule
+
+Tool #80: add_rule
+
+Tool #81: evaluate_rules
+All matched. Now final-qualifier (PEP 591).
+Tool #82: file_read
+
+Tool #83: python_tool
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+Good coverage. Now let's add final-qualifier rules.
+Tool #87: add_rule
+
+Tool #88: add_rule
+
+Tool #89: evaluate_rules
+All matched. Now fstring (PEP 498).
+Tool #90: python_tool
+
+Tool #91: python_tool
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: ast_grep
+
+Tool #95: ast_grep
+Good coverage. Now let's add fstring rules (modern + two legacy forms).
+Tool #96: add_rule
+
+Tool #97: add_rule
+
+Tool #98: add_rule
+
+Tool #99: ast_grep
+
+Tool #100: modify_rule
+
+Tool #101: add_rule
+Now let's also fix fstring-legacy-format's nested `has`/`all` structure similarly, and verify.
+Tool #102: evaluate_rules
+Good, 30/30 modern and 9/9 legacy matched. Now let's move to walrus (PEP 572).
+Tool #103: python_tool
+
+Tool #104: python_tool
+
+Tool #105: ast_grep
+
+Tool #106: add_rule
+
+Tool #107: evaluate_rules
+34/34 modern matched; all legacy correctly left unmatched (too generic a shape, as expected). Now async-generators (PEP 525).
+Tool #108: python_tool
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: ast_grep
+10 of 10 covered already (modern_02 counted only once but has two defs - fine). Now the legacy rule for the manual `__aiter__`/`__anext__` class pattern.
+Tool #113: ast_grep
+Good, let's add both rules.
+Tool #114: add_rule
+
+Tool #115: add_rule
+
+Tool #116: evaluate_rules
+Now context-vars (PEP 567).
+Tool #117: python_tool
+
+Tool #118: ast_grep
+
+Tool #119: add_rule
+
+Tool #120: add_rule
+
+Tool #121: evaluate_rules
+
+Tool #122: add_rule
+
+Tool #123: evaluate_rules
+All matched. Now breakpoint (PEP 553).
+Tool #124: python_tool
+
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: evaluate_rules
+All matched. Now class-creation-hooks (PEP 487).
+Tool #128: file_read
+
+Tool #129: python_tool
+
+Tool #130: add_rule
+
+Tool #131: evaluate_rules
+All matched. Finally, dataclasses (PEP 557).
+Tool #132: file_read
+
+Tool #133: python_tool
+
+Tool #134: ast_grep
+
+Tool #135: ast_grep
+Note: dataclass decorator can also be called as `@dataclass(...)`. Let's handle both forms.
+Tool #136: add_rule
+
+Tool #137: add_rule
+
+Tool #138: evaluate_rules
+
+Tool #139: add_rule
+Now let's run the full compile and evaluate to review everything end-to-end.
+Tool #140: compile_rules
+
+Tool #141: evaluate_rules
+All rules compile cleanly, and matching is essentially complete (remaining unmatched examples are intentionally too generic/un-distinguishable shapes, consistent with "not every example has a clean legacy shape"). Let's do a final sanity check with `run_rules` over the whole corpus to make sure nothing crashes at scale.
+Tool #142: run_rules
+Everything runs cleanly across the whole corpus. Here's a summary of the work done.
+
+## Summary
+
+This was the first release worked on, so the entire rule set was built from scratch for all 15 Python 3.8 idioms (29 rules total). For each idiom I read the PEP and its modern/legacy examples, checked tree-sitter's parse shapes with `ast-grep --debug-query`, and iterated with `run_rules`/`evaluate_rules` until each rule matched its own idiom's examples without missing legitimate cases.
+
+**Idioms with only a modern form (no prior equivalent syntax existed):**
+- `numeric-underscores` (515), `positional-only-params` (570), `literal-types` (586), `typed-dict` (589, two forms: class-based and functional), `final-qualifier` (591, two forms: `@final` decorator and `Final` annotation), `class-creation-hooks` (487, `__init_subclass__`/`__set_name__`).
+
+**Idioms with modern + legacy forms:**
+- `type-hints` (484): modern = parameter/return annotations; legacy = `# type:` comments (function sig, variable, for/with — all one shape family, legacy_from 3.5).
+- `variable-annotations` (526): modern = `x: T [= v]`; legacy = `x = v  # type: T` (legacy_from 3.6). Deliberately overlaps with type-hints' comment rule, since the manifest itself double-counts these examples.
+- `protocol` (544): modern = `class X(..., Protocol[...])`; legacy = zope.interface style and `ABC.register()` (explicit ABC subclassing left unmatched — too generic a shape).
+- `fstring` (498): modern = f-string literals; legacy = `%`-formatting and `.format()`/`.format_map()`.
+- `walrus` (572): modern = `:=` named expressions; no legacy rule — the "before" code is just ordinary assignment-then-test code with no single distinguishing shape.
+- `async-generators` (525): modern = `async def` containing `yield`; legacy = hand-written `__aiter__`/`__anext__` class.
+- `context-vars` (567): modern = `ContextVar(...)` / `copy_context()`; legacy = subclassing `threading.local`.
+- `breakpoint` (553): modern = `breakpoint()`; legacy = `import pdb; pdb.set_trace()`.
+- `dataclasses` (557): modern = `@dataclass`/`make_dataclass(...)`; legacy = `namedtuple(...)` (hand-written boilerplate `__init__`/`__repr__`/etc. left unmatched — same "too generic" reasoning as elsewhere).
+
+Throughout, a few examples per idiom (e.g. `type-hints/legacy_03-04`, `walrus/legacy_*`, `protocol/legacy_01`, `dataclasses/legacy_01,03`) were intentionally left unmatched because they illustrate the *motivation* for an idiom rather than a distinct, recognizable code shape — consistent with "this is not a linter" and "not every piece of code that could have used the idiom" guidance.
+
+`compile_rules` reports all 29 rules valid, and `evaluate_rules`/`run_rules` confirm each matches its intended idiom's forms across the whole `/pydocs` corpus with only the expected, semantically-justified cross-idiom overlaps (e.g. `type-hints-annotation` naturally appearing inside every other typing-related idiom's examples, since they all build on PEP 484 annotation syntax).Everything runs cleanly across the whole corpus. Here's a summary of the work done.
+
+## Summary
+
+This was the first release worked on, so the entire rule set was built from scratch for all 15 Python 3.8 idioms (29 rules total). For each idiom I read the PEP and its modern/legacy examples, checked tree-sitter's parse shapes with `ast-grep --debug-query`, and iterated with `run_rules`/`evaluate_rules` until each rule matched its own idiom's examples without missing legitimate cases.
+
+**Idioms with only a modern form (no prior equivalent syntax existed):**
+- `numeric-underscores` (515), `positional-only-params` (570), `literal-types` (586), `typed-dict` (589, two forms: class-based and functional), `final-qualifier` (591, two forms: `@final` decorator and `Final` annotation), `class-creation-hooks` (487, `__init_subclass__`/`__set_name__`).
+
+**Idioms with modern + legacy forms:**
+- `type-hints` (484): modern = parameter/return annotations; legacy = `# type:` comments (function sig, variable, for/with — all one shape family, legacy_from 3.5).
+- `variable-annotations` (526): modern = `x: T [= v]`; legacy = `x = v  # type: T` (legacy_from 3.6). Deliberately overlaps with type-hints' comment rule, since the manifest itself double-counts these examples.
+- `protocol` (544): modern = `class X(..., Protocol[...])`; legacy = zope.interface style and `ABC.register()` (explicit ABC subclassing left unmatched — too generic a shape).
+- `fstring` (498): modern = f-string literals; legacy = `%`-formatting and `.format()`/`.format_map()`.
+- `walrus` (572): modern = `:=` named expressions; no legacy rule — the "before" code is just ordinary assignment-then-test code with no single distinguishing shape.
+- `async-generators` (525): modern = `async def` containing `yield`; legacy = hand-written `__aiter__`/`__anext__` class.
+- `context-vars` (567): modern = `ContextVar(...)` / `copy_context()`; legacy = subclassing `threading.local`.
+- `breakpoint` (553): modern = `breakpoint()`; legacy = `import pdb; pdb.set_trace()`.
+- `dataclasses` (557): modern = `@dataclass`/`make_dataclass(...)`; legacy = `namedtuple(...)` (hand-written boilerplate `__init__`/`__repr__`/etc. left unmatched — same "too generic" reasoning as elsewhere).
+
+Throughout, a few examples per idiom (e.g. `type-hints/legacy_03-04`, `walrus/legacy_*`, `protocol/legacy_01`, `dataclasses/legacy_01,03`) were intentionally left unmatched because they illustrate the *motivation* for an idiom rather than a distinct, recognizable code shape — consistent with "this is not a linter" and "not every piece of code that could have used the idiom" guidance.
+
+`compile_rules` reports all 29 rules valid, and `evaluate_rules`/`run_rules` confirm each matches its intended idiom's forms across the whole `/pydocs` corpus with only the expected, semantically-justified cross-idiom overlaps (e.g. `type-hints-annotation` naturally appearing inside every other typing-related idiom's examples, since they all build on PEP 484 annotation syntax).
+
+usage {"inputTokens": 17523095, "outputTokens": 54257, "totalTokens": 17577352}

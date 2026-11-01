@@ -1,0 +1,15 @@
+id: type-comment-variable
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable/with/for type comment, e.g. 'x = []  # type: List[int]', replaced by variable annotation syntax"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  all:
+    - kind: comment
+    - regex: "type:"
+    - not:
+        regex: "->"

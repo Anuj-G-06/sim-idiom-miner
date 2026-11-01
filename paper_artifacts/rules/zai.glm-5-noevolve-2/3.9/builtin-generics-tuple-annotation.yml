@@ -1,0 +1,11 @@
+id: builtin-generics-tuple-annotation
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: tuple as generic type in annotations
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: '^tuple\s*\['

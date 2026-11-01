@@ -1,0 +1,48 @@
+id: fstring-grammar-relaxed
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string expression part using a feature PEP 701 newly allows: reusing the same quote character as the enclosing f-string, a comment, a backslash/escape sequence, or a newline"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: "^[fF][rRbB]*'"
+        - has:
+            stopBy: end
+            kind: interpolation
+            has:
+              stopBy: end
+              kind: string
+              has:
+                kind: string_start
+                regex: "^[fF]?[rRbB]*'"
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: '^[fF][rRbB]*"'
+        - has:
+            stopBy: end
+            kind: interpolation
+            has:
+              stopBy: end
+              kind: string
+              has:
+                kind: string_start
+                regex: '^[fF]?[rRbB]*"'
+    - kind: interpolation
+      has:
+        stopBy: end
+        kind: comment
+    - kind: interpolation
+      has:
+        stopBy: end
+        kind: escape_sequence
+    - kind: interpolation
+      regex: '\n'

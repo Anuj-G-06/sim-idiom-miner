@@ -1,0 +1,29 @@
+id: affix-check-then-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "if statement testing startswith()/endswith() and then removing the matched part via slicing, replaced by removeprefix()/removesuffix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          has:
+            field: attribute
+            regex: '^(startswith|endswith)$'
+    - has:
+        field: consequence
+        has:
+          kind: subscript
+          stopBy: end
+          has:
+            field: subscript
+            kind: slice

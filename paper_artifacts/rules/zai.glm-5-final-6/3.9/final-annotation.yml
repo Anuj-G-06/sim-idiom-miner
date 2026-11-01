@@ -1,0 +1,46 @@
+id: final-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final type annotation (Final[T] or bare Final)
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        kind: type
+        has:
+          kind: generic_type
+          has:
+            kind: identifier
+            regex: "^Final$"
+    - kind: assignment
+      has:
+        kind: type
+        has:
+          kind: identifier
+          regex: "^Final$"
+    - kind: assignment
+      has:
+        kind: type
+        has:
+          kind: generic_type
+          has:
+            kind: type_parameter
+            has:
+              kind: generic_type
+              has:
+                kind: identifier
+                regex: "^Final$"
+    - kind: function_definition
+      has:
+        kind: parameters
+        has:
+          kind: type
+          has:
+            kind: generic_type
+            has:
+              kind: identifier
+              regex: "^Final$"

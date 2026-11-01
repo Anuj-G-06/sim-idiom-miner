@@ -1,0 +1,26 @@
+id: readonly-items-modern
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly type qualifier for TypedDict items
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: function
+        kind: identifier
+        regex: "^ReadOnly$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^ReadOnly$"
+    - pattern: "$X: ReadOnly[$T]"
+    - pattern: "ReadOnly[$T]"
+    - pattern: "$X: Required[ReadOnly[$T]]"
+    - pattern: "$X: NotRequired[ReadOnly[$T]]"
+    - pattern: "Required[ReadOnly[$T]]"
+    - pattern: "NotRequired[ReadOnly[$T]]"

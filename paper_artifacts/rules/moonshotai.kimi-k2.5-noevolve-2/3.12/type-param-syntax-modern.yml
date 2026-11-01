@@ -1,0 +1,16 @@
+id: type-param-syntax-modern
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameter syntax with square brackets
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        kind: type_parameter

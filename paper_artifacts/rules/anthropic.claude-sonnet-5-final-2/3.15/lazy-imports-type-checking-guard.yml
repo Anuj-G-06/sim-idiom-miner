@@ -1,0 +1,14 @@
+id: lazy-imports-type-checking-guard
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "importing a module only under 'if TYPE_CHECKING:' to avoid its runtime cost, used before explicit lazy imports"
+  modern_from: "3.5"
+  legacy_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    regex: '^(typing\.)?TYPE_CHECKING$'

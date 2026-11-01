@@ -1,0 +1,20 @@
+id: variadic-generics-typevartuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple and its unpacking (*Ts, Unpack[Ts]) for arbitrary-arity generics"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: "^(typing\\.)?TypeVarTuple$"
+    - kind: list_splat
+    - kind: splat_type
+    - kind: generic_type
+      regex: "^(typing\\.)?Unpack\\b"
+    - kind: subscript
+      regex: "^(typing\\.)?Unpack\\b"

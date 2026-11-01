@@ -1,0 +1,19 @@
+id: dict-merge-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary merge using | operator  
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  # Match dict1 | dict2 where at least one operand involves a dict
+  kind: binary_operator
+  regex: "\\|"
+  has:
+    any:
+      - kind: dictionary
+      - kind: call
+        has:
+          kind: identifier
+          regex: "^dict$"

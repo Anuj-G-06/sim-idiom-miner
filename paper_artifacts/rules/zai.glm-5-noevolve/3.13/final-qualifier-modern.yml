@@ -1,0 +1,18 @@
+id: final-qualifier-modern
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final type qualifier for constants and sealed classes (PEP 591)
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: "^final$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^Final$"

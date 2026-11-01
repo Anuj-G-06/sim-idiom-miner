@@ -1,0 +1,17 @@
+id: type-hints-Callable
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Callable type annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "Callable"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^Callable$"

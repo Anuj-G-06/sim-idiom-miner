@@ -1,0 +1,14 @@
+id: class-creation-hooks-modern
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: "__set_name__ and __init_subclass__ methods"
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    kind: identifier
+    regex: '^__(set_name|init_subclass)__$'

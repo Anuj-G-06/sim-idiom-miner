@@ -1,0 +1,20 @@
+id: type-param-syntax-generic-base-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "a generic class parameterized by subscripting a Generic base class with module-level TypeVars, the form replaced by an inline type parameter list"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  not:
+    has: {field: type_parameters, kind: type_parameter}
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      stopBy: end
+      kind: subscript
+      has: {field: value, kind: identifier, regex: '^(typing\.)?Generic$'}

@@ -1,0 +1,12 @@
+
+id: init-subclass-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: "__init_subclass__ hook customizing subclass creation without a metaclass"
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  has: {field: name, regex: "^__init_subclass__$"}

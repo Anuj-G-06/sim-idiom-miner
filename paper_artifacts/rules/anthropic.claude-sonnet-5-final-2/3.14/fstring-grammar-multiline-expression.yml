@@ -1,0 +1,11 @@
+id: fstring-grammar-multiline-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string expression part spanning multiple lines, previously a SyntaxError"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  regex: '\n'

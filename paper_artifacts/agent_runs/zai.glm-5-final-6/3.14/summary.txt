@@ -1,0 +1,288 @@
+model zai.glm-5, max_tokens None
+I'll help you update the rules for Python 3.14. Let me start by examining the current state of the rules and the manifest to understand what needs to be done.
+Tool #1: file_read
+
+Tool #2: file_read
+Let me create a notebook to organize this work and examine the key PEPs for 3.14, particularly PEPs 649, 696, 750, and 758.
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+Let me continue exploring the examples and existing rules:
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: notebook
+
+Tool #23: compile_rules
+
+Tool #24: evaluate_rules
+Now let me examine the existing rules for type-var, f-string, and check what needs to be added:
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+Let me look at the type-param-defaults modern examples:
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+Now let me look at some t-string examples and check how tree-sitter parses them:
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: python_tool
+Now let me add rules for the new idioms. First, I'll add the template-strings rule:
+Tool #41: add_rule
+Now let's check if this works for template strings. Let me look at how tree-sitter parses the string prefix:
+Tool #42: ast_grep
+Let me check the tree-sitter debug output again:
+Tool #43: ast_grep
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: run_rules
+Now let's add rules for the other missing idioms. Let me start with except-without-parens:
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: ast_grep
+
+Tool #50: python_tool
+The syntax is valid in Python 3.14. However, tree-sitter seems to not yet have the grammar for this. Let me check the examples more closely:
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: ast_grep
+The tree-sitter parser doesn't recognize this syntax yet. Let me check the except* syntax:
+Tool #54: ast_grep
+
+Tool #55: file_read
+Tree-sitter has ERROR nodes for the new PEP 758 syntax, which means we cannot write reliable rules for it yet. Let me document this and move on to other idioms.
+
+Let me check the fstring-grammar idiom:
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+I see - fstring-grammar is about the relaxed restrictions in f-strings (PEP 701). The f-string rule already matches f-strings, and the grammar changes in PEP 701 just allow more expressions inside. The `fstring` rule should cover both. Let me check if we need a separate rule or if the existing rule works:
+
+The `fstring` rule already matches f-strings, so fstring-grammar doesn't need a separate rule - it's just an evolution of the f-string syntax.
+
+Now let me check deferred-annotations and add the legacy rule:
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: add_rule
+Now let me check if there are any other missing modern rules. Let me check buffer-protocol:
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: add_rule
+Now let me check the tarfile-filter idiom:
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: add_rule
+Now let me add a rule for fstring-grammar to mark it as having an existing rule. Actually, the fstring rule should cover f-string usage, and fstring-grammar is just about the relaxed syntax. Let me update the notebook and compile:
+Tool #70: notebook
+
+Tool #71: compile_rules
+
+Tool #72: evaluate_rules
+
+Tool #73: evaluate_rules
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: modify_rule
+
+Tool #77: ast_grep
+
+Tool #78: evaluate_rules
+
+Tool #79: compile_rules
+
+Tool #80: run_rules
+For the Buffer protocol case, I see we're missing modern_02.py. Let me look at the Buffer examples again:
+Tool #81: run_rules
+I see that modern_02.py is using Buffer in isinstance/issubclass. Let me check the rule:
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+I see - the `field: function` and `position: first` constraints are not valid for the `all` block. Let me update the rule:
+Tool #86: modify_rule
+
+Tool #87: evaluate_rules
+Now let me also add a rule for the `__buffer__` method definition and `__release_buffer__`:
+Tool #88: modify_rule
+
+Tool #89: compile_rules
+
+Tool #90: evaluate_rules
+
+Tool #91: file_read
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+I see - it's a `future_import_statement` not an `import_from_statement`. Let me fix this:
+Tool #94: modify_rule
+
+Tool #95: evaluate_rules
+For PEP 649's modern examples, there's no specific syntax to match - the deferred evaluation is now the default behavior in Python 3.14. The examples don't show a specific syntactic pattern that can be matched. That's appropriate - the modern form is just normal annotation usage.
+
+Now let me check the tarfile-filter evaluation:
+Tool #96: evaluate_rules
+Now let me do a final check on all rules:
+Tool #97: evaluate_rules
+The evaluation shows good coverage. Let me finalize the summary and note the outstanding items:
+Tool #98: notebook
+
+Tool #99: compile_rules
+All 75 rules compile successfully. Here's the summary:
+
+## Summary of Python 3.14 Rule Updates
+
+### New Rules Added (4 total):
+
+1. **`template-string`** (idiom: template-strings, PEP 750)
+   - Modern rule for t-string literals (e.g., `t"Hello {name}"`)
+   - Matches all 31 modern examples
+
+2. **`future-annotations-import`** (idiom: deferred-annotations, PEP 649)
+   - Legacy rule matching `from __future__ import annotations`
+   - This PEP 563 approach is now superseded by PEP 649's deferred evaluation
+
+3. **`buffer-annotation`** (idiom: buffer-protocol, PEP 688)
+   - Matches `Buffer` type annotations, isinstance/issubclass checks, and `__buffer__`/`__release_buffer__` method definitions
+
+4. **`tarfile-filter-argument`** (idiom: tarfile-filter, PEP 706)
+   - Matches tarfile extraction filter argument usage
+   - Matches all 6 modern examples
+
+### Rules Not Added (with explanations):
+
+1. **PEP 758 except-without-parens**: 
+   - Tree-sitter produces ERROR nodes for the new unparenthesized `except` syntax
+   - Cannot write a reliable rule until tree-sitter's Python grammar is updated to support this syntax
+   - **Status**: Deferred pending upstream tree-sitter update
+
+2. **fstring-grammar (PEP 701)**:
+   - Already covered by existing `fstring` rule
+   - PEP 701 only relaxed restrictions - no new syntax pattern needed
+
+3. **deferred-annotations modern rule (PEP 649)**:
+   - Modern form is just normal annotation usage with lazy evaluation as the default
+   - No specific syntactic marker exists to match
+
+### Final State:
+- **Total rules**: 75 (71 existing + 4 new)
+- **All rules compile successfully**
+- **Good coverage on modern examples** for all idioms with syntactic forms to matchAll 75 rules compile successfully. Here's the summary:
+
+## Summary of Python 3.14 Rule Updates
+
+### New Rules Added (4 total):
+
+1. **`template-string`** (idiom: template-strings, PEP 750)
+   - Modern rule for t-string literals (e.g., `t"Hello {name}"`)
+   - Matches all 31 modern examples
+
+2. **`future-annotations-import`** (idiom: deferred-annotations, PEP 649)
+   - Legacy rule matching `from __future__ import annotations`
+   - This PEP 563 approach is now superseded by PEP 649's deferred evaluation
+
+3. **`buffer-annotation`** (idiom: buffer-protocol, PEP 688)
+   - Matches `Buffer` type annotations, isinstance/issubclass checks, and `__buffer__`/`__release_buffer__` method definitions
+
+4. **`tarfile-filter-argument`** (idiom: tarfile-filter, PEP 706)
+   - Matches tarfile extraction filter argument usage
+   - Matches all 6 modern examples
+
+### Rules Not Added (with explanations):
+
+1. **PEP 758 except-without-parens**: 
+   - Tree-sitter produces ERROR nodes for the new unparenthesized `except` syntax
+   - Cannot write a reliable rule until tree-sitter's Python grammar is updated to support this syntax
+   - **Status**: Deferred pending upstream tree-sitter update
+
+2. **fstring-grammar (PEP 701)**:
+   - Already covered by existing `fstring` rule
+   - PEP 701 only relaxed restrictions - no new syntax pattern needed
+
+3. **deferred-annotations modern rule (PEP 649)**:
+   - Modern form is just normal annotation usage with lazy evaluation as the default
+   - No specific syntactic marker exists to match
+
+### Final State:
+- **Total rules**: 75 (71 existing + 4 new)
+- **All rules compile successfully**
+- **Good coverage on modern examples** for all idioms with syntactic forms to match
+
+usage {"inputTokens": 4956591, "outputTokens": 6187, "totalTokens": 4962778}

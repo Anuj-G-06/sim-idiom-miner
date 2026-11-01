@@ -1,0 +1,16 @@
+id: dataclass-manual-init-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Manual class with __init__ before dataclasses (legacy)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: "^__init__$"
+  inside:
+    kind: class_definition

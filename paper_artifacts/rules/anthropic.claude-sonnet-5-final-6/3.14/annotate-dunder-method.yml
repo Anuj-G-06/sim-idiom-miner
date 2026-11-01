@@ -1,0 +1,13 @@
+id: annotate-dunder-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "custom '__annotate__(self, format)' method implementing the lazy-annotation protocol for a function/class/module-like object"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: "^__annotate__$"

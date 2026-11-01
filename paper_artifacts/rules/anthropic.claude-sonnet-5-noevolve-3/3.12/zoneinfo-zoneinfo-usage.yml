@@ -1,0 +1,18 @@
+id: zoneinfo-zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo used to construct an IANA time zone"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^(zoneinfo\.)?ZoneInfo(\.(no_cache|from_file|clear_cache))?$'
+    - kind: call
+      has:
+        field: function
+        regex: '^reset_tzpath$'

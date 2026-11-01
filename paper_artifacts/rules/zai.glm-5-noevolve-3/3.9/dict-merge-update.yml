@@ -1,0 +1,18 @@
+id: dict-merge-update
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merging with update() method
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    kind: attribute
+    has:
+      kind: identifier
+      regex: ^update$
+      field: attribute
+    field: function

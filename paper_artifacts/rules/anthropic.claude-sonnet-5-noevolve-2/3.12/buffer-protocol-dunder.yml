@@ -1,0 +1,16 @@
+id: buffer-protocol-dunder
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "Defining __buffer__/__release_buffer__, or using collections.abc.Buffer, to support/annotate the Python-level buffer protocol"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: function_definition
+      has:
+        field: name
+        regex: '^__(release_)?buffer__$'
+    - kind: identifier
+      regex: '^Buffer$'

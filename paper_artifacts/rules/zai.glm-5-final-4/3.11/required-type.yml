@@ -1,0 +1,22 @@
+id: required-type
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required type qualifier for TypedDict items
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: name
+        kind: identifier
+        regex: "^Required$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^Required$"
+    - kind: identifier
+      regex: "^Required$"

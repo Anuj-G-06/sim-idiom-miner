@@ -1,0 +1,14 @@
+id: type-hints-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "'# type: (ArgTypes) -> ReturnType' comment giving a function signature's type hint (Python 2 compatible syntax)"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: "^#\\s*type:"
+  inside:
+    kind: function_definition

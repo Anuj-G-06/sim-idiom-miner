@@ -1,0 +1,13 @@
+id: dict-union-pipe
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d1 | d2 to merge two dicts into a new dict"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: "^\\|$"

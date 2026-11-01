@@ -1,0 +1,32 @@
+id: typed-dict-typeddict
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict definition, either class-based (base class TypedDict) or functional/call-based
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          stopBy: end
+          any:
+            - kind: identifier
+              regex: '^TypedDict$'
+            - kind: attribute
+              has:
+                field: attribute
+                regex: '^TypedDict$'
+    - kind: call
+      has:
+        field: function
+        any:
+          - kind: identifier
+            regex: '^TypedDict$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^TypedDict$'

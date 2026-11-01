@@ -1,0 +1,22 @@
+id: zoneinfo-modern
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo for timezone handling
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: "^ZoneInfo$"
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^ZoneInfo$"

@@ -1,0 +1,15 @@
+
+id: except-with-parens-tuple
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except (E1, E2): multiple exception types requiring parentheses"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  has:
+    field: value
+    kind: tuple

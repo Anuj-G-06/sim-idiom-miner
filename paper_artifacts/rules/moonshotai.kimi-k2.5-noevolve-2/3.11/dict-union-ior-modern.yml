@@ -1,0 +1,11 @@
+id: dict-union-ior-modern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict in-place union using |= operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $DICT |= $OTHER
+  kind: augmented_assignment

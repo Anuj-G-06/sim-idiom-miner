@@ -1,0 +1,17 @@
+id: tarfile-extraction-filter-attr
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "TarFile.extraction_filter = ... assignment, setting the default extraction filter used whenever extract()/extractall() is called without one"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: assignment
+  has:
+    field: left
+    kind: attribute
+    has:
+      field: attribute
+      kind: identifier
+      regex: '^extraction_filter$'

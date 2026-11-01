@@ -1,0 +1,13 @@
+id: type-hint-function-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter or return type annotation (PEP 3107 syntax used as a type hint)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: typed_default_parameter
+    - pattern: "def $NAME($$$PARAMS) -> $RET: $$$BODY"

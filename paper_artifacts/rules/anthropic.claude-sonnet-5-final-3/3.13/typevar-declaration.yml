@@ -1,0 +1,15 @@
+id: typevar-declaration
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "T = TypeVar(\"T\"): explicit, module-level allocation of a type variable, the workaround used to parameterize generic classes, functions and type aliases before the inline type parameter list ([T]) existed"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: '^TypeVar$'

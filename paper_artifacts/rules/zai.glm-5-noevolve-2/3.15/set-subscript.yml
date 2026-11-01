@@ -1,0 +1,11 @@
+id: set-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in set used as generic type set[T]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: "^set\\["

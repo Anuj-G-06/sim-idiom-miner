@@ -1,0 +1,14 @@
+id: lazy-modules-dunder
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "module-level '__lazy_modules__ = [...]' declaration marking listed module imports as potentially lazy, the migration mechanism for code supporting pre-3.15 Python alongside the 'lazy import' keyword"
+  modern_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  kind: assignment
+  has:
+    field: left
+    kind: identifier
+    regex: '^__lazy_modules__$'

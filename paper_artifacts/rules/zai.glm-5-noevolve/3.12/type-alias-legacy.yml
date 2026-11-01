@@ -1,0 +1,19 @@
+id: type-alias-legacy
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias assignment
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        kind: identifier
+        regex: "^(List|Dict|Set|Tuple|Optional|Union|Callable)"
+      not:
+        has:
+          kind: type
+          regex: "^TypeAlias$"

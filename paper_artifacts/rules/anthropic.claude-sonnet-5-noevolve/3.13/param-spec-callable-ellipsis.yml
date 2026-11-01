@@ -1,0 +1,21 @@
+id: param-spec-callable-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R] used as the type of a decorated callable, discarding parameter information for lack of a way to forward it"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  all:
+    - kind: generic_type
+    - has:
+        nthChild: 1
+        regex: '^Callable$'
+    - has:
+        kind: type_parameter
+        has:
+          kind: type
+          has:
+            kind: ellipsis

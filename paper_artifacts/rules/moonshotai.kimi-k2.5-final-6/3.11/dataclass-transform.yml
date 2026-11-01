@@ -1,0 +1,11 @@
+id: dataclass-transform
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "Using @typing.dataclass_transform() to mark data class transformer decorators"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: identifier
+  pattern: dataclass_transform

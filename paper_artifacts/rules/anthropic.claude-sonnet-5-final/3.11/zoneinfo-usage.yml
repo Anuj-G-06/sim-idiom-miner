@@ -1,0 +1,13 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "Use of the zoneinfo module API: ZoneInfo(...) construction (or its no_cache/from_file/clear_cache variants) or reset_tzpath(...)"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '^(zoneinfo\.)?(ZoneInfo(\.\w+)?|reset_tzpath)$'

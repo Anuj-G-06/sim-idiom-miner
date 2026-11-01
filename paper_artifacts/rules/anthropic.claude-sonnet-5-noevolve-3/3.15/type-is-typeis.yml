@@ -1,0 +1,20 @@
+id: type-is-typeis
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "TypeIs[...] return annotation narrowing a function's argument type (symmetric to TypeGuard)"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^TypeIs$'
+        nth_child: 1
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^TypeIs$'

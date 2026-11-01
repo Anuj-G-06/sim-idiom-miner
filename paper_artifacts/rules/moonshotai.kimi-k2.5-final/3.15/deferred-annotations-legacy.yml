@@ -1,0 +1,14 @@
+id: deferred-annotations-legacy
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Stringized annotations from PEP 563 (from __future__ import annotations)
+  modern_from: "3.7"
+  legacy_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: future_import_statement
+  has:
+    kind: dotted_name
+    regex: ^annotations$

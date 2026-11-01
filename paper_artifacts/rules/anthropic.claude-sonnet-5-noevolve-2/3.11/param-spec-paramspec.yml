@@ -1,0 +1,26 @@
+id: param-spec-paramspec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "ParamSpec usage: ParamSpec(...) definition, P.args/P.kwargs type annotations, or Concatenate[...]"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: call
+      pattern: ParamSpec($$$ARGS)
+    - kind: attribute
+      inside:
+        kind: type
+      has:
+        field: attribute
+        regex: '^(args|kwargs)$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '(^Concatenate$)|(\.Concatenate$)'
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Concatenate$'

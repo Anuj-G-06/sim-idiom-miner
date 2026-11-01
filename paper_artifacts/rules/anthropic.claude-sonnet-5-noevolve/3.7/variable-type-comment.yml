@@ -1,0 +1,15 @@
+id: variable-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "Variable type given via a '# type: ...' comment on an assignment, for-, or with-statement"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt, type-hints/pep-0484.txt]
+rule:
+  all:
+    - kind: comment
+    - regex: '^#\s*type:'
+    - not:
+        regex: '^#\s*type:\s*\(.*\)\s*->'

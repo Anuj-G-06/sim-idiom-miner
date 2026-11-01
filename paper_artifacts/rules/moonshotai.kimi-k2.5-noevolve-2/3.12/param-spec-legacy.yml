@@ -1,0 +1,15 @@
+id: param-spec-legacy
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Legacy param passing with Callable[..., R] and object
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: typed_parameter
+  has:
+    kind: subscript
+    has:
+      kind: ellipsis

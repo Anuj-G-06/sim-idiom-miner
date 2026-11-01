@@ -1,0 +1,16 @@
+id: override-decorator-usage
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "decorating a method with @override (typing.override) to mark that it overrides a base-class member"
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: decorator
+  has:
+    any:
+      - kind: identifier
+        regex: "^override$"
+      - kind: attribute
+        regex: "\\.override$"

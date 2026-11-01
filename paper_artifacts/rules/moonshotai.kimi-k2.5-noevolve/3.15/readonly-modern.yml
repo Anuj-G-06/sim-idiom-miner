@@ -1,0 +1,11 @@
+id: readonly-modern
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly type modifier
+  modern_from: "3.14"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  kind: subscript
+  pattern: ReadOnly[$T]

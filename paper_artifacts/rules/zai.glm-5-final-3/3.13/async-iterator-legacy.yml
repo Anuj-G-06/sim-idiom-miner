@@ -1,0 +1,12 @@
+id: async-iterator-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Async iterator class with __aiter__ and __anext__
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  pattern: "def __aiter__($$$PARAMS):\n    $$$BODY"

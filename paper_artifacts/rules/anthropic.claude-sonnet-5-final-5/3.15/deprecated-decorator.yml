@@ -1,0 +1,19 @@
+id: deprecated-decorator
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: "Class, function, method or overload decorated with @warnings.deprecated(...) to mark it deprecated to both type checkers and at runtime"
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  kind: decorator
+  has:
+    stopBy: end
+    any:
+      - kind: identifier
+        regex: '^deprecated$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^deprecated$'

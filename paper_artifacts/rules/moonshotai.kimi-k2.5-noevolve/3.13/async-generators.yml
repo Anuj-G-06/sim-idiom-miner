@@ -1,0 +1,11 @@
+id: async-generators
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: async generators with async def
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: function_definition
+  regex: "async def"

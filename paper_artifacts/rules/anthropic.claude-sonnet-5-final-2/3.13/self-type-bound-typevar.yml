@@ -1,0 +1,19 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "TypeVar('Self', bound='EnclosingClass') used to annotate self/cls and the return type, the pre-Self workaround"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: call
+  all:
+    - has: {field: function, regex: '^TypeVar$'}
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        all:
+          - has: {field: name, regex: '^bound$'}
+          - has: {field: value, kind: string}

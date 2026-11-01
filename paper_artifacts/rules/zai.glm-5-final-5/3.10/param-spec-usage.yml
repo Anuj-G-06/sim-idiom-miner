@@ -1,0 +1,26 @@
+id: param-spec-usage
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec usage in Callable or Concatenate
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    # Callable[P, R] where P is a ParamSpec
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^Callable$
+    # Concatenate[..., P]
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^Concatenate$
+    # P.args or P.kwargs
+    - kind: attribute
+      has:
+        field: attribute
+        kind: identifier
+        regex: ^(args|kwargs)$

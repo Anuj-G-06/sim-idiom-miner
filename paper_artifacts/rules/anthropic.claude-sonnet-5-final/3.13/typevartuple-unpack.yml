@@ -1,0 +1,23 @@
+id: typevartuple-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple() declaration, or a TypeVarTuple/tuple type unpacked with * inside a type parameter list (Generic[*Ts], Array[*Shape], Tuple[*Ts], *Tuple[int, ...], *args: *Ts)"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: splat_type
+    - kind: subscript
+      regex: '^[A-Z]\w*\[.*\*'
+    - kind: generic_type
+      regex: '^[A-Z]\w*\[.*\*'
+    - kind: subscript
+      has:
+        field: value
+        kind: list_splat
+    - kind: call
+      has:
+        field: function
+        regex: '(^|\.)TypeVarTuple$'

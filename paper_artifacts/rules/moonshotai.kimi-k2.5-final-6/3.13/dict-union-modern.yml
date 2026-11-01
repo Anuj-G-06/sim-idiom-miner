@@ -1,0 +1,11 @@
+id: dict-union-modern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Dict union operator (|) for merging dicts"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  regex: "\\|"

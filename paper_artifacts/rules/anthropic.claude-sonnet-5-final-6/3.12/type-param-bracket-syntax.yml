@@ -1,0 +1,18 @@
+id: type-param-bracket-syntax
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "declaring type parameters for a generic class or function with the new bracketed syntax, e.g. 'class C[T]:' or 'def f[T](x: T) -> T:', instead of allocating a module-level TypeVar/ParamSpec/TypeVarTuple and a Generic[...] base class"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        field: type_parameters
+        kind: type_parameter

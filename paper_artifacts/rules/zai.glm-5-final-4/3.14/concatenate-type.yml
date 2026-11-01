@@ -1,0 +1,22 @@
+id: concatenate-type
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate type for prepending parameters to ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: name
+        kind: identifier
+        regex: "^Concatenate$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^Concatenate$"
+    - kind: identifier
+      regex: "^Concatenate$"

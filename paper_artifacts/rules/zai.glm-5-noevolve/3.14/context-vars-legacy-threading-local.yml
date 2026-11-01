@@ -1,0 +1,16 @@
+id: context-vars-legacy-threading-local
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "threading.local subclass for context-local state (legacy form)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: attribute
+      regex: "^threading\\.local$"

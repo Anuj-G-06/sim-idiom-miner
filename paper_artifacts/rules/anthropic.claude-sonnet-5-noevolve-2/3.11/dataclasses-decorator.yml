@@ -1,0 +1,24 @@
+id: dataclasses-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass class decorator (with or without arguments), or the make_dataclass() functional form"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: '(^dataclass$)|(\.dataclass$)'
+    - kind: decorator
+      has:
+        kind: call
+        has:
+          field: function
+          regex: '(^dataclass$)|(\.dataclass$)'
+    - kind: call
+      has:
+        field: function
+        regex: '(^make_dataclass$)|(\.make_dataclass$)'

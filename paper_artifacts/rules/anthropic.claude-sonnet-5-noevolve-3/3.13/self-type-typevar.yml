@@ -1,0 +1,21 @@
+id: self-type-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "explicit annotation on 'self'/'cls' (typically with a TypeVar bound to the class) to type a method as returning its own type"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - kind: typed_parameter
+      has:
+        kind: identifier
+        regex: "^(self|cls)$"
+        stopBy: neighbor
+    - kind: typed_default_parameter
+      has:
+        kind: identifier
+        regex: "^(self|cls)$"
+        stopBy: neighbor

@@ -1,0 +1,12 @@
+id: dict-splat-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Merging two dicts via double-star unpacking into a new dict display, e.g. {**d1, **d2}"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  regex: '\*\*[\s\S]*\*\*'

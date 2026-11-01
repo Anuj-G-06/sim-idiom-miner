@@ -1,0 +1,22 @@
+id: numbered-generic-class-per-arity
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Separate numbered Generic subclasses (e.g. Array1(Generic[Axis1]), Array2(Generic[Axis1, Axis2])) used to fake variadic generics, one class per arity, before TypeVarTuple existed"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: name
+        regex: '^[A-Za-z_]\w*[0-9]+$'
+    - has:
+        field: superclasses
+        has:
+          kind: subscript
+          has:
+            field: value
+            regex: '^Generic$'

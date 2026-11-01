@@ -1,0 +1,14 @@
+id: deferred-annotations-annotate
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "defining __annotate__ to lazily compute an object's annotations"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    kind: identifier
+    regex: '^__annotate__$'

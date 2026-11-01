@@ -1,0 +1,21 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "P.args / P.kwargs used as the annotation of a function's *args/**kwargs (or a variable) to forward a ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: attribute
+  all:
+    - has:
+        field: attribute
+        kind: identifier
+        regex: '^(args|kwargs)$'
+    - has:
+        field: object
+        kind: identifier
+    - inside:
+        kind: type
+        stopBy: end

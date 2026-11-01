@@ -1,0 +1,12 @@
+id: fstring-grammar-modern
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string with improved grammar (nested quotes, etc)"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  inside:
+    kind: string

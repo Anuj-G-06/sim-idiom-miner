@@ -1,0 +1,15 @@
+id: context-vars-legacy-threading-local
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "subclassing threading.local to store per-thread state, which doesn't work correctly for concurrent async tasks"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      regex: '(^|\.)local$'

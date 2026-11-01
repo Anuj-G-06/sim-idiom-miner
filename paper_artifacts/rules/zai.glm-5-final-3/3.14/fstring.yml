@@ -1,0 +1,15 @@
+id: fstring
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Formatted string literals (f-strings) and enhanced f-string grammar
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst, fstring-grammar/pep-0701.rst]
+  also_matches:
+    - idiom: fstring-grammar
+      modern_from: "3.12"
+rule:
+  kind: string
+  has:
+    kind: interpolation

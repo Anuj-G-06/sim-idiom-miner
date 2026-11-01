@@ -1,0 +1,45 @@
+id: loop-and-a-half
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "while True: loop whose body starts by assigning a name and then immediately breaks if that name is falsy, the 'loop-and-a-half' idiom replaced by 'while NAME := expr:'"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  all:
+    - has:
+        field: condition
+        kind: "true"
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: expression_statement
+          has:
+            kind: assignment
+            has:
+              field: left
+              kind: identifier
+              pattern: $VAR
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: if_statement
+          stopBy: end
+          all:
+            - has:
+                field: condition
+                kind: not_operator
+                has:
+                  field: argument
+                  kind: identifier
+                  pattern: $VAR
+            - has:
+                field: consequence
+                kind: block
+                has:
+                  kind: break_statement

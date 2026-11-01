@@ -1,0 +1,30 @@
+id: param-spec-object-args
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "forwarding decorator typed as (*args: object, **kwargs: object), replaced by ParamSpec's *args: P.args, **kwargs: P.kwargs"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: parameters
+  all:
+    - has:
+        kind: typed_parameter
+        all:
+          - has:
+              kind: list_splat_pattern
+          - has:
+              field: type
+              kind: type
+              regex: '^object$'
+    - has:
+        kind: typed_parameter
+        all:
+          - has:
+              kind: dictionary_splat_pattern
+          - has:
+              field: type
+              kind: type
+              regex: '^object$'

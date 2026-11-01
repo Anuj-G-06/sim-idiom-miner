@@ -1,0 +1,11 @@
+id: contextvar-initial-value
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar creation with initial_value parameter
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: ContextVar($NAME, initial_value=$VALUE)

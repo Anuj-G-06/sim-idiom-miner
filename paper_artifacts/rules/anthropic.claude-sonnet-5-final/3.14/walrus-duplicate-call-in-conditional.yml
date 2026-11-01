@@ -1,0 +1,14 @@
+id: walrus-duplicate-call-in-conditional
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "Conditional expression that calls the same function/method twice (once as the condition, once to compute the value), later replaced by binding the result once with `:=`"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $CALL.$ATTR($A) if $CALL else $B
+constraints:
+  CALL:
+    kind: call

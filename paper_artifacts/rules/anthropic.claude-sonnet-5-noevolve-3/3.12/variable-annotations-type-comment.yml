@@ -1,0 +1,19 @@
+id: variable-annotations-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "Variable type given via a comment (# type: T) instead of a variable annotation"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  not:
+    inside:
+      any:
+        - kind: with_statement
+        - kind: for_statement
+        - kind: function_definition
+      stopBy: neighbor

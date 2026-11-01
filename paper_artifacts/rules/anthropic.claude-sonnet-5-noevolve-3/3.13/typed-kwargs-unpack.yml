@@ -1,0 +1,18 @@
+id: typed-kwargs-unpack
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "'**kwargs: Unpack[SomeTypedDict]' typed keyword-argument unpacking"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        kind: dictionary_splat_pattern
+        stopBy: neighbor
+    - has:
+        kind: identifier
+        regex: "^Unpack$"
+        stopBy: end

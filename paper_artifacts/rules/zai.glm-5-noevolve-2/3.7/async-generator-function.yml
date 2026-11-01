@@ -1,0 +1,16 @@
+language: python
+id: async-generator-function
+metadata:
+  derived_from: [async-generators/pep-0525.txt]
+  description: Async generator function containing yield inside async function
+  idiom_id: async-generators
+  modern_from: "3.6"
+  pep: "525"
+rule:
+  any:
+    - pattern: "async def $NAME($$$): yield $VAL"
+    - pattern: "async def $NAME($$$): $X = yield $VAL"
+    - pattern: "async def $NAME($$$): yield"
+    - pattern: "async def $NAME($$$): $$$ yield $VAL"
+    - pattern: "async def $NAME($$$): $X = yield"
+    - pattern: "async def $NAME($$$): $$$ yield"

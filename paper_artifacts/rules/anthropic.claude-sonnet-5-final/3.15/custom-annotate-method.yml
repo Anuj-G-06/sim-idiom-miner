@@ -1,0 +1,13 @@
+id: custom-annotate-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "Defining a custom `__annotate__(format)` method to lazily compute an object's annotations (PEP 649/749)"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: "^__annotate__$"

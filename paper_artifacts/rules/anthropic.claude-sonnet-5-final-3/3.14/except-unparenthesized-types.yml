@@ -1,0 +1,12 @@
+id: except-unparenthesized-types
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except / except* clause catching multiple exception types without enclosing parentheses, e.g. except A, B:"
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  has:
+    regex: '^,$'

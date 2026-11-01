@@ -1,0 +1,43 @@
+id: dict-union
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict union via | or |= operator (d | e, d |= e)"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: augmented_assignment
+      has:
+        field: operator
+        regex: '^\|='
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^\|$'
+        - has:
+            field: left
+            any:
+              - kind: identifier
+              - kind: none
+              - kind: subscript
+              - kind: attribute
+              - kind: binary_operator
+              - kind: dictionary
+              - kind: call
+              - kind: conditional_expression
+              - kind: parenthesized_expression
+        - has:
+            field: right
+            any:
+              - kind: identifier
+              - kind: none
+              - kind: subscript
+              - kind: attribute
+              - kind: binary_operator
+              - kind: dictionary
+              - kind: call
+              - kind: conditional_expression
+              - kind: parenthesized_expression

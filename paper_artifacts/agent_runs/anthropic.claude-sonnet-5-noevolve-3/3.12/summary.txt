@@ -1,0 +1,862 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: ast_grep
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: ast_grep
+
+Tool #20: python_tool
+
+Tool #21: ast_grep
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+Both rules work. Now let's add the legacy type-comment rule and verify it matches the legacy examples but not 03/04.
+Tool #27: ast_grep
+Good, this matches all the legacy type-comment examples (and incidentally some modern ones that also contain type comments alongside annotations, which is fine since it's the same code shape wherever it occurs). Now let's add these three rules.
+Tool #28: add_rule
+
+Tool #29: add_rule
+
+Tool #30: add_rule
+
+Tool #31: python_tool
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: file_read
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: ast_grep
+
+Tool #48: ast_grep
+Only matches legacy_09 across the whole type-hints directory. That's exactly the signature type-comment shape we want. Now let's handle the with/for case and the variable-assignment case.
+Tool #49: ast_grep
+Exactly matches legacy_07's two cases only. Now the general variable-assignment comment (everything else).
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: delete_rule
+
+Tool #53: add_rule
+
+Tool #54: add_rule
+
+Tool #55: add_rule
+
+Tool #56: add_rule
+Now let's verify with evaluate_rules for type-hints and variable-annotations.
+Tool #57: evaluate_rules
+
+Tool #58: evaluate_rules
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+
+Tool #61: add_rule
+
+Tool #62: evaluate_rules
+
+Tool #63: compile_rules
+
+Tool #64: run_rules
+It matches fine via run_rules. The evaluate_rules output must have been stale/cached from before the add. Let's re-run evaluate_rules now.
+Tool #65: evaluate_rules
+
+Tool #66: notebook
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: ast_grep
+
+Tool #70: add_rule
+
+Tool #71: evaluate_rules
+
+Tool #72: evaluate_rules
+Good, just a caching lag on first call after adding a rule. Moving to protocol (PEP 544).
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+This rule works well, matching essentially all modern examples. Let's add it, plus the zope-interface legacy rule.
+Tool #82: add_rule
+
+Tool #83: ast_grep
+Both legacy_02 and legacy_03 matched. Let's add that rule, then evaluate the protocol idiom.
+Tool #84: add_rule
+
+Tool #85: evaluate_rules
+Just caching lag again; let's re-run.
+Tool #86: evaluate_rules
+Good, matches our expectations (legacy_01/04 intentionally unmatched as not distinct shapes). Let's move to positional-only-params (PEP 570).
+Tool #87: file_read
+
+Tool #88: python_tool
+
+Tool #89: ast_grep
+
+Tool #90: add_rule
+
+Tool #91: evaluate_rules
+Caching lag again (expected pattern). Let's re-check.
+Tool #92: evaluate_rules
+Good. Now let's proceed to builtin-generics (PEP 585).
+Tool #93: file_read
+
+Tool #94: python_tool
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: file_read
+
+Tool #104: ast_grep
+No cross contamination now. Let's add both rules.
+Tool #105: add_rule
+
+Tool #106: add_rule
+
+Tool #107: evaluate_rules
+Caching lag; let's re-check.
+Tool #108: evaluate_rules
+Good, both idioms fully covered. Let's continue with literal-types (PEP 586).
+Tool #109: file_read
+
+Tool #110: add_rule
+
+Tool #111: evaluate_rules
+
+Tool #112: evaluate_rules
+All matched. Let's update notebook progress and continue to typed-dict (PEP 589).
+Tool #113: notebook
+
+Tool #114: file_read
+
+Tool #115: python_tool
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+Good, same "has identifier TypedDict in superclasses" pattern as Protocol. Let's add both rules.
+Tool #119: add_rule
+
+Tool #120: add_rule
+
+Tool #121: evaluate_rules
+Caching lag again. Re-check.
+Tool #122: evaluate_rules
+All 14 matched. Moving to final-qualifier (PEP 591).
+Tool #123: file_read
+
+Tool #124: python_tool
+
+Tool #125: ast_grep
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+
+Tool #128: evaluate_rules
+Let's re-check (caching lag).
+Tool #129: evaluate_rules
+All matched. Next: annotated (PEP 593).
+Tool #130: file_read
+
+Tool #131: python_tool
+No legacy form. Standard subscript rule.
+Tool #132: add_rule
+
+Tool #133: evaluate_rules
+
+Tool #134: evaluate_rules
+All matched. Now union-syntax (PEP 604).
+Tool #135: file_read
+
+Tool #136: python_tool
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: ast_grep
+Good, there's an `operator` field. Let's write the rule.
+Tool #140: add_rule
+
+Tool #141: evaluate_rules
+
+Tool #142: ast_grep
+
+Tool #143: ast_grep
+That rule does work (test passed). The earlier eval caching lag must just need re-run.
+Tool #144: evaluate_rules
+Now param-spec (PEP 612).
+Tool #145: file_read
+
+Tool #146: python_tool
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+Now let's add the rules for param-spec.
+Tool #149: add_rule
+
+Tool #150: add_rule
+
+Tool #151: add_rule
+
+Tool #152: add_rule
+
+Tool #153: evaluate_rules
+
+Tool #154: add_rule
+
+Tool #155: evaluate_rules
+
+Tool #156: ast_grep
+
+Tool #157: ast_grep
+Let's fix the rule using kind: attribute.
+Tool #158: modify_rule
+
+Tool #159: evaluate_rules
+Let's re-run (caching lag likely).
+Tool #160: evaluate_rules
+All 16 modern + 2 legacy matched. Let's update notebook and continue to type-alias (PEP 613).
+Tool #161: notebook
+
+Tool #162: notebook
+
+Tool #163: notebook
+
+Tool #164: notebook
+Good, found correct notebook name. Let's update it properly.
+Tool #165: notebook
+
+Tool #166: file_read
+
+Tool #167: python_tool
+
+Tool #168: ast_grep
+
+Tool #169: ast_grep
+
+Tool #170: add_rule
+
+Tool #171: add_rule
+
+Tool #172: evaluate_rules
+Caching lag; let's re-check.
+Tool #173: evaluate_rules
+All 7 modern matched; legacy intentionally skipped as ambiguous/too broad. Moving to variadic-generics (PEP 646).
+Tool #174: file_read
+
+Tool #175: file_read
+
+Tool #176: file_read
+
+Tool #177: python_tool
+
+Tool #178: ast_grep
+
+Tool #179: ast_grep
+
+Tool #180: ast_grep
+
+Tool #181: add_rule
+
+Tool #182: add_rule
+
+Tool #183: add_rule
+
+Tool #184: evaluate_rules
+Caching lag; let's re-check.
+Tool #185: evaluate_rules
+All 45 modern matched; legacy skipped as too ambiguous. Let's move to type-guard (PEP 647).
+Tool #186: file_read
+
+Tool #187: python_tool
+No legacy. Standard subscript rule.
+Tool #188: add_rule
+
+Tool #189: evaluate_rules
+
+Tool #190: evaluate_rules
+
+Tool #191: ast_grep
+
+Tool #192: modify_rule
+
+Tool #193: evaluate_rules
+
+Tool #194: evaluate_rules
+All 5 matched. Let's continue with required-notrequired (PEP 655).
+Tool #195: file_read
+
+Tool #196: python_tool
+No legacy. Add rule for Required/NotRequired subscript (plus string form for modern_14).
+Tool #197: add_rule
+
+Tool #198: evaluate_rules
+
+Tool #199: evaluate_rules
+All matched. Now self-type (PEP 673).
+Tool #200: file_read
+
+Tool #201: python_tool
+
+Tool #202: ast_grep
+
+Tool #203: ast_grep
+
+Tool #204: ast_grep
+
+Tool #205: ast_grep
+
+Tool #206: ast_grep
+
+Tool #207: ast_grep
+
+Tool #208: add_rule
+
+Tool #209: add_rule
+
+Tool #210: evaluate_rules
+Let's re-check (caching lag pattern).
+Tool #211: evaluate_rules
+
+Tool #212: modify_rule
+
+Tool #213: evaluate_rules
+
+Tool #214: ast_grep
+
+Tool #215: ast_grep
+
+Tool #216: evaluate_rules
+16/16 modern matched. 4/8 legacy matched (rest inherently ambiguous as discussed - reusing the name "Self" for the manual TypeVar). This is a reasonable outcome given fundamental ambiguity. Moving to literal-string (PEP 675).
+Tool #217: file_read
+No legacy. Add rule for LiteralString.
+Tool #218: add_rule
+
+Tool #219: evaluate_rules
+
+Tool #220: evaluate_rules
+All matched. Update notebook progress, continue to dataclass-transform (PEP 681).
+Tool #221: notebook
+
+Tool #222: file_read
+
+Tool #223: python_tool
+No legacy. Add decorator-call rule.
+Tool #224: ast_grep
+
+Tool #225: add_rule
+
+Tool #226: evaluate_rules
+
+Tool #227: evaluate_rules
+All matched. Next: buffer-protocol (PEP 688).
+Tool #228: file_read
+
+Tool #229: python_tool
+
+Tool #230: add_rule
+
+Tool #231: add_rule
+
+Tool #232: evaluate_rules
+
+Tool #233: evaluate_rules
+All matched. Next: typed-kwargs (PEP 692).
+Tool #234: file_read
+
+Tool #235: python_tool
+
+Tool #236: ast_grep
+
+Tool #237: add_rule
+
+Tool #238: evaluate_rules
+Need to fix duplicate `has` key - combine into `all`.
+Tool #239: add_rule
+
+Tool #240: evaluate_rules
+
+Tool #241: evaluate_rules
+All 15 matched. Let's update notebook and continue to type-param-syntax (PEP 695), a big one.
+Tool #242: notebook
+
+Tool #243: file_read
+
+Tool #244: python_tool
+
+Tool #245: ast_grep
+
+Tool #246: ast_grep
+
+Tool #247: ast_grep
+
+Tool #248: ast_grep
+Now let's add rules: generic type_parameters on class/function (`[...]` syntax) and `type_alias_statement`.
+Tool #249: add_rule
+
+Tool #250: add_rule
+
+Tool #251: evaluate_rules
+Caching lag, let's recheck.
+Tool #252: evaluate_rules
+
+Tool #253: ast_grep
+
+Tool #254: add_rule
+
+Tool #255: modify_rule
+
+Tool #256: evaluate_rules
+
+Tool #257: evaluate_rules
+
+Tool #258: evaluate_rules
+
+Tool #259: notebook
+
+Tool #260: file_read
+
+Tool #261: file_read
+No legacy. Add decorator rule.
+Tool #262: add_rule
+
+Tool #263: evaluate_rules
+
+Tool #264: evaluate_rules
+Matched. Next: fstring-grammar (PEP 701).
+Tool #265: file_read
+
+Tool #266: python_tool
+
+Tool #267: ast_grep
+
+Tool #268: python_tool
+
+Tool #269: ast_grep
+
+Tool #270: ast_grep
+
+Tool #271: ast_grep
+Good, that matches. Let's also check modern_06 (newline inside interpolation braces) and modern_01/03/05/07 (quote reuse) to see if we can craft a reasonable catch-all.
+Tool #272: file_read
+
+Tool #273: ast_grep
+
+Tool #274: add_rule
+
+Tool #275: add_rule
+
+Tool #276: evaluate_rules
+
+Tool #277: evaluate_rules
+
+Tool #278: ast_grep
+
+Tool #279: add_rule
+
+Tool #280: evaluate_rules
+
+Tool #281: evaluate_rules
+
+Tool #282: modify_rule
+
+Tool #283: add_rule
+
+Tool #284: evaluate_rules
+
+Tool #285: evaluate_rules
+All 7 matched now. Let's update notebook and move to fstring (PEP 498).
+Tool #286: notebook
+
+Tool #287: file_read
+
+Tool #288: python_tool
+
+Tool #289: ast_grep
+
+Tool #290: ast_grep
+
+Tool #291: ast_grep
+Now let's add rules.
+Tool #292: add_rule
+
+Tool #293: add_rule
+
+Tool #294: add_rule
+
+Tool #295: evaluate_rules
+Need to fix the two rejected rules: string_start isn't a valid field for "has" (it's a field but maybe needs `field` differently), and duplicate `has` key needs `all`.
+Tool #296: ast_grep
+
+Tool #297: modify_rule
+
+Tool #298: modify_rule
+
+Tool #299: evaluate_rules
+Need to use add_rule since they weren't actually added previously.
+Tool #300: add_rule
+
+Tool #301: add_rule
+
+Tool #302: evaluate_rules
+Let's re-run (caching lag).
+Tool #303: evaluate_rules
+All 30 modern + 9 legacy matched. Let's continue to walrus (PEP 572).
+Tool #304: file_read
+
+Tool #305: python_tool
+
+Tool #306: ast_grep
+
+Tool #307: ast_grep
+
+Tool #308: ast_grep
+
+Tool #309: add_rule
+
+Tool #310: evaluate_rules
+Let's re-check (caching lag).
+Tool #311: evaluate_rules
+All 34 modern matched; legacy intentionally skipped (no distinct syntactic shape). Let's update notebook and continue to pattern-matching (PEP 634).
+Tool #312: notebook
+
+Tool #313: file_read
+
+Tool #314: ast_grep
+
+Tool #315: add_rule
+
+Tool #316: evaluate_rules
+
+Tool #317: evaluate_rules
+All 17 matched. Next: dict-union (PEP 584).
+Tool #318: file_read
+
+Tool #319: python_tool
+
+Tool #320: ast_grep
+
+Tool #321: ast_grep
+
+Tool #322: ast_grep
+
+Tool #323: ast_grep
+Now let's add rules.
+Tool #324: add_rule
+
+Tool #325: add_rule
+
+Tool #326: add_rule
+
+Tool #327: add_rule
+
+Tool #328: evaluate_rules
+Let's re-run (caching lag pattern).
+Tool #329: evaluate_rules
+
+Tool #330: add_rule
+
+Tool #331: add_rule
+
+Tool #332: evaluate_rules
+
+Tool #333: evaluate_rules
+All 25 modern + 21 legacy matched. Let's update notebook and continue to exception-groups (PEP 654).
+Tool #334: notebook
+
+Tool #335: file_read
+
+Tool #336: ast_grep
+
+Tool #337: ast_grep
+
+Tool #338: add_rule
+
+Tool #339: add_rule
+
+Tool #340: evaluate_rules
+
+Tool #341: evaluate_rules
+
+Tool #342: notebook
+
+Tool #343: file_read
+
+Tool #344: file_read
+
+Tool #345: python_tool
+
+Tool #346: ast_grep
+
+Tool #347: ast_grep
+Good — "async" is an anonymous leading token. Let's write the rule using regex on whole function_definition text plus `has` yield (any depth but stop at nested function/class).
+Tool #348: ast_grep
+Excellent, matches all 10 modern files appropriately. Now the legacy rule for manual `__aiter__`/`__anext__` class.
+Tool #349: add_rule
+
+Tool #350: add_rule
+
+Tool #351: evaluate_rules
+
+Tool #352: evaluate_rules
+All matched. Let's continue: context-vars (PEP 567).
+Tool #353: file_read
+
+Tool #354: file_read
+
+Tool #355: add_rule
+
+Tool #356: add_rule
+
+Tool #357: evaluate_rules
+
+Tool #358: evaluate_rules
+
+Tool #359: ast_grep
+Need to match attribute kind too.
+Tool #360: modify_rule
+
+Tool #361: add_rule
+
+Tool #362: evaluate_rules
+
+Tool #363: evaluate_rules
+
+Tool #364: notebook
+
+Tool #365: file_read
+
+Tool #366: python_tool
+Clear shapes. Let's add rules.
+Tool #367: add_rule
+
+Tool #368: add_rule
+
+Tool #369: evaluate_rules
+
+Tool #370: evaluate_rules
+All matched. Next: str-affix-removal (PEP 616).
+Tool #371: file_read
+
+Tool #372: python_tool
+
+Tool #373: add_rule
+
+Tool #374: evaluate_rules
+
+Tool #375: evaluate_rules
+All 6 modern matched; legacy skipped (too varied). Let's continue to exception-notes (PEP 678).
+Tool #376: file_read
+
+Tool #377: python_tool
+No legacy. Add rule.
+Tool #378: add_rule
+
+Tool #379: evaluate_rules
+
+Tool #380: evaluate_rules
+All matched. Let's update notebook and continue to class-creation-hooks (PEP 487).
+Tool #381: notebook
+
+Tool #382: file_read
+
+Tool #383: python_tool
+
+Tool #384: add_rule
+
+Tool #385: add_rule
+
+Tool #386: evaluate_rules
+
+Tool #387: evaluate_rules
+All matched. Next: dataclasses (PEP 557).
+Tool #388: file_read
+
+Tool #389: python_tool
+
+Tool #390: add_rule
+
+Tool #391: add_rule
+
+Tool #392: evaluate_rules
+
+Tool #393: evaluate_rules
+
+Tool #394: add_rule
+
+Tool #395: evaluate_rules
+
+Tool #396: evaluate_rules
+All 16 modern matched; legacy_01/03 intentionally skipped (manual boilerplate, no distinct shape). Let's continue to zoneinfo (PEP 615).
+Tool #397: notebook
+
+Tool #398: file_read
+
+Tool #399: python_tool
+No legacy examples. Add rule for ZoneInfo usage.
+Tool #400: add_rule
+
+Tool #401: evaluate_rules
+
+Tool #402: evaluate_rules
+All matched. Let's continue to explicit-encoding (PEP 597) and tarfile-filter (PEP 706), the last two.
+Tool #403: notebook
+
+Tool #404: file_read
+
+Tool #405: file_read
+
+Tool #406: add_rule
+
+Tool #407: evaluate_rules
+
+Tool #408: evaluate_rules
+Matched. Now the final idiom: tarfile-filter (PEP 706).
+Tool #409: file_read
+
+Tool #410: python_tool
+
+Tool #411: ast_grep
+
+Tool #412: ast_grep
+
+Tool #413: add_rule
+
+Tool #414: evaluate_rules
+
+Tool #415: evaluate_rules
+All 6 matched. Let's run the final compile_rules check and update the notebook to mark completion.
+Tool #416: notebook
+
+Tool #417: compile_rules
+All 71 rules compile successfully. Let's do one final full evaluation pass to sanity-check overall coverage across all idioms.
+Tool #418: evaluate_rules
+This confirms comprehensive, solid coverage across all 39 idioms, with the remaining gaps being deliberate (ambiguous/overly-generic shapes that would create false positives if matched). Let's clean up the notebook with a final summary.
+Tool #419: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.12 across all 39 idioms, adding **71 rules** (none existed before). For each idiom I read its PEP(s) and examples, determined the modern form(s) and any legacy form(s) with a genuine, distinct code shape, and verified matches with `run_rules`/`evaluate_rules` plus `compile_rules` at the end (all 71 rules pass).
+
+Key points:
+
+- **New-only idioms** (PEP adds a construct that replaces nothing): wrote modern-only rules, e.g. `numeric-underscores`, `positional-only-params`, `literal-types`, `typed-dict`, `final-qualifier`, `annotated`, `union-syntax`, `type-guard`, `required-notrequired`, `literal-string`, `dataclass-transform`, `buffer-protocol`, `typed-kwargs`, `override-decorator`, `fstring-grammar`, `pattern-matching`, `exception-groups`, `exception-notes`, `class-creation-hooks`, `zoneinfo`, `explicit-encoding`, `tarfile-filter`.
+- **Idioms with real legacy shapes**: added paired modern/legacy rules, e.g. `type-hints` (annotations vs. type comments), `variable-annotations` (PEP 526 syntax vs. type comments), `protocol` (Protocol vs. zope.interface), `builtin-generics` (`list[int]` vs. `typing.List[int]`), `param-spec` (vs. `Callable[..., R]`), `variadic-generics`, `self-type` (vs. bound TypeVar), `fstring` (vs. `%`/`.format()`), `dict-union` (vs. `.update()`/`{**a,**b}`/`ChainMap`/`dict(d,**e)`), `async-generators` (vs. manual `__aiter__`/`__anext__`), `context-vars` (vs. `threading.local`), `breakpoint` (vs. `pdb.set_trace()`), `dataclasses` (vs. `namedtuple`).
+- **Cross-idiom supersession**: since PEP 695 (`type-param-syntax`) deprecates the explicit `TypeAlias` annotation from PEP 613, I used `modify_rule`/`supersede` to set `legacy_from: "3.12"` on `type-alias-explicit` rather than inventing a new rule.
+- **Deliberately left unmatched**: several "legacy" examples in the manifests (e.g. plain `TypeVar`/`Generic` usage, generic "assign-then-check" patterns pre-walrus, manual boilerplate `__init__`/`__repr__`, implicit type aliases, slicing before `removeprefix`) have no distinguishable AST shape of their own — matching them would just flag arbitrary code, so per the instructions I did not write rules for them.
+- Checked tricky grammar questions with `python_tool`/`ast_grep --debug-query` throughout (e.g. new 3.12 f-string tokenization, PEP 695 `type` statement, `except*`, PEP 646 star-unpacking) to ensure rules target the correct node kinds rather than matching ERROR nodes or unrelated constructs.## Summary
+
+I brought the rule set up to date for Python 3.12 across all 39 idioms, adding **71 rules** (none existed before). For each idiom I read its PEP(s) and examples, determined the modern form(s) and any legacy form(s) with a genuine, distinct code shape, and verified matches with `run_rules`/`evaluate_rules` plus `compile_rules` at the end (all 71 rules pass).
+
+Key points:
+
+- **New-only idioms** (PEP adds a construct that replaces nothing): wrote modern-only rules, e.g. `numeric-underscores`, `positional-only-params`, `literal-types`, `typed-dict`, `final-qualifier`, `annotated`, `union-syntax`, `type-guard`, `required-notrequired`, `literal-string`, `dataclass-transform`, `buffer-protocol`, `typed-kwargs`, `override-decorator`, `fstring-grammar`, `pattern-matching`, `exception-groups`, `exception-notes`, `class-creation-hooks`, `zoneinfo`, `explicit-encoding`, `tarfile-filter`.
+- **Idioms with real legacy shapes**: added paired modern/legacy rules, e.g. `type-hints` (annotations vs. type comments), `variable-annotations` (PEP 526 syntax vs. type comments), `protocol` (Protocol vs. zope.interface), `builtin-generics` (`list[int]` vs. `typing.List[int]`), `param-spec` (vs. `Callable[..., R]`), `variadic-generics`, `self-type` (vs. bound TypeVar), `fstring` (vs. `%`/`.format()`), `dict-union` (vs. `.update()`/`{**a,**b}`/`ChainMap`/`dict(d,**e)`), `async-generators` (vs. manual `__aiter__`/`__anext__`), `context-vars` (vs. `threading.local`), `breakpoint` (vs. `pdb.set_trace()`), `dataclasses` (vs. `namedtuple`).
+- **Cross-idiom supersession**: since PEP 695 (`type-param-syntax`) deprecates the explicit `TypeAlias` annotation from PEP 613, I used `modify_rule`/`supersede` to set `legacy_from: "3.12"` on `type-alias-explicit` rather than inventing a new rule.
+- **Deliberately left unmatched**: several "legacy" examples in the manifests (e.g. plain `TypeVar`/`Generic` usage, generic "assign-then-check" patterns pre-walrus, manual boilerplate `__init__`/`__repr__`, implicit type aliases, slicing before `removeprefix`) have no distinguishable AST shape of their own — matching them would just flag arbitrary code, so per the instructions I did not write rules for them.
+- Checked tricky grammar questions with `python_tool`/`ast_grep --debug-query` throughout (e.g. new 3.12 f-string tokenization, PEP 695 `type` statement, `except*`, PEP 646 star-unpacking) to ensure rules target the correct node kinds rather than matching ERROR nodes or unrelated constructs.
+
+usage {"inputTokens": 102608779, "outputTokens": 115503, "totalTokens": 102724282}

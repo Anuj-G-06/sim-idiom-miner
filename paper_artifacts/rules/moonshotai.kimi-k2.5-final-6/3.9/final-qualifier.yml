@@ -1,0 +1,18 @@
+id: final-qualifier
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final[type] qualification for variables and attributes"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^Final$"
+    - kind: identifier
+      regex: "^Final$"
+      inside:
+        kind: type

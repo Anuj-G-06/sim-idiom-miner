@@ -1,0 +1,464 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: ast_grep
+
+Tool #66: file_read
+
+Tool #67: ast_grep
+
+Tool #68: ast_grep
+
+Tool #69: ast_grep
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: file_read
+
+Tool #131: file_read
+
+Tool #132: file_read
+
+Tool #133: file_read
+
+Tool #134: file_read
+
+Tool #135: ast_grep
+
+Tool #136: ast_grep
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: ast_grep
+
+Tool #140: ast_grep
+
+Tool #141: file_read
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: file_read
+
+Tool #145: file_read
+
+Tool #146: file_read
+
+Tool #147: file_read
+
+Tool #148: file_read
+
+Tool #149: file_read
+
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: ast_grep
+
+Tool #153: ast_grep
+
+Tool #154: file_read
+
+Tool #155: file_read
+
+Tool #156: file_read
+
+Tool #157: file_read
+
+Tool #158: file_read
+
+Tool #159: file_read
+
+Tool #160: file_read
+
+Tool #161: file_read
+
+Tool #162: file_read
+
+Tool #163: file_read
+
+Tool #164: file_read
+
+Tool #165: compile_rules
+
+Tool #166: evaluate_rules
+
+Tool #167: file_read
+
+Tool #168: ast_grep
+
+Tool #169: ast_grep
+
+Tool #170: ast_grep
+
+Tool #171: ast_grep
+
+Tool #172: ast_grep
+
+Tool #173: ast_grep
+
+Tool #174: ast_grep
+
+Tool #175: ast_grep
+
+Tool #176: ast_grep
+Both work. Now let's check the str-affix-removal rules and zoneinfo rule patterns before adding everything.
+Tool #177: ast_grep
+Good, matches only legacy_02. Now the slicing rule:
+Tool #178: ast_grep
+Covers legacy_01, 03, 04. Now the modern str-affix-removal rule and zoneinfo rule:
+Tool #179: ast_grep
+
+Tool #180: ast_grep
+All candidate rules work. Now let's add them all.
+Tool #181: add_rule
+
+Tool #182: add_rule
+
+Tool #183: add_rule
+
+Tool #184: add_rule
+
+Tool #185: add_rule
+
+Tool #186: add_rule
+
+Tool #187: add_rule
+
+Tool #188: add_rule
+
+Tool #189: add_rule
+
+Tool #190: add_rule
+
+Tool #191: add_rule
+
+Tool #192: add_rule
+Now let's compile and evaluate to check correctness.
+Tool #193: compile_rules
+
+Tool #194: evaluate_rules
+
+Tool #195: file_read
+
+Tool #196: modify_rule
+Now let's re-run compile and evaluate to confirm everything still passes.
+Tool #197: compile_rules
+
+Tool #198: evaluate_rules
+All still passes. Let's run a full evaluate once more as a final sanity check, and also run_rules broadly to ensure nothing crashes.
+Tool #199: evaluate_rules
+All pre-existing idioms remain intact (no regressions), and every 3.9-introduced idiom now has complete, correct coverage. Final compile check:
+Tool #200: compile_rules
+## Summary
+
+Python 3.9 introduced five new idioms (PEPs 585, 593, 584, 616, 615), all of which lacked rules. I added 12 new rules and repaired one:
+
+**builtin-generics (PEP 585)** — new in 3.9, and it *supersedes* the `typing` generic aliases that PEP 484 introduced:
+- `builtin-generic-subscript` (modern, 3.9): `list[int]`, `dict[str, int]`, `collections.deque[...]`, `collections.abc.Iterable[...]`, `contextlib.AbstractContextManager[...]`, `re.Pattern[...]`, etc. Matches both the `generic_type` form (annotations) and the `subscript` form (expressions).
+- `typing-generic-alias` (legacy, modern_from 3.5, legacy_from 3.9): `typing.List[int]`, bare `List`/`Dict`/`FrozenSet`/`Tuple`/`Type`/`Deque`/`DefaultDict`/`AbstractSet`/`ContextManager`/`AsyncContextManager`, and `typing.`-qualified forms of the names that collide with their `collections`/`collections.abc` counterparts (`OrderedDict`, `Counter`, `ChainMap`, `Iterable`, `Mapping`, `Pattern`, `Set`, etc.) — qualification is required for those specifically because the bare spelling is genuinely ambiguous between the old and new source.
+
+**annotated (PEP 593)** — purely additive, no legacy form:
+- `annotated-type` (modern, 3.9): `Annotated[T, ...]` / `typing.Annotated[T, ...]`.
+
+**dict-union (PEP 584)** — new operator plus several legacy idioms it replaces:
+- `dict-union-operator` (modern, 3.9): `a | b` / `a |= b`.
+- `dict-update-call` (legacy, legacy_from 3.9): `d.update(other)`.
+- `dict-double-star-merge` (legacy, legacy_from 3.9): `{**a, **b}`.
+- `dict-call-merge` (legacy, legacy_from 3.9): `dict(a, **b)`.
+- `chainmap-merge-call` (legacy, legacy_from 3.9): `ChainMap(b, a)`.
+
+**str-affix-removal (PEP 616)**:
+- `str-affix-removal-call` (modern, 3.9): `.removeprefix(...)` / `.removesuffix(...)`.
+- `startswith-endswith-slice-removal` (legacy, legacy_from 3.9): `if x.startswith/endswith(p): ... x[len(p):]/x[:-len(p)] ...`.
+- `startswith-replace-removal` (legacy, legacy_from 3.9): `if x.startswith(p): x.replace(p, "")`.
+
+**zoneinfo (PEP 615)** — purely additive, no legacy form:
+- `zoneinfo-usage` (modern, 3.9): `ZoneInfo(...)`, `ZoneInfo.no_cache/.from_file/.clear_cache(...)`, `reset_tzpath(...)`.
+
+I also caught and fixed (repair) a bug of my own making in `builtin-generic-subscript`: `Set` is ambiguous since both `typing.Set` (→ `set`) and `collections.abc.Set` share that bare spelling, so I removed it from the unqualified-name list and kept it matchable only when attribute-qualified (`collections.abc.Set` modern vs. `typing.Set` legacy).
+
+I verified `final-qualifier/modern_09.py` (`x: List[Final[int]] = []  # Error!`) is deliberately invalid per PEP 591 (`Final` nested/non-outermost), so it correctly matches no rule — no change needed there.
+
+`evaluate_rules` now shows full modern/legacy coverage with no modern/legacy cross-contamination for every idiom, and `compile_rules` reports all 50 rules valid.## Summary
+
+Python 3.9 introduced five new idioms (PEPs 585, 593, 584, 616, 615), all of which lacked rules. I added 12 new rules and repaired one:
+
+**builtin-generics (PEP 585)** — new in 3.9, and it *supersedes* the `typing` generic aliases that PEP 484 introduced:
+- `builtin-generic-subscript` (modern, 3.9): `list[int]`, `dict[str, int]`, `collections.deque[...]`, `collections.abc.Iterable[...]`, `contextlib.AbstractContextManager[...]`, `re.Pattern[...]`, etc. Matches both the `generic_type` form (annotations) and the `subscript` form (expressions).
+- `typing-generic-alias` (legacy, modern_from 3.5, legacy_from 3.9): `typing.List[int]`, bare `List`/`Dict`/`FrozenSet`/`Tuple`/`Type`/`Deque`/`DefaultDict`/`AbstractSet`/`ContextManager`/`AsyncContextManager`, and `typing.`-qualified forms of the names that collide with their `collections`/`collections.abc` counterparts (`OrderedDict`, `Counter`, `ChainMap`, `Iterable`, `Mapping`, `Pattern`, `Set`, etc.) — qualification is required for those specifically because the bare spelling is genuinely ambiguous between the old and new source.
+
+**annotated (PEP 593)** — purely additive, no legacy form:
+- `annotated-type` (modern, 3.9): `Annotated[T, ...]` / `typing.Annotated[T, ...]`.
+
+**dict-union (PEP 584)** — new operator plus several legacy idioms it replaces:
+- `dict-union-operator` (modern, 3.9): `a | b` / `a |= b`.
+- `dict-update-call` (legacy, legacy_from 3.9): `d.update(other)`.
+- `dict-double-star-merge` (legacy, legacy_from 3.9): `{**a, **b}`.
+- `dict-call-merge` (legacy, legacy_from 3.9): `dict(a, **b)`.
+- `chainmap-merge-call` (legacy, legacy_from 3.9): `ChainMap(b, a)`.
+
+**str-affix-removal (PEP 616)**:
+- `str-affix-removal-call` (modern, 3.9): `.removeprefix(...)` / `.removesuffix(...)`.
+- `startswith-endswith-slice-removal` (legacy, legacy_from 3.9): `if x.startswith/endswith(p): ... x[len(p):]/x[:-len(p)] ...`.
+- `startswith-replace-removal` (legacy, legacy_from 3.9): `if x.startswith(p): x.replace(p, "")`.
+
+**zoneinfo (PEP 615)** — purely additive, no legacy form:
+- `zoneinfo-usage` (modern, 3.9): `ZoneInfo(...)`, `ZoneInfo.no_cache/.from_file/.clear_cache(...)`, `reset_tzpath(...)`.
+
+I also caught and fixed (repair) a bug of my own making in `builtin-generic-subscript`: `Set` is ambiguous since both `typing.Set` (→ `set`) and `collections.abc.Set` share that bare spelling, so I removed it from the unqualified-name list and kept it matchable only when attribute-qualified (`collections.abc.Set` modern vs. `typing.Set` legacy).
+
+I verified `final-qualifier/modern_09.py` (`x: List[Final[int]] = []  # Error!`) is deliberately invalid per PEP 591 (`Final` nested/non-outermost), so it correctly matches no rule — no change needed there.
+
+`evaluate_rules` now shows full modern/legacy coverage with no modern/legacy cross-contamination for every idiom, and `compile_rules` reports all 50 rules valid.
+
+usage {"inputTokens": 4581429, "outputTokens": 64841, "totalTokens": 4646270}

@@ -1,0 +1,13 @@
+id: annotate-function-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "A __annotate__(format) method/function defined explicitly, the PEP 649 mechanism third-party code uses to lazily compute an object's annotations dict in a chosen format"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__annotate__$'

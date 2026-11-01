@@ -1,0 +1,18 @@
+id: fstring-percent-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "'%s' %% value printf-style string formatting, superseded by f-strings (PEP 498)"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  all:
+    - kind: binary_operator
+    - has:
+        field: operator
+        regex: '^%$'
+    - has:
+        field: left
+        kind: string

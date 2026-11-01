@@ -1,0 +1,14 @@
+id: dataclass-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual __init__ method (legacy, replaced by dataclass)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^__init__$

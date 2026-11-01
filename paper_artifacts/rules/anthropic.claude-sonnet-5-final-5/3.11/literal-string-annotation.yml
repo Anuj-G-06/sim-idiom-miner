@@ -1,0 +1,19 @@
+id: literal-string-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "typing.LiteralString used in an annotation (bare, or nested inside another type) to accept any value composed only of string literals"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: type
+  has:
+    stopBy: end
+    any:
+      - kind: identifier
+        regex: '^LiteralString$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^LiteralString$'

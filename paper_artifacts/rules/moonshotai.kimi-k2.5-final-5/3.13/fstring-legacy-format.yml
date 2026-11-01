@@ -1,0 +1,26 @@
+id: fstring-legacy-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format() and format_map() method calls
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        field: function
+        has:
+          kind: identifier
+          field: attribute
+          any:
+            - regex: "^format$"
+            - regex: "^format_map$"
+    - any:
+        - pattern: "$OBJ.format()"
+        - pattern: "$OBJ.format($$$ARGS)"
+        - pattern: "$OBJ.format_map()"
+        - pattern: "$OBJ.format_map($$$ARGS)"

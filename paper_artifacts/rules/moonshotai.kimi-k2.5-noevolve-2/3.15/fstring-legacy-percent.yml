@@ -1,0 +1,13 @@
+id: fstring-legacy-percent
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: printf-style string formatting - legacy
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from:
+    - fstring/pep-0498.rst
+rule:
+  kind: binary_operator
+  pattern: $X % $Y

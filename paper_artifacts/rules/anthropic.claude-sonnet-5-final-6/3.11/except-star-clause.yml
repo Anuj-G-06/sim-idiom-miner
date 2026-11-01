@@ -1,0 +1,12 @@
+id: except-star-clause
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "'except*' clause used to handle an ExceptionGroup, matching and handling individual exceptions within the group"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern:
+    context: "try:\n    pass\nexcept* $EXC:\n    $$$BODY"
+    selector: except_clause

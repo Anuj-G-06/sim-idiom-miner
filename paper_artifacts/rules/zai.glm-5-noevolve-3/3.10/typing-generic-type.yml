@@ -1,0 +1,21 @@
+id: typing-generic-type
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "484"
+  description: typing module generic type (List[int], Dict[str, int], etc.)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: name
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|AsyncGenerator|AsyncIterator|AsyncIterable|Coroutine|AsyncContextManager|ContextManager|Generator|Iterator|Iterable|Reversible|Sequence|MutableSequence|ByteString|Collection|MutableSet|Mapping|MutableMapping|MappingView|ItemsView|KeysView|ValuesView|AbstractSet|Callable|Pattern|Match)$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|AsyncGenerator|AsyncIterator|AsyncIterable|Coroutine|AsyncContextManager|ContextManager|Generator|Iterator|Iterable|Reversible|Sequence|MutableSequence|ByteString|Collection|MutableSet|Mapping|MutableMapping|MappingView|ItemsView|KeysView|ValuesView|AbstractSet|Callable|Pattern|Match)$"

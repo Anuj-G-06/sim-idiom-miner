@@ -1,0 +1,16 @@
+id: enum-single-member-sentinel
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "A single-member Enum class used to create a unique sentinel value, replaced by the `sentinel()` builtin"
+  modern_from: "3.4"
+  legacy_from: "3.15"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: identifier
+      regex: '^Enum$'

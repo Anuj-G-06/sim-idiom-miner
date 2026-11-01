@@ -1,0 +1,10 @@
+id: function-default-param-type-hint
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter with type annotation and default value
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: typed_default_parameter

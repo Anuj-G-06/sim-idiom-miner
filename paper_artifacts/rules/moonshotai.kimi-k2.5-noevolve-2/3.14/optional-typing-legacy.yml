@@ -1,0 +1,13 @@
+id: optional-typing-legacy
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional types using typing.Optional[X]
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from:
+    - union-syntax/pep-0604.rst
+rule:
+  kind: subscript
+  pattern: Optional[$T]

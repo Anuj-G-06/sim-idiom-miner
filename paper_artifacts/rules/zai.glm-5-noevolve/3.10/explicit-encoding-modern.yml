@@ -1,0 +1,15 @@
+id: explicit-encoding-modern
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Encoding warnings for text I/O
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    kind: argument_list
+    has:
+      kind: keyword_argument
+      regex: "encoding"

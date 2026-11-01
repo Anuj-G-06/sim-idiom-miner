@@ -1,0 +1,13 @@
+id: dict-copy-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  legacy_from: "3.9"
+  description: dict.copy() with update for union (legacy)
+  modern_from: "3.0"
+  derived_from:
+    - dict-union/pep-0584.rst
+rule:
+  kind: binary_operator
+  pattern: $A.copy() | $B

@@ -1,0 +1,13 @@
+id: optional-types
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Optional type annotations
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: ^Optional$

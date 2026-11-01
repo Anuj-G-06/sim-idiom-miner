@@ -1,0 +1,18 @@
+id: disjoint-base-decorator
+language: python
+metadata:
+  idiom_id: disjoint-base
+  pep: "800"
+  description: "@disjoint_base decorator marking a class as a disjoint base, so unrelated disjoint bases cannot share a common child class"
+  modern_from: "3.15"
+  derived_from: [disjoint-base/pep-0800.rst]
+rule:
+  kind: decorator
+  has:
+    any:
+      - kind: identifier
+        regex: '^disjoint_base$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^disjoint_base$'

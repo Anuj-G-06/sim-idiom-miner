@@ -1,0 +1,24 @@
+id: dataclasses-legacy-manual-boilerplate
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "a class manually defining __init__ and __repr__ to act as a simple data container, instead of using @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: '^__init__$'
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: '^__repr__$'

@@ -1,0 +1,11 @@
+id: concatenate-generic
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "bare Concatenate[X, ..., P] used as a generic in annotation position, prepending parameters to a ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Concatenate\[

@@ -1,0 +1,20 @@
+id: typed-function-signature
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Function parameter/return type annotations, e.g. def f(x: int) -> str: ..."
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  any:
+    - has:
+        field: return_type
+        kind: type
+    - has:
+        kind: typed_parameter
+        stopBy: end
+    - has:
+        kind: typed_default_parameter
+        stopBy: end

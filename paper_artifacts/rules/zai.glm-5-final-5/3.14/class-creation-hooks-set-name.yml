@@ -1,0 +1,12 @@
+id: class-creation-hooks-set-name
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ method on descriptor
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  has:
+    regex: '__set_name__'

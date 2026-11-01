@@ -1,0 +1,55 @@
+
+id: fstring-relaxed-grammar
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string using a form the pre-3.12 grammar could not parse: a quote character reused inside the expression part (nesting a string delimited the same as the outer f-string), a backslash/escape sequence inside the expression part, a comment inside the expression part, or a literal newline inside the expression part of a non-triple-quoted f-string"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: (?i)^f
+  any:
+    - all:
+        - has:
+            kind: string_start
+            regex: "^[A-Za-z]*'$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              stopBy: end
+              regex: "^[A-Za-z]*'$"
+    - all:
+        - has:
+            kind: string_start
+            regex: '^[A-Za-z]*"$'
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              stopBy: end
+              regex: '^[A-Za-z]*"$'
+    - has:
+        kind: escape_sequence
+        stopBy: end
+        inside:
+          kind: interpolation
+          stopBy: end
+    - has:
+        kind: comment
+        stopBy: end
+        inside:
+          kind: interpolation
+          stopBy: end
+    - all:
+        - has:
+            kind: string_start
+            regex: "^[A-Za-z]*('|\")$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            regex: "\\n"

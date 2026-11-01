@@ -1,0 +1,11 @@
+id: exception-groups-except-star
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: except* syntax for handling exception groups (uses pattern matching due to grammar limitations)
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: ERROR
+  regex: "except\\*"

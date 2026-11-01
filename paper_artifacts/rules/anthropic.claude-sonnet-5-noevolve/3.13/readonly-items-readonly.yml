@@ -1,0 +1,18 @@
+id: readonly-items-readonly
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: "ReadOnly[T] type qualifier marking a TypedDict item as not mutable"
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        nthChild: 1
+        regex: '^ReadOnly$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^ReadOnly$'

@@ -1,0 +1,17 @@
+id: typed-dict-class-syntax
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: "class-based TypedDict definition, e.g. class Movie(TypedDict): ..."
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: '^TypedDict$'
+      stopBy: end

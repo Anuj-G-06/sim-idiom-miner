@@ -1,0 +1,264 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: evaluate_rules
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: ast_grep
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+Good, this matches. Now let's check literal-string and dataclass-transform shapes.
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: ast_grep
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+Good, so both generic_type (in annotation context) and subscript (in general expression context) forms occur, matching the pattern used elsewhere. Now let's check except* and add_note shapes more and test the rules together.
+Tool #51: python_tool
+
+Tool #52: file_read
+
+Tool #53: ast_grep
+This works well. Now let's build the complete rule set for all new idioms.
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+Both work well. Also need to handle class definitions like `class MyExceptionGroup(ExceptionGroup):` and `except ExceptionGroup:` catching the type. Let's check modern_02, modern_04, modern_23.
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+Confirmed `inside: kind: type, stopBy: end` is exactly the existing style (final-qualifier-annotation). Good, matches my plan for Self and LiteralString. Now let's add all the rules.
+Tool #62: add_rule
+
+Tool #63: add_rule
+
+Tool #64: add_rule
+
+Tool #65: add_rule
+
+Tool #66: add_rule
+
+Tool #67: add_rule
+
+Tool #68: add_rule
+
+Tool #69: add_rule
+Now let's handle variadic-generics (646). Let's examine example shapes more closely before designing rules.
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: python_tool
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: add_rule
+
+Tool #85: add_rule
+
+Tool #86: add_rule
+Now let's compile and evaluate all rules to check correctness.
+Tool #87: compile_rules
+All compile. Now let's evaluate.
+Tool #88: evaluate_rules
+
+Tool #89: evaluate_rules
+
+Tool #90: evaluate_rules
+
+Tool #91: evaluate_rules
+
+Tool #92: evaluate_rules
+
+Tool #93: evaluate_rules
+
+Tool #94: evaluate_rules
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: run_rules
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+Fixed. Let me update the rule with `stopBy: end`.
+Tool #102: modify_rule
+Now let's look at the remaining partial misses: variadic-generics legacy (no shape, intentionally skip), self-type modern_14 (Rejected alias, skip), required-notrequired modern_14, exception-groups modern_03. Let's check those two.
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: modify_rule
+Now let's re-run full evaluate_rules to confirm fixes and check for cross-idiom false positives / broadness issues.
+Tool #106: evaluate_rules
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: run_rules
+All good. Let's do a final full compile check.
+Tool #110: compile_rules
+All 68 rules compile cleanly. Here's a summary of the work done to bring the rule set up to date for Python 3.11.
+
+## Summary
+
+Python 3.11 introduced six brand-new typing PEPs plus two new exception-handling PEPs, none of which had rules yet. I added rules for all of them, and fixed one latent bug found along the way.
+
+**New idioms added (all `modern_from: "3.11"`):**
+
+- **variadic-generics (PEP 646)** — three modern rules: `*Ts`/`*Tuple[...]` star-unpacking inside a subscript (`splat_type`, and `list_splat` when nested in a `subscript`), `TypeVarTuple(...)` declarations, and the `Unpack[...]` backward-compatible spelling. No legacy rule: the PEP's "before" examples (`Array1(Generic[Axis1])`, `Array2(Generic[Axis1, Axis2])`) are just ordinary single-arity generics with no code shape distinguishable from unrelated generic classes, so per the rules I left this idiom without a legacy rule.
+- **self-type (PEP 673)** — modern rule matching the bare `Self` identifier wherever it occurs inside a type annotation. Also added the **legacy** rule for the pre-3.11 workaround `TypeVar(name, bound="EnclosingClass")` (`legacy_from: "3.11"`), which is the exact shape PEP 673 shows as what `Self` replaces.
+- **literal-string (PEP 675)** — modern rule for bare `LiteralString` in annotation position.
+- **dataclass-transform (PEP 681)** — modern rule for the `@dataclass_transform(...)` decorator (dotted or bare).
+- **required-notrequired (PEP 655)** — modern rule for `Required[...]`/`NotRequired[...]` as a `generic_type`/`subscript`, plus a quoted-forward-ref string fallback. No legacy rule: it adds a new capability (per-item override) with no prior equivalent shape.
+- **exception-groups (PEP 654)** — two modern rules: the new `except*` clause, and usage of the `ExceptionGroup`/`BaseExceptionGroup` identifiers (construction, subclassing, catching, isinstance checks).
+- **exception-notes (PEP 678)** — modern rule for `exc.add_note(...)` calls.
+
+**Bug fix:** while building `self-type-bound-typevar` I discovered its `has:` check for the `keyword_argument` didn't recurse past `argument_list`, so it matched nothing; added `stopBy: end` to fix it (and double-checked other new rules for the same pitfall).
+
+**Verified:** `compile_rules` passes for all 68 rules, and `evaluate_rules` shows essentially full coverage of every new idiom's modern/legacy examples, with only a few expected, documented gaps (PEP "Rejected"/erroneous snippets, and one cross-file continuation snippet that doesn't repeat the matched identifier).
+
+No existing (pre-3.11) idiom needed `supersede`, `repair`, or `delete` — I checked the 3.11 What's New and the typing module changes, and none of the earlier idioms (union-syntax, builtin-generics, etc.) gained a newer replacement or had their grammar change this release.All 68 rules compile cleanly. Here's a summary of the work done to bring the rule set up to date for Python 3.11.
+
+## Summary
+
+Python 3.11 introduced six brand-new typing PEPs plus two new exception-handling PEPs, none of which had rules yet. I added rules for all of them, and fixed one latent bug found along the way.
+
+**New idioms added (all `modern_from: "3.11"`):**
+
+- **variadic-generics (PEP 646)** — three modern rules: `*Ts`/`*Tuple[...]` star-unpacking inside a subscript (`splat_type`, and `list_splat` when nested in a `subscript`), `TypeVarTuple(...)` declarations, and the `Unpack[...]` backward-compatible spelling. No legacy rule: the PEP's "before" examples (`Array1(Generic[Axis1])`, `Array2(Generic[Axis1, Axis2])`) are just ordinary single-arity generics with no code shape distinguishable from unrelated generic classes, so per the rules I left this idiom without a legacy rule.
+- **self-type (PEP 673)** — modern rule matching the bare `Self` identifier wherever it occurs inside a type annotation. Also added the **legacy** rule for the pre-3.11 workaround `TypeVar(name, bound="EnclosingClass")` (`legacy_from: "3.11"`), which is the exact shape PEP 673 shows as what `Self` replaces.
+- **literal-string (PEP 675)** — modern rule for bare `LiteralString` in annotation position.
+- **dataclass-transform (PEP 681)** — modern rule for the `@dataclass_transform(...)` decorator (dotted or bare).
+- **required-notrequired (PEP 655)** — modern rule for `Required[...]`/`NotRequired[...]` as a `generic_type`/`subscript`, plus a quoted-forward-ref string fallback. No legacy rule: it adds a new capability (per-item override) with no prior equivalent shape.
+- **exception-groups (PEP 654)** — two modern rules: the new `except*` clause, and usage of the `ExceptionGroup`/`BaseExceptionGroup` identifiers (construction, subclassing, catching, isinstance checks).
+- **exception-notes (PEP 678)** — modern rule for `exc.add_note(...)` calls.
+
+**Bug fix:** while building `self-type-bound-typevar` I discovered its `has:` check for the `keyword_argument` didn't recurse past `argument_list`, so it matched nothing; added `stopBy: end` to fix it (and double-checked other new rules for the same pitfall).
+
+**Verified:** `compile_rules` passes for all 68 rules, and `evaluate_rules` shows essentially full coverage of every new idiom's modern/legacy examples, with only a few expected, documented gaps (PEP "Rejected"/erroneous snippets, and one cross-file continuation snippet that doesn't repeat the matched identifier).
+
+No existing (pre-3.11) idiom needed `supersede`, `repair`, or `delete` — I checked the 3.11 What's New and the typing module changes, and none of the earlier idioms (union-syntax, builtin-generics, etc.) gained a newer replacement or had their grammar change this release.
+
+usage {"inputTokens": 8204068, "outputTokens": 32656, "totalTokens": 8236724}

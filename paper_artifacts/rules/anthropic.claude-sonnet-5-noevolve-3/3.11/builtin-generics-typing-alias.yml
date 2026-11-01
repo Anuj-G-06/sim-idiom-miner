@@ -1,0 +1,29 @@
+id: builtin-generics-typing-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting the parallel typing.X alias (typing.List, typing.Iterable, ...), superseded by subscripting the builtin/stdlib class itself (PEP 585)"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|ContextManager|AsyncContextManager|Pattern|Match)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|ContextManager|AsyncContextManager|Pattern|Match)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: '^typing\.'
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: '^typing\.'

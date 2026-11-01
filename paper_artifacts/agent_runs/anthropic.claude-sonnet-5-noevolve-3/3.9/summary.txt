@@ -1,0 +1,756 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: notebook
+
+Tool #15: ast_grep
+
+Tool #16: ast_grep
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: ast_grep
+
+Tool #32: python_tool
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: file_read
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: ast_grep
+
+Tool #60: add_rule
+
+Tool #61: add_rule
+
+Tool #62: run_rules
+
+Tool #63: evaluate_rules
+
+Tool #64: add_rule
+
+Tool #65: add_rule
+
+Tool #66: evaluate_rules
+Good, that matched legacy_09 correctly as expected (01,02,05,06,07,08 belong to variable-annotations idiom; 03,04,10 have no generalizable shape). Now let's build variable-annotations rules.
+Tool #67: add_rule
+
+Tool #68: add_rule
+
+Tool #69: evaluate_rules
+
+Tool #70: evaluate_rules
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: ast_grep
+
+Tool #74: add_rule
+
+Tool #75: evaluate_rules
+Now let's look at protocol (PEP 544).
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+
+Tool #91: ast_grep
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: add_rule
+
+Tool #95: evaluate_rules
+
+Tool #96: modify_rule
+
+Tool #97: evaluate_rules
+All 31 modern matched. Now legacy rules.
+Tool #98: add_rule
+
+Tool #99: add_rule
+
+Tool #100: add_rule
+
+Tool #101: evaluate_rules
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: ast_grep
+Simple: `positional_separator` node kind.
+Tool #109: add_rule
+
+Tool #110: evaluate_rules
+Now builtin-generics (PEP 585).
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: ast_grep
+
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+
+Tool #125: ast_grep
+
+Tool #126: ast_grep
+
+Tool #127: ast_grep
+
+Tool #128: ast_grep
+
+Tool #129: add_rule
+
+Tool #130: add_rule
+
+Tool #131: evaluate_rules
+
+Tool #132: run_rules
+
+Tool #133: file_read
+
+Tool #134: file_read
+
+Tool #135: file_read
+No legacy for literal-types (all examples modern, no older way to express this). Write modern rule for `Literal[...]`.
+Tool #136: add_rule
+
+Tool #137: evaluate_rules
+Now typed-dict (PEP 589).
+Tool #138: file_read
+
+Tool #139: file_read
+
+Tool #140: file_read
+
+Tool #141: file_read
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: file_read
+
+Tool #145: file_read
+
+Tool #146: ast_grep
+
+Tool #147: ast_grep
+
+Tool #148: add_rule
+
+Tool #149: evaluate_rules
+Good. Now final-qualifier (PEP 591) and annotated (PEP 593).
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: file_read
+
+Tool #153: file_read
+
+Tool #154: file_read
+
+Tool #155: file_read
+
+Tool #156: file_read
+
+Tool #157: file_read
+
+Tool #158: ast_grep
+
+Tool #159: ast_grep
+
+Tool #160: add_rule
+
+Tool #161: add_rule
+
+Tool #162: evaluate_rules
+
+Tool #163: ast_grep
+
+Tool #164: ast_grep
+
+Tool #165: ast_grep
+
+Tool #166: modify_rule
+
+Tool #167: evaluate_rules
+
+Tool #168: file_read
+
+Tool #169: file_read
+
+Tool #170: file_read
+
+Tool #171: file_read
+No legacy for annotated; write modern rule for `Annotated[...]`.
+Tool #172: add_rule
+
+Tool #173: evaluate_rules
+Now fstring (PEP 498).
+Tool #174: file_read
+
+Tool #175: file_read
+
+Tool #176: file_read
+
+Tool #177: file_read
+
+Tool #178: file_read
+
+Tool #179: file_read
+
+Tool #180: file_read
+
+Tool #181: file_read
+
+Tool #182: file_read
+
+Tool #183: file_read
+
+Tool #184: ast_grep
+
+Tool #185: ast_grep
+
+Tool #186: ast_grep
+
+Tool #187: add_rule
+
+Tool #188: add_rule
+
+Tool #189: add_rule
+
+Tool #190: evaluate_rules
+
+Tool #191: file_read
+
+Tool #192: file_read
+
+Tool #193: file_read
+
+Tool #194: file_read
+
+Tool #195: file_read
+
+Tool #196: file_read
+
+Tool #197: file_read
+
+Tool #198: file_read
+
+Tool #199: file_read
+
+Tool #200: file_read
+
+Tool #201: file_read
+
+Tool #202: file_read
+
+Tool #203: file_read
+
+Tool #204: file_read
+
+Tool #205: file_read
+
+Tool #206: file_read
+
+Tool #207: file_read
+
+Tool #208: file_read
+
+Tool #209: ast_grep
+
+Tool #210: ast_grep
+
+Tool #211: ast_grep
+
+Tool #212: ast_grep
+
+Tool #213: ast_grep
+
+Tool #214: ast_grep
+
+Tool #215: ast_grep
+
+Tool #216: ast_grep
+
+Tool #217: ast_grep
+
+Tool #218: file_read
+
+Tool #219: ast_grep
+
+Tool #220: ast_grep
+
+Tool #221: ast_grep
+
+Tool #222: ast_grep
+Excellent, that works. Now let's extend condition matching to also allow comparisons like `if old == total:` and `if g > 1:` and `if a <= d:`, and the `while True:` + `if not X: break` cases.
+Tool #223: file_read
+
+Tool #224: file_read
+
+Tool #225: file_read
+
+Tool #226: file_read
+
+Tool #227: ast_grep
+
+Tool #228: ast_grep
+
+Tool #229: add_rule
+
+Tool #230: evaluate_rules
+
+Tool #231: ast_grep
+
+Tool #232: add_rule
+
+Tool #233: evaluate_rules
+
+Tool #234: ast_grep
+
+Tool #235: file_read
+
+Tool #236: file_read
+
+Tool #237: file_read
+
+Tool #238: file_read
+
+Tool #239: file_read
+
+Tool #240: file_read
+
+Tool #241: file_read
+
+Tool #242: file_read
+
+Tool #243: file_read
+
+Tool #244: file_read
+
+Tool #245: file_read
+
+Tool #246: file_read
+
+Tool #247: file_read
+
+Tool #248: file_read
+
+Tool #249: file_read
+
+Tool #250: file_read
+
+Tool #251: file_read
+
+Tool #252: file_read
+
+Tool #253: file_read
+
+Tool #254: file_read
+
+Tool #255: file_read
+
+Tool #256: file_read
+
+Tool #257: file_read
+
+Tool #258: file_read
+
+Tool #259: file_read
+
+Tool #260: ast_grep
+
+Tool #261: ast_grep
+
+Tool #262: ast_grep
+
+Tool #263: ast_grep
+
+Tool #264: add_rule
+
+Tool #265: add_rule
+
+Tool #266: add_rule
+
+Tool #267: add_rule
+
+Tool #268: evaluate_rules
+
+Tool #269: add_rule
+
+Tool #270: evaluate_rules
+All matched. Now async-generators (PEP 525), context-vars (PEP 567), breakpoint (PEP 553).
+Tool #271: file_read
+
+Tool #272: file_read
+
+Tool #273: file_read
+
+Tool #274: file_read
+
+Tool #275: file_read
+
+Tool #276: file_read
+
+Tool #277: file_read
+
+Tool #278: file_read
+
+Tool #279: file_read
+
+Tool #280: file_read
+
+Tool #281: file_read
+
+Tool #282: ast_grep
+
+Tool #283: add_rule
+
+Tool #284: add_rule
+
+Tool #285: evaluate_rules
+Now context-vars (PEP 567) and breakpoint (PEP 553).
+Tool #286: file_read
+
+Tool #287: file_read
+
+Tool #288: file_read
+
+Tool #289: file_read
+
+Tool #290: file_read
+
+Tool #291: file_read
+
+Tool #292: file_read
+
+Tool #293: file_read
+
+Tool #294: ast_grep
+
+Tool #295: ast_grep
+
+Tool #296: add_rule
+
+Tool #297: add_rule
+
+Tool #298: add_rule
+
+Tool #299: add_rule
+
+Tool #300: evaluate_rules
+
+Tool #301: evaluate_rules
+
+Tool #302: file_read
+
+Tool #303: file_read
+
+Tool #304: file_read
+
+Tool #305: file_read
+
+Tool #306: file_read
+
+Tool #307: file_read
+
+Tool #308: file_read
+
+Tool #309: modify_rule
+
+Tool #310: evaluate_rules
+All matched. Now str-affix-removal (PEP 616).
+Tool #311: file_read
+
+Tool #312: file_read
+
+Tool #313: file_read
+
+Tool #314: file_read
+
+Tool #315: file_read
+
+Tool #316: file_read
+
+Tool #317: file_read
+
+Tool #318: file_read
+
+Tool #319: file_read
+
+Tool #320: file_read
+
+Tool #321: ast_grep
+
+Tool #322: ast_grep
+
+Tool #323: add_rule
+
+Tool #324: add_rule
+
+Tool #325: add_rule
+
+Tool #326: add_rule
+
+Tool #327: evaluate_rules
+All matched. Now class-creation-hooks (PEP 487) and dataclasses (PEP 557).
+Tool #328: file_read
+
+Tool #329: file_read
+
+Tool #330: file_read
+
+Tool #331: file_read
+
+Tool #332: file_read
+
+Tool #333: add_rule
+
+Tool #334: evaluate_rules
+Now dataclasses (PEP 557).
+Tool #335: file_read
+
+Tool #336: file_read
+
+Tool #337: file_read
+
+Tool #338: file_read
+
+Tool #339: file_read
+
+Tool #340: add_rule
+
+Tool #341: add_rule
+
+Tool #342: add_rule
+
+Tool #343: evaluate_rules
+
+Tool #344: modify_rule
+
+Tool #345: modify_rule
+
+Tool #346: modify_rule
+
+Tool #347: evaluate_rules
+All matched. Now zoneinfo (PEP 615), the final idiom.
+Tool #348: file_read
+
+Tool #349: file_read
+
+Tool #350: file_read
+
+Tool #351: file_read
+No legacy examples for zoneinfo (new module). Write modern rule for `ZoneInfo(...)` construction / usage.
+Tool #352: add_rule
+
+Tool #353: evaluate_rules
+All 20 idioms covered. Let's run a full compile and evaluation to check everything.
+Tool #354: compile_rules
+
+Tool #355: evaluate_rules
+All rules compile cleanly and the coverage is strong across every idiom. Let me update the notebook with final status before finishing.
+Tool #356: notebook
+## Summary
+
+Starting from an empty rule set, I built a complete Python-3.9 rule set covering all 20 idioms (40 rules total). Highlights:
+
+**New-syntax idioms with no legacy form** (modern rule only, per PEP's own scope): numeric-underscores, positional-only-params, literal-types, typed-dict, final-qualifier (plus an unmatched explicitly-erroneous example `List[Final[int]]`), annotated, class-creation-hooks, zoneinfo.
+
+**Idioms with a modern + legacy pair**, each legacy rule scoped to a specific recognizable code shape rather than "anything that could have used the idiom":
+- **type-hints** (484): PEP3107-style annotations (parameters/return) vs. function-signature `# type: (...) -> ...` comments. Variable-level type comments (`x = []  # type: List[int]`, with/for comments) were assigned to **variable-annotations** instead, per the rule "a legacy form belongs to the idiom that replaces it."
+- **variable-annotations** (526): `x: T = v` / `x: T` vs. the variable `# type: T` comment.
+- **protocol** (544): `class X(Protocol)` vs. `zope.interface` (`Interface` base/`@implementer`) and `ABC.register()` virtual-subclassing. Plain ABC multiple-inheritance (`class Bucket(Sized, Iterable[int])`) was left unmatched: indistinguishable from ordinary inheritance.
+- **builtin-generics** (585): `list[int]`/`dict[...]`/qualified `collections.abc.X[...]` vs. `typing.List[int]` etc. (same-spelled stdlib/typing names are an inherent ambiguity, noted in the rule).
+- **fstring** (498): f-strings vs. `%`-formatting and `.format()/.format_map()`.
+- **walrus** (572): `:=` vs. "assign, then immediately `if`/test the same name" — only the directly-adjacent case; multi-step/duplicated-call forms were left unmatched (no reliable single shape).
+- **dict-union** (584): `|`/`|=` vs. `.update()`, `{**a, **b}`, `dict(a, **b)`, and `ChainMap(...)`.
+- **async-generators** (525): `async def` containing `yield` vs. hand-written `__aiter__`/`__anext__`.
+- **context-vars** (567): `ContextVar`/`copy_context` vs. `threading.local` subclassing.
+- **breakpoint** (553): `breakpoint()` vs. `pdb.set_trace()`.
+- **str-affix-removal** (616): `removeprefix`/`removesuffix` vs. slicing (`x[N:]`, `x[:-N]`) and `.replace(affix, '')`.
+- **dataclasses** (557): `@dataclass`/`make_dataclass` vs. hand-written `__init__`+`__repr__` boilerplate and `namedtuple`.
+
+All rules pass `compile_rules`, and `evaluate_rules` shows 100% modern-example coverage everywhere except one deliberately-invalid example, with legacy coverage complete except for a handful of examples that are illustrative prose/edge-cases rather than a distinct, generalizable AST shape (documented above and in the notebook).## Summary
+
+Starting from an empty rule set, I built a complete Python-3.9 rule set covering all 20 idioms (40 rules total). Highlights:
+
+**New-syntax idioms with no legacy form** (modern rule only, per PEP's own scope): numeric-underscores, positional-only-params, literal-types, typed-dict, final-qualifier (plus an unmatched explicitly-erroneous example `List[Final[int]]`), annotated, class-creation-hooks, zoneinfo.
+
+**Idioms with a modern + legacy pair**, each legacy rule scoped to a specific recognizable code shape rather than "anything that could have used the idiom":
+- **type-hints** (484): PEP3107-style annotations (parameters/return) vs. function-signature `# type: (...) -> ...` comments. Variable-level type comments (`x = []  # type: List[int]`, with/for comments) were assigned to **variable-annotations** instead, per the rule "a legacy form belongs to the idiom that replaces it."
+- **variable-annotations** (526): `x: T = v` / `x: T` vs. the variable `# type: T` comment.
+- **protocol** (544): `class X(Protocol)` vs. `zope.interface` (`Interface` base/`@implementer`) and `ABC.register()` virtual-subclassing. Plain ABC multiple-inheritance (`class Bucket(Sized, Iterable[int])`) was left unmatched: indistinguishable from ordinary inheritance.
+- **builtin-generics** (585): `list[int]`/`dict[...]`/qualified `collections.abc.X[...]` vs. `typing.List[int]` etc. (same-spelled stdlib/typing names are an inherent ambiguity, noted in the rule).
+- **fstring** (498): f-strings vs. `%`-formatting and `.format()/.format_map()`.
+- **walrus** (572): `:=` vs. "assign, then immediately `if`/test the same name" — only the directly-adjacent case; multi-step/duplicated-call forms were left unmatched (no reliable single shape).
+- **dict-union** (584): `|`/`|=` vs. `.update()`, `{**a, **b}`, `dict(a, **b)`, and `ChainMap(...)`.
+- **async-generators** (525): `async def` containing `yield` vs. hand-written `__aiter__`/`__anext__`.
+- **context-vars** (567): `ContextVar`/`copy_context` vs. `threading.local` subclassing.
+- **breakpoint** (553): `breakpoint()` vs. `pdb.set_trace()`.
+- **str-affix-removal** (616): `removeprefix`/`removesuffix` vs. slicing (`x[N:]`, `x[:-N]`) and `.replace(affix, '')`.
+- **dataclasses** (557): `@dataclass`/`make_dataclass` vs. hand-written `__init__`+`__repr__` boilerplate and `namedtuple`.
+
+All rules pass `compile_rules`, and `evaluate_rules` shows 100% modern-example coverage everywhere except one deliberately-invalid example, with legacy coverage complete except for a handful of examples that are illustrative prose/edge-cases rather than a distinct, generalizable AST shape (documented above and in the notebook).
+
+usage {"inputTokens": 27930708, "outputTokens": 91329, "totalTokens": 28022037}

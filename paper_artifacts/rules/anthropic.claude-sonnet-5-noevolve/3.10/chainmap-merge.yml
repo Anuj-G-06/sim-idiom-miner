@@ -1,0 +1,14 @@
+id: chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "collections.ChainMap(d2, d1) used to merge dicts (with priority to the first)"
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "^(collections\\.)?ChainMap$"

@@ -1,0 +1,13 @@
+id: dataclasses-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Manual class definitions that could be dataclasses"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from:
+    - dataclasses/pep-0557.rst
+rule:
+  kind: function_definition
+  regex: "^def __init__\\(self,"

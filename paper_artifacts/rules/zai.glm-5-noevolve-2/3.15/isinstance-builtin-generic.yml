@@ -1,0 +1,13 @@
+id: isinstance-builtin-generic
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: isinstance/issubclass with builtin generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: "^(isinstance|issubclass)$"

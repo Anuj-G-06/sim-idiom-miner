@@ -1,0 +1,24 @@
+id: comprehension-unpacking-splat
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "unpacking with * in a list/set comprehension or generator expression, e.g. [*it for it in its]"
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - kind: list_comprehension
+      has: {field: body, matches: splat-chain}
+    - kind: set_comprehension
+      has: {field: body, matches: splat-chain}
+    - kind: generator_expression
+      has: {field: body, matches: splat-chain}
+utils:
+  splat-chain:
+    any:
+      - kind: list_splat
+      - kind: call
+        has: {field: function, matches: splat-chain}
+      - kind: attribute
+        has: {field: object, matches: splat-chain}

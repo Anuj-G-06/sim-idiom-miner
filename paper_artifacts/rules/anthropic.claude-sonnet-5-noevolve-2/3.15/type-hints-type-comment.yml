@@ -1,0 +1,27 @@
+id: type-hints-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "type hint given via '# type: ...' comment not attached to a simple variable assignment (function signature, with/for header, tuple assignment)"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  all:
+    - kind: comment
+      regex: "^#\\s*type:"
+    - not:
+        regex: "^#\\s*type:\\s*ignore"
+    - not:
+        follows:
+          kind: expression_statement
+          stopBy: neighbor
+          has:
+            kind: assignment
+            has:
+              field: left
+              any:
+                - kind: identifier
+                - kind: attribute
+                - kind: subscript

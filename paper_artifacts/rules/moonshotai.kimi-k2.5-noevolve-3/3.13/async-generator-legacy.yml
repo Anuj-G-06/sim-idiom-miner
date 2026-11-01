@@ -1,0 +1,15 @@
+id: async-generator-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  legacy_from: "3.6"
+  description: async generators using manual __aiter__/__anext__
+  modern_from: "3.5"
+  derived_from:
+    - async-generators/pep-0525.rst
+rule:
+  kind: function_definition
+  pattern: |
+    async def __aiter__(self):
+        ...

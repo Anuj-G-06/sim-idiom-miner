@@ -1,0 +1,26 @@
+id: param-spec-legacy-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[..., R] with ellipsis (replaced by ParamSpec)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^Callable"
+      has:
+        kind: type_parameter
+        has:
+          kind: type
+          has:
+            kind: ellipsis
+    - kind: subscript
+      all:
+        - has:
+            kind: identifier
+            regex: "^Callable$"
+        - has:
+            kind: ellipsis

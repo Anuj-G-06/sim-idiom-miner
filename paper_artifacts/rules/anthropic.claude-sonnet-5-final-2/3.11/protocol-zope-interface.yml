@@ -1,0 +1,29 @@
+id: protocol-zope-interface
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "defining or implementing an interface with the third-party zope.interface package (Interface base class, @implementer), superseded by typing.Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  any:
+    - kind: import_from_statement
+      has:
+        field: module_name
+        regex: 'zope\.interface'
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          stopBy: end
+          kind: identifier
+          regex: '^Interface$'
+    - kind: decorator
+      has:
+        kind: call
+        has:
+          field: function
+          regex: '^implementer$'

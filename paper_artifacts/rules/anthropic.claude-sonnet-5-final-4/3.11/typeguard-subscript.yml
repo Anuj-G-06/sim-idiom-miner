@@ -1,0 +1,11 @@
+id: typeguard-subscript
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard[X] used as an expression (optionally qualified typing.TypeGuard), marking a function's return type as a user-defined type guard"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: subscript
+  regex: ^(typing\.)?TypeGuard\[

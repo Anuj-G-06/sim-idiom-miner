@@ -1,0 +1,20 @@
+id: final-qualifier
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final qualifier for immutable values and types
+  modern_from: "3.8"
+  derived_from:
+    - final-qualifier/pep-0591.rst
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: ^final$
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        regex: ^Final$

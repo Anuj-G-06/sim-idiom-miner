@@ -1,0 +1,20 @@
+id: type-alias-legacy
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "Type alias without TypeAlias annotation"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - not:
+        has:
+          field: type
+          kind: type
+    - has:
+        field: right
+        kind: identifier
+        regex: '^(int|str|float|bool|list|dict|set|tuple|bytes|None|Any|Union|Optional|List|Dict|Set|Tuple|FrozenSet|Callable|Type|TypeVar|Generic|Protocol|TypedDict|Final|Literal|Annotated|Sequence|Mapping|MutableMapping|MutableSequence|Iterable|Iterator|Generator|AsyncGenerator|Awaitable|Coroutine|AsyncIterator|AsyncIterable|ContextManager|AsyncContextManager|ByteString|Collection|Container|ItemsView|KeysView|ValuesView|Reversible|SupportsInt|SupportsFloat|SupportsComplex|SupportsBytes|SupportsIndex|SupportsAbs|SupportsRound|IO|BinaryIO|TextIO|AnyStr)$'

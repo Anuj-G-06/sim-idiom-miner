@@ -1,0 +1,13 @@
+id: type-param-defaults
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Default values for type parameters
+  modern_from: "3.13"
+  derived_from:
+    - type-param-defaults/pep-0696.rst
+rule:
+  kind: type_parameter
+  has:
+    kind: default_parameter

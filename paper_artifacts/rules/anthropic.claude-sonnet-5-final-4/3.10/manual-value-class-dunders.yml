@@ -1,0 +1,26 @@
+id: manual-value-class-dunders
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __repr__ (formatting every field with !r) or __eq__ (comparing self/other as attribute tuples after an __class__ check) boilerplate for a data holder class, superseded by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  any:
+    - all:
+        - has:
+            field: name
+            regex: ^__eq__$
+        - has:
+            regex: other\.__class__ is self\.__class__
+            stopBy: end
+    - all:
+        - has:
+            field: name
+            regex: ^__repr__$
+        - has:
+            regex: '!r\}.*!r\}'
+            stopBy: end

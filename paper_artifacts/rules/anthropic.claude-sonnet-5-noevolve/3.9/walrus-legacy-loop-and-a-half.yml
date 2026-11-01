@@ -1,0 +1,36 @@
+id: walrus-legacy-loop-and-a-half
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "\"Loop-and-a-half\": while True: loop whose body assigns a name then immediately breaks out based on that name, replaced by moving the assignment into the while condition with :="
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    stopBy: end
+    kind: identifier
+    pattern: $X
+  all:
+    - has:
+        field: consequence
+        has:
+          kind: break_statement
+          stopBy: end
+    - follows:
+        kind: expression_statement
+        stopBy: end
+        has:
+          kind: assignment
+          has:
+            field: left
+            pattern: $X
+    - inside:
+        kind: while_statement
+        stopBy: end
+        has:
+          field: condition
+          kind: "true"

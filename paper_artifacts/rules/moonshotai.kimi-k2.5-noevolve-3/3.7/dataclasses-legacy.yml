@@ -1,0 +1,12 @@
+id: dataclasses-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual implementation of data class methods (pre-dataclass)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: "def __(init|repr|eq|ne|lt|le|gt|ge)__"

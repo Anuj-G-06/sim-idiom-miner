@@ -1,0 +1,16 @@
+id: type-alias-legacy-assignment
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Type alias assignment without annotation (legacy form)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - regex: "^[A-Z_][A-Za-z0-9_]*\\s*="
+    - not:
+        has:
+          kind: type

@@ -1,0 +1,13 @@
+
+id: protocol-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "ABC subclass with explicit .register() to emulate structural typing"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  pattern: $NAME.register($ARG)

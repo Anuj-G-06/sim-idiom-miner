@@ -1,0 +1,31 @@
+id: str-affix-removal-startswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "startswith()/endswith() check followed by manual slicing to strip an affix, superseded by removeprefix()/removesuffix() (PEP 616)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          all:
+            - regex: '\.(startswith|endswith)$'
+            - has:
+                field: object
+                pattern: $VAR
+    - has:
+        field: consequence
+        has:
+          kind: subscript
+          stopBy: end
+          has:
+            field: value
+            pattern: $VAR

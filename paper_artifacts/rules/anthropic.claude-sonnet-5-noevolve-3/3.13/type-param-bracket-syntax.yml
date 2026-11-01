@@ -1,0 +1,17 @@
+id: type-param-bracket-syntax
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "PEP 695 type parameter list ('class C[T]', 'def f[T]()') or 'type X[T] = ...' alias statement"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: type_parameter
+      inside:
+        any:
+          - kind: class_definition
+          - kind: function_definition
+        stopBy: neighbor
+    - kind: type_alias_statement

@@ -1,0 +1,21 @@
+id: union-syntax-modern
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type syntax in annotations
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  any:
+    - inside:
+        kind: type
+        stopAt: nearest
+    - inside:
+        kind: argument_list
+        position: 1
+        stopAt: nearest
+    - inside:
+        kind: subscript
+        stopAt: nearest

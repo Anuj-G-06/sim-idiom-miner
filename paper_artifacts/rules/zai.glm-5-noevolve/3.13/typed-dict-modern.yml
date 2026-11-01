@@ -1,0 +1,15 @@
+id: typed-dict-modern
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict for dictionary types (PEP 589)
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: "^TypedDict$"

@@ -1,0 +1,14 @@
+id: class-creation-hook-call
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Class using init_subclass keyword argument
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: keyword_argument

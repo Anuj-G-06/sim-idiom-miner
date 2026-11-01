@@ -1,0 +1,26 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "Subscripting a builtin/stdlib collection class directly (list[int], dict[str, int], collections.ChainMap[...], ...)"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type|deque|defaultdict)$"
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        has:
+          field: attribute
+          regex: "^(ChainMap|OrderedDict|Counter|deque|defaultdict|Pattern|Match|AbstractContextManager|AbstractAsyncContextManager|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type|deque|defaultdict)$"

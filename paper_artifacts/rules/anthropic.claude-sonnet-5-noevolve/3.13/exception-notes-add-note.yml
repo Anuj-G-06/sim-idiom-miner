@@ -1,0 +1,14 @@
+id: exception-notes-add-note
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: "exception.add_note(note) call to attach contextual notes to an exception"
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    regex: '\.add_note$'

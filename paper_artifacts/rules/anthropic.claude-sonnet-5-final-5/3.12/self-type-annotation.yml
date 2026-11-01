@@ -1,0 +1,19 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "typing.Self used in a method/attribute annotation to refer to the enclosing class, including when nested inside another type (list[Self], Self | None, type[Self], Callable[[Self], ...])"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: type
+  has:
+    stopBy: end
+    any:
+      - kind: identifier
+        regex: '^Self$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^Self$'

@@ -1,0 +1,11 @@
+id: numeric-underscores-modern
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "Underscores in numeric literals (1_000_000)"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  regex: '\d+_\d+'

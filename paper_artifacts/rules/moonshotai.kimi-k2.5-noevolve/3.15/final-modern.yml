@@ -1,0 +1,11 @@
+id: final-modern
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final qualifier for immutable values
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: subscript
+  pattern: Final[$T]

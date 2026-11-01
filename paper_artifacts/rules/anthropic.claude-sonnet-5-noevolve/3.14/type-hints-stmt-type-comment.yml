@@ -1,0 +1,15 @@
+id: type-hints-stmt-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "'# type: T' comment on a for/with statement target, the only way to type-hint it (annotation syntax is not allowed there)"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: "^#\\s*type:"
+  inside:
+    any:
+      - kind: for_statement
+      - kind: with_statement

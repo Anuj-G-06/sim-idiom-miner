@@ -1,0 +1,21 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "a TypeVar bound to the enclosing class, used as a workaround to annotate self/cls so a method returns the subclass's type"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        regex: '^TypeVar$'
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        has:
+          field: name
+          regex: '^bound$'

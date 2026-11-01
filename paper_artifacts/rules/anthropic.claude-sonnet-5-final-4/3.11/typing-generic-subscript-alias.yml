@@ -1,0 +1,12 @@
+id: typing-generic-subscript-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "typing module generic alias (List/Dict/Tuple/Set/FrozenSet/Type bare, or any typing.X generic alias qualified with typing.) used as an expression, superseded by subscripting the builtin/stdlib class directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: '^((List|Dict|Tuple|Set|FrozenSet|Type)\[|typing\.(List|Dict|Tuple|Set|FrozenSet|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)\[)'

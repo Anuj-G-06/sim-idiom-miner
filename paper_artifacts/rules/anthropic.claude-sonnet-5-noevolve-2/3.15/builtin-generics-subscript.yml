@@ -1,0 +1,14 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting a builtin/stdlib collection type directly (list[int], dict[str, int], collections.deque[int], ...)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^(collections\\.abc\\.|collections\\.|contextlib\\.|re\\.)?(list|dict|set|frozenset|tuple|type|ChainMap|Counter|deque|defaultdict|OrderedDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AsyncContextManager|Pattern|Match)\\b"
+    - kind: subscript
+      regex: "^(collections\\.abc\\.|collections\\.|contextlib\\.|re\\.)?(list|dict|set|frozenset|tuple|type|ChainMap|Counter|deque|defaultdict|OrderedDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AsyncContextManager|Pattern|Match)\\b"

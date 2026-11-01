@@ -1,0 +1,11 @@
+id: type-param-syntax-legacy-generic
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic base class usage for defining generic classes
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: Generic[$T]

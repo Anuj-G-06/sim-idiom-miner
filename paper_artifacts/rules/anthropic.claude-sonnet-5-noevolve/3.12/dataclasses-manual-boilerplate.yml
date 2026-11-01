@@ -1,0 +1,21 @@
+id: dataclasses-manual-boilerplate
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Hand-written __init__ followed by __repr__ implementing a plain data holder, superseded by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: name
+        regex: "^__repr__$"
+    - follows:
+        stopBy: end
+        kind: function_definition
+        has:
+          field: name
+          regex: "^__init__$"

@@ -1,0 +1,16 @@
+id: type-hints
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function annotations and type hints
+  modern_from: "3.0"
+  derived_from:
+    - type-hints/pep-0484.rst
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: function_definition
+      has:
+        kind: type
+        field: return_type

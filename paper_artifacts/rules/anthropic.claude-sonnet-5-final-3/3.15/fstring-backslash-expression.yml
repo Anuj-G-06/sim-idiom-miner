@@ -1,0 +1,11 @@
+id: fstring-backslash-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string interpolation ({...}) containing a backslash (e.g. a nested string with an escape sequence, f\"{'\\n'.join(a)}\"), disallowed before the PEP 701 grammar relaxation"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  regex: '\\'

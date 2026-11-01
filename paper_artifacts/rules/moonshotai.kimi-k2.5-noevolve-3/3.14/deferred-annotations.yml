@@ -1,0 +1,12 @@
+id: deferred-annotations
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Deferred evaluation of annotations with from future
+  modern_from: "3.14"
+  derived_from:
+    - deferred-annotations/pep-0649.rst
+rule:
+  kind: import_from_statement
+  pattern: from __future__ import annotations

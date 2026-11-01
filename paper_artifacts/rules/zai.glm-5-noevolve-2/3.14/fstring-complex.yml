@@ -1,0 +1,13 @@
+id: fstring-complex
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "Complex f-string with nested expressions (PEP 701)"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^[fF].
+  has:
+    kind: interpolation

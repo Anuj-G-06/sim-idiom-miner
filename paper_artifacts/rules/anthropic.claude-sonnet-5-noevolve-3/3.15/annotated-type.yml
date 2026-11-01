@@ -1,0 +1,20 @@
+id: annotated-type
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: "Annotated[T, ...] metadata type annotation"
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Annotated$'
+        nth_child: 1
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Annotated$'

@@ -1,0 +1,19 @@
+id: walrus-legacy-conditional
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Legacy pattern - assignment before conditional that could use walrus
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        pattern: $VAR
+    - follows:
+        kind: expression_statement
+        has:
+          pattern: $VAR = $EXPR

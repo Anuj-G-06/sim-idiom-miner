@@ -1,0 +1,30 @@
+id: explicit-encoding-locale
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "encoding=\"locale\" passed explicitly, or io.text_encoding() used, to make the default-locale-encoding choice explicit"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  any:
+    - all:
+        - kind: keyword_argument
+        - has:
+            field: name
+            kind: identifier
+            regex: "^encoding$"
+        - has:
+            field: value
+            kind: string
+            has: {kind: string_content, regex: "^locale$"}
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^text_encoding$"
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has: {field: attribute, kind: identifier, regex: "^text_encoding$"}

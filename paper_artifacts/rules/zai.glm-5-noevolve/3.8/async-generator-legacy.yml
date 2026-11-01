@@ -1,0 +1,20 @@
+id: async-generator-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Generator in async context (before async generators)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  regex: "^async\\s+def"
+  has:
+    kind: return_statement
+    has:
+      kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^StopAsyncIteration$"

@@ -1,0 +1,34 @@
+id: protocol-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "class defined with typing.Protocol (or Protocol[T]) as a base, or @runtime_checkable"
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^Protocol$"
+      inside:
+        kind: argument_list
+        stopBy: neighbor
+        inside:
+          kind: class_definition
+          stopBy: neighbor
+    - kind: subscript
+      inside:
+        kind: argument_list
+        stopBy: neighbor
+        inside:
+          kind: class_definition
+          stopBy: neighbor
+      has:
+        field: value
+        kind: identifier
+        regex: "^Protocol$"
+    - kind: identifier
+      regex: "^runtime_checkable$"
+      inside:
+        kind: decorator
+        stopBy: neighbor

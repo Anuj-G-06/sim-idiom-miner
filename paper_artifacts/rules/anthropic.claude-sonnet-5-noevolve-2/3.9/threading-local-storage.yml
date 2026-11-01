@@ -1,0 +1,16 @@
+id: threading-local-storage
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "Legacy per-thread state via subclassing threading.local (doesn't track asyncio tasks)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      stopBy: end
+      regex: "^local$"

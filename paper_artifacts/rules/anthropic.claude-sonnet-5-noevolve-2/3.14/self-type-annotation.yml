@@ -1,0 +1,18 @@
+
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "typing.Self used as (part of) an annotation"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: '^Self$'
+  inside:
+    stopBy: end
+    any:
+      - kind: type
+      - kind: generic_type
+      - kind: subscript

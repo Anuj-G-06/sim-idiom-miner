@@ -1,0 +1,12 @@
+id: variable-annotations-annotation
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: Variable annotation with type
+  modern_from: "3.6"
+  derived_from:
+    - variable-annotations/pep-0526.txt
+rule:
+  kind: assignment
+  regex: "^[a-zA-Z_][a-zA-Z0-9_]*\\s*\\:\\s*[A-Z]"

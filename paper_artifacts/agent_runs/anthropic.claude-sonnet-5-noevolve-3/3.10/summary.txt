@@ -1,0 +1,440 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: python_tool
+
+Tool #7: python_tool
+
+Tool #8: python_tool
+
+Tool #9: python_tool
+
+Tool #10: python_tool
+
+Tool #11: python_tool
+
+Tool #12: python_tool
+
+Tool #13: python_tool
+Confirmed: TypeAlias added in 3.10. Now let's check tree-sitter parsing for several key shapes before writing rules. Let's start building rules idiom by idiom, beginning with the simpler ones.
+Tool #14: ast_grep
+
+Tool #15: ast_grep
+Good, that pattern works properly matching assignments. Let's check the AST kind for this to write an ast-grep rule (kind + constraint).
+Tool #16: ast_grep
+
+Tool #17: ast_grep
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+Now let's add the type-alias rule.
+Tool #20: add_rule
+
+Tool #21: python_tool
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+Works well. Let's add this rule.
+Tool #24: add_rule
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+Excellent, this matches almost all expected variable-annotations modern examples. Let's add this as the rule.
+Tool #28: add_rule
+
+Tool #29: ast_grep
+
+Tool #30: python_tool
+
+Tool #31: python_tool
+
+Tool #32: ast_grep
+
+Tool #33: add_rule
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+Great, this matches broadly across modern examples. Let's add this rule for type-hints idiom.
+Tool #36: add_rule
+
+Tool #37: ast_grep
+
+Tool #38: add_rule
+
+Tool #39: python_tool
+
+Tool #40: python_tool
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+Matches all modern protocol examples well, without false positives (Protocol[T] subscript matched via nested `has` finding the inner identifier). Let's add this.
+Tool #43: add_rule
+
+Tool #44: ast_grep
+
+Tool #45: add_rule
+
+Tool #46: ast_grep
+
+Tool #47: add_rule
+
+Tool #48: python_tool
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: add_rule
+
+Tool #54: add_rule
+
+Tool #55: python_tool
+Simple shape: `Literal[...]`. No legacy. Let's write rule.
+Tool #56: ast_grep
+Excellent coverage. Let's add rule.
+Tool #57: add_rule
+
+Tool #58: ast_grep
+
+Tool #59: add_rule
+
+Tool #60: add_rule
+
+Tool #61: python_tool
+
+Tool #62: ast_grep
+
+Tool #63: add_rule
+
+Tool #64: ast_grep
+Good coverage. Also need to catch `Final` in function parameter type (modern_09 `x: Final[List[int]]` as parameter). Let's extend with typed_parameter too.
+Tool #65: ast_grep
+Covers both. Adding the rule.
+Tool #66: add_rule
+
+Tool #67: python_tool
+
+Tool #68: add_rule
+
+Tool #69: python_tool
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+Good, matches broadly already as plain pattern. Let's constrain to kind binary_operator with "|" using regex on text since pattern itself is too generic matching any `a | b` expression regardless of operator (though in Python `|` always means bitwise-or/union so it's fine, but could also be normal int bitwise or on runtime ints which isn't a type - but that's an inherent ambiguity, acceptable).
+Tool #72: ast_grep
+Excellent, broad coverage. Let's add this and the legacy Optional/Union rule.
+Tool #73: add_rule
+
+Tool #74: add_rule
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+Great coverage. Let's add these two param-spec rules plus Concatenate.
+Tool #78: add_rule
+
+Tool #79: add_rule
+
+Tool #80: add_rule
+
+Tool #81: python_tool
+
+Tool #82: add_rule
+
+Tool #83: python_tool
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+Excellent coverage, no false positives apparent. Let's add this modern rule.
+Tool #87: add_rule
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+Good. Let's add this rule, then handle `.format()`/`.format_map()`.
+Tool #91: add_rule
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+Good coverage (matches modern_27-30 too since they're "before f-string" comparisons but labeled modern — that's fine, same acceptable overlap pattern seen before).
+Tool #94: add_rule
+
+Tool #95: python_tool
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+Excellent, this matches almost all legacy examples with good precision (no assignment-name check but still coherent). Let's check it doesn't match modern examples (false positives).
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+No modern false positives here — good. Let's add this as the walrus legacy rule.
+Tool #108: add_rule
+
+Tool #109: ast_grep
+
+Tool #110: add_rule
+
+Tool #111: compile_rules
+All good. Let's continue with the remaining idioms. Let's check pattern-matching examples.
+Tool #112: python_tool
+No legacy for pattern-matching (new syntax). Simple `match_statement` kind rule.
+Tool #113: ast_grep
+
+Tool #114: add_rule
+
+Tool #115: python_tool
+
+Tool #116: python_tool
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+Good. Now let's add dict-union modern rules (both `|=` and `|`).
+Tool #119: add_rule
+
+Tool #120: add_rule
+Now the legacy rules: `.update()` call, double-splat dict literal, and `dict(d1, **d2)` call.
+Tool #121: ast_grep
+Excellent coverage. Let's add this plus the `{**a, **b}` and `dict(a, **b)` rules.
+Tool #122: add_rule
+
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+
+Tool #125: add_rule
+
+Tool #126: ast_grep
+
+Tool #127: add_rule
+
+Tool #128: python_tool
+
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+Excellent coverage. Let's add this as the modern rule.
+Tool #133: add_rule
+
+Tool #134: ast_grep
+
+Tool #135: add_rule
+
+Tool #136: python_tool
+
+Tool #137: ast_grep
+
+Tool #138: add_rule
+
+Tool #139: ast_grep
+
+Tool #140: add_rule
+
+Tool #141: python_tool
+
+Tool #142: add_rule
+
+Tool #143: ast_grep
+
+Tool #144: add_rule
+
+Tool #145: python_tool
+
+Tool #146: ast_grep
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+Let's add this rule plus the slicing-with-len rule and modern removeprefix/removesuffix rule.
+Tool #151: add_rule
+
+Tool #152: ast_grep
+
+Tool #153: add_rule
+
+Tool #154: ast_grep
+
+Tool #155: add_rule
+
+Tool #156: python_tool
+
+Tool #157: add_rule
+
+Tool #158: add_rule
+
+Tool #159: python_tool
+
+Tool #160: ast_grep
+
+Tool #161: add_rule
+
+Tool #162: ast_grep
+
+Tool #163: add_rule
+
+Tool #164: python_tool
+
+Tool #165: add_rule
+
+Tool #166: python_tool
+
+Tool #167: ast_grep
+
+Tool #168: add_rule
+
+Tool #169: compile_rules
+All 47 rules compile. Let's run the full evaluation to check correctness and coverage across idioms.
+Tool #170: evaluate_rules
+
+Tool #171: python_tool
+
+Tool #172: ast_grep
+This covers everything except modern_05/06's `context.run(...)` usage, which is fine. Let's update the rule to this combined version.
+Tool #173: modify_rule
+Now let's narrow the overly-broad `builtin-generic-subscript` rule's dotted-name part.
+Tool #174: ast_grep
+Same coverage as before, minus false positives. Let's update the rule.
+Tool #175: modify_rule
+Now let's add the ChainMap-merge legacy rule for dict-union, a `make_dataclass` rule for dataclasses, and broaden the zoneinfo rule.
+Tool #176: ast_grep
+
+Tool #177: add_rule
+
+Tool #178: ast_grep
+
+Tool #179: add_rule
+Now broaden zoneinfo rule to cover `ZoneInfo.method(...)` calls.
+Tool #180: ast_grep
+Covers all 9. Let's update the rule.
+Tool #181: modify_rule
+
+Tool #182: python_tool
+
+Tool #183: ast_grep
+Right — need to include `typed_default_parameter` kind too. Let's update the typed-function-signature rule.
+Tool #184: modify_rule
+
+Tool #185: python_tool
+
+Tool #186: evaluate_rules
+
+Tool #187: ast_grep
+
+Tool #188: add_rule
+
+Tool #189: compile_rules
+All 50 rules compile successfully. Let's update the notebook with a final summary and finish.
+Tool #190: notebook
+## Summary
+
+Starting from an empty rule set, I built 50 ast-grep rules covering every idiom in the 3.10 list, deriving modern_from/legacy_from from each PEP's own history and what's-new docs, and verified each with `run_rules`/`evaluate_rules` against the example corpus plus `compile_rules`.
+
+Key points per idiom:
+
+- **type-hints**: modern = annotated function signatures (`typed_parameter`/`typed_default_parameter`/return type); legacy = function-signature `# type: (...) -> ...` comments (legacy_from 3.5).
+- **numeric-underscores**: modern only (no legacy) — numeric literal containing `_`.
+- **variable-annotations**: modern = `NAME: TYPE [= VALUE]`; legacy = variable `# type: X` comments (legacy_from 3.6). Kept distinct from type-hints' comment rule (function-signature only) to avoid them being the same shape.
+- **protocol**: modern = `class X(Protocol[...])`; legacy = `ABCMeta.register()` and zope's `@implementer(...)` (legacy_from 3.8).
+- **positional-only-params**: modern only — `/` separator in a parameter list.
+- **builtin-generics**: modern = subscripting builtins/stdlib classes (`list[int]`, `collections.ChainMap[...]`, tightened to a known-class allowlist to avoid matching arbitrary `module.attr[...]`); legacy = subscripting capitalized `typing` aliases (`List`, `Dict`, …), legacy_from 3.9.
+- **literal-types, typed-dict, final-qualifier, annotated, type-guard**: all modern-only (new constructs): `Literal[...]`, `TypedDict` class/functional form, `@final`/`Final[...]`, `Annotated[...]`, `TypeGuard[...]`.
+- **union-syntax**: modern = `X | Y` binary operator; legacy = `Optional[...]`/`Union[...]` (legacy_from 3.10, per the PEP's own worked example).
+- **param-spec**: modern = `ParamSpec(...)`, `Concatenate[...]`, `*args: P.args`/`**kwargs: P.kwargs`; no safe legacy shape (the `Callable[..., R]` + `object` workaround is too generic to pin down), so none added.
+- **type-alias**: modern = `NAME: TypeAlias = EXPR`; no legacy rule — the implicit form it replaces is a plain assignment with no shape of its own (confirmed via the PEP's own "Rejected Ideas").
+- **fstring**: modern = f-string literal; legacy = `%`-formatting and `.format()`/`.format_map()` calls (legacy_from 3.6).
+- **walrus**: modern = `named_expression` (`:=`); legacy = assign-then-test-same-name `if`/`while` pattern (legacy_from 3.8).
+- **pattern-matching**: modern only — `match_statement`.
+- **dict-union**: modern = `d | e` / `d |= e`; legacy = `d.update(e)`, `{**d, **e}`, `dict(d1, **d2)`, `ChainMap(d2, d1)` (legacy_from 3.9).
+- **async-generators**: modern = `async def` containing `yield`; legacy = hand-written `__aiter__`/`async def __anext__` class (legacy_from 3.6).
+- **context-vars**: modern = `ContextVar(...)`/`contextvars.copy_context()` (plain, dotted, and annotated forms); legacy = subclassing `threading.local` (legacy_from 3.7).
+- **breakpoint**: modern = `breakpoint()`; legacy = `pdb.set_trace()` (legacy_from 3.7).
+- **str-affix-removal**: modern = `.removeprefix()`/`.removesuffix()`; legacy = `.replace(x, '')` and slicing with `len(...)` bounds (legacy_from 3.9).
+- **class-creation-hooks**: modern only — `__init_subclass__`, `__set_name__`.
+- **dataclasses**: modern = `@dataclass`, `make_dataclass(...)`; legacy = `namedtuple(...)` (legacy_from 3.7).
+- **zoneinfo, explicit-encoding**: modern only — `ZoneInfo(...)`/its classmethods, `io.text_encoding(...)`.
+
+All rules pass `compile_rules`, and `evaluate_rules` shows full or near-full modern coverage everywhere, with legacy coverage wherever the replaced form has a genuine, distinct code shape (deliberately skipped where it doesn't, e.g. type-alias's implicit form, param-spec's pre-PEP workaround, and a few one-off PEP illustration snippets that aren't real idiomatic shapes).## Summary
+
+Starting from an empty rule set, I built 50 ast-grep rules covering every idiom in the 3.10 list, deriving modern_from/legacy_from from each PEP's own history and what's-new docs, and verified each with `run_rules`/`evaluate_rules` against the example corpus plus `compile_rules`.
+
+Key points per idiom:
+
+- **type-hints**: modern = annotated function signatures (`typed_parameter`/`typed_default_parameter`/return type); legacy = function-signature `# type: (...) -> ...` comments (legacy_from 3.5).
+- **numeric-underscores**: modern only (no legacy) — numeric literal containing `_`.
+- **variable-annotations**: modern = `NAME: TYPE [= VALUE]`; legacy = variable `# type: X` comments (legacy_from 3.6). Kept distinct from type-hints' comment rule (function-signature only) to avoid them being the same shape.
+- **protocol**: modern = `class X(Protocol[...])`; legacy = `ABCMeta.register()` and zope's `@implementer(...)` (legacy_from 3.8).
+- **positional-only-params**: modern only — `/` separator in a parameter list.
+- **builtin-generics**: modern = subscripting builtins/stdlib classes (`list[int]`, `collections.ChainMap[...]`, tightened to a known-class allowlist to avoid matching arbitrary `module.attr[...]`); legacy = subscripting capitalized `typing` aliases (`List`, `Dict`, …), legacy_from 3.9.
+- **literal-types, typed-dict, final-qualifier, annotated, type-guard**: all modern-only (new constructs): `Literal[...]`, `TypedDict` class/functional form, `@final`/`Final[...]`, `Annotated[...]`, `TypeGuard[...]`.
+- **union-syntax**: modern = `X | Y` binary operator; legacy = `Optional[...]`/`Union[...]` (legacy_from 3.10, per the PEP's own worked example).
+- **param-spec**: modern = `ParamSpec(...)`, `Concatenate[...]`, `*args: P.args`/`**kwargs: P.kwargs`; no safe legacy shape (the `Callable[..., R]` + `object` workaround is too generic to pin down), so none added.
+- **type-alias**: modern = `NAME: TypeAlias = EXPR`; no legacy rule — the implicit form it replaces is a plain assignment with no shape of its own (confirmed via the PEP's own "Rejected Ideas").
+- **fstring**: modern = f-string literal; legacy = `%`-formatting and `.format()`/`.format_map()` calls (legacy_from 3.6).
+- **walrus**: modern = `named_expression` (`:=`); legacy = assign-then-test-same-name `if`/`while` pattern (legacy_from 3.8).
+- **pattern-matching**: modern only — `match_statement`.
+- **dict-union**: modern = `d | e` / `d |= e`; legacy = `d.update(e)`, `{**d, **e}`, `dict(d1, **d2)`, `ChainMap(d2, d1)` (legacy_from 3.9).
+- **async-generators**: modern = `async def` containing `yield`; legacy = hand-written `__aiter__`/`async def __anext__` class (legacy_from 3.6).
+- **context-vars**: modern = `ContextVar(...)`/`contextvars.copy_context()` (plain, dotted, and annotated forms); legacy = subclassing `threading.local` (legacy_from 3.7).
+- **breakpoint**: modern = `breakpoint()`; legacy = `pdb.set_trace()` (legacy_from 3.7).
+- **str-affix-removal**: modern = `.removeprefix()`/`.removesuffix()`; legacy = `.replace(x, '')` and slicing with `len(...)` bounds (legacy_from 3.9).
+- **class-creation-hooks**: modern only — `__init_subclass__`, `__set_name__`.
+- **dataclasses**: modern = `@dataclass`, `make_dataclass(...)`; legacy = `namedtuple(...)` (legacy_from 3.7).
+- **zoneinfo, explicit-encoding**: modern only — `ZoneInfo(...)`/its classmethods, `io.text_encoding(...)`.
+
+All rules pass `compile_rules`, and `evaluate_rules` shows full or near-full modern coverage everywhere, with legacy coverage wherever the replaced form has a genuine, distinct code shape (deliberately skipped where it doesn't, e.g. type-alias's implicit form, param-spec's pre-PEP workaround, and a few one-off PEP illustration snippets that aren't real idiomatic shapes).
+
+usage {"inputTokens": 28811667, "outputTokens": 75585, "totalTokens": 28887252}

@@ -1,0 +1,14 @@
+id: walrus-legacy-if
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  legacy_from: "3.8"
+  description: assignment before if-statement (legacy)
+  modern_from: "3.0"
+  derived_from:
+    - walrus/pep-0572.rst
+rule:
+  kind: assignment
+  precedes:
+    kind: if_statement

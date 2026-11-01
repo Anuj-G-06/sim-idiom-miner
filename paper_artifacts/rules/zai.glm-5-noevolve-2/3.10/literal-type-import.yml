@@ -1,0 +1,19 @@
+id: literal-type-import
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: typing.Literal type annotation
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  any:
+    - kind: generic_type
+      pattern: "typing.Literal[$T]"
+    - kind: subscript
+      has:
+        kind: attribute
+        has:
+          field: attribute
+          kind: identifier
+          regex: '^Literal$'

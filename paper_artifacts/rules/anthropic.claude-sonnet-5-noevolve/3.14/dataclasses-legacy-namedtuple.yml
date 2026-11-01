@@ -1,0 +1,13 @@
+id: dataclasses-legacy-namedtuple
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "collections.namedtuple(...) / typing.NamedTuple(...) used as a simple data container, often replaced by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: namedtuple($$$A)
+    - pattern: collections.namedtuple($$$A)

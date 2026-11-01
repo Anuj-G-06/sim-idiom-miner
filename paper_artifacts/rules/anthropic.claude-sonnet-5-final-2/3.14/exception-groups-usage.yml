@@ -1,0 +1,11 @@
+id: exception-groups-usage
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "ExceptionGroup/BaseExceptionGroup, used to raise, catch, subclass, or isinstance-check a group of unrelated exceptions"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: identifier
+  regex: '^(Exception|BaseException)Group$'

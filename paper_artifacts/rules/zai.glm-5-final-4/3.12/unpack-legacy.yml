@@ -1,0 +1,23 @@
+id: unpack-legacy
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpack for backward compatibility with TypeVarTuple
+  modern_from: "3.10"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: name
+        kind: identifier
+        regex: "^Unpack$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^Unpack$"
+    - kind: identifier
+      regex: "^Unpack$"

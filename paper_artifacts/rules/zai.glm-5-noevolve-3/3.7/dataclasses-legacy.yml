@@ -1,0 +1,30 @@
+id: dataclasses-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Class with manually defined __init__, __repr__, and __eq__
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: function_definition
+        has:
+          field: name
+          kind: identifier
+          regex: "^__init__$"
+    - has:
+        kind: function_definition
+        has:
+          field: name
+          kind: identifier
+          regex: "^__repr__$"
+    - has:
+        kind: function_definition
+        has:
+          field: name
+          kind: identifier
+          regex: "^__eq__$"

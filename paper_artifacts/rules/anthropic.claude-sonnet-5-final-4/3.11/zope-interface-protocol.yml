@@ -1,0 +1,18 @@
+id: zope-interface-protocol
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "zope.interface-style structural typing: a class subclassing Interface, or a class decorated with @implementer(...); superseded by typing.Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        regex: \bInterface\b
+    - kind: decorator
+      regex: ^@(\w+\.)?implementer\(

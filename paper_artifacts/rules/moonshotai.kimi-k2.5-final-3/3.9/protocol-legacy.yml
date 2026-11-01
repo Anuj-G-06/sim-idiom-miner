@@ -1,0 +1,18 @@
+id: protocol-legacy
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit ABC subclassing for interface definition (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    regex: (Sized|Iterable|Iterator|Container|Collection|Callable|Awaitable|AsyncIterable|AsyncIterator|Hashable|Reversible|ContextManager|AsyncContextManager)
+  not:
+    has:
+      field: superclasses
+      regex: Protocol

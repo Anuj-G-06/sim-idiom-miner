@@ -1,0 +1,24 @@
+id: explicit-encoding-modern
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "encoding parameter in text mode"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: '^(open|read_text|write_text)$'
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            kind: identifier
+            regex: '^encoding$'

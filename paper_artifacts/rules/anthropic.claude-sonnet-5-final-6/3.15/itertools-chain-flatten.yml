@@ -1,0 +1,18 @@
+id: itertools-chain-flatten
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "itertools.chain(...)/itertools.chain.from_iterable(...) call used to flatten an arbitrary number of iterables, replaced by '*'/'**' unpacking in a comprehension"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: attribute
+        regex: "(^|\\.)chain(\\.from_iterable)?$"
+      - kind: identifier
+        regex: "^chain$"

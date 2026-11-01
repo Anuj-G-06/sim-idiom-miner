@@ -1,0 +1,11 @@
+id: pattern-matching
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: Structural pattern matching with match/case
+  modern_from: "3.10"
+  derived_from:
+    - pattern-matching/pep-0634.rst
+rule:
+  kind: match_statement

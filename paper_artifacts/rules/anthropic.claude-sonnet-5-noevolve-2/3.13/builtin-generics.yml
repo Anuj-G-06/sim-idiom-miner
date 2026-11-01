@@ -1,0 +1,33 @@
+id: builtin-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a builtin/stdlib collection type directly (list[int], tuple[int, ...], collections.deque[int]), replacing the typing module's parallel generic aliases"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - any:
+        - kind: subscript
+          has:
+            field: value
+            regex: '^(list|dict|set|frozenset|tuple|type|ChainMap)$'
+        - kind: generic_type
+          has:
+            kind: identifier
+            regex: '^(list|dict|set|frozenset|tuple|type|ChainMap)$'
+    - any:
+        - kind: subscript
+          has:
+            field: value
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$'
+        - kind: generic_type
+          has:
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$'

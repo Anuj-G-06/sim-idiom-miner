@@ -1,0 +1,20 @@
+id: numbered-generic-class-family
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "a class whose name ends in a rank number (e.g. Array1, Array2, ...), parameterised by Generic[...] with that many plain TypeVars - the pre-PEP-646 workaround for lacking variadic generics, replaced by a single class using a TypeVarTuple"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: name
+        regex: "^[A-Za-z_]+[0-9]+$"
+    - has:
+        field: superclasses
+        stopBy: end
+        kind: identifier
+        regex: "^(Generic|typing\\.Generic)$"

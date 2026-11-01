@@ -1,0 +1,430 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: ast_grep
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: ast_grep
+
+Tool #65: ast_grep
+
+Tool #66: ast_grep
+
+Tool #67: ast_grep
+
+Tool #68: add_rule
+
+Tool #69: add_rule
+Now let's test these against the union-syntax examples and check overlap with dict-union.
+Tool #70: run_rules
+
+Tool #71: evaluate_rules
+
+Tool #72: modify_rule
+
+Tool #73: evaluate_rules
+
+Tool #74: evaluate_rules
+
+Tool #75: run_rules
+
+Tool #76: ast_grep
+
+Tool #77: python_tool
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: python_tool
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: modify_rule
+
+Tool #85: modify_rule
+
+Tool #86: evaluate_rules
+
+Tool #87: evaluate_rules
+
+Tool #88: file_read
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+
+Tool #91: ast_grep
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: add_rule
+
+Tool #110: add_rule
+
+Tool #111: add_rule
+
+Tool #112: add_rule
+
+Tool #113: add_rule
+
+Tool #114: add_rule
+
+Tool #115: add_rule
+
+Tool #116: evaluate_rules
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: modify_rule
+
+Tool #120: evaluate_rules
+Good, now let's clean up the `callable-paramspec-param` rule (remove the weird `field: ~` artifact which I didn't need) and verify it compiles correctly.
+Tool #121: file_read
+Good, that's already clean (the earlier malformed version was rejected and replaced). Now let's handle **type-alias** (PEP 613).
+Tool #122: file_read
+
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+
+Tool #128: add_rule
+
+Tool #129: add_rule
+
+Tool #130: add_rule
+Now let's build the full rule with that fix.
+Tool #131: modify_rule
+
+Tool #132: evaluate_rules
+
+Tool #133: modify_rule
+
+Tool #134: evaluate_rules
+
+Tool #135: file_read
+
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: run_rules
+
+Tool #139: run_rules
+
+Tool #140: run_rules
+
+Tool #141: run_rules
+
+Tool #142: run_rules
+
+Tool #143: modify_rule
+
+Tool #144: evaluate_rules
+
+Tool #145: run_rules
+Good, the walrus false positives are gone, and legacy examples still fully match. Let's check the remaining 17 cross-idiom matches for genuine false positives.
+Tool #146: run_rules
+
+Tool #147: run_rules
+
+Tool #148: run_rules
+
+Tool #149: run_rules
+
+Tool #150: run_rules
+
+Tool #151: run_rules
+
+Tool #152: modify_rule
+
+Tool #153: evaluate_rules
+Good, the false positive is gone (16 remaining, down from 17, and the genuine `name = 'Anonymous'` one is fixed). The remaining matches are legitimate implicit type-alias-shaped assignments (e.g. `_PathType = Union[...]`, `Url = str`, `CompatIterable = Union[...]`) that genuinely are implicit type aliases used incidentally in other idioms' examples — acceptable overlap. Let's double check a few more directories for safety.
+Tool #154: run_rules
+
+Tool #155: run_rules
+
+Tool #156: run_rules
+
+Tool #157: run_rules
+
+Tool #158: run_rules
+
+Tool #159: modify_rule
+
+Tool #160: evaluate_rules
+
+Tool #161: run_rules
+
+Tool #162: run_rules
+
+Tool #163: run_rules
+Good - false positives gone, legitimate matches remain (these are genuine implicit type aliases). Let's check a broader sweep to be safe.
+Tool #164: run_rules
+
+Tool #165: run_rules
+
+Tool #166: run_rules
+
+Tool #167: run_rules
+
+Tool #168: run_rules
+
+Tool #169: run_rules
+All of these are genuine implicit type aliases (module-level `Name = SomeGeneric[...]` assignments), which is exactly the legacy shape we want — good, no more false positives found. Now let's move to **type-guard** and **pattern-matching** (both new in 3.10, no legacy forms expected).
+Tool #170: file_read
+
+Tool #171: file_read
+
+Tool #172: file_read
+
+Tool #173: file_read
+
+Tool #174: file_read
+
+Tool #175: file_read
+
+Tool #176: file_read
+Good, both are straightforward. Let's add rules: `TypeGuard[...]` as return annotation, and `match` statement.
+Tool #177: add_rule
+
+Tool #178: add_rule
+
+Tool #179: evaluate_rules
+
+Tool #180: evaluate_rules
+Both perfect. Now let's run the full evaluate_rules to check nothing else broke, and verify compile_rules.
+Tool #181: compile_rules
+
+Tool #182: evaluate_rules
+
+Tool #183: file_read
+
+Tool #184: file_read
+
+Tool #185: ast_grep
+
+Tool #186: ast_grep
+
+Tool #187: add_rule
+
+Tool #188: add_rule
+
+Tool #189: add_rule
+
+Tool #190: evaluate_rules
+Now let's check overlap of these new rules against the rest of the corpus, and finalize with a full compile/evaluate pass.
+Tool #191: run_rules
+
+Tool #192: compile_rules
+
+Tool #193: ast_grep
+
+Tool #194: file_read
+
+Tool #195: file_read
+
+Tool #196: file_read
+
+Tool #197: compile_rules
+All rules compile cleanly. Here's a summary of what I changed to bring the rule set up to date for Python 3.10:
+
+**New idioms introduced in 3.10 (added rules from scratch):**
+
+- **union-syntax (PEP 604)**: `union-pipe-type` (modern: `X | Y`/`X | None` in annotations, subscript type args, or `isinstance`/`issubclass`) and `optional-union-subscript` (legacy: `Optional[X]`/`Union[X, Y]`, now legacy as of 3.10).
+- **param-spec (PEP 612)**: `paramspec-declaration` (`ParamSpec("P")`), `concatenate-subscript` (`Concatenate[...]`), `paramspec-args-kwargs` (`P.args`/`P.kwargs` as annotations), `callable-paramspec-param` (`Callable[P, R]`/`Callable[Concatenate[...], R]`), and the legacy `callable-ellipsis-params` (`Callable[..., R]`, the old way to avoid typing parameters precisely).
+- **type-alias (PEP 613)**: `type-alias-annotation` (modern: `NAME: TypeAlias = ...`) and `implicit-type-alias` (legacy: bare `NAME = <type expr>`, carefully scoped to type-looking identifiers/subscripts/forward-ref strings, excluded from function/class bodies to avoid matching ordinary variable assignments).
+- **type-guard (PEP 647)**: `type-guard-return-annotation` (`-> TypeGuard[...]`); no legacy form, since it's a new capability.
+- **pattern-matching (PEP 634)**: `match-statement` (`match ... case ...`); no legacy form, since no prior construct shares its shape.
+- **explicit-encoding (PEP 597)**: `text-encoding-helper-call` (`io.text_encoding(...)`) and `encoding-locale-literal` (`encoding="locale"`); no legacy form (purely additive, backward-compatible).
+
+**Repairs to existing rules, due to the new `|` type-union syntax colliding with dict-union's `|` operator:**
+
+- `dict-union-operator` (PEP 584) was unconditionally matching any `binary_operator` with `|`. Since PEP 604 reuses the same operator for type unions, I restricted it to exclude annotation contexts, subscript type-argument positions, `isinstance`/`issubclass` arguments, and operands of `None` — the contexts that now unambiguously belong to `union-syntax` — while still matching all of its own 25 modern/21 legacy examples.
+- Verified via `evaluate_rules`/`run_rules` that this eliminated most cross-matches between `dict-union-operator` and `union-pipe-type`; the few that remain are genuinely ambiguous bare `int | str`-style expressions with no distinguishing context, which no amount of syntactic filtering can resolve.
+
+Everything else (type-hints, variable-annotations, protocol, positional-only-params, builtin-generics, literal-types, typed-dict, final-qualifier, annotated, fstring, walrus, dict-union, async-generators, context-vars, breakpoint, str-affix-removal, class-creation-hooks, dataclasses, zoneinfo) needed no changes for 3.10 — their grammar and semantics are unaffected (confirmed via `evaluate_rules`, all still match their examples as before).All rules compile cleanly. Here's a summary of what I changed to bring the rule set up to date for Python 3.10:
+
+**New idioms introduced in 3.10 (added rules from scratch):**
+
+- **union-syntax (PEP 604)**: `union-pipe-type` (modern: `X | Y`/`X | None` in annotations, subscript type args, or `isinstance`/`issubclass`) and `optional-union-subscript` (legacy: `Optional[X]`/`Union[X, Y]`, now legacy as of 3.10).
+- **param-spec (PEP 612)**: `paramspec-declaration` (`ParamSpec("P")`), `concatenate-subscript` (`Concatenate[...]`), `paramspec-args-kwargs` (`P.args`/`P.kwargs` as annotations), `callable-paramspec-param` (`Callable[P, R]`/`Callable[Concatenate[...], R]`), and the legacy `callable-ellipsis-params` (`Callable[..., R]`, the old way to avoid typing parameters precisely).
+- **type-alias (PEP 613)**: `type-alias-annotation` (modern: `NAME: TypeAlias = ...`) and `implicit-type-alias` (legacy: bare `NAME = <type expr>`, carefully scoped to type-looking identifiers/subscripts/forward-ref strings, excluded from function/class bodies to avoid matching ordinary variable assignments).
+- **type-guard (PEP 647)**: `type-guard-return-annotation` (`-> TypeGuard[...]`); no legacy form, since it's a new capability.
+- **pattern-matching (PEP 634)**: `match-statement` (`match ... case ...`); no legacy form, since no prior construct shares its shape.
+- **explicit-encoding (PEP 597)**: `text-encoding-helper-call` (`io.text_encoding(...)`) and `encoding-locale-literal` (`encoding="locale"`); no legacy form (purely additive, backward-compatible).
+
+**Repairs to existing rules, due to the new `|` type-union syntax colliding with dict-union's `|` operator:**
+
+- `dict-union-operator` (PEP 584) was unconditionally matching any `binary_operator` with `|`. Since PEP 604 reuses the same operator for type unions, I restricted it to exclude annotation contexts, subscript type-argument positions, `isinstance`/`issubclass` arguments, and operands of `None` — the contexts that now unambiguously belong to `union-syntax` — while still matching all of its own 25 modern/21 legacy examples.
+- Verified via `evaluate_rules`/`run_rules` that this eliminated most cross-matches between `dict-union-operator` and `union-pipe-type`; the few that remain are genuinely ambiguous bare `int | str`-style expressions with no distinguishing context, which no amount of syntactic filtering can resolve.
+
+Everything else (type-hints, variable-annotations, protocol, positional-only-params, builtin-generics, literal-types, typed-dict, final-qualifier, annotated, fstring, walrus, dict-union, async-generators, context-vars, breakpoint, str-affix-removal, class-creation-hooks, dataclasses, zoneinfo) needed no changes for 3.10 — their grammar and semantics are unaffected (confirmed via `evaluate_rules`, all still match their examples as before).
+
+usage {"inputTokens": 8014116, "outputTokens": 64547, "totalTokens": 8078663}

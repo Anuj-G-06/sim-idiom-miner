@@ -1,0 +1,26 @@
+id: variable-annotations-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable's type given via a '# type: ...' comment on a simple assignment, instead of a PEP 526 variable annotation"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  all:
+    - kind: comment
+      regex: "^#\\s*type:"
+    - not:
+        regex: "^#\\s*type:\\s*ignore"
+    - follows:
+        kind: expression_statement
+        stopBy: neighbor
+        has:
+          kind: assignment
+          has:
+            field: left
+            any:
+              - kind: identifier
+              - kind: attribute
+              - kind: subscript

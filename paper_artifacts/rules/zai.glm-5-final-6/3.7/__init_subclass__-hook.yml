@@ -1,0 +1,11 @@
+id: __init_subclass__-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __init_subclass__ method hook
+  modern_from: "3.7"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  regex: "__init_subclass__"

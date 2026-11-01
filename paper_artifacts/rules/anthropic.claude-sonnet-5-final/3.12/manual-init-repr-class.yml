@@ -1,0 +1,24 @@
+id: manual-init-repr-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "A plain class with hand-written __init__ (assigning attributes) and __repr__ (replaced by @dataclass)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: "^__init__$"
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: "^__repr__$"

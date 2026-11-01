@@ -1,0 +1,16 @@
+id: template-strings-modern
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Template strings with t prefix
+  modern_from: "3.15"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  all:
+    - kind: string
+    - has:
+        kind: string_start
+        regex: ^[tT]"""|^[tT]'|^[tT]"|^[tT]'''
+    - has:
+        kind: interpolation

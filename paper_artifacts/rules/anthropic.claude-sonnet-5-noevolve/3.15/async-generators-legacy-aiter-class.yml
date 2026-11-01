@@ -1,0 +1,17 @@
+id: async-generators-legacy-aiter-class
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "Manual class implementing __aiter__/__anext__, replaced by async generator functions"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: class_definition
+  has:
+    field: body
+    kind: block
+    all:
+      - has: {kind: function_definition, has: {field: name, regex: "^__aiter__$"}, stopBy: end}
+      - has: {kind: function_definition, has: {field: name, regex: "^__anext__$"}, stopBy: end}

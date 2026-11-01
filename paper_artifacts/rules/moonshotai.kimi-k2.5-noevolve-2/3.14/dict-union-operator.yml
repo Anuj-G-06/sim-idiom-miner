@@ -1,0 +1,13 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary merge using the | operator
+  modern_from: "3.9"
+  derived_from:
+    - dict-union/pep-0584.rst
+rule:
+  pattern: $LEFT | $RIGHT
+  inside:
+    kind: assignment

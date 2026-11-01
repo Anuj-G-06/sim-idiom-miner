@@ -1,0 +1,28 @@
+id: param-spec-callable-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R] with *args/**kwargs forwarding used to loosely type a parameter-preserving decorator, replaced by ParamSpec"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - all:
+        - kind: generic_type
+          has:
+            kind: identifier
+            regex: '^Callable$'
+        - has:
+            stopBy: end
+            kind: ellipsis
+    - all:
+        - kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: '^Callable$'
+        - has:
+            stopBy: end
+            kind: ellipsis

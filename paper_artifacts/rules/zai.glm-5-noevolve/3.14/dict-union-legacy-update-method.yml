@@ -1,0 +1,15 @@
+id: dict-union-legacy-update-method
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict.update() method for merging dicts (legacy form)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    regex: "\\.update$"

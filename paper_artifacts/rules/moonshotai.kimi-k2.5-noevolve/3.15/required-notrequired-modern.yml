@@ -1,0 +1,13 @@
+id: required-notrequired-modern
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required and NotRequired type qualifiers
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: Required[$T]
+    - pattern: NotRequired[$T]

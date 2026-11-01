@@ -1,0 +1,14 @@
+id: exception-groups-feature
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "'except*' clause, or the ExceptionGroup/BaseExceptionGroup builtin exception types"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: except_clause
+      regex: '^except\*'
+    - kind: identifier
+      regex: '^(Exception|BaseException)Group$'

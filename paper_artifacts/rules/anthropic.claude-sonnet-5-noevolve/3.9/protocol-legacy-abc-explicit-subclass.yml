@@ -1,0 +1,26 @@
+id: protocol-legacy-abc-explicit-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Faking structural typing by explicitly subclassing a collections.abc/typing ABC (without typing.Protocol)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      kind: identifier
+      stopBy: end
+      regex: '^(Sized|Iterable|Iterator|Container|Collection|Hashable|Reversible|Mapping|MutableMapping|Sequence|MutableSequence|AbstractSet|MutableSet|Generator|Coroutine|Awaitable|AsyncIterable|AsyncIterator|ContextManager|AsyncContextManager|Callable|ByteString)$'
+  not:
+    has:
+      field: superclasses
+      kind: argument_list
+      has:
+        kind: identifier
+        stopBy: end
+        regex: '^Protocol$'

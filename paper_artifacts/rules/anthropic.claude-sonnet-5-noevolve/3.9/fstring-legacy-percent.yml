@@ -1,0 +1,18 @@
+id: fstring-legacy-percent
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Old-style % string formatting, replaced by f-strings
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: binary_operator
+  has:
+    field: left
+    kind: string
+  all:
+    - has:
+        field: operator
+        regex: '^%$'

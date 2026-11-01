@@ -1,0 +1,17 @@
+id: variadic-generics-typevartuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple() or a starred type variable (*Ts) in a generic parameter list or annotation"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^TypeVarTuple$'
+    - kind: list_splat
+    - kind: splat_type

@@ -1,0 +1,14 @@
+id: variadic-generics-modern
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Using TypeVarTuple for variadic generic types"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    field: function
+    regex: "^TypeVarTuple$"

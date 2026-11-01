@@ -1,0 +1,16 @@
+id: str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "Legacy str.format() call (e.g., 'hello {}'.format(x))"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from:
+    - fstring/pep-0498.txt
+rule:
+  kind: call
+  has:
+    kind: attribute
+    regex: '\.format$'
+    stopBy: end

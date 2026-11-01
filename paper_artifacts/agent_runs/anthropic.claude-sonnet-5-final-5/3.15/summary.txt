@@ -1,0 +1,568 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: python_tool
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: python_tool
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+
+Tool #133: python_tool
+
+Tool #134: python_tool
+
+Tool #135: python_tool
+
+Tool #136: python_tool
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: ast_grep
+
+Tool #140: ast_grep
+
+Tool #141: ast_grep
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: ast_grep
+
+Tool #145: ast_grep
+
+Tool #146: ast_grep
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+
+Tool #151: ast_grep
+
+Tool #152: ast_grep
+
+Tool #153: ast_grep
+
+Tool #154: file_read
+
+Tool #155: file_read
+
+Tool #156: file_read
+
+Tool #157: file_read
+
+Tool #158: file_read
+
+Tool #159: file_read
+
+Tool #160: ast_grep
+Good coverage. Now let's check this pattern set against the rest of /pydocs to ensure it's not overly broad (e.g., matching unrelated `for x in y: acc.extend(x)` snippets elsewhere), then assemble all comprehension-unpacking rules.
+Tool #161: ast_grep
+
+Tool #162: ast_grep
+
+Tool #163: ast_grep
+All confined to this idiom's own directory, no cross-idiom false positives. Now let's add all the comprehension-unpacking rules.
+Tool #164: add_rule
+
+Tool #165: add_rule
+
+Tool #166: add_rule
+
+Tool #167: add_rule
+
+Tool #168: add_rule
+
+Tool #169: add_rule
+Now let's design rules for lazy-imports. Let's check example files and the grammar.
+Tool #170: file_read
+
+Tool #171: file_read
+
+Tool #172: file_read
+
+Tool #173: file_read
+
+Tool #174: ast_grep
+
+Tool #175: ast_grep
+
+Tool #176: ast_grep
+
+Tool #177: ast_grep
+
+Tool #178: file_read
+
+Tool #179: file_read
+
+Tool #180: file_read
+
+Tool #181: file_read
+
+Tool #182: file_read
+
+Tool #183: file_read
+
+Tool #184: file_read
+
+Tool #185: file_read
+
+Tool #186: file_read
+
+Tool #187: ast_grep
+Good, that pattern form works (the ERROR above is from the truncated debug snippet, the actual match succeeded). Let's add the lazy-imports rules.
+Tool #188: add_rule
+
+Tool #189: add_rule
+
+Tool #190: file_read
+
+Tool #191: file_read
+
+Tool #192: file_read
+
+Tool #193: file_read
+
+Tool #194: file_read
+
+Tool #195: file_read
+
+Tool #196: file_read
+
+Tool #197: file_read
+
+Tool #198: add_rule
+Now let's examine sentinel (661) examples.
+Tool #199: file_read
+
+Tool #200: file_read
+
+Tool #201: file_read
+
+Tool #202: file_read
+
+Tool #203: file_read
+
+Tool #204: file_read
+
+Tool #205: file_read
+
+Tool #206: file_read
+
+Tool #207: file_read
+
+Tool #208: ast_grep
+
+Tool #209: ast_grep
+
+Tool #210: ast_grep
+
+Tool #211: ast_grep
+
+Tool #212: ast_grep
+
+Tool #213: ast_grep
+
+Tool #214: ast_grep
+
+Tool #215: ast_grep
+
+Tool #216: add_rule
+
+Tool #217: add_rule
+Now let's look at typeddict-extra-items (728), type-form (747), and disjoint-base (800) examples.
+Tool #218: file_read
+
+Tool #219: file_read
+
+Tool #220: file_read
+
+Tool #221: file_read
+
+Tool #222: file_read
+
+Tool #223: file_read
+
+Tool #224: file_read
+
+Tool #225: file_read
+
+Tool #226: file_read
+
+Tool #227: file_read
+
+Tool #228: file_read
+
+Tool #229: ast_grep
+
+Tool #230: ast_grep
+Now let's write the rules for typeddict-extra-items, type-form, and disjoint-base.
+Tool #231: add_rule
+
+Tool #232: add_rule
+
+Tool #233: add_rule
+
+Tool #234: add_rule
+
+Tool #235: ast_grep
+
+Tool #236: ast_grep
+
+Tool #237: ast_grep
+
+Tool #238: file_read
+
+Tool #239: file_read
+
+Tool #240: compile_rules
+All rules compile. Now let's run evaluate_rules for the newly added/modified idioms to check quality.
+Tool #241: evaluate_rules
+
+Tool #242: evaluate_rules
+
+Tool #243: evaluate_rules
+
+Tool #244: evaluate_rules
+
+Tool #245: evaluate_rules
+
+Tool #246: evaluate_rules
+
+Tool #247: evaluate_rules
+
+Tool #248: evaluate_rules
+
+Tool #249: evaluate_rules
+
+Tool #250: evaluate_rules
+
+Tool #251: file_read
+
+Tool #252: modify_rule
+
+Tool #253: ast_grep
+
+Tool #254: ast_grep
+Good — confined to this idiom's own directory across all of /pydocs. Let's update the `generator-flatten-loop` rule accordingly.
+Tool #255: modify_rule
+
+Tool #256: ast_grep
+Good — still confined entirely to this idiom's directory (matches within modern_ files are the "# current:" comment-embedded legacy code, expected overlap). Let's apply this broadened version to the rule.
+Tool #257: modify_rule
+Let's re-run evaluate_rules to confirm improved coverage.
+Tool #258: evaluate_rules
+
+Tool #259: file_read
+
+Tool #260: ast_grep
+
+Tool #261: evaluate_rules
+
+Tool #262: compile_rules
+All 101 rules compile cleanly. Here's a summary of the work done to bring the rule set up to date for Python 3.15:
+
+## New idioms added (7 PEPs new in 3.15)
+
+- **comprehension-unpacking (PEP 798)**: `comprehension-unpacking-star` for the new `[*x for x in xs]`/`{*x for x in xs}`/`(*x for x in xs)` forms (tree-sitter mis-parses complex sub-expressions after `*`, so I used a text-anchored regex rather than relying on its field structure). The `{**d for d in dicts}` dict form produces a genuine tree-sitter `ERROR` node, so **no rule was written for it** — noted here per instructions. Added 5 legacy rules for the pre-PEP-798 alternatives: double-loop flatten comprehensions, `itertools.chain`/`chain.from_iterable`, `functools.reduce(operator.iconcat/ior, ...)`, `for x in xs: acc.extend/update(...)`, and generator functions using `yield from`/nested `yield`.
+- **lazy-imports (PEP 810)**: the `lazy import` / `lazy from ... import` syntax itself also produces tree-sitter `ERROR` nodes (the `lazy` soft keyword isn't recognized), so **no rule could be written for the modern keyword form** — noted here. Added `lazy-modules-dunder-declaration` for the parseable `__lazy_modules__ = [...]` migration mechanism, and a legacy rule `type-checking-guard-import` for the superseded `if TYPE_CHECKING: import ...` workaround.
+- **frozendict (PEP 814)**: `frozendict-usage` (construction and `frozendict[K, V]` generic annotation). No legacy form — it's a new builtin.
+- **sentinel (PEP 661)**: `sentinel-builtin-call` for `sentinel(...)`, and legacy rule `object-sentinel-assignment` for `NAME = object()`. Deliberately skipped the Enum-singleton and bare-empty-class "rejected idea" forms from the PEP — both proved far too generic (they matched ordinary enums/empty classes throughout unrelated idioms) to serve as a precise legacy rule.
+- **typeddict-extra-items (PEP 728)**: `typed-dict-extra-items-class`/`-functional` for the `closed=`/`extra_items=` keywords.
+- **type-form (PEP 747)**: `type-form-annotation` for `TypeForm[...]`/bare `TypeForm`/`TypeForm(x)`.
+- **disjoint-base (PEP 800)**: `disjoint-base-decorator` for `@typing.disjoint_base`.
+
+## Extended existing rules
+
+- `builtin-generic-subscript` (PEP 585): added `slice` to the recognized builtins, since 3.15 made `slice` subscriptable/generic.
+
+## Investigated, no change needed
+
+Checked all other idioms in the list for 3.15-driven impact (unary `+` in match patterns, `TypeVarTuple` new kwargs, dataclass `__init__` annotation changes, etc.) — none required a new code shape or broke an existing one. `type-alias`'s lack of its own rule (its only form was already folded into `type-param-syntax` as a superseded shape, per the Optional/Union precedent) is a pre-existing condition unrelated to 3.15 and was left alone.
+
+All 101 rules pass `compile_rules`, and `evaluate_rules` shows strong coverage for every new idiom (modulo the two documented, grammar-limited exceptions).All 101 rules compile cleanly. Here's a summary of the work done to bring the rule set up to date for Python 3.15:
+
+## New idioms added (7 PEPs new in 3.15)
+
+- **comprehension-unpacking (PEP 798)**: `comprehension-unpacking-star` for the new `[*x for x in xs]`/`{*x for x in xs}`/`(*x for x in xs)` forms (tree-sitter mis-parses complex sub-expressions after `*`, so I used a text-anchored regex rather than relying on its field structure). The `{**d for d in dicts}` dict form produces a genuine tree-sitter `ERROR` node, so **no rule was written for it** — noted here per instructions. Added 5 legacy rules for the pre-PEP-798 alternatives: double-loop flatten comprehensions, `itertools.chain`/`chain.from_iterable`, `functools.reduce(operator.iconcat/ior, ...)`, `for x in xs: acc.extend/update(...)`, and generator functions using `yield from`/nested `yield`.
+- **lazy-imports (PEP 810)**: the `lazy import` / `lazy from ... import` syntax itself also produces tree-sitter `ERROR` nodes (the `lazy` soft keyword isn't recognized), so **no rule could be written for the modern keyword form** — noted here. Added `lazy-modules-dunder-declaration` for the parseable `__lazy_modules__ = [...]` migration mechanism, and a legacy rule `type-checking-guard-import` for the superseded `if TYPE_CHECKING: import ...` workaround.
+- **frozendict (PEP 814)**: `frozendict-usage` (construction and `frozendict[K, V]` generic annotation). No legacy form — it's a new builtin.
+- **sentinel (PEP 661)**: `sentinel-builtin-call` for `sentinel(...)`, and legacy rule `object-sentinel-assignment` for `NAME = object()`. Deliberately skipped the Enum-singleton and bare-empty-class "rejected idea" forms from the PEP — both proved far too generic (they matched ordinary enums/empty classes throughout unrelated idioms) to serve as a precise legacy rule.
+- **typeddict-extra-items (PEP 728)**: `typed-dict-extra-items-class`/`-functional` for the `closed=`/`extra_items=` keywords.
+- **type-form (PEP 747)**: `type-form-annotation` for `TypeForm[...]`/bare `TypeForm`/`TypeForm(x)`.
+- **disjoint-base (PEP 800)**: `disjoint-base-decorator` for `@typing.disjoint_base`.
+
+## Extended existing rules
+
+- `builtin-generic-subscript` (PEP 585): added `slice` to the recognized builtins, since 3.15 made `slice` subscriptable/generic.
+
+## Investigated, no change needed
+
+Checked all other idioms in the list for 3.15-driven impact (unary `+` in match patterns, `TypeVarTuple` new kwargs, dataclass `__init__` annotation changes, etc.) — none required a new code shape or broke an existing one. `type-alias`'s lack of its own rule (its only form was already folded into `type-param-syntax` as a superseded shape, per the Optional/Union precedent) is a pre-existing condition unrelated to 3.15 and was left alone.
+
+All 101 rules pass `compile_rules`, and `evaluate_rules` shows strong coverage for every new idiom (modulo the two documented, grammar-limited exceptions).
+
+usage {"inputTokens": 16057020, "outputTokens": 74516, "totalTokens": 16131536}

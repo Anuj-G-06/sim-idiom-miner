@@ -1,0 +1,17 @@
+id: dict-update-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "'<dict>.update(<mapping>)' in-place merge, replaced by the '|=' operator (or '|' for a new dict)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: "^update$"

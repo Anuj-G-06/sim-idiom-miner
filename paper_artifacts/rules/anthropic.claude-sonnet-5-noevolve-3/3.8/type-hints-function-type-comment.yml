@@ -1,0 +1,12 @@
+id: type-hints-function-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: 'function signature given as a "# type: (...) -> ..." comment (PEP 484 Python 2/3 straddling syntax)'
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: comment
+  regex: ^#\s*type:\s*\(.*\)\s*->

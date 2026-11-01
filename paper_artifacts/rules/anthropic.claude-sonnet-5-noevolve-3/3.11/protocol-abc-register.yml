@@ -1,0 +1,15 @@
+id: protocol-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "explicit ABC.register(cls) call to declare structural compatibility, superseded by typing.Protocol (PEP 544)"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    regex: '\.register$'

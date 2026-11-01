@@ -1,0 +1,11 @@
+id: concatenate-subscript
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Concatenate[X, ..., P] used as an expression (optionally qualified typing.Concatenate), prepending parameters to a ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: subscript
+  regex: ^(typing\.)?Concatenate\[

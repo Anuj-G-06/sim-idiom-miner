@@ -1,0 +1,16 @@
+id: typed-kwargs-unpack
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[SomeTypedDict] to type heterogeneous keyword arguments"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        kind: dictionary_splat_pattern
+    - has:
+        field: type
+        regex: "^(typing\\.)?Unpack\\b"

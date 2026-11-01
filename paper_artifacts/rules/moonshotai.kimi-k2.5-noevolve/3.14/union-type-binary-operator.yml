@@ -1,0 +1,17 @@
+id: union-type-binary-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using | operator
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  inside:
+    any:
+      - kind: type
+      - kind: expression
+        inside:
+          kind: function_definition
+      - kind: assignment

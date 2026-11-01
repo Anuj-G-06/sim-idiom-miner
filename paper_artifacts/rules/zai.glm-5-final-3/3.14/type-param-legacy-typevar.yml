@@ -1,0 +1,11 @@
+id: type-param-legacy-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: TypeVar declaration (replaced by type parameter syntax in 3.12)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: '$VAR = TypeVar($NAME)'

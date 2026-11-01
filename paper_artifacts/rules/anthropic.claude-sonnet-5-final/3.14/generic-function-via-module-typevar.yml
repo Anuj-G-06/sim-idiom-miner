@@ -1,0 +1,37 @@
+
+id: generic-function-via-module-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Function whose signature reuses a module-level TypeVar across two or more of its parameter/return annotations, the way generic functions were written before the `def f[T](...):` type parameter syntax existed"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  all:
+    - any:
+        - pattern: |
+            def $NAME($A: $T, $B: $T) -> $T:
+                $$$BODY
+        - pattern: |
+            def $NAME($A: $T, $B: $T):
+                $$$BODY
+        - pattern: |
+            def $NAME($A: $T, $B: $T, $C: $T) -> $T:
+                $$$BODY
+        - pattern: |
+            def $NAME($A: $T, $B: $T) -> $R:
+                $$$BODY
+    - inside:
+        kind: module
+        stopBy: end
+        has:
+          kind: assignment
+          stopBy: end
+          has:
+            field: right
+            kind: call
+            has:
+              field: function
+              regex: '(^|\.)TypeVar$'

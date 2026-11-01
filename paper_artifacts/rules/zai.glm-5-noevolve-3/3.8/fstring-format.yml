@@ -1,0 +1,21 @@
+id: fstring-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: String formatting with .format() method
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        all:
+          - has:
+              kind: string
+          - has:
+              kind: identifier
+              regex: ^format$
+              field: attribute

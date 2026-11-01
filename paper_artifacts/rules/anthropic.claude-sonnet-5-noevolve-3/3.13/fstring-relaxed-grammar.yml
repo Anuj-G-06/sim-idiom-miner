@@ -1,0 +1,18 @@
+id: fstring-relaxed-grammar
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string replacement field containing a nested string literal (incl. quote reuse), a comment, or a multi-line expression -- only parsable since PEP 701"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  any:
+    - has:
+        kind: string
+        stopBy: end
+    - has:
+        kind: comment
+        stopBy: end
+    - regex: "\\n"

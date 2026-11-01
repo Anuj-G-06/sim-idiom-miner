@@ -1,0 +1,14 @@
+id: readonly-items-readonly
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: "ReadOnly[...] TypedDict item qualifier"
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^ReadOnly\\["
+    - kind: subscript
+      regex: "^ReadOnly\\["

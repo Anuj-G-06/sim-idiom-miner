@@ -1,0 +1,28 @@
+id: typed-kwargs-unpack
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[SomeTypedDict] gives precise, per-key types for **kwargs"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^Unpack$
+      inside:
+        kind: typed_parameter
+        stopBy: end
+        has:
+          kind: dictionary_splat_pattern
+    - kind: subscript
+      has:
+        field: value
+        regex: ^Unpack$
+      inside:
+        kind: typed_parameter
+        stopBy: end
+        has:
+          kind: dictionary_splat_pattern

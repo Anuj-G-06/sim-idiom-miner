@@ -1,0 +1,15 @@
+id: except-without-parens-parenthesized
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except or except* with multiple exception types enclosed in parentheses, as required before parens became optional"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  all:
+    - has: {field: value, kind: tuple}
+    - not:
+        has: {regex: "^,$", stopBy: neighbor}

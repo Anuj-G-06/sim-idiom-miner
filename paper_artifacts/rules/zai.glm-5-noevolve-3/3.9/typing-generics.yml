@@ -1,0 +1,15 @@
+id: typing-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Using typing module generics (e.g., List[int]) - replaced by builtin generics in 3.9
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: ^(List|Dict|Set|Tuple|FrozenSet|Type|ByteString|Callable|Mapping|MutableMapping|Sequence|MutableSequence|Iterable|Iterator|Reversible|Container|Collection|AbstractSet|MutableSet)
+    field: value

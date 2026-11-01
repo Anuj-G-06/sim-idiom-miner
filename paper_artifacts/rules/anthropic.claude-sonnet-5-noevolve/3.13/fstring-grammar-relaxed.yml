@@ -1,0 +1,18 @@
+id: fstring-grammar-relaxed
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string expression part using a backslash escape or a comment, allowed by the formalized f-string grammar"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: escape_sequence
+      inside:
+        kind: interpolation
+        stopBy: end
+    - kind: comment
+      inside:
+        kind: interpolation
+        stopBy: end

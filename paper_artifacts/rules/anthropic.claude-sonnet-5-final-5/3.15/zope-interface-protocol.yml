@@ -1,0 +1,27 @@
+id: zope-interface-protocol
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "Defining an interface via zope.interface (subclassing Interface, or marking an implementation with @implementer), the pre-PEP-544 way to declare structural contracts"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: '^Interface$'
+    - kind: decorated_definition
+      has:
+        kind: decorator
+        has:
+          kind: call
+          has:
+            field: function
+            kind: identifier
+            regex: '^implementer$'

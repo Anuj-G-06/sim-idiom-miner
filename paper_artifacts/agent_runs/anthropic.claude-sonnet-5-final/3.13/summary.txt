@@ -1,0 +1,146 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: python_tool
+
+Tool #23: ast_grep
+
+Tool #24: python_tool
+
+Tool #25: ast_grep
+
+Tool #26: python_tool
+
+Tool #27: ast_grep
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+Now let's combine with the function-name check and test across all examples.
+Tool #45: ast_grep
+Matches all 20 modern examples correctly (modern_05 and 18 are the bracket-syntax SyntaxError/unsupported-grammar cases, correctly not matched since they use a different syntax). Now let's check the ReadOnly rule and the type-is rule against other idioms to ensure no false positives, and check decorator rule too.
+Tool #46: ast_grep
+
+Tool #47: evaluate_rules
+
+Tool #48: add_rule
+
+Tool #49: add_rule
+
+Tool #50: add_rule
+
+Tool #51: add_rule
+Now let's verify with compile_rules and evaluate_rules, and check for cross-idiom false positives.
+Tool #52: compile_rules
+
+Tool #53: evaluate_rules
+
+Tool #54: evaluate_rules
+
+Tool #55: evaluate_rules
+
+Tool #56: evaluate_rules
+
+Tool #57: evaluate_rules
+All four new idioms for 3.13 (type-param-defaults, deprecated-decorator, readonly-items, type-is) are now fully covered, with no new false positives introduced into other idioms beyond the expected legitimate overlaps (e.g. a `ParamSpec(..., default=...)` call is simultaneously a param-spec declaration and a type-param-defaults usage). Pre-existing gaps in other idioms are unrelated to this release and were left untouched.
+Tool #58: compile_rules
+All 76 pre-existing rules remain valid, plus the 4 new ones — everything compiles cleanly.
+
+## Summary
+
+Python 3.13 finalizes four typing PEPs that had no rules yet (they didn't exist as idioms before this release), so I added one rule for each. None of them replace an older form — they are all purely additive — so none gets a `legacy_from`/legacy rule:
+
+- **`typevar-default-kwarg`** (idiom `type-param-defaults`, PEP 696, `modern_from: "3.13"`): matches `TypeVar(...)`/`ParamSpec(...)`/`TypeVarTuple(...)` calls that carry a `default=` keyword argument. I could not add a rule for the alternative PEP 695 bracket-syntax default (`class Foo[T = int]:`, `type Alias[T = int] = ...`): ast-grep's tree-sitter grammar parses the `= default` part of a type parameter as an `ERROR` node even though CPython 3.13 itself compiles it fine, so per the rules I did not write a pattern that would have to match an ERROR node. This leaves two of the idiom's 20 modern examples (the bracket-default ones) unmatched, which is expected/documented behavior, not a bug.
+- **`deprecated-decorator-usage`** (idiom `deprecated-decorator`, PEP 702, `modern_from: "3.13"`): matches a `@deprecated(...)` decorator call (from `warnings`), on classes, functions, methods, properties or overloads.
+- **`readonly-items-qualifier`** (idiom `readonly-items`, PEP 705, `modern_from: "3.13"`): matches `ReadOnly[...]` as a generic/subscript type or as a quoted forward reference, mirroring the existing `Required`/`NotRequired` rule.
+- **`type-is-return`** (idiom `type-is`, PEP 742, `modern_from: "3.13"`): matches `TypeIs[...]` used as a return annotation, mirroring the existing `TypeGuard` rule. (PEP 742 explicitly does not deprecate `TypeGuard`, so the existing `type-guard-return` rule needed no `supersede`.)
+
+All four were verified with `evaluate_rules`: each now matches all (or, for type-param-defaults, all but the two ERROR-node bracket-syntax examples) of its idiom's modern examples, with no spurious matches against other idioms beyond legitimate overlaps (e.g. a `ParamSpec(..., default=...)` call is correctly reported by both the `param-spec` and `type-param-defaults` rules, since the code genuinely is an instance of both idioms).
+
+I checked the rest of the 3.13 What's New for anything else affecting the listed idioms (grammar changes, deprecations/removals, new replacement syntax) and found nothing else applicable: PEP 667 (`locals()`), the JIT, free-threading, etc. are unrelated to the tracked idioms, and no existing idiom's modern/legacy form changed status in 3.13. `compile_rules` confirms all 80 rules (76 prior + 4 new) are valid.All 76 pre-existing rules remain valid, plus the 4 new ones — everything compiles cleanly.
+
+## Summary
+
+Python 3.13 finalizes four typing PEPs that had no rules yet (they didn't exist as idioms before this release), so I added one rule for each. None of them replace an older form — they are all purely additive — so none gets a `legacy_from`/legacy rule:
+
+- **`typevar-default-kwarg`** (idiom `type-param-defaults`, PEP 696, `modern_from: "3.13"`): matches `TypeVar(...)`/`ParamSpec(...)`/`TypeVarTuple(...)` calls that carry a `default=` keyword argument. I could not add a rule for the alternative PEP 695 bracket-syntax default (`class Foo[T = int]:`, `type Alias[T = int] = ...`): ast-grep's tree-sitter grammar parses the `= default` part of a type parameter as an `ERROR` node even though CPython 3.13 itself compiles it fine, so per the rules I did not write a pattern that would have to match an ERROR node. This leaves two of the idiom's 20 modern examples (the bracket-default ones) unmatched, which is expected/documented behavior, not a bug.
+- **`deprecated-decorator-usage`** (idiom `deprecated-decorator`, PEP 702, `modern_from: "3.13"`): matches a `@deprecated(...)` decorator call (from `warnings`), on classes, functions, methods, properties or overloads.
+- **`readonly-items-qualifier`** (idiom `readonly-items`, PEP 705, `modern_from: "3.13"`): matches `ReadOnly[...]` as a generic/subscript type or as a quoted forward reference, mirroring the existing `Required`/`NotRequired` rule.
+- **`type-is-return`** (idiom `type-is`, PEP 742, `modern_from: "3.13"`): matches `TypeIs[...]` used as a return annotation, mirroring the existing `TypeGuard` rule. (PEP 742 explicitly does not deprecate `TypeGuard`, so the existing `type-guard-return` rule needed no `supersede`.)
+
+All four were verified with `evaluate_rules`: each now matches all (or, for type-param-defaults, all but the two ERROR-node bracket-syntax examples) of its idiom's modern examples, with no spurious matches against other idioms beyond legitimate overlaps (e.g. a `ParamSpec(..., default=...)` call is correctly reported by both the `param-spec` and `type-param-defaults` rules, since the code genuinely is an instance of both idioms).
+
+I checked the rest of the 3.13 What's New for anything else affecting the listed idioms (grammar changes, deprecations/removals, new replacement syntax) and found nothing else applicable: PEP 667 (`locals()`), the JIT, free-threading, etc. are unrelated to the tracked idioms, and no existing idiom's modern/legacy form changed status in 3.13. `compile_rules` confirms all 80 rules (76 prior + 4 new) are valid.
+
+usage {"inputTokens": 2649907, "outputTokens": 15957, "totalTokens": 2665864}

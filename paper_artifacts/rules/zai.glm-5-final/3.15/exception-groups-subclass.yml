@@ -1,0 +1,13 @@
+id: exception-groups-subclass
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Subclassing ExceptionGroup or BaseExceptionGroup
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: class_definition
+  any:
+    - pattern: "class $NAME(ExceptionGroup)"
+    - pattern: "class $NAME(BaseExceptionGroup)"

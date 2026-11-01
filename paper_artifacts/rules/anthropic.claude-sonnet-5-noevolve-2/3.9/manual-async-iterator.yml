@@ -1,0 +1,24 @@
+id: manual-async-iterator
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "Legacy manual async iterator class implementing __aiter__ and __anext__"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: "^__aiter__$"
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          field: name
+          regex: "^__anext__$"

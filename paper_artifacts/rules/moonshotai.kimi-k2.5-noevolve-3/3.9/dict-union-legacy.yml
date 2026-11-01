@@ -1,0 +1,16 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap or .update() for dict merging
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from:
+    - dict-union/pep-0584.rst
+rule:
+  any:
+    - kind: call
+      pattern: ChainMap($ARGS)
+    - kind: call
+      pattern: $DICT.update($OTHER)

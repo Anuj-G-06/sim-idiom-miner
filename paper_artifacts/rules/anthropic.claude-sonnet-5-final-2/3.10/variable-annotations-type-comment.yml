@@ -1,0 +1,21 @@
+id: variable-annotations-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable type given via a trailing '# type: ...' comment, on an assignment or on a with/for statement (the latter still required in 3.7, as PEP 526 syntax cannot annotate with/for targets)"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  any:
+    - follows:
+        kind: expression_statement
+        has:
+          kind: assignment
+    - inside:
+        any:
+          - kind: with_statement
+          - kind: for_statement

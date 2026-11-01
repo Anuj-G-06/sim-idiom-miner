@@ -1,0 +1,17 @@
+id: type-param-defaults-modern
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Type parameter defaults using TypeVar/ParamSpec/TypeVarTuple with default= parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    - pattern: TypeVar($_, default=$__)
+    - pattern: TypeVar($_, $__, default=$___)
+    - pattern: TypeVar($_, $__, $___, default=$____)
+    - pattern: ParamSpec($_, default=$__)
+    - pattern: ParamSpec($_, $__, default=$___)
+    - pattern: TypeVarTuple($_, default=$__)
+    - pattern: TypeVarTuple($_, $__, default=$___)

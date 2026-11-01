@@ -1,0 +1,30 @@
+id: type-form-typeform
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: "TypeForm[...] annotation (or bare TypeForm) for a variable holding a type expression"
+  modern_from: "3.14"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^TypeForm$'
+        nth_child: 1
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^TypeForm$'
+    - kind: identifier
+      regex: '^TypeForm$'
+      inside:
+        kind: type
+        stopBy: end
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^TypeForm$'

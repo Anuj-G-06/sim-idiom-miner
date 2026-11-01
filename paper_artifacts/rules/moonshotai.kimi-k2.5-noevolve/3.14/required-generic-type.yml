@@ -1,0 +1,11 @@
+id: required-generic-type
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required type marker
+  modern_from: "3.10"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: generic_type
+  regex: ^Required

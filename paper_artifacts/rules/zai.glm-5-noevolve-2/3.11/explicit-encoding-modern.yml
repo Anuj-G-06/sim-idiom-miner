@@ -1,0 +1,15 @@
+id: explicit-encoding-modern
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Explicit encoding parameter in open() and other functions
+  modern_from: "3.11"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: parameters
+  has:
+    kind: default_parameter
+    has:
+      kind: identifier
+      regex: '^encoding$'

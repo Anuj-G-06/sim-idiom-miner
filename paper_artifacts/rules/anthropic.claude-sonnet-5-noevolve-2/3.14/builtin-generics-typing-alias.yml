@@ -1,0 +1,19 @@
+
+id: builtin-generics-typing-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripted typing.X generic alias (e.g. typing.List[int]) replaced by builtin generics"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|ChainMap|Counter|Deque)\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|ChainMap|Counter|Deque)$'

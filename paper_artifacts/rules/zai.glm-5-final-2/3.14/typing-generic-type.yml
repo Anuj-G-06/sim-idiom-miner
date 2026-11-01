@@ -1,0 +1,19 @@
+id: typing-generic-type
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module generic type (e.g., List[str], Dict[str, int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|Deque)$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|Deque)$"

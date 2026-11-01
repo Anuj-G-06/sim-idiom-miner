@@ -1,0 +1,15 @@
+id: type-hints-type-comment-signature
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Function signature given via a comment (# type: (...) -> T) instead of annotations"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  inside:
+    kind: function_definition
+    stopBy: neighbor

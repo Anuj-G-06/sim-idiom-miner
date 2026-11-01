@@ -1,0 +1,14 @@
+id: buffer-protocol-release-buffer-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: __release_buffer__ method for releasing buffer resources
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: identifier
+    field: name
+    regex: ^__release_buffer__$

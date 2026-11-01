@@ -1,0 +1,312 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: evaluate_rules
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: python_tool
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: ast_grep
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: python_tool
+
+Tool #69: ast_grep
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+Both work well. Now let's check if these new rules might be too broad against other idioms' examples (e.g., `call()` matching elsewhere), and also check existing rules for things 3.7 might affect (e.g., type-hints legacy forms, variable-annotations). Let's run full evaluate_rules baseline detail again for type-hints legacy gaps found earlier, and check PEP 484 doc for new 3.7 relevant forms.
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+
+Tool #97: run_rules
+
+Tool #98: ast_grep
+
+Tool #99: run_rules
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+All clean - no cross-idiom false positives across the whole /pydocs tree. Now let's test the dataclass decorator rule across all of /pydocs, and the extended variable-annotations-type-comment rule.
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+Good. The dataclass decorator rule matches all 16 decorated modern examples with no false positives elsewhere, and the extended type-comment rule correctly adds `legacy_07.py` while remaining consistent with existing matches. Now let's add all the new/modified rules.
+Tool #111: add_rule
+
+Tool #112: add_rule
+
+Tool #113: add_rule
+
+Tool #114: add_rule
+
+Tool #115: add_rule
+
+Tool #116: add_rule
+
+Tool #117: add_rule
+
+Tool #118: add_rule
+
+Tool #119: add_rule
+
+Tool #120: modify_rule
+Need to use "3.0" as the floor for pre-3.0 constructs. Let me fix those four rules.
+Tool #121: add_rule
+
+Tool #122: add_rule
+
+Tool #123: add_rule
+
+Tool #124: add_rule
+All rules added. Now let's compile and evaluate everything.
+Tool #125: compile_rules
+
+Tool #126: evaluate_rules
+
+Tool #127: run_rules
+All rules compile and match correctly across the full /pydocs corpus. Here's a summary of the work done to bring the rule set up to date for Python 3.7:
+
+## New idioms (added rule sets from scratch)
+
+**context-vars (PEP 567)** — new in 3.7, no prior Python syntax existed for it:
+- `contextvars-contextvar` (modern): `ContextVar(...)` construction, bare or `contextvars.`-qualified
+- `contextvars-copy-context` (modern): `copy_context()` calls, bare or qualified
+- `context-vars-threading-local` (legacy, `legacy_from: "3.7"`): subclassing `threading.local` to fake per-task state — the pattern PEP 567 explicitly replaces for async-safe context storage
+
+**breakpoint (PEP 553)**:
+- `breakpoint-call` (modern): calls to the new `breakpoint()` builtin
+- `pdb-set-trace` (legacy, `legacy_from: "3.7"`): the old `pdb.set_trace()` idiom it replaces
+
+**dataclasses (PEP 557)**:
+- `dataclasses-decorator` (modern): `@dataclass`, bare/called/with keyword args, on a class
+- `dataclasses-make-dataclass` (modern): the `make_dataclass(...)` factory function
+- `dataclasses-namedtuple` (legacy, `legacy_from: "3.7"`): `collections.namedtuple(...)` used as a record type
+- `dataclasses-manual-record` (legacy, `legacy_from: "3.7"`): a hand-written `__init__` (assigning attributes) followed by a hand-written `__repr__` — the boilerplate `@dataclass` replaces
+
+All new/changed rules were checked against every idiom's examples (not just their own) to confirm no false positives.
+
+## Existing idioms re-checked against 3.7
+
+- **type-hints, numeric-underscores, fstring, async-generators, class-creation-hooks**: unaffected by 3.7 (their PEPs landed in 3.5/3.6); rules still match correctly under the 3.7 grammar.
+- **variable-annotations**: extended `variable-annotations-type-comment` to also match `# type:` comments on `with`/`for` headers, not just following assignments. PEP 526 explicitly forbids annotating `with`/`for` targets directly, so this case genuinely remains the idiomatic comment form and belongs here (not under `type-hints`), by the same ownership rule as `Optional[X]` belonging to `union-syntax`.
+- Left unmatched on purpose: `type-hints/legacy_03` (bare sentinel-object pattern) and `legacy_04` (plain unannotated function) are too generic to form a specific code shape without becoming a linter-style rule; `legacy_10` is an explicit "misplaced comment" error example, not a legitimate idiom form.
+
+`compile_rules` passes for all 24 rules, and `evaluate_rules` shows 100% modern/legacy coverage for every 3.7 idiom except the intentionally-excluded type-hints legacy edge cases noted above.All rules compile and match correctly across the full /pydocs corpus. Here's a summary of the work done to bring the rule set up to date for Python 3.7:
+
+## New idioms (added rule sets from scratch)
+
+**context-vars (PEP 567)** — new in 3.7, no prior Python syntax existed for it:
+- `contextvars-contextvar` (modern): `ContextVar(...)` construction, bare or `contextvars.`-qualified
+- `contextvars-copy-context` (modern): `copy_context()` calls, bare or qualified
+- `context-vars-threading-local` (legacy, `legacy_from: "3.7"`): subclassing `threading.local` to fake per-task state — the pattern PEP 567 explicitly replaces for async-safe context storage
+
+**breakpoint (PEP 553)**:
+- `breakpoint-call` (modern): calls to the new `breakpoint()` builtin
+- `pdb-set-trace` (legacy, `legacy_from: "3.7"`): the old `pdb.set_trace()` idiom it replaces
+
+**dataclasses (PEP 557)**:
+- `dataclasses-decorator` (modern): `@dataclass`, bare/called/with keyword args, on a class
+- `dataclasses-make-dataclass` (modern): the `make_dataclass(...)` factory function
+- `dataclasses-namedtuple` (legacy, `legacy_from: "3.7"`): `collections.namedtuple(...)` used as a record type
+- `dataclasses-manual-record` (legacy, `legacy_from: "3.7"`): a hand-written `__init__` (assigning attributes) followed by a hand-written `__repr__` — the boilerplate `@dataclass` replaces
+
+All new/changed rules were checked against every idiom's examples (not just their own) to confirm no false positives.
+
+## Existing idioms re-checked against 3.7
+
+- **type-hints, numeric-underscores, fstring, async-generators, class-creation-hooks**: unaffected by 3.7 (their PEPs landed in 3.5/3.6); rules still match correctly under the 3.7 grammar.
+- **variable-annotations**: extended `variable-annotations-type-comment` to also match `# type:` comments on `with`/`for` headers, not just following assignments. PEP 526 explicitly forbids annotating `with`/`for` targets directly, so this case genuinely remains the idiomatic comment form and belongs here (not under `type-hints`), by the same ownership rule as `Optional[X]` belonging to `union-syntax`.
+- Left unmatched on purpose: `type-hints/legacy_03` (bare sentinel-object pattern) and `legacy_04` (plain unannotated function) are too generic to form a specific code shape without becoming a linter-style rule; `legacy_10` is an explicit "misplaced comment" error example, not a legitimate idiom form.
+
+`compile_rules` passes for all 24 rules, and `evaluate_rules` shows 100% modern/legacy coverage for every 3.7 idiom except the intentionally-excluded type-hints legacy edge cases noted above.
+
+usage {"inputTokens": 3518890, "outputTokens": 42838, "totalTokens": 3561728}

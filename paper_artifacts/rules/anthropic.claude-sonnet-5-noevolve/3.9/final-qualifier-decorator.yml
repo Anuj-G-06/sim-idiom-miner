@@ -1,0 +1,13 @@
+id: final-qualifier-decorator
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator marking a class or method as not to be subclassed/overridden"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: decorator
+  has:
+    kind: identifier
+    regex: '^final$'

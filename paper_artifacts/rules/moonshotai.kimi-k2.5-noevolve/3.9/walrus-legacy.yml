@@ -1,0 +1,16 @@
+id: walrus-legacy
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Legacy pattern - assignment before if/while without walrus
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from:
+    - walrus/pep-0572.rst
+rule:
+  kind: if_statement
+  follows:
+    kind: expression_statement
+    has:
+      kind: assignment

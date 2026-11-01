@@ -1,0 +1,21 @@
+id: fstring-str-format-map
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "string formatting with str.format_map(), e.g. 'x={x}'.format_map(locals())"
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    all:
+      - has:
+          field: attribute
+          regex: '^format_map$'
+      - has:
+          field: object
+          kind: string

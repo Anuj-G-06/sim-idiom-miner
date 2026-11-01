@@ -1,0 +1,39 @@
+id: variadic-generic-usage
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple(...), Unpack[...], or a starred '*Ts' type-parameter for variadic generics"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^TypeVarTuple$"
+    - kind: identifier
+      regex: "^Unpack$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: identifier
+      regex: "^Unpack$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor
+    - kind: list_splat
+      inside:
+        kind: subscript
+        stopBy: neighbor
+    - kind: list_splat
+      inside:
+        kind: type_parameter
+        stopBy: neighbor
+    - kind: list_splat_pattern
+      inside:
+        kind: type_parameter
+        stopBy: neighbor
+    - kind: splat_type

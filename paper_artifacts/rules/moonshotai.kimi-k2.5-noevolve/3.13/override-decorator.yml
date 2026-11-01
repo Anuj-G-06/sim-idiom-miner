@@ -1,0 +1,13 @@
+id: override-decorator
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: override decorator to indicate method overrides
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: decorator
+  has:
+    kind: identifier
+    regex: ^override$

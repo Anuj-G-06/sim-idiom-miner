@@ -1,0 +1,17 @@
+id: fstring-str-format_map
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "str.format_map() method for string formatting"
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  has:
+    kind: attribute
+    has:
+      field: attribute
+      regex: "^format_map$"
+      kind: identifier

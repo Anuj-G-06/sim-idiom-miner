@@ -1,0 +1,16 @@
+
+id: variadic-generics-splat
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "*Ts star-unpacking of a TypeVarTuple in a generic subscript or annotation"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: splat_type
+    - kind: list_splat
+      inside:
+        kind: subscript
+        stopBy: end

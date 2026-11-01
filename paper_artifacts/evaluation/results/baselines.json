@@ -1,0 +1,8461 @@
+{
+ "ruff|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   3,
+   19
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   6,
+   2,
+   6
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   1,
+   12
+  ],
+  "union-syntax": [
+   19,
+   0,
+   19
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.10": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ]
+ },
+ "ruff|pydocs|3.10": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   11,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.10": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   2,
+   21
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "param-spec": [
+   1,
+   2,
+   2
+  ],
+  "protocol": [
+   1,
+   9,
+   4
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   1,
+   21,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   2,
+   3
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   1,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   1,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   0,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.10": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ },
+ "ruff|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   3,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   6,
+   2,
+   6
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   1,
+   12
+  ],
+  "union-syntax": [
+   19,
+   0,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.11": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "ruff|pydocs|3.11": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   4,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   11,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.11": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   2,
+   21
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "param-spec": [
+   1,
+   2,
+   2
+  ],
+  "protocol": [
+   1,
+   9,
+   4
+  ],
+  "self-type": [
+   0,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   1,
+   21,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   2,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   2,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   7,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.11": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   1,
+   2
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ },
+ "ruff|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   3,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   6,
+   2,
+   6
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "typed-dict": [
+   12,
+   1,
+   12
+  ],
+  "union-syntax": [
+   19,
+   0,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.12": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "ruff|pydocs|3.12": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   4,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.12": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   2,
+   21
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "param-spec": [
+   1,
+   2,
+   2
+  ],
+  "protocol": [
+   1,
+   9,
+   4
+  ],
+  "self-type": [
+   0,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   1,
+   21,
+   10
+  ],
+  "type-param-syntax": [
+   0,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   2,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   1,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   2,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   4,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   7,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.12": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   1,
+   2
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ },
+ "ruff|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   1,
+   6
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   3,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   6,
+   2,
+   6
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   1,
+   6
+  ],
+  "typed-dict": [
+   12,
+   1,
+   12
+  ],
+  "union-syntax": [
+   19,
+   0,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.13": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "ruff|pydocs|3.13": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   4,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.13": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   2,
+   21
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "param-spec": [
+   1,
+   2,
+   2
+  ],
+  "protocol": [
+   1,
+   9,
+   4
+  ],
+  "self-type": [
+   0,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   1,
+   21,
+   10
+  ],
+  "type-param-syntax": [
+   0,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   2,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   1,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   2,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   4,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   7,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.13": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   1,
+   2
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ },
+ "ruff|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "deferred-annotations": [
+   18,
+   3,
+   27
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   1,
+   6
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   6,
+   5,
+   6
+  ],
+  "deferred-annotations": [
+   27,
+   43,
+   27
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   6,
+   6
+  ],
+  "typed-dict": [
+   12,
+   1,
+   12
+  ],
+  "union-syntax": [
+   19,
+   7,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   27
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.14": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "ruff|pydocs|3.14": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   1
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   4,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.14": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   1,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   2,
+   2,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "param-spec": [
+   1,
+   3,
+   2
+  ],
+  "protocol": [
+   1,
+   11,
+   4
+  ],
+  "self-type": [
+   0,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   1,
+   26,
+   10
+  ],
+  "type-param-syntax": [
+   0,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   3,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   1,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   1,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   1,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   2,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   2,
+   4,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   7,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.14": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   1,
+   2
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ },
+ "ruff|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   6,
+   6,
+   6
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   18,
+   3,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   4,
+   3
+  ],
+  "fstring": [
+   15,
+   7,
+   18
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   4
+  ],
+  "sentinel": [
+   0,
+   0,
+   1
+  ],
+  "str-affix-removal": [
+   6,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   1,
+   6
+  ],
+  "typed-dict": [
+   12,
+   4,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "pyupgrade|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   6,
+   5,
+   6
+  ],
+  "comprehension-unpacking": [
+   18,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   27,
+   43,
+   27
+  ],
+  "explicit-encoding": [
+   3,
+   1,
+   3
+  ],
+  "fstring": [
+   18,
+   3,
+   18
+  ],
+  "lazy-imports": [
+   4,
+   0,
+   4
+  ],
+  "sentinel": [
+   1,
+   0,
+   1
+  ],
+  "str-affix-removal": [
+   8,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   6,
+   6,
+   6
+  ],
+  "typed-dict": [
+   12,
+   2,
+   12
+  ],
+  "union-syntax": [
+   19,
+   7,
+   19
+  ],
+  "variadic-generics": [
+   3,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   13,
+   3,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   3,
+   3,
+   4
+  ],
+  "sentinel": [
+   1,
+   3,
+   1
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   8,
+   2,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   3,
+   3,
+   4
+  ],
+  "sentinel": [
+   1,
+   2,
+   1
+  ],
+  "str-affix-removal": [
+   8,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   6,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   9,
+   2,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   3,
+   3,
+   4
+  ],
+  "sentinel": [
+   1,
+   3,
+   1
+  ],
+  "str-affix-removal": [
+   7,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   19,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   3,
+   3,
+   4
+  ],
+  "sentinel": [
+   0,
+   0,
+   1
+  ],
+  "str-affix-removal": [
+   6,
+   3,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   4
+  ],
+  "sentinel": [
+   0,
+   0,
+   1
+  ],
+  "str-affix-removal": [
+   7,
+   4,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   3
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   16,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   4
+  ],
+  "sentinel": [
+   1,
+   2,
+   1
+  ],
+  "str-affix-removal": [
+   8,
+   5,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   1,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   12,
+   18,
+   18
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   4
+  ],
+  "sentinel": [
+   1,
+   3,
+   1
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-2|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   4,
+   0,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   4
+  ],
+  "sentinel": [
+   0,
+   0,
+   1
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   5,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "zai.glm-5-final-3|pyupgrade_tests|3.15": {
+  "builtin-generics": [
+   5,
+   1,
+   6
+  ],
+  "comprehension-unpacking": [
+   8,
+   3,
+   18
+  ],
+  "deferred-annotations": [
+   26,
+   42,
+   27
+  ],
+  "explicit-encoding": [
+   0,
+   0,
+   3
+  ],
+  "fstring": [
+   18,
+   21,
+   18
+  ],
+  "lazy-imports": [
+   3,
+   3,
+   4
+  ],
+  "sentinel": [
+   1,
+   2,
+   1
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   8
+  ],
+  "type-param-defaults": [
+   0,
+   0,
+   6
+  ],
+  "typed-dict": [
+   0,
+   0,
+   12
+  ],
+  "union-syntax": [
+   11,
+   4,
+   19
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   3
+  ]
+ },
+ "ruff|pydocs|3.15": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   11
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   1
+  ],
+  "dict-union": [
+   0,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   6,
+   3,
+   9
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   2
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   4,
+   0,
+   8
+  ],
+  "sentinel": [
+   0,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   2,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   4,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "pyupgrade|pydocs|3.15": {
+  "async-generators": [
+   0,
+   0,
+   1
+  ],
+  "breakpoint": [
+   0,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "comprehension-unpacking": [
+   5,
+   0,
+   11
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   1,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   3,
+   2,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   3,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   1,
+   3,
+   2
+  ],
+  "protocol": [
+   1,
+   11,
+   4
+  ],
+  "self-type": [
+   0,
+   0,
+   8
+  ],
+  "sentinel": [
+   1,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   26,
+   10
+  ],
+  "type-param-syntax": [
+   0,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   3,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   1,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   9,
+   9,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   2,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   1,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   13,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-2|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   3,
+   4,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   1,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   4,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   2,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   3,
+   0,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   10,
+   0,
+   15
+  ]
+ },
+ "anthropic.claude-sonnet-5-final-3|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   2,
+   6,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   1,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   3,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   1,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   4,
+   0,
+   4
+  ],
+  "type-alias": [
+   4,
+   2,
+   4
+  ],
+  "type-hints": [
+   1,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   0,
+   2
+  ],
+  "walrus": [
+   9,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   3,
+   1,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   20,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   0,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   1,
+   0,
+   4
+  ],
+  "type-alias": [
+   1,
+   2,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   2,
+   3,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-2|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   21,
+   2,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   4,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   0,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   7,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "moonshotai.kimi-k2.5-final-3|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   2,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   2
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   1,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   4,
+   1,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   3,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   11,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   0,
+   0,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   0,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   0,
+   1
+  ],
+  "fstring": [
+   9,
+   2,
+   9
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   2
+  ],
+  "param-spec": [
+   2,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   1,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   5,
+   4
+  ],
+  "type-hints": [
+   2,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-2|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   0,
+   1
+  ],
+  "comprehension-unpacking": [
+   1,
+   2,
+   11
+  ],
+  "context-vars": [
+   1,
+   0,
+   1
+  ],
+  "dataclasses": [
+   1,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   0,
+   1,
+   1
+  ],
+  "fstring": [
+   7,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   0,
+   0,
+   2
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   0,
+   0,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   0,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   6,
+   4
+  ],
+  "type-hints": [
+   0,
+   0,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   2,
+   4
+  ],
+  "variable-annotations": [
+   3,
+   1,
+   3
+  ],
+  "variadic-generics": [
+   0,
+   0,
+   2
+  ],
+  "walrus": [
+   0,
+   0,
+   15
+  ]
+ },
+ "zai.glm-5-final-3|pydocs|3.15": {
+  "async-generators": [
+   1,
+   1,
+   1
+  ],
+  "breakpoint": [
+   1,
+   0,
+   1
+  ],
+  "builtin-generics": [
+   1,
+   1,
+   1
+  ],
+  "comprehension-unpacking": [
+   1,
+   5,
+   11
+  ],
+  "context-vars": [
+   0,
+   0,
+   1
+  ],
+  "dataclasses": [
+   0,
+   0,
+   3
+  ],
+  "deferred-annotations": [
+   1,
+   0,
+   1
+  ],
+  "dict-union": [
+   19,
+   0,
+   21
+  ],
+  "except-without-parens": [
+   1,
+   2,
+   1
+  ],
+  "fstring": [
+   9,
+   4,
+   9
+  ],
+  "lazy-imports": [
+   2,
+   0,
+   2
+  ],
+  "param-spec": [
+   0,
+   0,
+   2
+  ],
+  "protocol": [
+   1,
+   6,
+   4
+  ],
+  "self-type": [
+   8,
+   0,
+   8
+  ],
+  "sentinel": [
+   1,
+   0,
+   3
+  ],
+  "str-affix-removal": [
+   0,
+   0,
+   4
+  ],
+  "type-alias": [
+   0,
+   0,
+   4
+  ],
+  "type-hints": [
+   8,
+   12,
+   10
+  ],
+  "type-param-syntax": [
+   4,
+   3,
+   4
+  ],
+  "variable-annotations": [
+   0,
+   0,
+   3
+  ],
+  "variadic-generics": [
+   1,
+   1,
+   2
+  ],
+  "walrus": [
+   4,
+   0,
+   15
+  ]
+ }
+}

@@ -1,0 +1,18 @@
+id: percent-formatting
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "printf-style string interpolation, e.g. 'error: %s' % msg"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: binary_operator
+  all:
+    - has:
+        field: left
+        kind: string
+    - has:
+        field: operator
+        regex: '^%$'

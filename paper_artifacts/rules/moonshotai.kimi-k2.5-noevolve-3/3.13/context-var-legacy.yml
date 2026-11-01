@@ -1,0 +1,13 @@
+id: context-var-legacy
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  legacy_from: "3.7"
+  description: Manual context passing with thread-local
+  modern_from: "3.0"
+  derived_from:
+    - context-vars/pep-0567.rst
+rule:
+  kind: import_from_statement
+  pattern: from threading import local

@@ -1,0 +1,15 @@
+id: union-syntax-typing-union
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "Optional[X] / Union[X, Y] in an annotation"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^(typing\\.)?(Optional|Union)\\b"
+    - kind: subscript
+      regex: "^(typing\\.)?(Optional|Union)\\b"

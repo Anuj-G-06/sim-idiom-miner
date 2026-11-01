@@ -1,0 +1,20 @@
+id: str-affix-removal-legacy-slice-len
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "Manual slicing with len() to remove a prefix/suffix, replaced by removeprefix()/removesuffix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: subscript
+  has:
+    kind: slice
+    has:
+      kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^len$"
+      stopBy: end

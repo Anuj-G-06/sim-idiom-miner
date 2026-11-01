@@ -1,0 +1,19 @@
+id: exception-groups-exceptiongroup
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "ExceptionGroup(...) / BaseExceptionGroup(...) construction, or subclassing"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - pattern: ExceptionGroup($$$A)
+    - pattern: BaseExceptionGroup($$$A)
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: ^(ExceptionGroup|BaseExceptionGroup)$

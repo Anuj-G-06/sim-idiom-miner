@@ -1,0 +1,14 @@
+id: walrus-legacy-preassign
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Pre-assignment before conditional (matches legacy walrus pattern from PEP examples)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: comparison_operator
+    pattern: $X is not None

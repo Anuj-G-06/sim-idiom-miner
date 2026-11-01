@@ -1,0 +1,13 @@
+id: import-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Import from dataclasses module
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: import_statement
+  has:
+    kind: dotted_name
+    regex: "^dataclasses$"

@@ -1,0 +1,17 @@
+id: dict-union-splat-literal
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Dict merge via a dict display unpacking both operands: {**a, **b}"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  all:
+    - has:
+        kind: dictionary_splat
+    - has:
+        kind: dictionary_splat
+        nthChild: 2

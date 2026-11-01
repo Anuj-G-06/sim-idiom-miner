@@ -1,0 +1,22 @@
+id: numeric-underscore-string-constructor
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "a numeric string with underscores passed to int()/float()/complex()/Decimal()"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: '^(int|float|complex|Decimal)$'
+    - has:
+        field: arguments
+        has:
+          kind: string
+          stopBy: end
+          has:
+            kind: string_content
+            regex: '_'

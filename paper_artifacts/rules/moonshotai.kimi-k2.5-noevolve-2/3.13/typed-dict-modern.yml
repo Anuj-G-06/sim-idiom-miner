@@ -1,0 +1,19 @@
+id: typed-dict-modern
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict class-based and function-based definitions
+  modern_from: "3.8"
+  derived_from:
+    - typed-dict/pep-0589.rst
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        regex: TypedDict
+    - kind: call
+      has:
+        field: function
+        regex: ^TypedDict$

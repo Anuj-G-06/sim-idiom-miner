@@ -1,0 +1,28 @@
+id: type-param-defaults-modern
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Type parameter defaults for TypeVar, ParamSpec, TypeVarTuple
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^(TypeVar|ParamSpec|TypeVarTuple)$"
+      pattern: $F($A, default=$D)
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^(TypeVar|ParamSpec|TypeVarTuple)$"
+      pattern: $F($A, bound=$B, default=$D)
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^(TypeVar|ParamSpec|TypeVarTuple)$"
+      pattern: $F($A, $X, $Y, default=$D)

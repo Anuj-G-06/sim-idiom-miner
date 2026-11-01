@@ -1,0 +1,19 @@
+  idiom (modern recall)      kimi-k2   kimi-k2   kimi-k2 glm-5-fin glm-5-fin glm-5-fin claude-so
+  async-generators             3/3       2/3       2/3       2/3       2/3       2/3       2/3  
+  breakpoint                   1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  class-creation-hooks         1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  context-vars                 1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  dataclasses                  4/15     15/15     15/15     15/15     15/15     15/15     15/15 
+  dict-union                   1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  exception-notes              1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  frozendict                   1/1       0/1       1/1       1/1       1/1       1/1       1/1  
+  numeric-underscores          2/2       2/2       2/2       2/2       2/2       2/2       2/2  
+  tarfile-filter               2/2       2/2       2/2       0/2       0/2       2/2       2/2  
+  zoneinfo                     0/5       0/5       0/5       0/5       0/5       0/5       1/5  
+  moonshotai.kimi-k2.5-final         modern recall 17/33 = 52%; lookalikes flagged 0/0; modern files hit by a legacy rule 8
+  moonshotai.kimi-k2.5-final-2       modern recall 26/33 = 79%; lookalikes flagged 0/0; modern files hit by a legacy rule 1
+  moonshotai.kimi-k2.5-final-3       modern recall 27/33 = 82%; lookalikes flagged 0/0; modern files hit by a legacy rule 3
+  zai.glm-5-final                    modern recall 25/33 = 76%; lookalikes flagged 0/0; modern files hit by a legacy rule 2
+  zai.glm-5-final-2                  modern recall 25/33 = 76%; lookalikes flagged 0/0; modern files hit by a legacy rule 1
+  zai.glm-5-final-3                  modern recall 27/33 = 82%; lookalikes flagged 0/0; modern files hit by a legacy rule 1
+  anthropic.claude-sonnet-5-final-3  modern recall 28/33 = 85%; lookalikes flagged 0/0; modern files hit by a legacy rule 1

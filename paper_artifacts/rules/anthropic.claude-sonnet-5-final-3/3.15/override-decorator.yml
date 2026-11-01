@@ -1,0 +1,18 @@
+id: override-decorator
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "@override decorator marking a method as intentionally overriding a method/attribute in an ancestor class"
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: decorator
+  has:
+    any:
+      - kind: identifier
+        regex: '^override$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^override$'

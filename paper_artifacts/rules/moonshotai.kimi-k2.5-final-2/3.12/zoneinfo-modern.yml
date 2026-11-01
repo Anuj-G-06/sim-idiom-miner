@@ -1,0 +1,20 @@
+id: zoneinfo-modern
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo for IANA timezone database support
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        pattern: ZoneInfo
+    - kind: call
+      has:
+        kind: attribute
+        has:
+          kind: identifier
+          pattern: ZoneInfo

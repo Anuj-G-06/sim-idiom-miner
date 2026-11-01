@@ -1,0 +1,22 @@
+id: generic-class-explicit-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "class ClassA(Generic[T]): ...: a generic class declared by subclassing Generic[...] with externally-allocated type variables, replaced by the inline type parameter list ([T]) which implies Generic"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      any:
+        - kind: identifier
+          regex: '^Generic$'
+        - kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: '^Generic$'

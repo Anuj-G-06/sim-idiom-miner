@@ -1,0 +1,14 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Using builtin types as generics in expressions
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: ^(list|dict|set|tuple|frozenset|type)$
+    field: value

@@ -1,0 +1,14 @@
+id: type-is
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs type guard in return annotations
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: ^TypeIs$

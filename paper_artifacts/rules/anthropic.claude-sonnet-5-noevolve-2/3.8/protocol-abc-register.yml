@@ -1,0 +1,17 @@
+id: protocol-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "Explicit ABC.register(cls) call to declare virtual-subclass conformance, superseded by implicit structural Protocol subtyping"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^register$'

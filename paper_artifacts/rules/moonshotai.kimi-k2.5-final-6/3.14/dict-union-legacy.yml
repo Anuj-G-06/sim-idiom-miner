@@ -1,0 +1,23 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Legacy dict merging using update(), ChainMap, or dict() workarounds"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: attribute
+        field: function
+        has:
+          kind: identifier
+          pattern: update
+    - kind: call
+      has:
+        kind: identifier
+        field: function
+        pattern: ChainMap

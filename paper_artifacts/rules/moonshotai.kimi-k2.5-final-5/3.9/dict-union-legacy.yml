@@ -1,0 +1,16 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Legacy dict merging using copy().update(), dict unpacking, or update() method
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - pattern: $X.copy().update($Y)
+    - pattern: $X.update($Y)
+    - pattern: dict($X, **$Y)
+    - pattern: '{**$X, **$Y}'
+    - pattern: collections.ChainMap($Y, $X)

@@ -1,0 +1,20 @@
+id: final-qualifier-usage
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "`@final` decorator on a class or method, or `Final`/`Final[...]` used as a variable or attribute annotation"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorated_definition
+      has:
+        kind: decorator
+        regex: "^@final$"
+    - kind: generic_type
+      regex: "^Final\\["
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^Final$"

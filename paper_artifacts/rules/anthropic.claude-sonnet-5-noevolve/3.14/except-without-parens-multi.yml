@@ -1,0 +1,11 @@
+id: except-without-parens-multi
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except A, B, C: catches multiple exception types without wrapping them in parentheses"
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  regex: "^except\\*?\\s+[^(][^:]*,"

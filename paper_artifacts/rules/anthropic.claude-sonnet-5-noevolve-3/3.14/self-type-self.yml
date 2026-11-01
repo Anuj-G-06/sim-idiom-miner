@@ -1,0 +1,14 @@
+id: self-type-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "typing.Self used as the type of a return value, parameter or attribute"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: "^Self$"
+  inside:
+    kind: type
+    stopBy: end

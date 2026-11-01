@@ -1,0 +1,13 @@
+id: fstring-grammar
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: Arbitrary expressions in f-string interpolations
+  modern_from: "3.12"
+  derived_from:
+    - fstring-grammar/pep-0701.rst
+rule:
+  kind: string
+  has:
+    kind: interpolation

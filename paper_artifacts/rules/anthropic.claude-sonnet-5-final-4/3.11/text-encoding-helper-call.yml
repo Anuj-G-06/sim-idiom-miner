@@ -1,0 +1,13 @@
+id: text-encoding-helper-call
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "io.text_encoding(...) helper call used to choose a text encoding explicitly (so EncodingWarning is attributed to the caller)"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)text_encoding$'

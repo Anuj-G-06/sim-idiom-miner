@@ -1,0 +1,14 @@
+id: positional-only-params
+language: python
+metadata:
+  idiom_id: positional-only-params
+  pep: "570"
+  description: "Positional-only parameters using / in function definitions"
+  modern_from: "3.8"
+  derived_from: [positional-only-params/pep-0570.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: parameters
+    has:
+      kind: positional_separator

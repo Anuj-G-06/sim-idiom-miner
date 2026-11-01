@@ -1,0 +1,11 @@
+id: breakpoint-legacy-pdb-set-trace
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: "pdb.set_trace() to enter the debugger, replaced by the breakpoint() built-in"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  pattern: pdb.set_trace($$$A)

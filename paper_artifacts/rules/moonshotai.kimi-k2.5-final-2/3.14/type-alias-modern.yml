@@ -1,0 +1,34 @@
+id: type-alias-modern
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Explicit type alias using TypeAlias annotation (deprecated by PEP 695 type statement)
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-alias/pep-0613.rst, type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        kind: type
+        has:
+          any:
+            - kind: identifier
+              regex: "^TypeAlias$"
+            - kind: generic_type
+              has:
+                kind: identifier
+                regex: "^TypeAlias$"
+    - kind: type
+      has:
+        kind: generic_type
+        has:
+          kind: identifier
+          regex: "^TypeAlias$"
+    - any:
+        - kind: generic_type
+        - kind: subscript
+      has:
+        kind: identifier
+        regex: "^TypeAlias$"

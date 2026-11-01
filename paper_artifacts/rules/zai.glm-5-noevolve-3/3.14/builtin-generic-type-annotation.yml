@@ -1,0 +1,11 @@
+id: builtin-generic-type-annotation
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin generic type in annotation context
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^(list|dict|set|tuple|frozenset)\[

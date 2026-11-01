@@ -1,0 +1,35 @@
+id: union-syntax
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types using X | Y syntax
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - inside:
+        kind: type
+      kind: binary_operator
+    - inside:
+        kind: generic_type
+      kind: binary_operator
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: '[|]'
+      all:
+        - has:
+            field: left
+            kind: identifier
+        - has:
+            field: right
+            kind: identifier
+        - not:
+            has:
+              field: left
+              kind: dictionary
+        - not:
+            has:
+              field: right
+              kind: dictionary

@@ -1,0 +1,31 @@
+id: manual-affix-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "Manually slicing off a prefix/suffix using len(), or replace(affix, '') used to remove a substring, before removeprefix()/removesuffix() existed"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: slice
+      has:
+        kind: call
+        stopBy: end
+        has:
+          field: function
+          regex: '^len$'
+    - kind: call
+      all:
+        - has:
+            field: function
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^replace$'
+        - has:
+            field: arguments
+            has:
+              kind: string
+              nthChild: 2

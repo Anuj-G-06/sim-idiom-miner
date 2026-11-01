@@ -1,0 +1,16 @@
+id: typing-protocol-implicit
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Implicit protocol (class inheriting from typing ABCs)
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: "^(Sized|Iterable|Container|Collection|Reversible|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MutableSet|AbstractSet)$"

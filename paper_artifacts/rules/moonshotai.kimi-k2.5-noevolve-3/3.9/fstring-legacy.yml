@@ -1,0 +1,16 @@
+id: fstring-legacy
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Percent formatting or str.format()
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from:
+    - fstring/pep-0498.txt
+rule:
+  any:
+    - kind: call
+      pattern: '$STR.format($ARGS)'
+    - kind: binary_operator
+      pattern: '$STR % $ARG'

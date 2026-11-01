@@ -1,0 +1,12 @@
+id: type-param-syntax-class-modern
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameters in class definitions
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: type_parameter

@@ -1,0 +1,16 @@
+id: dataclass-call
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: dataclass call (alternative syntax)
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorator
+  has:
+    kind: call
+    has:
+      field: function
+      kind: identifier
+      regex: "^dataclass$"

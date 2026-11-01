@@ -1,0 +1,19 @@
+id: context-var-declaration
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Using the contextvars API (ContextVar(...) or copy_context())
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: identifier
+        regex: '^(ContextVar|copy_context)$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^(ContextVar|copy_context)$'

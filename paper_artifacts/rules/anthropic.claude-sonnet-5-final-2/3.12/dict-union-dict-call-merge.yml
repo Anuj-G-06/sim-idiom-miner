@@ -1,0 +1,19 @@
+id: dict-union-dict-call-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "merging mappings with dict(d1, **d2), used before the '|' operator"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  all:
+    - has: {field: function, regex: '^dict$'}
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: dictionary_splat
+          stopBy: end

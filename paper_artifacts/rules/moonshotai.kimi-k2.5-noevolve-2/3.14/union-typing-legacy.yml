@@ -1,0 +1,13 @@
+id: union-typing-legacy
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types using typing.Union[X, Y] or Optional[X]
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from:
+    - union-syntax/pep-0604.rst
+rule:
+  kind: subscript
+  pattern: Union[$T]

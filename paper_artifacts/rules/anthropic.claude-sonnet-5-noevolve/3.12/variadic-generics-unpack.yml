@@ -1,0 +1,14 @@
+id: variadic-generics-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Unpack[Ts] explicit unpacking syntax for a TypeVarTuple"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  all:
+    - any:
+        - kind: generic_type
+        - kind: subscript
+    - regex: "^(typing\\.)?Unpack\\["

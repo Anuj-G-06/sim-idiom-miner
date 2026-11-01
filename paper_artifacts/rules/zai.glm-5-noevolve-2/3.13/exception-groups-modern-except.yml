@@ -1,0 +1,11 @@
+id: exception-groups-modern-except
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: except* syntax for exception groups
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: except_clause
+  regex: "^except\\*$"

@@ -1,0 +1,18 @@
+id: typed-kwargs-modern
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Unpack for TypedDict kwargs (PEP 692)
+  modern_from: "3.11"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        kind: dictionary_splat_pattern
+    - has:
+        kind: generic_type
+        has:
+          kind: identifier
+          regex: "^Unpack$"

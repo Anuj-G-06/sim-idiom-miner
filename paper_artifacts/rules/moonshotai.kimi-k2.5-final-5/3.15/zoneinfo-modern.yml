@@ -1,0 +1,20 @@
+id: zoneinfo-modern
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: IANA time zone support using zoneinfo.ZoneInfo
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: zoneinfo.ZoneInfo($X)
+    - pattern: ZoneInfo($X)
+    - pattern: zoneinfo.ZoneInfo.no_cache($X)
+    - pattern: ZoneInfo.no_cache($X)
+    - pattern: zoneinfo.ZoneInfo.from_file($X)
+    - pattern: ZoneInfo.from_file($X)
+    - pattern: zoneinfo.ZoneInfo.clear_cache($X)
+    - pattern: ZoneInfo.clear_cache($X)
+    - pattern: zoneinfo.reset_tzpath($X)
+    - pattern: zoneinfo.TZPATH

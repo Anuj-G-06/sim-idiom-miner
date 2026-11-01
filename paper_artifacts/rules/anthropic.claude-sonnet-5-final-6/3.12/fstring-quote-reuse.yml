@@ -1,0 +1,33 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string whose expression part reuses the same quote character as the f-string's own delimiter (or contains a nested f-string using that quote), only parseable since the PEP 701 grammar relaxation"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  any:
+    - all:
+        - has:
+            kind: string_start
+            regex: "(?i)^[a-z]{1,2}'+$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              stopBy: end
+              regex: "(?i)^[a-z]{0,2}'+$"
+    - all:
+        - has:
+            kind: string_start
+            regex: "(?i)^[a-z]{1,2}\"+$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              stopBy: end
+              regex: "(?i)^[a-z]{0,2}\"+$"

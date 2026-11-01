@@ -1,0 +1,20 @@
+id: type-hints-modern
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Function type annotations in signatures"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: function_definition
+  any:
+    - has:
+        kind: typed_parameter
+        stopBy: end
+    - has:
+        kind: typed_default_parameter
+        stopBy: end
+    - has:
+        kind: type
+        stopBy: end

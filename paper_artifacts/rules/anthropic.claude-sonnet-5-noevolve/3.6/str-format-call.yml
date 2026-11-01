@@ -1,0 +1,17 @@
+id: str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "string interpolation via str.format()/str.format_map() instead of an f-string"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^format(_map)?$'

@@ -1,0 +1,15 @@
+id: dataclasses-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: namedtuple for creating simple data classes
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    field: function
+    regex: "^namedtuple$"

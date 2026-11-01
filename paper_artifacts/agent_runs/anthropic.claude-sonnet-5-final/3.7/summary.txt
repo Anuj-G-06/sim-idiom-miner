@@ -1,0 +1,268 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+Now let's check context-vars and dataclasses examples.
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: python_tool
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+
+Tool #61: ast_grep
+
+Tool #62: ast_grep
+
+Tool #63: ast_grep
+
+Tool #64: file_read
+
+Tool #65: ast_grep
+
+Tool #66: ast_grep
+Good. Now let's write the rules for context-vars, breakpoint, and dataclasses, then test with ast_grep inline rules before adding.
+Tool #67: ast_grep
+
+Tool #68: ast_grep
+All modern examples matched (except modern_12's own executor line also caught indirectly), and legacy matched too. Now let's test breakpoint and dataclasses rules.
+Tool #69: ast_grep
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+Now let's test dataclass decorator rule and the legacy manual-class rules.
+Tool #72: ast_grep
+Good, matches legacy_01 only. Now test manual-init-repr-class rule for legacy_03.
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+Good, only matches legacy_03 across the whole corpus. Now let's check the manual-eq rule across whole corpus for false positives, and the namedtuple rule.
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+All isolated, no cross-idiom contamination. Now let's add all these new rules.
+Tool #84: add_rule
+
+Tool #85: add_rule
+
+Tool #86: add_rule
+
+Tool #87: add_rule
+
+Tool #88: add_rule
+
+Tool #89: add_rule
+
+Tool #90: add_rule
+
+Tool #91: add_rule
+
+Tool #92: add_rule
+
+Tool #93: evaluate_rules
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: python_tool
+
+Tool #105: file_read
+
+Tool #106: python_tool
+
+Tool #107: python_tool
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: compile_rules
+All rules compile successfully. Let's do a final full evaluate_rules run to confirm overall health.
+Tool #116: evaluate_rules
+All idioms now have full, correct coverage for Python 3.7 (the remaining "unmatched" type-hints legacy examples are variable type-comments that correctly belong to variable-annotations' legacy rule, and two with no distinctive shape at all, as explained below).
+
+## Summary
+
+Python 3.7 added three new idioms to the set, none of which had any rules yet:
+
+- **breakpoint (PEP 553)**: added `breakpoint-call` (modern, 3.7) for `breakpoint()`, and `pdb-set-trace-call` (legacy_from 3.7) for the `pdb.set_trace()` form it replaces.
+- **context-vars (PEP 567)**: added `contextvar-usage` (modern, 3.7) matching `ContextVar(...)`/`copy_context()` calls, and `threading-local-subclass` (legacy_from 3.7) for the `class X(threading.local)` pattern it supersedes.
+- **dataclasses (PEP 557)**: added `dataclass-decorator` and `make-dataclass-call` (both modern, 3.7) for the two ways to create a data class, plus three legacy rules (legacy_from 3.7) matching the boilerplate it replaces: `manual-init-repr-class` (hand-written `__init__`+`__repr__`), `manual-rich-comparison-dunder` (hand-written tuple-comparison dunders returning `NotImplemented`), and `namedtuple-call` (`namedtuple(...)`).
+
+For the idioms that already had rules (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks), I checked each one's PEP and What's New in 3.7 for grammar or semantic changes:
+
+- Confirmed `async def __aiter__` becoming disallowed in 3.7 doesn't affect `manual-async-iterator-class`, since it already only looks for synchronous `__aiter__`.
+- Verified the type-hints legacy examples that look unmatched are intentionally so: the variable `# type: X` comment examples belong to `variable-annotations`' `type-comment-variable` rule (the idiom that actually replaces that form, per the "legacy form belongs to the idiom that replaces it" rule), and two examples (`legacy_03`/`legacy_04`) are plain, shapeless code with nothing idiom-specific to match.
+- No other grammar changes in 3.7 affect these idioms, so their existing rules were left unchanged.
+
+`compile_rules` and `evaluate_rules` confirm every rule compiles and every idiom's modern/legacy examples are matched by the appropriate rules, with cross-idiom matches only where the shape is genuinely shared.All idioms now have full, correct coverage for Python 3.7 (the remaining "unmatched" type-hints legacy examples are variable type-comments that correctly belong to variable-annotations' legacy rule, and two with no distinctive shape at all, as explained below).
+
+## Summary
+
+Python 3.7 added three new idioms to the set, none of which had any rules yet:
+
+- **breakpoint (PEP 553)**: added `breakpoint-call` (modern, 3.7) for `breakpoint()`, and `pdb-set-trace-call` (legacy_from 3.7) for the `pdb.set_trace()` form it replaces.
+- **context-vars (PEP 567)**: added `contextvar-usage` (modern, 3.7) matching `ContextVar(...)`/`copy_context()` calls, and `threading-local-subclass` (legacy_from 3.7) for the `class X(threading.local)` pattern it supersedes.
+- **dataclasses (PEP 557)**: added `dataclass-decorator` and `make-dataclass-call` (both modern, 3.7) for the two ways to create a data class, plus three legacy rules (legacy_from 3.7) matching the boilerplate it replaces: `manual-init-repr-class` (hand-written `__init__`+`__repr__`), `manual-rich-comparison-dunder` (hand-written tuple-comparison dunders returning `NotImplemented`), and `namedtuple-call` (`namedtuple(...)`).
+
+For the idioms that already had rules (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks), I checked each one's PEP and What's New in 3.7 for grammar or semantic changes:
+
+- Confirmed `async def __aiter__` becoming disallowed in 3.7 doesn't affect `manual-async-iterator-class`, since it already only looks for synchronous `__aiter__`.
+- Verified the type-hints legacy examples that look unmatched are intentionally so: the variable `# type: X` comment examples belong to `variable-annotations`' `type-comment-variable` rule (the idiom that actually replaces that form, per the "legacy form belongs to the idiom that replaces it" rule), and two examples (`legacy_03`/`legacy_04`) are plain, shapeless code with nothing idiom-specific to match.
+- No other grammar changes in 3.7 affect these idioms, so their existing rules were left unchanged.
+
+`compile_rules` and `evaluate_rules` confirm every rule compiles and every idiom's modern/legacy examples are matched by the appropriate rules, with cross-idiom matches only where the shape is genuinely shared.
+
+usage {"inputTokens": 3429740, "outputTokens": 32172, "totalTokens": 3461912}

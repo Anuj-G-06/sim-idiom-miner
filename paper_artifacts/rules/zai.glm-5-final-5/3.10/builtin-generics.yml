@@ -1,0 +1,61 @@
+id: builtin-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Use standard collections as generic types (e.g., list[int], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    # In annotations: generic_type with builtin collection name
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type)$
+    # In expressions: subscript with builtin collection (but need to check it's not typing.X)
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type)$
+    # collections module types
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^collections\.(deque|defaultdict|OrderedDict|Counter|ChainMap)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^collections\.(deque|defaultdict|OrderedDict|Counter|ChainMap)$
+    # collections.abc types
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$
+    # contextlib types
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^contextlib\.(AbstractContextManager|AbstractAsyncContextManager)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^contextlib\.(AbstractContextManager|AbstractAsyncContextManager)$
+    # re module types
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^re\.(Pattern|Match)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^re\.(Pattern|Match)$

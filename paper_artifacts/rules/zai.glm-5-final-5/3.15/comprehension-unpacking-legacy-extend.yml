@@ -1,0 +1,22 @@
+id: comprehension-unpacking-legacy-extend
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Legacy pattern using for loop with extend
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: for_statement
+  has:
+    field: body
+    kind: block
+    has:
+      kind: expression_statement
+      has:
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          regex: \.extend$

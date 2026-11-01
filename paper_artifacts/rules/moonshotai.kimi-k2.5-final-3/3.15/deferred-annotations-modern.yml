@@ -1,0 +1,15 @@
+id: deferred-annotations-modern
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Deferred evaluation of annotations using __annotate__
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  any:
+    - kind: function_definition
+      has:
+        field: name
+        regex: "^__annotate__$"
+    - pattern: $OBJ.__annotate__

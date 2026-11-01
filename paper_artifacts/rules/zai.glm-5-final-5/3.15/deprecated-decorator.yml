@@ -1,0 +1,18 @@
+id: deprecated-decorator
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: '@deprecated decorator for marking deprecated functions'
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  kind: decorator
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^deprecated$
+    - kind: identifier
+      regex: ^deprecated$

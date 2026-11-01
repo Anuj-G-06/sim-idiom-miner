@@ -1,0 +1,10 @@
+id: type-param-syntax-alias
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Type alias using new PEP 695 syntax"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: type_alias_statement

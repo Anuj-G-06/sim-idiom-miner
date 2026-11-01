@@ -1,0 +1,24 @@
+id: fstring-relaxed-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string expression part containing a comment, an escaped/backslash character, or spanning multiple lines, only legal since the PEP 701 grammar"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  all:
+    - has:
+        kind: string_start
+        regex: '^[fF]'
+    - has:
+        kind: interpolation
+        any:
+          - has:
+              stopBy: end
+              kind: comment
+          - has:
+              stopBy: end
+              kind: escape_sequence
+          - regex: '\n'

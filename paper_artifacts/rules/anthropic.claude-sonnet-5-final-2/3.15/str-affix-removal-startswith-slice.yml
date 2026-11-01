@@ -1,0 +1,36 @@
+id: str-affix-removal-startswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "removing a known prefix by slicing from a fixed/len()-based index, guarded by an if testing str.startswith(), used before str.removeprefix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: subscript
+  all:
+    - has: {field: subscript, kind: slice, regex: '^[^:].*:$'}
+    - inside:
+        stopBy: end
+        any:
+          - all:
+              - kind: if_statement
+              - has:
+                  field: condition
+                  stopBy: end
+                  kind: call
+                  has:
+                    field: function
+                    kind: attribute
+                    has: {field: attribute, regex: '^startswith$'}
+          - all:
+              - kind: elif_clause
+              - has:
+                  field: condition
+                  stopBy: end
+                  kind: call
+                  has:
+                    field: function
+                    kind: attribute
+                    has: {field: attribute, regex: '^startswith$'}

@@ -1,0 +1,19 @@
+id: zope-interface-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "zope.interface-style 'class IFoo(Interface):' declaring an interface, replaced by typing.Protocol for static structural typing"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    stopBy: end
+    any:
+      - kind: identifier
+        regex: "^Interface$"
+      - kind: attribute
+        regex: "\\.Interface$"

@@ -1,0 +1,18 @@
+id: percent-formatting
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "Percent formatting (%s, %d, etc.) replaced by f-strings"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: binary_operator
+  pattern: $STR % $VAL
+  all:
+  - has:
+      kind: string
+  - has:
+      kind: expression
+      nthChild: 1

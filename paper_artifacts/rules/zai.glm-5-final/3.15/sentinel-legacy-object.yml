@@ -1,0 +1,21 @@
+id: sentinel-legacy-object
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: Legacy pattern of creating sentinel with object()
+  modern_from: "3.5"
+  legacy_from: "3.14"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: assignment
+  has:
+    kind: call
+    has:
+      kind: identifier
+      regex: "^object$"
+    not:
+      has:
+        kind: argument_list
+        has:
+          kind: keyword_argument

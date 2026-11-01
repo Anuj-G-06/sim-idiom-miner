@@ -1,0 +1,21 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "TypeVar(..., bound=...) declaration used to express the type of self, replaced by Self"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: '^TypeVar$'
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        has:
+          field: name
+          regex: '^bound$'

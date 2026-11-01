@@ -1,0 +1,12 @@
+id: breakpoint-call
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: Call to builtin breakpoint() function
+  modern_from: "3.7"
+  legacy_from: # Not yet superseded
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  pattern: breakpoint($$$)

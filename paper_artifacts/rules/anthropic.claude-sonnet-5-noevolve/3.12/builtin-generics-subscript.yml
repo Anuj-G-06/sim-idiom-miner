@@ -1,0 +1,14 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "Subscripting a standard-library container/ABC directly (list[int], collections.abc.Iterable[int], ...) instead of its typing module parallel"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  all:
+    - any:
+        - kind: generic_type
+        - kind: subscript
+    - regex: "^(list|tuple|dict|set|frozenset|type|deque|defaultdict|collections\\.(deque|defaultdict|OrderedDict|Counter|ChainMap|abc\\.\\w+)|contextlib\\.(AbstractContextManager|AbstractAsyncContextManager)|re\\.(Pattern|Match))\\["

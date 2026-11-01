@@ -1,0 +1,12 @@
+id: dict-merge-kwargs
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merging with dict(**d1, **d2)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: "dict($D, **$OTHER)"

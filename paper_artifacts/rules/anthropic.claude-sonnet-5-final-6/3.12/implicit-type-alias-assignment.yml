@@ -1,0 +1,43 @@
+id: implicit-type-alias-assignment
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "unannotated top-level assignment 'Name = <type expression>' used as an implicit type alias, ambiguous with an ordinary value assignment, disambiguated by the explicit 'Name: TypeAlias = ...' form"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - has:
+        field: left
+        kind: identifier
+    - has:
+        field: right
+        any:
+          - kind: identifier
+            regex: "^(int|float|complex|bool|str|bytes|bytearray|memoryview|list|tuple|range|dict|set|frozenset|type|object)$"
+          - kind: identifier
+            regex: "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"
+          - kind: generic_type
+            has:
+              kind: identifier
+              regex: "^[A-Z]"
+              not:
+                regex: "^TypeAlias$"
+          - kind: subscript
+            has:
+              field: value
+              kind: identifier
+              regex: "^[A-Z]"
+              not:
+                regex: "^TypeAlias$"
+    - not:
+        has:
+          field: type
+          kind: type
+    - not:
+        inside:
+          kind: function_definition
+          stopBy: end

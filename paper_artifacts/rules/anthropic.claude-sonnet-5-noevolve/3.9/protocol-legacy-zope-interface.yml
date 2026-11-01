@@ -1,0 +1,24 @@
+id: protocol-legacy-zope-interface
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: zope.interface-style interface declaration (Interface subclass / @implementer), replaced by typing.Protocol
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: call
+        has:
+          field: function
+          regex: '^implementer$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: '^Interface$'

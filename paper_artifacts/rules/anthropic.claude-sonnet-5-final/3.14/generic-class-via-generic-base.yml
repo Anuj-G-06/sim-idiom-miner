@@ -1,0 +1,19 @@
+
+id: generic-class-via-generic-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Class parameterized by subclassing typing.Generic[...] with type variables declared separately via TypeVar(...), the way generic classes were written before the `class C[T]:` type parameter syntax existed"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: subscript
+      has:
+        field: value
+        regex: '^Generic$'

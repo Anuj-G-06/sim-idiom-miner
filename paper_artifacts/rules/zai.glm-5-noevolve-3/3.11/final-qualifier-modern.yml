@@ -1,0 +1,16 @@
+id: final-qualifier-modern
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final type annotation or @final decorator
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: '^Final$'
+    - kind: decorator
+      regex: '@final'

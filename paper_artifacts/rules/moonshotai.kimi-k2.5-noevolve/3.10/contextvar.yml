@@ -1,0 +1,13 @@
+id: contextvar
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar for context-local storage
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  any:
+    - pattern: ContextVar($X)
+    - pattern: ContextVar($X, $Y)

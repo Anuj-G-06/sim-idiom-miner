@@ -1,0 +1,16 @@
+id: type-comment-variable
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "Legacy '# type: ...' comment used to annotate a variable, for/with target etc."
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: comment
+  regex: "^#\\s*type:"
+  not:
+    any:
+      - regex: "^#\\s*type:\\s*ignore\\b"
+      - regex: "^#\\s*type:\\s*\\(.*->"

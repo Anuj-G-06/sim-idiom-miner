@@ -1,0 +1,22 @@
+id: typing-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Legacy typing module generics (typing.List, typing.Dict, etc.)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from:
+    - builtin-generics/pep-0585.rst
+rule:
+  any:
+    - pattern: typing.List[$ARGS]
+    - pattern: typing.Dict[$ARGS]
+    - pattern: typing.Set[$ARGS]
+    - pattern: typing.Tuple[$ARGS]
+    - pattern: typing.Type[$ARGS]
+    - pattern: List[$ARGS]
+    - pattern: Dict[$ARGS]
+    - pattern: Set[$ARGS]
+    - pattern: Tuple[$ARGS]
+    - pattern: Type[$ARGS]

@@ -1,0 +1,23 @@
+id: type-is-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "TypeIs[...] return annotation narrowing a type"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^TypeIs$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: identifier
+      regex: "^TypeIs$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor
+    - kind: string
+      regex: "TypeIs\\["

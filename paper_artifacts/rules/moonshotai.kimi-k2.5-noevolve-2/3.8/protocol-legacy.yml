@@ -1,0 +1,17 @@
+id: protocol-legacy
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Abstract base class inheritance (pre-Protocol)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from:
+    - protocol/pep-0544.txt
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: (Sized|Iterable|Iterator|Container|Callable|Sequence|Mapping|Set|MappingView|Reversible|Collection|Hashable|Awaitable|Coroutine|AsyncIterable|AsyncIterator)

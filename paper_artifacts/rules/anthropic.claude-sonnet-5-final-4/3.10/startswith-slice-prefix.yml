@@ -1,0 +1,37 @@
+id: startswith-slice-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "'if X.startswith(prefix): ... X[N:] ...' manually slicing off a prefix after checking for it, superseded by X.removeprefix(prefix)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          all:
+            - has:
+                field: object
+                pattern: $OBJ
+            - has:
+                field: attribute
+                regex: ^startswith$
+    - has:
+        field: consequence
+        kind: block
+        has:
+          kind: subscript
+          stopBy: end
+          all:
+            - has:
+                field: value
+                pattern: $OBJ
+            - has:
+                kind: slice

@@ -1,0 +1,14 @@
+id: fstring-modern
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string literals with embedded expressions
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.txt, fstring/modern_01.py]
+rule:
+  all:
+    - kind: string
+    - has:
+        kind: string_start
+        regex: ^[fF][rR]?["']|^[rR][fF]["']$

@@ -1,0 +1,17 @@
+id: builtin-generics-legacy-typing
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing module generic (e.g., typing.List[str], typing.Dict[str, int]) - replaced by builtin generics
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|Counter|ChainMap|Callable|Iterable|Iterator|AsyncIterable|AsyncIterator|Awaitable|Coroutine|AsyncGenerator|Generator|Reversible|Container|Collection|MutableSet|MutableMapping|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match|AbstractSet)$'
+    - kind: generic_type
+      regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|OrderedDict|Counter|ChainMap|Callable|Iterable|Iterator|AsyncIterable|AsyncIterator|Awaitable|Coroutine|AsyncGenerator|Generator|Reversible|Container|Collection|MutableSet|MutableMapping|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match|AbstractSet)$'

@@ -1,0 +1,13 @@
+id: explicit-encoding
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "io.text_encoding(...) used to make a text-mode encoding default explicit, avoiding the platform-dependent locale encoding"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "^(io\\.)?text_encoding$"

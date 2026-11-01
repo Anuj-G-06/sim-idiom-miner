@@ -1,0 +1,13 @@
+id: type-is-typeis
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "TypeIs[...] used as a function's return type to narrow a parameter's type"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: "^TypeIs$"

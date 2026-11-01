@@ -1,0 +1,15 @@
+id: type-hints-function-params
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter type annotations
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt, type-hints/modern_01.py]
+rule:
+  kind: function_definition
+  has:
+    stopBy: end
+    any:
+      - kind: typed_parameter
+      - kind: typed_default_parameter

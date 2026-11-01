@@ -1,0 +1,22 @@
+id: dict-union
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict union operator |
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $L | $R
+constraints:
+  L:
+    any:
+      - kind: dictionary
+      - kind: call
+      - kind: identifier
+  R:
+    any:
+      - kind: dictionary
+      - kind: call
+      - kind: identifier

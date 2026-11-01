@@ -1,0 +1,16 @@
+id: comprehension-unpacking-star
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "Starred unpacking as the body of a list/set comprehension or generator expression"
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - kind: list_comprehension
+      has: {field: body, kind: list_splat}
+    - kind: set_comprehension
+      has: {field: body, kind: list_splat}
+    - kind: generator_expression
+      has: {field: body, kind: list_splat}

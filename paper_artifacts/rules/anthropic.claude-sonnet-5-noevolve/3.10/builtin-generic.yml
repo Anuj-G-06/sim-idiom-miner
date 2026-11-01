@@ -1,0 +1,13 @@
+id: builtin-generic
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting a builtin or standard-library collection class directly as a generic type, e.g. list[int]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+    - kind: subscript
+  regex: "^(list|dict|set|frozenset|tuple|type|deque|defaultdict)\\[|^(collections|contextlib|re)\\."

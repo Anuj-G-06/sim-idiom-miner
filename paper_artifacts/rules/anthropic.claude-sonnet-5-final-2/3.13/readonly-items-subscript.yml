@@ -1,0 +1,16 @@
+id: readonly-items-subscript
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: "typing.ReadOnly[X] marking a TypedDict item as read-only for type checkers"
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(typing\.)?ReadOnly\b'
+    - kind: subscript
+      has: {field: value, regex: '^(typing\.)?ReadOnly$'}
+    - kind: string
+      regex: 'ReadOnly\['

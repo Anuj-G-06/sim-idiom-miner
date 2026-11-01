@@ -1,0 +1,17 @@
+id: sentinel-legacy-enum
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "a single-member Enum used as a unique sentinel value"
+  modern_from: "3.4"
+  legacy_from: "3.13"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: identifier
+      regex: '^Enum$'
+      stopBy: end

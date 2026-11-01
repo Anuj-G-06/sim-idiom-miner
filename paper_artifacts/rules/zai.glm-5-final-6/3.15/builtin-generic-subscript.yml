@@ -1,0 +1,50 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Generic type hint using built-in collection (list[str], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type)$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^(collections\\.)?(deque|defaultdict|OrderedDict|Counter|ChainMap)$"
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: "^(collections\\.)?(deque|defaultdict|OrderedDict|Counter|ChainMap)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^(collections\\.abc\\.)?(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$"
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: "^(collections\\.abc\\.)?(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^(contextlib\\.)?(AbstractContextManager|AbstractAsyncContextManager)$"
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: "^(contextlib\\.)?(AbstractContextManager|AbstractAsyncContextManager)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^(re\\.)?(Pattern|Match)$"
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: "^(re\\.)?(Pattern|Match)$"

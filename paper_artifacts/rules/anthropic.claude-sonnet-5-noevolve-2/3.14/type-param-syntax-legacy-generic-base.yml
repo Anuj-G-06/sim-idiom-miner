@@ -1,0 +1,19 @@
+
+id: type-param-syntax-legacy-generic-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "class Foo(Generic[T]): old-style generic base class"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^Generic\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Generic$'

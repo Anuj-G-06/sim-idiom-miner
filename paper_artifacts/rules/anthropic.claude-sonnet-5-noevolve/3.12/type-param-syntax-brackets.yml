@@ -1,0 +1,19 @@
+id: type-param-syntax-brackets
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "New type-parameter bracket syntax on a class/function (class C[T], def f[T]) or a 'type' alias statement"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: type_alias_statement
+    - kind: class_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        field: type_parameters
+        kind: type_parameter

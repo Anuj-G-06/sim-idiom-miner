@@ -1,0 +1,13 @@
+id: union-syntax-modern-isinstance
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type in isinstance/issubclass calls
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: isinstance($X, $Y)
+constraints:
+  Y:
+    kind: binary_operator

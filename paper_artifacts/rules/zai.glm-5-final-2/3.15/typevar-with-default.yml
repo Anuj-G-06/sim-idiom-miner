@@ -1,0 +1,16 @@
+id: typevar-with-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with default value
+  modern_from: "3.14"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    - kind: call
+      pattern: "TypeVar($VAR, default=$DEFAULT)"
+    - kind: call
+      pattern: "TypeVar($VAR, $ARGS, default=$DEFAULT)"
+    - kind: call
+      pattern: "TypeVar($VAR, $A, $B, default=$DEFAULT)"

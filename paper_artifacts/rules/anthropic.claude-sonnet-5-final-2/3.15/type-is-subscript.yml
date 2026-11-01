@@ -1,0 +1,16 @@
+id: type-is-subscript
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "typing.TypeIs[X] used as a function's return type for two-way type narrowing"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(typing\.)?TypeIs\b'
+    - kind: subscript
+      has: {field: value, regex: '^(typing\.)?TypeIs$'}
+    - kind: string
+      regex: 'TypeIs\['

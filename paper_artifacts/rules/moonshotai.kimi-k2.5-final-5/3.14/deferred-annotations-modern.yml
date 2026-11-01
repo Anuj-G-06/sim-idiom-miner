@@ -1,0 +1,10 @@
+id: deferred-annotations-modern
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Deferred annotation evaluation using __annotate__ method
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  pattern: $O.__annotate__

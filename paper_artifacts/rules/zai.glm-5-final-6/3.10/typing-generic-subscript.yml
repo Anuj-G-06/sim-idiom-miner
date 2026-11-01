@@ -1,0 +1,27 @@
+id: typing-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Legacy generic type hint using typing module (List[str], Dict[str, int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^typing\\.(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|Deque|ChainMap)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^typing\\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString)$"
+    - kind: subscript
+      has:
+        kind: attribute
+        regex: "^typing\\.(MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$"

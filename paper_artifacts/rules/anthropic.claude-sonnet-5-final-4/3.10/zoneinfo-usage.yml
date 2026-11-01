@@ -1,0 +1,13 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo constructor/alternate-constructor/cache-management call (ZoneInfo(...), ZoneInfo.no_cache(...), ZoneInfo.from_file(...), ZoneInfo.clear_cache(...)) or reset_tzpath(...), using the IANA time zone database"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)(ZoneInfo(\.(no_cache|from_file|clear_cache))?|reset_tzpath)$'

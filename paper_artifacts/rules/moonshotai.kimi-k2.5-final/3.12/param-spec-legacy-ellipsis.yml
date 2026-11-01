@@ -1,0 +1,15 @@
+id: param-spec-legacy-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Legacy Callable[..., R] with ellipsis for unspecified params
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^Callable\[\.{3}
+    - kind: subscript
+      regex: ^Callable\[\.{3}

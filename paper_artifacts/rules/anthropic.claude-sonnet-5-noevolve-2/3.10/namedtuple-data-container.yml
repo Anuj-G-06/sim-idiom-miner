@@ -1,0 +1,20 @@
+id: namedtuple-data-container
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "collections.namedtuple()/typing.NamedTuple used as a simple data container, before @dataclass existed"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^namedtuple$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          regex: '^NamedTuple$'

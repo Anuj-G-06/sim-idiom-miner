@@ -1,0 +1,12 @@
+id: typevar-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpack operator for TypeVarTuple
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: list_splat
+  inside:
+    kind: subscript

@@ -1,0 +1,38 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a concrete builtin/stdlib class directly as a generic type, e.g. list[int]"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - all:
+        - kind: generic_type
+        - has:
+            kind: identifier
+            regex: "^(list|dict|set|frozenset|tuple|type)$"
+    - all:
+        - kind: subscript
+        - has:
+            field: value
+            kind: identifier
+            regex: "^(list|dict|set|frozenset|tuple|type)$"
+    - all:
+        - kind: generic_type
+        - has:
+            kind: attribute
+            has:
+              field: attribute
+              kind: identifier
+              regex: "^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$"
+    - all:
+        - kind: subscript
+        - has:
+            field: value
+            kind: attribute
+            has:
+              field: attribute
+              kind: identifier
+              regex: "^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$"

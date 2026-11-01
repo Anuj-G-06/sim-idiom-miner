@@ -1,0 +1,20 @@
+id: str-affix-removal-legacy-slice-len
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "slicing a string with a len() bound (s[len(prefix):] or s[:-len(suffix)]) to strip a prefix/suffix, instead of removeprefix()/removesuffix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: subscript
+  has:
+    field: subscript
+    kind: slice
+    has:
+      kind: call
+      stopBy: end
+      has:
+        field: function
+        regex: '^len$'

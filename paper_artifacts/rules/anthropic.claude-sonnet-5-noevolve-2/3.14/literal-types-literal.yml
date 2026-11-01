@@ -1,0 +1,18 @@
+
+id: literal-types-literal
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: "Literal[...] type"
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^Literal\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Literal$'

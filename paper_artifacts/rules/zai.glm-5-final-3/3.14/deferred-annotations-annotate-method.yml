@@ -1,0 +1,13 @@
+id: deferred-annotations-annotate-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Definition of __annotate__ method for lazy evaluation of annotations
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: identifier
+    regex: '^__annotate__$'

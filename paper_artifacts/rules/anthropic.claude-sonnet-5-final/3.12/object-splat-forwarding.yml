@@ -1,0 +1,30 @@
+id: object-splat-forwarding
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "`*args: object, **kwargs: object` hand-typed pass-through parameters used to forward arguments to a wrapped callable, before ParamSpec allowed precise forwarding"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: function_definition
+  has:
+    field: parameters
+    all:
+      - has:
+          kind: typed_parameter
+          all:
+            - has:
+                kind: list_splat_pattern
+            - has:
+                field: type
+                regex: '^object$'
+      - has:
+          kind: typed_parameter
+          all:
+            - has:
+                kind: dictionary_splat_pattern
+            - has:
+                field: type
+                regex: '^object$'

@@ -1,0 +1,10 @@
+id: context-vars-module-qualified
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Use of contextvars.ContextVar with module qualification
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: contextvars.ContextVar($$$ARGS)

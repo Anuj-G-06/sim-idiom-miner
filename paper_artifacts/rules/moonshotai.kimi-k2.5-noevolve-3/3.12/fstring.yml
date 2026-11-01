@@ -1,0 +1,16 @@
+id: fstring
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: F-string literal interpolation
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  all:
+    - kind: string
+      has:
+        kind: string_start
+        regex: ^[fF]
+    - has:
+        kind: interpolation

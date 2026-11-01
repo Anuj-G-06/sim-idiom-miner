@@ -1,0 +1,11 @@
+id: dict-union-augmented
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict in-place merge operator (d1 |= d2)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  pattern: "$LEFT |= $RIGHT"

@@ -1,0 +1,13 @@
+id: import-contextvars
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Import from contextvars module
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: import_statement
+  has:
+    kind: dotted_name
+    regex: "^contextvars$"

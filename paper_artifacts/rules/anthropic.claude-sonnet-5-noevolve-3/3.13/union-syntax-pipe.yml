@@ -1,0 +1,63 @@
+id: union-syntax-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "'X | Y' used as a union type (annotation, isinstance/issubclass, or a type expression built from literal/known types)"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: "^\\|$"
+      inside:
+        kind: type
+        stopBy: end
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: "^\\|$"
+      inside:
+        kind: argument_list
+        stopBy: neighbor
+        inside:
+          kind: call
+          stopBy: neighbor
+          has:
+            field: function
+            kind: identifier
+            regex: "^(isinstance|issubclass)$"
+    - all:
+        - kind: binary_operator
+          has:
+            field: operator
+            regex: "^\\|$"
+        - has:
+            field: left
+            regex: "^(None|int|str|float|bool|bytes|complex|bytearray)$"
+    - all:
+        - kind: binary_operator
+          has:
+            field: operator
+            regex: "^\\|$"
+        - has:
+            field: right
+            regex: "^(None|int|str|float|bool|bytes|complex|bytearray)$"
+    - all:
+        - kind: binary_operator
+          has:
+            field: operator
+            regex: "^\\|$"
+        - has:
+            field: left
+            kind: subscript
+    - all:
+        - kind: binary_operator
+          has:
+            field: operator
+            regex: "^\\|$"
+        - has:
+            field: right
+            kind: subscript

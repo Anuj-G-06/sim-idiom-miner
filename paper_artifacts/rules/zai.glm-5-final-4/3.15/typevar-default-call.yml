@@ -1,0 +1,24 @@
+id: typevar-default-call
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar, ParamSpec, or TypeVarTuple call with default parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: "^(TypeVar|ParamSpec|TypeVarTuple)$"
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            kind: identifier
+            regex: "^default$"

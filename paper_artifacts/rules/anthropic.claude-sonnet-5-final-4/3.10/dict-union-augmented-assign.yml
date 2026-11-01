@@ -1,0 +1,13 @@
+id: dict-union-augmented-assign
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "'a |= b' augmented assignment updating a dict (or other mapping) in place with another mapping/iterable of pairs"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  has:
+    field: operator
+    regex: ^\|=$

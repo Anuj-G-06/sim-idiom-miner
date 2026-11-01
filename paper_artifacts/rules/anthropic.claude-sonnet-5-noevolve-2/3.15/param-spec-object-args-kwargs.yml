@@ -1,0 +1,19 @@
+id: param-spec-object-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "forwarding decorator typing *args/**kwargs as plain object instead of a ParamSpec"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        any:
+          - kind: list_splat_pattern
+          - kind: dictionary_splat_pattern
+    - has:
+        field: type
+        regex: "^object$"

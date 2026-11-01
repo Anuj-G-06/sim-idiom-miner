@@ -1,0 +1,10 @@
+id: union-syntax-modern
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type written as X | Y (PEP 604)
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: $A | $B

@@ -1,0 +1,13 @@
+id: type-param-syntax-function
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "def foo[T](...): ... new type parameter syntax"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: function_definition
+  has:
+    field: type_parameters
+    kind: type_parameter

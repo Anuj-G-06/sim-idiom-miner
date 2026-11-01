@@ -1,0 +1,15 @@
+id: variadic-unpack-star
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "'*' used to unpack a TypeVarTuple or tuple type (e.g. Generic[*Ts], Array[*Shape], *args: *Ts) or, more generally, within any subscript/index operation, a grammar change introduced to support variadic generics"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: splat_type
+    - kind: list_splat
+      inside:
+        kind: subscript
+        stopBy: end

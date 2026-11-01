@@ -1,0 +1,21 @@
+id: manual-repr-dunder
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __repr__ rebuilding the class from its self attributes with !r, the boilerplate @dataclass generates automatically"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: name
+        regex: '^__repr__$'
+    - has:
+        kind: interpolation
+        stopBy: end
+        has:
+          field: type_conversion
+          regex: '.*'

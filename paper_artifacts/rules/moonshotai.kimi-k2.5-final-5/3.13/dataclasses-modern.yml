@@ -1,0 +1,28 @@
+id: dataclasses-modern
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Dataclass decorator for creating data classes
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: decorated_definition
+      has:
+        kind: decorator
+        any:
+          - has:
+              kind: identifier
+              regex: "^dataclass$"
+          - has:
+              kind: call
+              has:
+                kind: identifier
+                field: function
+                regex: "^dataclass$"
+    - kind: call
+      has:
+        kind: identifier
+        field: function
+        regex: "^make_dataclass$"

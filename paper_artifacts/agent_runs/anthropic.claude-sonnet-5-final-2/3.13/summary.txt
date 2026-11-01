@@ -1,0 +1,184 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: python_tool
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: python_tool
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: python_tool
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: ast_grep
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+Now let's check similar rule style for keyword_argument matching, e.g. in existing rules.
+Tool #51: python_tool
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: add_rule
+
+Tool #56: run_rules
+Good, it matches all call-based examples (18 of 20 modern examples; modern_05 and modern_18 use the unparseable new bracket syntax). Let's check it doesn't match other idioms' examples broadly.
+Tool #57: evaluate_rules
+Good, this confirms the two unmatched are exactly the unparseable new-syntax ones. Now let's handle deprecated-decorator, readonly-items, and type-is.
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: ast_grep
+
+Tool #62: ast_grep
+
+Tool #63: ast_grep
+Now let's write these three rules, modeled on existing patterns (type-guard-subscript, final-qualifier-decorator).
+Tool #64: add_rule
+
+Tool #65: add_rule
+
+Tool #66: add_rule
+
+Tool #67: evaluate_rules
+
+Tool #68: evaluate_rules
+
+Tool #69: evaluate_rules
+All three new idioms matched fully. Now let's check for cross-idiom over-matching and also check the other 39 idioms for any other 3.13 changes (grammar changes, new forms replacing old, rules that need extending/repairing). Let's run full evaluate_rules to see overall health.
+Tool #70: evaluate_rules
+
+Tool #71: ast_grep
+Good, our rule matches each decorator node independently so it works fine. Let's run run_rules for the three new idioms to visually confirm matches, and double check no false positives against the rest of pydocs.
+Tool #72: run_rules
+These counts match exactly the modern example counts for each idiom (no spillover into other idioms based on the summary count matching exactly). Now let's compile all rules to ensure everything is valid.
+Tool #73: compile_rules
+All 90 rules compile successfully. Let me update the notebook with final status and do one more sanity pass on the three new idioms' PEP texts to ensure I haven't missed an additional modern form (e.g., ReadOnly used with functional TypedDict syntax, TypeIs used in Callable context already covered).
+Tool #74: file_read
+
+Tool #75: file_read
+Good, these are already matched. Everything checks out correctly.
+Tool #76: notebook
+## Summary
+
+Python 3.13 adds three new typing PEPs plus type-parameter defaults, none of which previously had rules. I added one rule for each:
+
+1. **`type-param-defaults-keyword`** (PEP 696, idiom `type-param-defaults`) — matches the traditional `TypeVar("T", default=...)` / `ParamSpec("P", default=...)` / `TypeVarTuple("Ts", default=...)` call form. `modern_from: "3.13"`, no legacy rule (this is a brand-new capability, not a replacement for anything).
+
+   Note: PEP 696 also adds a `[T = int]` bracket syntax for type-parameter defaults on `class`/`def`/`type` statements. I checked this with `ast-grep --debug-query=cst`: tree-sitter-python does **not** yet parse this form — it produces `ERROR` nodes even though CPython 3.13 itself compiles it fine. Per the instructions, I did not write a rule matching those ERROR nodes; this leaves 2 of 20 modern examples for this idiom correctly unmatched (verified via `evaluate_rules`), and I noted this limitation rather than papering over it.
+
+2. **`type-is-subscript`** (PEP 742, idiom `type-is`) — matches `typing.TypeIs[X]` wherever it appears (return annotation, `Callable[..., TypeIs[X]]`, etc.), modeled after the existing `type-guard-subscript` rule. `modern_from: "3.13"`. No `legacy_from` was added to `type-guard`'s rule, since PEP 742 explicitly keeps `TypeGuard` as a distinct, still-idiomatic construct rather than deprecating it.
+
+3. **`readonly-items-subscript`** (PEP 705, idiom `readonly-items`) — matches `typing.ReadOnly[X]` used to mark `TypedDict` items read-only, in both class and functional `TypedDict` syntax. `modern_from: "3.13"`, no legacy (new qualifier, nothing it replaces).
+
+4. **`deprecated-decorator-usage`** (PEP 702, idiom `deprecated-decorator`) — matches the `@deprecated(...)` / `@warnings.deprecated(...)` decorator on classes, functions, overloads, properties, etc. `modern_from: "3.13"`, no legacy.
+
+All four were verified with `run_rules`/`evaluate_rules` to match exactly the modern examples for their idiom (with the one documented exception above), and `compile_rules` confirms all 90 rules (86 existing + 4 new) are valid. I reviewed the rest of the idiom set for any other 3.13-driven breakage (grammar changes, newly-superseding PEPs) and found none requiring extend/repair/supersede/delete actions this release.## Summary
+
+Python 3.13 adds three new typing PEPs plus type-parameter defaults, none of which previously had rules. I added one rule for each:
+
+1. **`type-param-defaults-keyword`** (PEP 696, idiom `type-param-defaults`) — matches the traditional `TypeVar("T", default=...)` / `ParamSpec("P", default=...)` / `TypeVarTuple("Ts", default=...)` call form. `modern_from: "3.13"`, no legacy rule (this is a brand-new capability, not a replacement for anything).
+
+   Note: PEP 696 also adds a `[T = int]` bracket syntax for type-parameter defaults on `class`/`def`/`type` statements. I checked this with `ast-grep --debug-query=cst`: tree-sitter-python does **not** yet parse this form — it produces `ERROR` nodes even though CPython 3.13 itself compiles it fine. Per the instructions, I did not write a rule matching those ERROR nodes; this leaves 2 of 20 modern examples for this idiom correctly unmatched (verified via `evaluate_rules`), and I noted this limitation rather than papering over it.
+
+2. **`type-is-subscript`** (PEP 742, idiom `type-is`) — matches `typing.TypeIs[X]` wherever it appears (return annotation, `Callable[..., TypeIs[X]]`, etc.), modeled after the existing `type-guard-subscript` rule. `modern_from: "3.13"`. No `legacy_from` was added to `type-guard`'s rule, since PEP 742 explicitly keeps `TypeGuard` as a distinct, still-idiomatic construct rather than deprecating it.
+
+3. **`readonly-items-subscript`** (PEP 705, idiom `readonly-items`) — matches `typing.ReadOnly[X]` used to mark `TypedDict` items read-only, in both class and functional `TypedDict` syntax. `modern_from: "3.13"`, no legacy (new qualifier, nothing it replaces).
+
+4. **`deprecated-decorator-usage`** (PEP 702, idiom `deprecated-decorator`) — matches the `@deprecated(...)` / `@warnings.deprecated(...)` decorator on classes, functions, overloads, properties, etc. `modern_from: "3.13"`, no legacy.
+
+All four were verified with `run_rules`/`evaluate_rules` to match exactly the modern examples for their idiom (with the one documented exception above), and `compile_rules` confirms all 90 rules (86 existing + 4 new) are valid. I reviewed the rest of the idiom set for any other 3.13-driven breakage (grammar changes, newly-superseding PEPs) and found none requiring extend/repair/supersede/delete actions this release.
+
+usage {"inputTokens": 3175069, "outputTokens": 15611, "totalTokens": 3190680}

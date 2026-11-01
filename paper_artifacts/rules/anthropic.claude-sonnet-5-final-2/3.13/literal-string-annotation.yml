@@ -1,0 +1,14 @@
+id: literal-string-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "typing.LiteralString used to annotate a string composed only of literals, preventing injection vulnerabilities"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: identifier
+  regex: '^LiteralString$'
+  inside:
+    kind: type
+    stopBy: end

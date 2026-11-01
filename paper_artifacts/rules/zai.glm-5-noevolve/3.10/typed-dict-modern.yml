@@ -1,0 +1,16 @@
+id: typed-dict-modern
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict class for dictionary type hints
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          pattern: TypedDict
+    - pattern: TypedDict($NAME, $FIELDS)

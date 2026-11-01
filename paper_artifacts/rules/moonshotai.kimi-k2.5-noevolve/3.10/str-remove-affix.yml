@@ -1,0 +1,10 @@
+id: str-remove-affix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: str.removeprefix/removesuffix methods
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X.removeprefix($Y)

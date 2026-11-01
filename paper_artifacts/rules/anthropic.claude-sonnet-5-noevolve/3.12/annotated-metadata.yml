@@ -1,0 +1,14 @@
+id: annotated-metadata
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: "Annotated[T, ...] to attach arbitrary metadata to a type hint"
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  all:
+    - any:
+        - kind: generic_type
+        - kind: subscript
+    - regex: "^(typing\\.)?Annotated\\["

@@ -1,0 +1,26 @@
+id: final-qualifier
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator (no overriding/subclassing) or Final[...] / Final variable annotation"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: '^final$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^Final$'
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Final$'
+    - kind: type
+      has:
+        kind: identifier
+        regex: '^Final$'

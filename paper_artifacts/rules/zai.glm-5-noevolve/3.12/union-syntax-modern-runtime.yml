@@ -1,0 +1,25 @@
+id: union-syntax-modern-runtime
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax in runtime expressions
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  regex: "\\|"
+  all:
+    - not:
+        inside:
+          kind: argument_list
+    - not:
+        inside:
+          kind: type
+    - has:
+        kind: identifier
+        regex: "^(int|str|float|bool|list|dict|set|tuple|bytes|None|type|complex)$"
+        position: left
+    - has:
+        kind: identifier
+        position: right

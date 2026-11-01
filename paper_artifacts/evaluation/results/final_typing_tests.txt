@@ -1,0 +1,35 @@
+  idiom (modern recall)      kimi-k2   kimi-k2   kimi-k2 glm-5-fin glm-5-fin glm-5-fin claude-so
+  annotated                    1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  builtin-generics             2/2       2/2       2/2       2/2       2/2       2/2       2/2  
+  dataclass-transform          5/5       5/5       5/5       0/5       0/5       0/5       5/5  
+  dataclasses                 10/10     10/10     10/10     10/10     10/10     10/10     10/10 
+  deprecated-decorator         1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  disjoint-base                0/1       0/1       1/1       1/1       1/1       1/1       1/1  
+  final-qualifier              4/4       4/4       4/4       4/4       4/4       4/4       4/4  
+  literal-string               1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  literal-types                3/3       3/3       3/3       3/3       3/3       3/3       3/3  
+  override-decorator           1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  param-spec                   5/5       5/5       5/5       5/5       5/5       5/5       5/5  
+  protocol                    12/12     12/12     12/12     12/12     12/12     12/12     12/12 
+  readonly-items               5/5       5/5       5/5       5/5       5/5       5/5       5/5  
+  required-notrequired         1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  self-type                    5/5       4/5       4/5       4/5       5/5       4/5       5/5  
+  sentinel                     0/1       0/1       0/1       0/1       0/1       0/1       0/1  
+  type-alias                   2/2       0/2       1/2       0/2       0/2       1/2       1/2  
+  type-form                    0/1       0/1       1/1       1/1       0/1       1/1       1/1  
+  type-guard                   1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  type-hints                  23/25     23/25     23/25     25/25      7/25     21/25     23/25 
+  type-is                      1/1       1/1       1/1       1/1       1/1       1/1       1/1  
+  type-param-defaults          3/3       3/3       3/3       3/3       3/3       3/3       3/3  
+  type-param-syntax            5/6       5/6       5/6       5/6       5/6       5/6       5/6  
+  typed-dict                   6/6       6/6       6/6       6/6       6/6       6/6       6/6  
+  typed-kwargs                 2/2       2/2       2/2       2/2       2/2       2/2       2/2  
+  typeddict-extra-items        0/1       0/1       1/1       1/1       0/1       1/1       1/1  
+  variadic-generics            9/9       9/9       9/9       9/9       9/9       9/9       9/9  
+  moonshotai.kimi-k2.5-final         modern recall 108/115 = 94%; lookalikes flagged 0/0; modern files hit by a legacy rule 14
+  moonshotai.kimi-k2.5-final-2       modern recall 105/115 = 91%; lookalikes flagged 0/0; modern files hit by a legacy rule 21
+  moonshotai.kimi-k2.5-final-3       modern recall 109/115 = 95%; lookalikes flagged 0/0; modern files hit by a legacy rule 12
+  zai.glm-5-final                    modern recall 105/115 = 91%; lookalikes flagged 0/0; modern files hit by a legacy rule 8
+  zai.glm-5-final-2                  modern recall 86/115 = 75%; lookalikes flagged 0/0; modern files hit by a legacy rule 7
+  zai.glm-5-final-3                  modern recall 102/115 = 89%; lookalikes flagged 0/0; modern files hit by a legacy rule 10
+  anthropic.claude-sonnet-5-final-3  modern recall 110/115 = 96%; lookalikes flagged 0/0; modern files hit by a legacy rule 12

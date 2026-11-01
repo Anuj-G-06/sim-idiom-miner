@@ -1,0 +1,224 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: compile_rules
+Good, all existing rules compile. Now let's look at the three new idioms' examples and PEPs in detail.
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: ast_grep
+
+Tool #30: ast_grep
+
+Tool #31: file_read
+
+Tool #32: ast_grep
+
+Tool #33: file_read
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+This matches exactly the 5 modern examples (including modern_05) and none of the legacy-only occurrences. Let's confirm it doesn't match legacy_01 or the "still valid"/"as" parts in modern_03.
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+Only the "New syntax" clause matches in modern_03, correctly excluding the "Still valid" and "as" clauses. Now the legacy rule: must only match single-tuple-value except_clause without this direct comma.
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: python_tool
+
+Tool #47: ast_grep
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+Matches all 31 modern examples with no false positives across the rest of /pydocs. Now let's finalize the deferred-annotations rules. Let's check the `__annotate__` function shape and the future-import shape.
+Tool #61: ast_grep
+
+Tool #62: ast_grep
+
+Tool #63: ast_grep
+
+Tool #64: ast_grep
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: evaluate_rules
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+Good, "3.0" is the convention for pre-existing basic syntax. Now let's add all five rules.
+Tool #77: add_rule
+
+Tool #78: add_rule
+
+Tool #79: add_rule
+
+Tool #80: add_rule
+
+Tool #81: add_rule
+Now let's compile and evaluate to verify correctness.
+Tool #82: compile_rules
+
+Tool #83: evaluate_rules
+
+Tool #84: evaluate_rules
+
+Tool #85: evaluate_rules
+All three new idioms now have correct, working rules. Let's double check the legacy rule overlap with exception-groups/modern_23.py (make sure it's a legitimate parenthesized-tuple except, not a false positive) and do a final full sanity check.
+Tool #86: file_read
+
+Tool #87: run_rules
+That confirms `except* (TypeError, ExceptionGroup):` legitimately matches the parenthesized-tuple pattern too — correct, it's the same code shape, just appearing in a different idiom's example set. Everything looks consistent. Let's run full compile/evaluate one last time to confirm no regressions across the whole rule set.
+Tool #88: evaluate_rules
+All other idioms remain unaffected (identical results to the baseline run), and the three new idioms now have working rules with no new false positives introduced. The full run_rules check also confirms correct matching.
+Tool #89: run_rules
+
+Tool #90: run_rules
+Everything looks correct. Final compile check:
+Tool #91: compile_rules
+## Summary
+
+Python 3.14 introduces three brand-new idioms that had no rules at all yet. I investigated each PEP and its examples, checked how tree-sitter parses the new grammar, and added rules for every distinct code shape:
+
+**deferred-annotations (PEP 649)** — supersedes PEP 563's `from __future__ import annotations` workaround for forward references.
+- `future-annotations-import` (legacy): matches the `from __future__ import annotations` statement. `modern_from: "3.7"`, now `legacy_from: "3.14"`.
+- `annotate-function-definition` (modern): matches an explicitly-defined `__annotate__` function/method, the PEP 649 mechanism third-party code uses to compute annotations lazily in a given format. `modern_from: "3.14"`.
+(Plain annotated functions/forward refs without either marker aren't a distinct shape of their own, so they're left to the existing `type-hints` rules.)
+
+**except-without-parens (PEP 758)** — allows `except`/`except*` to list multiple exception types without wrapping parentheses (only disallowed when `as` is used, which still requires parens).
+- `except-clause-parenthesized-tuple` (legacy): an `except_clause` whose single `value` is a `tuple` with no top-level comma outside it — i.e. `except (A, B):`. `modern_from: "3.0"`, `legacy_from: "3.14"`.
+- `except-clause-unparenthesized-list` (modern): an `except_clause` with a direct (non-nested) comma child — i.e. `except A, B:` / `except* A, B:`, including mixed cases like `except (A, B), C:`. `modern_from: "3.14"`.
+Verified via tree-sitter CST that a direct child comma vs. one nested inside the tuple cleanly distinguishes the two forms, including the PEP's own "rejected" mixed example.
+
+**template-strings (PEP 750)** — a wholly new feature (t-strings), with no legacy form to replace.
+- `template-string-literal` (modern only): a `string` node whose `string_start` contains a `t`/`T` prefix (optionally combined with `r`), covering `t"..."`, `T"..."`, `rt'...'`, etc. `modern_from: "3.14"`.
+
+All five new rules were checked with `run_rules`/`evaluate_rules`: each matches exactly its idiom's modern/legacy examples (template-strings 31/31, except-without-parens 5/5 modern + 1/1 legacy, deferred-annotations 2/4 modern — the other two modern examples have no distinctive syntax of their own — + 1/1 legacy), and the only cross-idiom overlaps found are legitimate (the same code shape genuinely appearing in another idiom's example set, e.g. `except* (TypeError, ExceptionGroup):` in exception-groups, or `from __future__ import annotations` used elsewhere as a cross-version aid).
+
+I also audited the full existing 83-rule set against 3.14's What's New and PEP list; no other rule needed repair or supersession this release (e.g. `types.UnionType`/`typing.Union` unification and the incremental GC are runtime/semantic changes with no new syntax to track). `compile_rules` passes for all 88 rules.## Summary
+
+Python 3.14 introduces three brand-new idioms that had no rules at all yet. I investigated each PEP and its examples, checked how tree-sitter parses the new grammar, and added rules for every distinct code shape:
+
+**deferred-annotations (PEP 649)** — supersedes PEP 563's `from __future__ import annotations` workaround for forward references.
+- `future-annotations-import` (legacy): matches the `from __future__ import annotations` statement. `modern_from: "3.7"`, now `legacy_from: "3.14"`.
+- `annotate-function-definition` (modern): matches an explicitly-defined `__annotate__` function/method, the PEP 649 mechanism third-party code uses to compute annotations lazily in a given format. `modern_from: "3.14"`.
+(Plain annotated functions/forward refs without either marker aren't a distinct shape of their own, so they're left to the existing `type-hints` rules.)
+
+**except-without-parens (PEP 758)** — allows `except`/`except*` to list multiple exception types without wrapping parentheses (only disallowed when `as` is used, which still requires parens).
+- `except-clause-parenthesized-tuple` (legacy): an `except_clause` whose single `value` is a `tuple` with no top-level comma outside it — i.e. `except (A, B):`. `modern_from: "3.0"`, `legacy_from: "3.14"`.
+- `except-clause-unparenthesized-list` (modern): an `except_clause` with a direct (non-nested) comma child — i.e. `except A, B:` / `except* A, B:`, including mixed cases like `except (A, B), C:`. `modern_from: "3.14"`.
+Verified via tree-sitter CST that a direct child comma vs. one nested inside the tuple cleanly distinguishes the two forms, including the PEP's own "rejected" mixed example.
+
+**template-strings (PEP 750)** — a wholly new feature (t-strings), with no legacy form to replace.
+- `template-string-literal` (modern only): a `string` node whose `string_start` contains a `t`/`T` prefix (optionally combined with `r`), covering `t"..."`, `T"..."`, `rt'...'`, etc. `modern_from: "3.14"`.
+
+All five new rules were checked with `run_rules`/`evaluate_rules`: each matches exactly its idiom's modern/legacy examples (template-strings 31/31, except-without-parens 5/5 modern + 1/1 legacy, deferred-annotations 2/4 modern — the other two modern examples have no distinctive syntax of their own — + 1/1 legacy), and the only cross-idiom overlaps found are legitimate (the same code shape genuinely appearing in another idiom's example set, e.g. `except* (TypeError, ExceptionGroup):` in exception-groups, or `from __future__ import annotations` used elsewhere as a cross-version aid).
+
+I also audited the full existing 83-rule set against 3.14's What's New and PEP list; no other rule needed repair or supersession this release (e.g. `types.UnionType`/`typing.Union` unification and the incremental GC are runtime/semantic changes with no new syntax to track). `compile_rules` passes for all 88 rules.
+
+usage {"inputTokens": 5236322, "outputTokens": 34276, "totalTokens": 5270598}

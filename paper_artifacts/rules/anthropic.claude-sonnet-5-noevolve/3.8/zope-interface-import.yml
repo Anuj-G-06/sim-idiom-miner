@@ -1,0 +1,14 @@
+id: zope-interface-import
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "using the zope.interface package for structural interfaces"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: import_from_statement
+  has:
+    field: module_name
+    regex: '^zope\.interface$'

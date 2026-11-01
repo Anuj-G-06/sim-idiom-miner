@@ -1,0 +1,25 @@
+id: zope-interface-protocol
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "zope.interface-style nominal interface declaration, replaced by Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          stopBy: end
+          kind: identifier
+          regex: "^Interface$"
+    - kind: decorator
+      has:
+        kind: call
+        has:
+          field: function
+          kind: identifier
+          regex: "^implementer$"

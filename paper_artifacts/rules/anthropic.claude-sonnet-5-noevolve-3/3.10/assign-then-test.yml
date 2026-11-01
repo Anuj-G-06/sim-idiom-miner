@@ -1,0 +1,21 @@
+id: assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "assign to a name then immediately test that name in if/while, instead of using := to do both at once"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - kind: if_statement
+    - kind: while_statement
+  has:
+    field: condition
+    kind: identifier
+  follows:
+    kind: expression_statement
+    has:
+      kind: assignment
+    stopBy: end

@@ -1,0 +1,23 @@
+id: explicit-encoding-usage
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "explicitly requesting the locale-specific encoding ('encoding=\"locale\"') or using io.text_encoding(), instead of silently relying on the platform default when the encoding argument is omitted"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  any:
+    - kind: keyword_argument
+      all:
+        - has:
+            field: name
+            regex: "^encoding$"
+        - has:
+            field: value
+            kind: string
+            regex: "locale"
+    - kind: call
+      has:
+        field: function
+        regex: "(^|\\.)text_encoding$"

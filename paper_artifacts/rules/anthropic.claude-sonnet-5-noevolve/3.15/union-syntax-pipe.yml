@@ -1,0 +1,50 @@
+id: union-syntax-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "Union type written as X | Y instead of Union[X, Y] / Optional[X]"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: "^\\|$"
+  any:
+    - inside:
+        any:
+          - kind: type
+          - kind: type_parameter
+        stopBy: end
+    - inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            field: function
+            kind: identifier
+            regex: "^(isinstance|issubclass)$"
+    - has: {field: left, kind: none}
+    - has: {field: right, kind: none}
+    - all:
+        - has:
+            field: left
+            any:
+              - kind: identifier
+                regex: "^(int|str|float|bool|bytes|complex|list|dict|set|tuple|frozenset|bytearray|object|None|[A-Z]\\w*)$"
+              - kind: none
+              - kind: subscript
+              - kind: generic_type
+              - kind: binary_operator
+              - kind: attribute
+        - has:
+            field: right
+            any:
+              - kind: identifier
+                regex: "^(int|str|float|bool|bytes|complex|list|dict|set|tuple|frozenset|bytearray|object|None|[A-Z]\\w*)$"
+              - kind: none
+              - kind: subscript
+              - kind: generic_type
+              - kind: binary_operator
+              - kind: attribute

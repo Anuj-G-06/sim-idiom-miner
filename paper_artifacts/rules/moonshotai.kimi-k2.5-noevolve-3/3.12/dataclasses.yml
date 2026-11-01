@@ -1,0 +1,14 @@
+id: dataclasses
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Dataclass decorator usage
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorator
+  pattern: "@$NAME"
+constraints:
+  NAME:
+    regex: ^dataclass($|\.make|$)

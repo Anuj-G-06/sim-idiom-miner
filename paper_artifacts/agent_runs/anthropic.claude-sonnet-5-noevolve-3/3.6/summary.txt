@@ -1,0 +1,330 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+Good, this matches all f-string modern examples correctly and no legacy ones. Now let's check the legacy %-formatting and .format()/.format_map() shapes against all fstring examples and other idioms.
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+Now let's check .format()/.format_map() call shape against the string object specifically (not arbitrary object).format()).
+Tool #47: ast_grep
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: ast_grep
+
+Tool #67: ast_grep
+
+Tool #68: python_tool
+
+Tool #69: ast_grep
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+All 10 modern examples match, none from legacy. Now let's check the legacy rule for the class-based async iterator pattern.
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+Good, this matches across all type-hints modern examples broadly, without touching legacy files. Let's check which modern examples (if any) go unmatched and confirm no legacy matches.
+Tool #91: ast_grep
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: ast_grep
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+Good, that fixed the false positive while preserving correct matches. Now let's check it doesn't match the "with/for" or function-signature forms accidentally (already excluded since those comments aren't preceded by expression_statement with assignment, they're descendant of with/for/function directly). Let's verify full run across all pydocs to see broader matches and check no cross contamination with other idioms (e.g. fstring % formatting, numeric underscores).
+Tool #108: ast_grep
+All good, no false positives elsewhere. Now let's check the function-signature and with/for rules across full pydocs for cross-idiom contamination.
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+Both clean. Now let's check the numeric-underscores idiom.
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+All working. Now let's add all the rules via add_rule.
+Tool #118: add_rule
+
+Tool #119: add_rule
+
+Tool #120: add_rule
+
+Tool #121: add_rule
+
+Tool #122: add_rule
+
+Tool #123: add_rule
+
+Tool #124: add_rule
+
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+
+Tool #128: add_rule
+
+Tool #129: add_rule
+
+Tool #130: add_rule
+
+Tool #131: add_rule
+
+Tool #132: add_rule
+All 13 rules added. Now let's compile and evaluate.
+Tool #133: compile_rules
+
+Tool #134: evaluate_rules
+This all matches expectations, consistent with the deliberate before/after example files and the type-hints legacy files that are really variable-annotation or non-form examples. Let's double check that type-hint-annotation's cross-matches into variable-annotations examples are benign (they are, since those files legitimately contain function annotations too).
+Tool #135: run_rules
+Everything looks consistent and well-covered. This completes the rule set for Python 3.6.
+Tool #136: notebook
+## Summary
+
+Starting from an empty rule set, I added 13 rules covering every idiom introduced in Python 3.6:
+
+**type-hints (PEP 484, modern_from 3.5)**
+- `type-hint-annotation` — parameter/return annotations (`def f(x: int) -> int`)
+- `type-comment-function-signature` — the `# type: (...) -> ...` function-signature comment; legacy from 3.5, since the annotation syntax it's superseded by was introduced in the very same PEP/version
+- `type-comment-with-for` — `# type: ...` after `with`/`for` headers; kept as a *modern-only* rule since PEP 526 explicitly declined to add annotation syntax there, so this comment form is still idiomatic
+
+**variable-annotations (PEP 526, modern_from 3.6)**
+- `variable-annotation` — `x: T`, `x: T = v`, `c.x: T`, `d[k]: T`, `ClassVar[...]`, etc. (the `assignment` node's `type` field)
+- `type-comment-variable` — the `# type: ...` comment after an assignment, legacy from 3.6. This shape previously lived under type-hints PEP 484 but, per the rule "a legacy form belongs to the idiom that replaces it," it's filed under variable-annotations since PEP 526 is what makes it legacy.
+
+**numeric-underscores (PEP 515, modern_from 3.6, no legacy)**
+- `numeric-underscore` — integer/float literals containing `_`
+
+**fstring (PEP 498, modern_from 3.6)**
+- `fstring-literal` — f-string literals
+- `percent-format` and `str-format-call` — `%`-formatting and `.format()`/`.format_map()` calls, both legacy from 3.6
+
+**async-generators (PEP 525, modern_from 3.6)**
+- `async-generator-function` — `async def` containing a `yield`
+- `async-iterator-class` — hand-written `__aiter__`/`__anext__` class, legacy from 3.6 (modern_from 3.5, when `async def __anext__` itself became possible via PEP 492)
+
+**class-creation-hooks (PEP 487, modern_from 3.6, no legacy)**
+- `init-subclass-hook` and `set-name-hook` — `__init_subclass__`/`__set_name__` defined in a class body
+
+I verified node shapes with ast-grep's `--debug-query=cst` before writing each rule, checked each against both its own idiom's examples and the full corpus to avoid false positives/negatives, and confirmed with `compile_rules` (all ok) and `evaluate_rules` (every rule hits its intended examples; remaining "no rule matches" cases are PEP snippets with no real syntactic shape — e.g. the sentinel-object example and the misplaced-type-comment error demo — which correctly get no rule).## Summary
+
+Starting from an empty rule set, I added 13 rules covering every idiom introduced in Python 3.6:
+
+**type-hints (PEP 484, modern_from 3.5)**
+- `type-hint-annotation` — parameter/return annotations (`def f(x: int) -> int`)
+- `type-comment-function-signature` — the `# type: (...) -> ...` function-signature comment; legacy from 3.5, since the annotation syntax it's superseded by was introduced in the very same PEP/version
+- `type-comment-with-for` — `# type: ...` after `with`/`for` headers; kept as a *modern-only* rule since PEP 526 explicitly declined to add annotation syntax there, so this comment form is still idiomatic
+
+**variable-annotations (PEP 526, modern_from 3.6)**
+- `variable-annotation` — `x: T`, `x: T = v`, `c.x: T`, `d[k]: T`, `ClassVar[...]`, etc. (the `assignment` node's `type` field)
+- `type-comment-variable` — the `# type: ...` comment after an assignment, legacy from 3.6. This shape previously lived under type-hints PEP 484 but, per the rule "a legacy form belongs to the idiom that replaces it," it's filed under variable-annotations since PEP 526 is what makes it legacy.
+
+**numeric-underscores (PEP 515, modern_from 3.6, no legacy)**
+- `numeric-underscore` — integer/float literals containing `_`
+
+**fstring (PEP 498, modern_from 3.6)**
+- `fstring-literal` — f-string literals
+- `percent-format` and `str-format-call` — `%`-formatting and `.format()`/`.format_map()` calls, both legacy from 3.6
+
+**async-generators (PEP 525, modern_from 3.6)**
+- `async-generator-function` — `async def` containing a `yield`
+- `async-iterator-class` — hand-written `__aiter__`/`__anext__` class, legacy from 3.6 (modern_from 3.5, when `async def __anext__` itself became possible via PEP 492)
+
+**class-creation-hooks (PEP 487, modern_from 3.6, no legacy)**
+- `init-subclass-hook` and `set-name-hook` — `__init_subclass__`/`__set_name__` defined in a class body
+
+I verified node shapes with ast-grep's `--debug-query=cst` before writing each rule, checked each against both its own idiom's examples and the full corpus to avoid false positives/negatives, and confirmed with `compile_rules` (all ok) and `evaluate_rules` (every rule hits its intended examples; remaining "no rule matches" cases are PEP snippets with no real syntactic shape — e.g. the sentinel-object example and the misplaced-type-comment error demo — which correctly get no rule).
+
+usage {"inputTokens": 4801750, "outputTokens": 41695, "totalTokens": 4843445}

@@ -1,0 +1,13 @@
+id: type-param-syntax-function
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "def foo[T](...): ... — generic function (or method) declared with an inline type parameter list, including TypeVarTuple (*Ts) and ParamSpec (**P) parameters"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: function_definition
+  has:
+    field: type_parameters
+    kind: type_parameter

@@ -1,0 +1,28 @@
+id: dataclass-transform-decorator
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "@dataclass_transform(...) applied to a decorator function, class or metaclass to tell type checkers it endows classes with dataclass-like behavior"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: decorator
+  has:
+    any:
+      - kind: identifier
+        regex: '^dataclass_transform$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^dataclass_transform$'
+      - kind: call
+        has:
+          field: function
+          any:
+            - kind: identifier
+              regex: '^dataclass_transform$'
+            - kind: attribute
+              has:
+                field: attribute
+                regex: '^dataclass_transform$'

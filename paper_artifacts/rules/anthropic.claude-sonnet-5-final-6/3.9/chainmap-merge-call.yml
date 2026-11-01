@@ -1,0 +1,19 @@
+id: chainmap-merge-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "collections.ChainMap(d2, d1) used to merge mappings, replaced by the '|' operator"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: "(^|\\.)ChainMap$"
+    - has:
+        field: arguments
+        kind: argument_list
+        regex: ","

@@ -1,0 +1,27 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting the deprecated typing module aliases (typing.List[int], Dict[str,int], ...) instead of the builtin/stdlib collection directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        field: value
+        stopBy: neighbor
+        regex: '^(List|Dict|Tuple|Set|FrozenSet|Type|DefaultDict|Deque|ChainMap|OrderedDict|Counter|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$'
+    - kind: subscript
+      has:
+        field: value
+        stopBy: neighbor
+        kind: attribute
+        regex: '^typing\.'
+    - kind: generic_type
+      has:
+        stopBy: neighbor
+        kind: identifier
+        regex: '^(List|Dict|Tuple|Set|FrozenSet|Type|DefaultDict|Deque|ChainMap|OrderedDict|Counter|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$'

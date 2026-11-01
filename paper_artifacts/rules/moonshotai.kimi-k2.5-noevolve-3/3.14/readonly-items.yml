@@ -1,0 +1,14 @@
+id: readonly-items
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly type for immutable TypedDict items
+  modern_from: "3.13"
+  derived_from:
+    - readonly-items/pep-0705.rst
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: ^ReadOnly$

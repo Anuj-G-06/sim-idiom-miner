@@ -1,0 +1,25 @@
+id: tarfile-extract-filter-kwarg
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "filter=... keyword argument passed to TarFile.extract()/extractall() (a callable or one of the named policies 'fully_trusted'/'tar'/'data'), limiting which members/metadata are extracted"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: keyword_argument
+  all:
+    - has:
+        field: name
+        kind: identifier
+        regex: '^filter$'
+    - inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            field: function
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^extract(all)?$'

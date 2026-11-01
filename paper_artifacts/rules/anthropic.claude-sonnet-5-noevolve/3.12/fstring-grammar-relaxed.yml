@@ -1,0 +1,42 @@
+id: fstring-grammar-relaxed
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string using the PEP 701 relaxed grammar: a nested string reusing the same quote as the f-string, a backslash, a comment, or a newline inside the {...} expression"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: "^f\"$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              regex: "^f?\"$"
+              stopBy: end
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: "^f'$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string_start
+              regex: "^f?'$"
+              stopBy: end
+    - kind: interpolation
+      regex: "\\\\"
+    - kind: interpolation
+      has:
+        kind: comment
+        stopBy: end
+    - kind: interpolation
+      regex: "\n"

@@ -1,0 +1,368 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+it's pep-0544.txt not .rst. Let's read it, and look at protocol legacy examples and walrus legacy examples.
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: ast_grep
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+
+Tool #116: file_read
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+
+Tool #125: ast_grep
+
+Tool #126: ast_grep
+
+Tool #127: ast_grep
+
+Tool #128: ast_grep
+
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+Now I'll add all the new rules.
+Tool #132: add_rule
+
+Tool #133: add_rule
+
+Tool #134: add_rule
+
+Tool #135: add_rule
+
+Tool #136: add_rule
+
+Tool #137: add_rule
+
+Tool #138: add_rule
+
+Tool #139: add_rule
+
+Tool #140: add_rule
+
+Tool #141: add_rule
+
+Tool #142: add_rule
+
+Tool #143: add_rule
+
+Tool #144: add_rule
+Now let's run compile_rules and evaluate_rules to check everything, including existing rules.
+Tool #145: compile_rules
+
+Tool #146: evaluate_rules
+
+Tool #147: file_read
+
+Tool #148: file_read
+
+Tool #149: file_read
+
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: file_read
+
+Tool #153: file_read
+
+Tool #154: file_read
+
+Tool #155: file_read
+
+Tool #156: file_read
+
+Tool #157: ast_grep
+
+Tool #158: ast_grep
+
+Tool #159: add_rule
+
+Tool #160: modify_rule
+Now let's re-run compile and evaluate to confirm everything is clean.
+Tool #161: compile_rules
+
+Tool #162: evaluate_rules
+
+Tool #163: file_read
+
+Tool #164: file_read
+Let's verify lambda also supports the positional-only marker (grammar-wise) and that our rule covers it too.
+Tool #165: python_tool
+
+Tool #166: ast_grep
+Good — same `positional_separator` kind, so our existing `positional-only-marker` rule already covers lambdas too, with no change needed. Everything compiles and evaluates well. Let's do a final full compile check.
+Tool #167: compile_rules
+## Summary
+
+Brought the rule set up to date for Python 3.8, which introduces six new idioms (walrus, protocol, positional-only-params, literal-types, typed-dict, final-qualifier) and leaves the other nine untouched (fstring's new `=` debug specifier is already covered generically by the existing `fstring-literal` rule, since it still matches `kind: string` with an `f` start).
+
+**Added (new idioms):**
+- `named-expression-walrus` — the `:=` operator itself (`named_expression`).
+- `assign-then-truth-check` / `loop-and-a-half-while-true` — the two recognizable legacy shapes PEP 572 replaces: `name = expr` immediately followed by `if name:`, and the `while True: ...; if cond: break` loop-and-a-half. (Left uncovered: a couple of PEP examples built around *repeated subexpressions*, e.g. `re.match(data).group(1) if re.match(data) else None` — that's not a single fixed code shape, just "the same expression written twice", so a rule for it would be a near-universal pattern, not an idiom form.)
+- `positional-only-marker` — the `/` marker in a parameter list (also covers lambdas). No legacy rule: PEP 570 introduces syntax that previously didn't exist in pure Python.
+- `literal-type-generic` / `literal-type-subscript` — `Literal[...]` as a bare-name annotation vs. as an expression/qualified name (tree-sitter parses these differently). No legacy form, per PEP 586.
+- `typed-dict-class` / `typed-dict-functional` — the class-based and functional `TypedDict` forms. No legacy form.
+- `final-decorator` / `final-annotation` — `@final` and `Final`/`Final[...]`. No legacy form.
+- `protocol-class` — `class X(Protocol[...])`. Legacy forms it replaces: `nominal-structural-abc-subclass` (explicit `Sized`/`Iterable`/... ABC inheritance *without* `Protocol`, excluded when `Protocol` is also a base so PEP 544's "merging protocols" examples aren't misflagged), `zope-interface-protocol` (`Interface` base / `@implementer(...)`), and `abc-register-call` (`X.register(Y)` right after `class X(ABC): ...`, scoped tightly via a `follows`+metavariable match so it doesn't over-match the extremely common `.register(...)` method name elsewhere).
+
+**Fixed an existing gap:** `function-type-comment` (type-hints/PEP 484) only matched `# type: (...) -> ...` comments; extended it to match any `# type: ...` comment, since PEP 484's comment syntax also covers variables/`with`/`for` targets, not just function signatures.
+
+All 33 rules compile cleanly, and `evaluate_rules` now shows full or near-full coverage for every idiom with no unexplained cross-idiom overreach.## Summary
+
+Brought the rule set up to date for Python 3.8, which introduces six new idioms (walrus, protocol, positional-only-params, literal-types, typed-dict, final-qualifier) and leaves the other nine untouched (fstring's new `=` debug specifier is already covered generically by the existing `fstring-literal` rule, since it still matches `kind: string` with an `f` start).
+
+**Added (new idioms):**
+- `named-expression-walrus` — the `:=` operator itself (`named_expression`).
+- `assign-then-truth-check` / `loop-and-a-half-while-true` — the two recognizable legacy shapes PEP 572 replaces: `name = expr` immediately followed by `if name:`, and the `while True: ...; if cond: break` loop-and-a-half. (Left uncovered: a couple of PEP examples built around *repeated subexpressions*, e.g. `re.match(data).group(1) if re.match(data) else None` — that's not a single fixed code shape, just "the same expression written twice", so a rule for it would be a near-universal pattern, not an idiom form.)
+- `positional-only-marker` — the `/` marker in a parameter list (also covers lambdas). No legacy rule: PEP 570 introduces syntax that previously didn't exist in pure Python.
+- `literal-type-generic` / `literal-type-subscript` — `Literal[...]` as a bare-name annotation vs. as an expression/qualified name (tree-sitter parses these differently). No legacy form, per PEP 586.
+- `typed-dict-class` / `typed-dict-functional` — the class-based and functional `TypedDict` forms. No legacy form.
+- `final-decorator` / `final-annotation` — `@final` and `Final`/`Final[...]`. No legacy form.
+- `protocol-class` — `class X(Protocol[...])`. Legacy forms it replaces: `nominal-structural-abc-subclass` (explicit `Sized`/`Iterable`/... ABC inheritance *without* `Protocol`, excluded when `Protocol` is also a base so PEP 544's "merging protocols" examples aren't misflagged), `zope-interface-protocol` (`Interface` base / `@implementer(...)`), and `abc-register-call` (`X.register(Y)` right after `class X(ABC): ...`, scoped tightly via a `follows`+metavariable match so it doesn't over-match the extremely common `.register(...)` method name elsewhere).
+
+**Fixed an existing gap:** `function-type-comment` (type-hints/PEP 484) only matched `# type: (...) -> ...` comments; extended it to match any `# type: ...` comment, since PEP 484's comment syntax also covers variables/`with`/`for` targets, not just function signatures.
+
+All 33 rules compile cleanly, and `evaluate_rules` now shows full or near-full coverage for every idiom with no unexplained cross-idiom overreach.
+
+usage {"inputTokens": 7559378, "outputTokens": 61060, "totalTokens": 7620438}

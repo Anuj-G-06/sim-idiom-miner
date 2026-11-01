@@ -1,0 +1,22 @@
+id: str-affix-removal-startswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "if s.startswith(p)/endswith(p): s = s[len(p):] / s[:-len(p)] -- manual prefix/suffix stripping with slicing"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  all:
+    - kind: if_statement
+    - has:
+        field: condition
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          has: {field: attribute, kind: identifier, regex: "^(startswith|endswith)$"}
+    - has:
+        field: consequence
+        has: {stopBy: end, kind: subscript}

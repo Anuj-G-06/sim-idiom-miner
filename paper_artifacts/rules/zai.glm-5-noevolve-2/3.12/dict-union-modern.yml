@@ -1,0 +1,18 @@
+id: dict-union-modern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary union using | or |= operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      regex: "\\|"
+      has:
+        kind: dictionary
+    - kind: assignment
+      has:
+        kind: binary_operator
+        regex: "\\|="

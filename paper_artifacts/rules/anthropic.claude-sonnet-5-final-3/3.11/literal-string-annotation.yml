@@ -1,0 +1,11 @@
+id: literal-string-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "LiteralString used as (part of) a type annotation to mean any literal string type, allowing APIs to require strings that are not built from arbitrary runtime data"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: identifier
+  regex: '^LiteralString$'

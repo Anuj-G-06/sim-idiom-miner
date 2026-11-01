@@ -1,0 +1,16 @@
+id: numeric-literal-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "Underscores used as visual digit-group separators in numeric literals (or numeric strings passed to int()/float()/complex()/Decimal())"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  any:
+    - kind: integer
+      regex: '_'
+    - kind: float
+      regex: '_'
+    - kind: string
+      regex: "^['\"]-?(0[bBoOxX])?[0-9a-fA-F]+(_[0-9a-fA-F]+)+['\"]$"

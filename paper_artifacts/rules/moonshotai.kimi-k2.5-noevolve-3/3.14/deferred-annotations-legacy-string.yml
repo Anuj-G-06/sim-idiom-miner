@@ -1,0 +1,14 @@
+id: deferred-annotations-legacy-string
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: String annotations for forward references (replaced by deferred evaluation)
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from:
+    - deferred-annotations/pep-0649.rst
+rule:
+  kind: type
+  has:
+    kind: string

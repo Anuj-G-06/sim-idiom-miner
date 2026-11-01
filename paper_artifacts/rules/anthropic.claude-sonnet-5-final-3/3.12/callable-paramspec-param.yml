@@ -1,0 +1,24 @@
+id: callable-paramspec-param
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[P, R] / Callable[Concatenate[..., P], R]: a parameter specification variable (optionally via Concatenate) used as Callable's parameters argument, instead of an explicit list or '...'"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  all:
+    - has:
+        kind: identifier
+        regex: '^Callable$'
+    - has:
+        kind: type_parameter
+        has:
+          kind: type
+          nthChild: 1
+          not:
+            has:
+              any:
+                - kind: list
+                - kind: ellipsis

@@ -1,0 +1,17 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in generic types (list[int], dict[str, int], etc.)
+  modern_from: "3.9"
+  derived_from:
+    - builtin-generics/pep-0585.rst
+rule:
+  any:
+    - pattern: list[$ARGS]
+    - pattern: dict[$ARGS]
+    - pattern: set[$ARGS]
+    - pattern: frozenset[$ARGS]
+    - pattern: tuple[$ARGS]
+    - pattern: type[$ARGS]

@@ -1,0 +1,5954 @@
+{
+ "anthropic.claude-sonnet-5-final|3.6": {
+  "rules": 11,
+  "legacy_rules": 5,
+  "legacy_idioms": 4,
+  "modern": [
+   24,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   17,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    17,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   15,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11
+  },
+  "tool_calls": 265,
+  "tokens": [
+   5221638,
+   53240
+  ],
+  "cost": 10.975676
+ },
+ "anthropic.claude-sonnet-5-final|3.7": {
+  "rules": 20,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   56,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   20,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9
+  },
+  "tool_calls": 116,
+  "tokens": [
+   3429740,
+   32172
+  ],
+  "cost": 7.1812
+ },
+ "anthropic.claude-sonnet-5-final|3.8": {
+  "rules": 31,
+  "legacy_rules": 15,
+  "legacy_idioms": 9,
+  "modern": [
+   106,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   35,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11
+  },
+  "tool_calls": 135,
+  "tokens": [
+   6939454,
+   47072
+  ],
+  "cost": 14.349628
+ },
+ "anthropic.claude-sonnet-5-final|3.9": {
+  "rules": 46,
+  "legacy_rules": 24,
+  "legacy_idioms": 12,
+  "modern": [
+   118,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   31,
+   26,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   63,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 15
+  },
+  "tool_calls": 221,
+  "tokens": [
+   6064256,
+   64060
+  ],
+  "cost": 12.769112
+ },
+ "anthropic.claude-sonnet-5-final|3.10": {
+  "rules": 56,
+  "legacy_rules": 26,
+  "legacy_idioms": 14,
+  "modern": [
+   152,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   42,
+   31,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ]
+  },
+  "pydocs": [
+   381,
+   387,
+   65,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10
+  },
+  "tool_calls": 167,
+  "tokens": [
+   3598762,
+   50364
+  ],
+  "cost": 7.7011639999999995
+ },
+ "anthropic.claude-sonnet-5-final|3.11": {
+  "rules": 65,
+  "legacy_rules": 28,
+  "legacy_idioms": 16,
+  "modern": [
+   180,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   42,
+   31,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   498,
+   518,
+   75,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 3
+  },
+  "tool_calls": 191,
+  "tokens": [
+   10129408,
+   56758
+  ],
+  "cost": 20.826396
+ },
+ "anthropic.claude-sonnet-5-final|3.12": {
+  "rules": 76,
+  "legacy_rules": 31,
+  "legacy_idioms": 17,
+  "modern": [
+   210,
+   224
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   42,
+   31,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   573,
+   593,
+   79,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "supersede": 1,
+   "repair": 1
+  },
+  "tool_calls": 172,
+  "tokens": [
+   4879026,
+   58972
+  ],
+  "cost": 10.347771999999999
+ },
+ "anthropic.claude-sonnet-5-final|3.13": {
+  "rules": 80,
+  "legacy_rules": 31,
+  "legacy_idioms": 17,
+  "modern": [
+   230,
+   252
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   42,
+   31,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   621,
+   643,
+   79,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 4
+  },
+  "tool_calls": 58,
+  "tokens": [
+   2649907,
+   15957
+  ],
+  "cost": 5.459384
+ },
+ "anthropic.claude-sonnet-5-final|3.14": {
+  "rules": 85,
+  "legacy_rules": 33,
+  "legacy_idioms": 19,
+  "modern": [
+   235,
+   259
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   68,
+   73,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   661,
+   685,
+   81,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5
+  },
+  "tool_calls": 71,
+  "tokens": [
+   4424233,
+   33606
+  ],
+  "cost": 9.184526
+ },
+ "anthropic.claude-sonnet-5-final|3.15": {
+  "rules": 99,
+  "legacy_rules": 40,
+  "legacy_idioms": 22,
+  "modern": [
+   246,
+   276
+  ],
+  "lookalikes": [
+   0,
+   10
+  ],
+  "legacy": [
+   85,
+   82,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    13,
+    3,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    3,
+    3,
+    4
+   ],
+   "sentinel": [
+    1,
+    3,
+    1
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   730,
+   776,
+   94,
+   111
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "repair": 2
+  },
+  "tool_calls": 202,
+  "tokens": [
+   17780178,
+   56095
+  ],
+  "cost": 36.121306
+ },
+ "anthropic.claude-sonnet-5-final-2|3.6": {
+  "rules": 15,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   24,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   15,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    15,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   14,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 15
+  },
+  "tool_calls": 114,
+  "tokens": [
+   6860892,
+   46869
+  ],
+  "cost": 14.190474
+ },
+ "anthropic.claude-sonnet-5-final-2|3.7": {
+  "rules": 24,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   56,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   19,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 1
+  },
+  "tool_calls": 127,
+  "tokens": [
+   3518890,
+   42838
+  ],
+  "cost": 7.4661599999999995
+ },
+ "anthropic.claude-sonnet-5-final-2|3.8": {
+  "rules": 36,
+  "legacy_rules": 14,
+  "legacy_idioms": 9,
+  "modern": [
+   107,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   33,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "repair": 1
+  },
+  "tool_calls": 188,
+  "tokens": [
+   7353756,
+   46011
+  ],
+  "cost": 15.167622
+ },
+ "anthropic.claude-sonnet-5-final-2|3.9": {
+  "rules": 49,
+  "legacy_rules": 22,
+  "legacy_idioms": 12,
+  "modern": [
+   119,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   30,
+   26,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   59,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13,
+   "repair": 2
+  },
+  "tool_calls": 187,
+  "tokens": [
+   4902333,
+   66215
+  ],
+  "cost": 10.466816
+ },
+ "anthropic.claude-sonnet-5-final-2|3.10": {
+  "rules": 60,
+  "legacy_rules": 25,
+  "legacy_idioms": 15,
+  "modern": [
+   153,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   49,
+   31,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ]
+  },
+  "pydocs": [
+   386,
+   387,
+   65,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "repair": 1
+  },
+  "tool_calls": 156,
+  "tokens": [
+   4772044,
+   48470
+  ],
+  "cost": 10.028788
+ },
+ "anthropic.claude-sonnet-5-final-2|3.11": {
+  "rules": 71,
+  "legacy_rules": 26,
+  "legacy_idioms": 16,
+  "modern": [
+   185,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   49,
+   31,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   515,
+   518,
+   73,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "repair": 1,
+   "extend": 1
+  },
+  "tool_calls": 110,
+  "tokens": [
+   8204068,
+   32656
+  ],
+  "cost": 16.734696
+ },
+ "anthropic.claude-sonnet-5-final-2|3.12": {
+  "rules": 86,
+  "legacy_rules": 28,
+  "legacy_idioms": 17,
+  "modern": [
+   215,
+   224
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   49,
+   31,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   590,
+   593,
+   76,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 15
+  },
+  "tool_calls": 163,
+  "tokens": [
+   7231945,
+   59976
+  ],
+  "cost": 15.063649999999999
+ },
+ "anthropic.claude-sonnet-5-final-2|3.13": {
+  "rules": 90,
+  "legacy_rules": 28,
+  "legacy_idioms": 17,
+  "modern": [
+   235,
+   252
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   49,
+   31,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   638,
+   643,
+   76,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 4
+  },
+  "tool_calls": 76,
+  "tokens": [
+   3175069,
+   15611
+  ],
+  "cost": 6.506248
+ },
+ "anthropic.claude-sonnet-5-final-2|3.14": {
+  "rules": 95,
+  "legacy_rules": 30,
+  "legacy_idioms": 19,
+  "modern": [
+   242,
+   259
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   75,
+   73,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   678,
+   685,
+   78,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5
+  },
+  "tool_calls": 87,
+  "tokens": [
+   5870106,
+   36718
+  ],
+  "cost": 12.107391999999999
+ },
+ "anthropic.claude-sonnet-5-final-2|3.15": {
+  "rules": 108,
+  "legacy_rules": 36,
+  "legacy_idioms": 22,
+  "modern": [
+   253,
+   276
+  ],
+  "lookalikes": [
+   1,
+   10
+  ],
+  "legacy": [
+   87,
+   80,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    8,
+    2,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    3,
+    3,
+    4
+   ],
+   "sentinel": [
+    1,
+    2,
+    1
+   ],
+   "str-affix-removal": [
+    8,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   747,
+   776,
+   85,
+   111
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 16,
+   "delete": 3
+  },
+  "tool_calls": 223,
+  "tokens": [
+   14383985,
+   68531
+  ],
+  "cost": 29.45328
+ },
+ "anthropic.claude-sonnet-5-final-3|3.6": {
+  "rules": 13,
+  "legacy_rules": 5,
+  "legacy_idioms": 4,
+  "modern": [
+   24,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   15,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    15,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   14,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13
+  },
+  "tool_calls": 155,
+  "tokens": [
+   3208497,
+   44874
+  ],
+  "cost": 6.865734
+ },
+ "anthropic.claude-sonnet-5-final-3|3.7": {
+  "rules": 22,
+  "legacy_rules": 9,
+  "legacy_idioms": 7,
+  "modern": [
+   56,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   19,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9
+  },
+  "tool_calls": 110,
+  "tokens": [
+   3100869,
+   35142
+  ],
+  "cost": 6.553158
+ },
+ "anthropic.claude-sonnet-5-final-3|3.8": {
+  "rules": 33,
+  "legacy_rules": 12,
+  "legacy_idioms": 9,
+  "modern": [
+   107,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   31,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "extend": 1
+  },
+  "tool_calls": 185,
+  "tokens": [
+   8977894,
+   50098
+  ],
+  "cost": 18.456767999999997
+ },
+ "anthropic.claude-sonnet-5-final-3|3.9": {
+  "rules": 46,
+  "legacy_rules": 19,
+  "legacy_idioms": 12,
+  "modern": [
+   119,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   29,
+   25,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   57,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13
+  },
+  "tool_calls": 183,
+  "tokens": [
+   3610836,
+   55039
+  ],
+  "cost": 7.772062
+ },
+ "anthropic.claude-sonnet-5-final-3|3.10": {
+  "rules": 59,
+  "legacy_rules": 22,
+  "legacy_idioms": 15,
+  "modern": [
+   153,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   48,
+   30,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ]
+  },
+  "pydocs": [
+   381,
+   387,
+   63,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13,
+   "repair": 9
+  },
+  "tool_calls": 197,
+  "tokens": [
+   8014116,
+   64547
+  ],
+  "cost": 16.673702
+ },
+ "anthropic.claude-sonnet-5-final-3|3.11": {
+  "rules": 71,
+  "legacy_rules": 24,
+  "legacy_idioms": 17,
+  "modern": [
+   185,
+   193
+  ],
+  "lookalikes": [
+   1,
+   5
+  ],
+  "legacy": [
+   48,
+   30,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   508,
+   518,
+   73,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12
+  },
+  "tool_calls": 172,
+  "tokens": [
+   9580226,
+   47841
+  ],
+  "cost": 19.638862
+ },
+ "anthropic.claude-sonnet-5-final-3|3.12": {
+  "rules": 85,
+  "legacy_rules": 26,
+  "legacy_idioms": 18,
+  "modern": [
+   215,
+   224
+  ],
+  "lookalikes": [
+   2,
+   9
+  ],
+  "legacy": [
+   48,
+   30,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   583,
+   593,
+   77,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "repair": 1
+  },
+  "tool_calls": 109,
+  "tokens": [
+   8132545,
+   54347
+  ],
+  "cost": 16.80856
+ },
+ "anthropic.claude-sonnet-5-final-3|3.13": {
+  "rules": 89,
+  "legacy_rules": 26,
+  "legacy_idioms": 18,
+  "modern": [
+   235,
+   252
+  ],
+  "lookalikes": [
+   2,
+   9
+  ],
+  "legacy": [
+   48,
+   30,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   631,
+   643,
+   77,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 4
+  },
+  "tool_calls": 146,
+  "tokens": [
+   1419557,
+   19575
+  ],
+  "cost": 3.034864
+ },
+ "anthropic.claude-sonnet-5-final-3|3.14": {
+  "rules": 94,
+  "legacy_rules": 28,
+  "legacy_idioms": 20,
+  "modern": [
+   242,
+   259
+  ],
+  "lookalikes": [
+   2,
+   9
+  ],
+  "legacy": [
+   74,
+   72,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   671,
+   685,
+   79,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5
+  },
+  "tool_calls": 77,
+  "tokens": [
+   6388364,
+   25924
+  ],
+  "cost": 13.035968
+ },
+ "anthropic.claude-sonnet-5-final-3|3.15": {
+  "rules": 106,
+  "legacy_rules": 32,
+  "legacy_idioms": 23,
+  "modern": [
+   254,
+   276
+  ],
+  "lookalikes": [
+   2,
+   10
+  ],
+  "legacy": [
+   87,
+   80,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    6,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    9,
+    2,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    3,
+    3,
+    4
+   ],
+   "sentinel": [
+    1,
+    3,
+    1
+   ],
+   "str-affix-removal": [
+    7,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    19,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   741,
+   776,
+   84,
+   111
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "repair": 1
+  },
+  "tool_calls": 254,
+  "tokens": [
+   6843068,
+   48608
+  ],
+  "cost": 14.172215999999999
+ },
+ "moonshotai.kimi-k2.5-final|3.6": {
+  "rules": 12,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   25,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   17,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    17,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   20,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "delete": 2,
+   "repair": 10,
+   "extend": 1
+  },
+  "tool_calls": 158,
+  "tokens": [
+   7046260,
+   13682
+  ],
+  "cost": 4.268802
+ },
+ "moonshotai.kimi-k2.5-final|3.7": {
+  "rules": 20,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   46,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   26,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8
+  },
+  "tool_calls": 95,
+  "tokens": [
+   1980218,
+   6728
+  ],
+  "cost": 1.2083148000000001
+ },
+ "moonshotai.kimi-k2.5-final|3.8": {
+  "rules": 27,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   96,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   26,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8,
+   "repair": 2,
+   "delete": 1,
+   "extend": 4
+  },
+  "tool_calls": 99,
+  "tokens": [
+   4602135,
+   9964
+  ],
+  "cost": 2.7911729999999997
+ },
+ "moonshotai.kimi-k2.5-final|3.9": {
+  "rules": 38,
+  "legacy_rules": 16,
+  "legacy_idioms": 10,
+  "modern": [
+   108,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   25,
+   25,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   332,
+   334,
+   49,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "delete": 3
+  },
+  "tool_calls": 120,
+  "tokens": [
+   3690890,
+   8163
+  ],
+  "cost": 2.239023
+ },
+ "moonshotai.kimi-k2.5-final|3.10": {
+  "rules": 46,
+  "legacy_rules": 19,
+  "legacy_idioms": 13,
+  "modern": [
+   141,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   36,
+   29,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ]
+  },
+  "pydocs": [
+   383,
+   387,
+   51,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10,
+   "extend": 3,
+   "repair": 6,
+   "delete": 2
+  },
+  "tool_calls": 166,
+  "tokens": [
+   5274486,
+   15371
+  ],
+  "cost": 3.2108046000000003
+ },
+ "moonshotai.kimi-k2.5-final|3.11": {
+  "rules": 56,
+  "legacy_rules": 21,
+  "legacy_idioms": 15,
+  "modern": [
+   165,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   36,
+   29,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   478,
+   518,
+   61,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10,
+   "repair": 4
+  },
+  "tool_calls": 110,
+  "tokens": [
+   5155434,
+   8199
+  ],
+  "cost": 3.1178573999999997
+ },
+ "moonshotai.kimi-k2.5-final|3.12": {
+  "rules": 69,
+  "legacy_rules": 24,
+  "legacy_idioms": 16,
+  "modern": [
+   190,
+   224
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   36,
+   29,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   535,
+   593,
+   65,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13,
+   "repair": 3
+  },
+  "tool_calls": 134,
+  "tokens": [
+   4691808,
+   10313
+  ],
+  "cost": 2.8460237999999998
+ },
+ "moonshotai.kimi-k2.5-final|3.13": {
+  "rules": 76,
+  "legacy_rules": 24,
+  "legacy_idioms": 16,
+  "modern": [
+   227,
+   252
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   36,
+   29,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   615,
+   643,
+   65,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 7,
+   "repair": 4,
+   "extend": 6
+  },
+  "tool_calls": 156,
+  "tokens": [
+   7625263,
+   13384
+  ],
+  "cost": 4.6153097999999995
+ },
+ "moonshotai.kimi-k2.5-final|3.14": {
+  "rules": 80,
+  "legacy_rules": 26,
+  "legacy_idioms": 18,
+  "modern": [
+   230,
+   259
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   62,
+   71,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   650,
+   685,
+   67,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5,
+   "repair": 2,
+   "delete": 1
+  },
+  "tool_calls": 72,
+  "tokens": [
+   3214747,
+   8371
+  ],
+  "cost": 1.9539612
+ },
+ "moonshotai.kimi-k2.5-final|3.15": {
+  "rules": 84,
+  "legacy_rules": 27,
+  "legacy_idioms": 19,
+  "modern": [
+   238,
+   276
+  ],
+  "lookalikes": [
+   0,
+   10
+  ],
+  "legacy": [
+   65,
+   74,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    0,
+    0,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    3,
+    3,
+    4
+   ],
+   "sentinel": [
+    0,
+    0,
+    1
+   ],
+   "str-affix-removal": [
+    6,
+    3,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   665,
+   776,
+   69,
+   111
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 4,
+   "repair": 4
+  },
+  "tool_calls": 123,
+  "tokens": [
+   7015382,
+   11131
+  ],
+  "cost": 4.2426222000000005
+ },
+ "moonshotai.kimi-k2.5-final-2|3.6": {
+  "rules": 12,
+  "legacy_rules": 4,
+  "legacy_idioms": 2,
+  "modern": [
+   24,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   17,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    17,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   10,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "repair": 3,
+   "extend": 1
+  },
+  "tool_calls": 159,
+  "tokens": [
+   8393053,
+   13033
+  ],
+  "cost": 5.0749308
+ },
+ "moonshotai.kimi-k2.5-final-2|3.7": {
+  "rules": 17,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   56,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   12,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5,
+   "repair": 4,
+   "extend": 2
+  },
+  "tool_calls": 117,
+  "tokens": [
+   2995735,
+   6976
+  ],
+  "cost": 1.8183690000000001
+ },
+ "moonshotai.kimi-k2.5-final-2|3.8": {
+  "rules": 25,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   106,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   12,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8,
+   "repair": 5
+  },
+  "tool_calls": 87,
+  "tokens": [
+   3368421,
+   8287
+  ],
+  "cost": 2.0459136
+ },
+ "moonshotai.kimi-k2.5-final-2|3.9": {
+  "rules": 35,
+  "legacy_rules": 11,
+  "legacy_idioms": 7,
+  "modern": [
+   118,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   26,
+   26,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   38,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10,
+   "extend": 1
+  },
+  "tool_calls": 81,
+  "tokens": [
+   2237697,
+   9196
+  ],
+  "cost": 1.3702062
+ },
+ "moonshotai.kimi-k2.5-final-2|3.10": {
+  "rules": 46,
+  "legacy_rules": 14,
+  "legacy_idioms": 9,
+  "modern": [
+   152,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   37,
+   30,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ]
+  },
+  "pydocs": [
+   386,
+   387,
+   40,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 21,
+   "delete": 10,
+   "extend": 1
+  },
+  "tool_calls": 190,
+  "tokens": [
+   6770518,
+   15724
+  ],
+  "cost": 4.109482799999999
+ },
+ "moonshotai.kimi-k2.5-final-2|3.11": {
+  "rules": 58,
+  "legacy_rules": 16,
+  "legacy_idioms": 11,
+  "modern": [
+   178,
+   193
+  ],
+  "lookalikes": [
+   1,
+   5
+  ],
+  "legacy": [
+   37,
+   30,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   498,
+   518,
+   48,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "extend": 2
+  },
+  "tool_calls": 74,
+  "tokens": [
+   2605394,
+   7867
+  ],
+  "cost": 1.5868373999999998
+ },
+ "moonshotai.kimi-k2.5-final-2|3.12": {
+  "rules": 65,
+  "legacy_rules": 22,
+  "legacy_idioms": 13,
+  "modern": [
+   200,
+   224
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   39,
+   33,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    2,
+    3,
+    3
+   ]
+  },
+  "pydocs": [
+   546,
+   593,
+   52,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "delete": 2,
+   "supersede": 3,
+   "extend": 1
+  },
+  "tool_calls": 122,
+  "tokens": [
+   4756031,
+   10561
+  ],
+  "cost": 2.8853016
+ },
+ "moonshotai.kimi-k2.5-final-2|3.13": {
+  "rules": 74,
+  "legacy_rules": 22,
+  "legacy_idioms": 13,
+  "modern": [
+   227,
+   252
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   39,
+   33,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    2,
+    3,
+    3
+   ]
+  },
+  "pydocs": [
+   602,
+   643,
+   52,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "extend": 2,
+   "repair": 2,
+   "delete": 2
+  },
+  "tool_calls": 127,
+  "tokens": [
+   7008418,
+   11437
+  ],
+  "cost": 4.239361799999999
+ },
+ "moonshotai.kimi-k2.5-final-2|3.14": {
+  "rules": 79,
+  "legacy_rules": 24,
+  "legacy_idioms": 15,
+  "modern": [
+   232,
+   259
+  ],
+  "lookalikes": [
+   1,
+   9
+  ],
+  "legacy": [
+   65,
+   75,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    2,
+    3,
+    3
+   ]
+  },
+  "pydocs": [
+   641,
+   685,
+   54,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5,
+   "extend": 1,
+   "repair": 2
+  },
+  "tool_calls": 111,
+  "tokens": [
+   4948083,
+   10319
+  ],
+  "cost": 2.9998067999999996
+ },
+ "moonshotai.kimi-k2.5-final-2|3.15": {
+  "rules": 80,
+  "legacy_rules": 24,
+  "legacy_idioms": 15,
+  "modern": [
+   239,
+   276
+  ],
+  "lookalikes": [
+   1,
+   10
+  ],
+  "legacy": [
+   65,
+   75,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    0,
+    0,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    0,
+    0,
+    4
+   ],
+   "sentinel": [
+    0,
+    0,
+    1
+   ],
+   "str-affix-removal": [
+    7,
+    4,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    2,
+    3,
+    3
+   ]
+  },
+  "pydocs": [
+   646,
+   776,
+   54,
+   111
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 1
+  },
+  "tool_calls": 47,
+  "tokens": [
+   1517423,
+   4446
+  ],
+  "cost": 0.9237917999999999
+ },
+ "moonshotai.kimi-k2.5-final-3|3.6": {
+  "rules": 12,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   24,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   15,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    15,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   16,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "repair": 8,
+   "extend": 2
+  },
+  "tool_calls": 191,
+  "tokens": [
+   10741444,
+   17550
+  ],
+  "cost": 6.497516399999999
+ },
+ "moonshotai.kimi-k2.5-final-3|3.7": {
+  "rules": 18,
+  "legacy_rules": 9,
+  "legacy_idioms": 7,
+  "modern": [
+   56,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   164,
+   164,
+   19,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 6,
+   "extend": 3
+  },
+  "tool_calls": 89,
+  "tokens": [
+   1731570,
+   6358
+  ],
+  "cost": 1.058016
+ },
+ "moonshotai.kimi-k2.5-final-3|3.8": {
+  "rules": 25,
+  "legacy_rules": 10,
+  "legacy_idioms": 8,
+  "modern": [
+   106,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   16,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   20,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8,
+   "delete": 1,
+   "repair": 4,
+   "extend": 3
+  },
+  "tool_calls": 110,
+  "tokens": [
+   4865693,
+   9459
+  ],
+  "cost": 2.9477927999999998
+ },
+ "moonshotai.kimi-k2.5-final-3|3.9": {
+  "rules": 33,
+  "legacy_rules": 13,
+  "legacy_idioms": 11,
+  "modern": [
+   118,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   25,
+   27,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   27,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 13,
+   "delete": 5,
+   "extend": 2
+  },
+  "tool_calls": 209,
+  "tokens": [
+   7636465,
+   16429
+  ],
+  "cost": 4.6311659999999994
+ },
+ "moonshotai.kimi-k2.5-final-3|3.10": {
+  "rules": 41,
+  "legacy_rules": 15,
+  "legacy_idioms": 13,
+  "modern": [
+   152,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   36,
+   32,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ]
+  },
+  "pydocs": [
+   383,
+   387,
+   27,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "repair": 11,
+   "delete": 1
+  },
+  "tool_calls": 165,
+  "tokens": [
+   8974178,
+   15129
+  ],
+  "cost": 5.429893799999999
+ },
+ "moonshotai.kimi-k2.5-final-3|3.11": {
+  "rules": 50,
+  "legacy_rules": 17,
+  "legacy_idioms": 15,
+  "modern": [
+   178,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   36,
+   32,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   488,
+   518,
+   36,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 3,
+   "repair": 2
+  },
+  "tool_calls": 93,
+  "tokens": [
+   6483932,
+   10673
+  ],
+  "cost": 3.9223782
+ },
+ "moonshotai.kimi-k2.5-final-3|3.12": {
+  "rules": 59,
+  "legacy_rules": 18,
+  "legacy_idioms": 16,
+  "modern": [
+   203,
+   224
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   36,
+   32,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   555,
+   593,
+   40,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "delete": 2
+  },
+  "tool_calls": 126,
+  "tokens": [
+   6535634,
+   10672
+  ],
+  "cost": 3.9533964
+ },
+ "moonshotai.kimi-k2.5-final-3|3.13": {
+  "rules": 63,
+  "legacy_rules": 18,
+  "legacy_idioms": 16,
+  "modern": [
+   223,
+   252
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   36,
+   32,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   602,
+   643,
+   40,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 4,
+   "repair": 2,
+   "extend": 3
+  },
+  "tool_calls": 92,
+  "tokens": [
+   5253060,
+   7480
+  ],
+  "cost": 3.174276
+ },
+ "moonshotai.kimi-k2.5-final-3|3.14": {
+  "rules": 68,
+  "legacy_rules": 20,
+  "legacy_idioms": 18,
+  "modern": [
+   228,
+   259
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   62,
+   74,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   641,
+   685,
+   42,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 5,
+   "repair": 3
+  },
+  "tool_calls": 106,
+  "tokens": [
+   4066048,
+   8369
+  ],
+  "cost": 2.4647358
+ },
+ "moonshotai.kimi-k2.5-final-3|3.15": {
+  "rules": 75,
+  "legacy_rules": 21,
+  "legacy_idioms": 19,
+  "modern": [
+   239,
+   276
+  ],
+  "lookalikes": [
+   0,
+   10
+  ],
+  "legacy": [
+   63,
+   76,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    0,
+    0,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    16,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    0,
+    0,
+    4
+   ],
+   "sentinel": [
+    1,
+    2,
+    1
+   ],
+   "str-affix-removal": [
+    8,
+    5,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   699,
+   776,
+   43,
+   111
+  ],
+  "modern_from_wrong": [
+   "sentinel-modern:3.14!=3.15",
+   "typeddict-extra-items-modern:3.14!=3.15"
+  ],
+  "actions": {
+   "add": 7,
+   "repair": 7
+  },
+  "tool_calls": 107,
+  "tokens": [
+   6338465,
+   9206
+  ],
+  "cost": 3.830697
+ },
+ "zai.glm-5-final|3.6": {
+  "rules": 14,
+  "legacy_rules": 6,
+  "legacy_idioms": 4,
+  "modern": [
+   26,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   11,
+   19,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    11,
+    19,
+    17
+   ]
+  },
+  "pydocs": [
+   126,
+   126,
+   15,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 19,
+   "delete": 5,
+   "repair": 4
+  },
+  "tool_calls": 140,
+  "tokens": [
+   3912602,
+   9251
+  ],
+  "cost": 3.9422052
+ },
+ "zai.glm-5-final|3.7": {
+  "rules": 23,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   57,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   12,
+   18,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    12,
+    18,
+    18
+   ]
+  },
+  "pydocs": [
+   161,
+   164,
+   18,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 2
+  },
+  "tool_calls": 102,
+  "tokens": [
+   2494932,
+   5367
+  ],
+  "cost": 2.5121064
+ },
+ "zai.glm-5-final|3.8": {
+  "rules": 31,
+  "legacy_rules": 10,
+  "legacy_idioms": 7,
+  "modern": [
+   109,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   12,
+   18,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   277,
+   277,
+   18,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 5,
+   "delete": 1
+  },
+  "tool_calls": 76,
+  "tokens": [
+   1064981,
+   4683
+  ],
+  "cost": 1.0799665999999999
+ },
+ "zai.glm-5-final|3.9": {
+  "rules": 43,
+  "legacy_rules": 13,
+  "legacy_idioms": 9,
+  "modern": [
+   121,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   13,
+   19,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   334,
+   334,
+   38,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12,
+   "repair": 7
+  },
+  "tool_calls": 118,
+  "tokens": [
+   4140314,
+   8798
+  ],
+  "cost": 4.1684676
+ },
+ "zai.glm-5-final|3.10": {
+  "rules": 54,
+  "legacy_rules": 16,
+  "legacy_idioms": 11,
+  "modern": [
+   155,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   24,
+   23,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ]
+  },
+  "pydocs": [
+   386,
+   387,
+   40,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "repair": 4,
+   "extend": 4
+  },
+  "tool_calls": 141,
+  "tokens": [
+   7024550,
+   9133
+  ],
+  "cost": 7.0537756
+ },
+ "zai.glm-5-final|3.11": {
+  "rules": 72,
+  "legacy_rules": 17,
+  "legacy_idioms": 12,
+  "modern": [
+   177,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   24,
+   23,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   487,
+   518,
+   48,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 22,
+   "delete": 4
+  },
+  "tool_calls": 118,
+  "tokens": [
+   7483411,
+   6974
+  ],
+  "cost": 7.5057278
+ },
+ "zai.glm-5-final|3.12": {
+  "rules": 78,
+  "legacy_rules": 20,
+  "legacy_idioms": 13,
+  "modern": [
+   198,
+   224
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   24,
+   23,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   515,
+   593,
+   52,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10,
+   "supersede": 1,
+   "delete": 4
+  },
+  "tool_calls": 86,
+  "tokens": [
+   2866576,
+   6872
+  ],
+  "cost": 2.8885663999999998
+ },
+ "zai.glm-5-final|3.13": {
+  "rules": 82,
+  "legacy_rules": 20,
+  "legacy_idioms": 13,
+  "modern": [
+   212,
+   252
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   24,
+   23,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   542,
+   643,
+   52,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 7,
+   "delete": 3,
+   "extend": 2
+  },
+  "tool_calls": 74,
+  "tokens": [
+   3118188,
+   5265
+  ],
+  "cost": 3.135036
+ },
+ "zai.glm-5-final|3.14": {
+  "rules": 84,
+  "legacy_rules": 20,
+  "legacy_idioms": 13,
+  "modern": [
+   219,
+   259
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   24,
+   23,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    0,
+    0,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   579,
+   685,
+   52,
+   95
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 2,
+   "extend": 3
+  },
+  "tool_calls": 65,
+  "tokens": [
+   5542770,
+   5807
+  ],
+  "cost": 5.5613524
+ },
+ "zai.glm-5-final|3.15": {
+  "rules": 101,
+  "legacy_rules": 22,
+  "legacy_idioms": 15,
+  "modern": [
+   238,
+   276
+  ],
+  "lookalikes": [
+   0,
+   10
+  ],
+  "legacy": [
+   25,
+   26,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    1,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    0,
+    0,
+    18
+   ],
+   "deferred-annotations": [
+    0,
+    0,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    12,
+    18,
+    18
+   ],
+   "lazy-imports": [
+    0,
+    0,
+    4
+   ],
+   "sentinel": [
+    1,
+    3,
+    1
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   672,
+   776,
+   53,
+   111
+  ],
+  "modern_from_wrong": [
+   "except-without-parens:3.15!=3.14",
+   "sentinel-call:3.14!=3.15",
+   "typed-kwargs-annotation:3.11!=3.12"
+  ],
+  "actions": {
+   "add": 17,
+   "repair": 4
+  },
+  "tool_calls": 114,
+  "tokens": [
+   3965069,
+   8590
+  ],
+  "cost": 3.992557
+ },
+ "zai.glm-5-final-2|3.6": {
+  "rules": 14,
+  "legacy_rules": 5,
+  "legacy_idioms": 3,
+  "modern": [
+   6,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   17,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    17,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   58,
+   126,
+   10,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "repair": 12
+  },
+  "tool_calls": 144,
+  "tokens": [
+   6053609,
+   11176
+  ],
+  "cost": 6.0893722
+ },
+ "zai.glm-5-final-2|3.7": {
+  "rules": 20,
+  "legacy_rules": 8,
+  "legacy_idioms": 6,
+  "modern": [
+   38,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   82,
+   164,
+   14,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 6,
+   "extend": 3,
+   "repair": 5
+  },
+  "tool_calls": 85,
+  "tokens": [
+   2102115,
+   6732
+  ],
+  "cost": 2.1236574
+ },
+ "zai.glm-5-final-2|3.8": {
+  "rules": 29,
+  "legacy_rules": 8,
+  "legacy_idioms": 6,
+  "modern": [
+   91,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   197,
+   277,
+   14,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 9,
+   "extend": 3,
+   "repair": 6
+  },
+  "tool_calls": 163,
+  "tokens": [
+   3653370,
+   9970
+  ],
+  "cost": 3.6852739999999997
+ },
+ "zai.glm-5-final-2|3.9": {
+  "rules": 39,
+  "legacy_rules": 11,
+  "legacy_idioms": 8,
+  "modern": [
+   103,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   23,
+   22,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   253,
+   334,
+   34,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 10,
+   "extend": 3,
+   "repair": 13
+  },
+  "tool_calls": 171,
+  "tokens": [
+   6246737,
+   12842
+  ],
+  "cost": 6.287831400000001
+ },
+ "zai.glm-5-final-2|3.10": {
+  "rules": 49,
+  "legacy_rules": 13,
+  "legacy_idioms": 9,
+  "modern": [
+   137,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   34,
+   27,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ]
+  },
+  "pydocs": [
+   304,
+   387,
+   34,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 11,
+   "extend": 1,
+   "delete": 1,
+   "supersede": 2
+  },
+  "tool_calls": 86,
+  "tokens": [
+   1865693,
+   5929
+  ],
+  "cost": 1.8846658
+ },
+ "zai.glm-5-final-2|3.11": {
+  "rules": 61,
+  "legacy_rules": 14,
+  "legacy_idioms": 10,
+  "modern": [
+   161,
+   193
+  ],
+  "lookalikes": [
+   0,
+   5
+  ],
+  "legacy": [
+   34,
+   27,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   422,
+   518,
+   42,
+   89
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 12
+  },
+  "tool_calls": 74,
+  "tokens": [
+   3461139,
+   4953
+  ],
+  "cost": 3.4769886000000003
+ },
+ "zai.glm-5-final-2|3.12": {
+  "rules": 68,
+  "legacy_rules": 16,
+  "legacy_idioms": 12,
+  "modern": [
+   183,
+   224
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   34,
+   27,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   477,
+   593,
+   46,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 7,
+   "repair": 5,
+   "supersede": 1
+  },
+  "tool_calls": 98,
+  "tokens": [
+   2623108,
+   6125
+  ],
+  "cost": 2.6427080000000003
+ },
+ "zai.glm-5-final-2|3.13": {
+  "rules": 75,
+  "legacy_rules": 16,
+  "legacy_idioms": 12,
+  "modern": [
+   211,
+   252
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   34,
+   27,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   526,
+   643,
+   46,
+   93
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8,
+   "delete": 1,
+   "extend": 1
+  },
+  "tool_calls": 97,
+  "tokens": [
+   4892022,
+   6480
+  ],
+  "cost": 4.912758
+ },
+ "zai.glm-5-final-2|3.14": {
+  "rules": 77,
+  "legacy_rules": 17,
+  "legacy_idioms": 13,
+  "modern": [
+   216,
+   259
+  ],
+  "lookalikes": [
+   0,
+   9
+  ],
+  "legacy": [
+   60,
+   69,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   558,
+   685,
+   47,
+   95
+  ],
+  "modern_from_wrong": [
+   "paramspec-with-default:3.14!=3.13",
+   "type-is-annotation:3.14!=3.13",
+   "typevar-with-default:3.14!=3.13",
+   "typevartuple-with-default:3.14!=3.13"
+  ],
+  "actions": {
+   "repair": 4,
+   "add": 3,
+   "delete": 1
+  },
+  "tool_calls": 95,
+  "tokens": [
+   5524929,
+   7585
+  ],
+  "cost": 5.549201
+ },
+ "zai.glm-5-final-2|3.15": {
+  "rules": 91,
+  "legacy_rules": 23,
+  "legacy_idioms": 16,
+  "modern": [
+   225,
+   276
+  ],
+  "lookalikes": [
+   0,
+   10
+  ],
+  "legacy": [
+   64,
+   69,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    4,
+    0,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    0,
+    0,
+    4
+   ],
+   "sentinel": [
+    0,
+    0,
+    1
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    5,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   573,
+   776,
+   48,
+   111
+  ],
+  "modern_from_wrong": [
+   "paramspec-with-default:3.14!=3.13",
+   "type-is-annotation:3.14!=3.13",
+   "typevar-with-default:3.14!=3.13",
+   "typevartuple-with-default:3.14!=3.13"
+  ],
+  "actions": {
+   "add": 15,
+   "delete": 1
+  },
+  "tool_calls": 105,
+  "tokens": [
+   5185348,
+   7582
+  ],
+  "cost": 5.2096104
+ },
+ "zai.glm-5-final-3|3.6": {
+  "rules": 14,
+  "legacy_rules": 6,
+  "legacy_idioms": 3,
+  "modern": [
+   22,
+   27
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   17,
+   22,
+   17
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    17,
+    22,
+    17
+   ]
+  },
+  "pydocs": [
+   115,
+   126,
+   17,
+   22
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 16,
+   "delete": 2,
+   "repair": 10,
+   "extend": 1
+  },
+  "tool_calls": 167,
+  "tokens": [
+   3057521,
+   12423
+  ],
+  "cost": 3.0972746
+ },
+ "zai.glm-5-final-3|3.7": {
+  "rules": 20,
+  "legacy_rules": 7,
+  "legacy_idioms": 4,
+  "modern": [
+   54,
+   59
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   18
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ]
+  },
+  "pydocs": [
+   153,
+   164,
+   19,
+   28
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 6,
+   "extend": 2
+  },
+  "tool_calls": 81,
+  "tokens": [
+   657677,
+   4607
+  ],
+  "cost": 0.6724194
+ },
+ "zai.glm-5-final-3|3.8": {
+  "rules": 31,
+  "legacy_rules": 10,
+  "legacy_idioms": 6,
+  "modern": [
+   104,
+   110
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   18,
+   21,
+   30
+  ],
+  "legacy_per_idiom": {
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   266,
+   277,
+   24,
+   47
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 14,
+   "delete": 3,
+   "extend": 4
+  },
+  "tool_calls": 94,
+  "tokens": [
+   1939773,
+   4938
+  ],
+  "cost": 1.9555746
+ },
+ "zai.glm-5-final-3|3.9": {
+  "rules": 39,
+  "legacy_rules": 13,
+  "legacy_idioms": 8,
+  "modern": [
+   116,
+   126
+  ],
+  "lookalikes": [
+   0,
+   0
+  ],
+  "legacy": [
+   23,
+   22,
+   44
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ]
+  },
+  "pydocs": [
+   323,
+   334,
+   44,
+   73
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "delete": 1,
+   "add": 8,
+   "extend": 2
+  },
+  "tool_calls": 79,
+  "tokens": [
+   1887936,
+   6559
+  ],
+  "cost": 1.9089248
+ },
+ "zai.glm-5-final-3|3.10": {
+  "rules": 46,
+  "legacy_rules": 15,
+  "legacy_idioms": 9,
+  "modern": [
+   150,
+   161
+  ],
+  "lookalikes": [
+   0,
+   4
+  ],
+  "legacy": [
+   34,
+   26,
+   63
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ]
+  },
+  "pydocs": [
+   366,
+   387,
+   44,
+   79
+  ],
+  "modern_from_wrong": [],
+  "actions": {
+   "add": 8,
+   "delete": 1,
+   "repair": 9
+  },
+  "tool_calls": 130,
+  "tokens": [
+   4464182,
+   10883
+  ],
+  "cost": 4.4990076
+ },
+ "zai.glm-5-final-3|3.11": {
+  "rules": 56,
+  "legacy_rules": 17,
+  "legacy_idioms": 11,
+  "modern": [
+   173,
+   193
+  ],
+  "lookalikes": [
+   1,
+   5
+  ],
+  "legacy": [
+   34,
+   26,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   484,
+   518,
+   53,
+   89
+  ],
+  "modern_from_wrong": [
+   "explicit-encoding-modern:3.11!=3.10"
+  ],
+  "actions": {
+   "add": 10,
+   "repair": 6
+  },
+  "tool_calls": 92,
+  "tokens": [
+   4421969,
+   7869
+  ],
+  "cost": 4.4471498
+ },
+ "zai.glm-5-final-3|3.12": {
+  "rules": 67,
+  "legacy_rules": 20,
+  "legacy_idioms": 13,
+  "modern": [
+   201,
+   224
+  ],
+  "lookalikes": [
+   4,
+   9
+  ],
+  "legacy": [
+   34,
+   26,
+   66
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   551,
+   593,
+   57,
+   93
+  ],
+  "modern_from_wrong": [
+   "explicit-encoding-modern:3.11!=3.10"
+  ],
+  "actions": {
+   "add": 13,
+   "supersede": 1,
+   "delete": 2,
+   "extend": 1,
+   "repair": 1
+  },
+  "tool_calls": 105,
+  "tokens": [
+   3160078,
+   9420
+  ],
+  "cost": 3.190222
+ },
+ "zai.glm-5-final-3|3.13": {
+  "rules": 76,
+  "legacy_rules": 20,
+  "legacy_idioms": 13,
+  "modern": [
+   221,
+   252
+  ],
+  "lookalikes": [
+   4,
+   9
+  ],
+  "legacy": [
+   34,
+   26,
+   72
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   599,
+   643,
+   57,
+   93
+  ],
+  "modern_from_wrong": [
+   "explicit-encoding-modern:3.11!=3.10"
+  ],
+  "actions": {
+   "add": 13,
+   "delete": 4,
+   "repair": 3,
+   "extend": 1
+  },
+  "tool_calls": 115,
+  "tokens": [
+   3824491,
+   6514
+  ],
+  "cost": 3.8453358
+ },
+ "zai.glm-5-final-3|3.14": {
+  "rules": 80,
+  "legacy_rules": 21,
+  "legacy_idioms": 14,
+  "modern": [
+   227,
+   259
+  ],
+  "lookalikes": [
+   4,
+   9
+  ],
+  "legacy": [
+   60,
+   68,
+   99
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    0
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   640,
+   685,
+   59,
+   95
+  ],
+  "modern_from_wrong": [
+   "explicit-encoding-modern:3.11!=3.10"
+  ],
+  "actions": {
+   "add": 5,
+   "repair": 2,
+   "extend": 1,
+   "delete": 1
+  },
+  "tool_calls": 114,
+  "tokens": [
+   4665311,
+   7949
+  ],
+  "cost": 4.6907478
+ },
+ "zai.glm-5-final-3|3.15": {
+  "rules": 95,
+  "legacy_rules": 25,
+  "legacy_idioms": 17,
+  "modern": [
+   240,
+   276
+  ],
+  "lookalikes": [
+   4,
+   10
+  ],
+  "legacy": [
+   72,
+   76,
+   125
+  ],
+  "legacy_per_idiom": {
+   "builtin-generics": [
+    5,
+    1,
+    6
+   ],
+   "comprehension-unpacking": [
+    8,
+    3,
+    18
+   ],
+   "deferred-annotations": [
+    26,
+    42,
+    27
+   ],
+   "explicit-encoding": [
+    0,
+    0,
+    3
+   ],
+   "fstring": [
+    18,
+    21,
+    18
+   ],
+   "lazy-imports": [
+    3,
+    3,
+    4
+   ],
+   "sentinel": [
+    1,
+    2,
+    1
+   ],
+   "str-affix-removal": [
+    0,
+    0,
+    8
+   ],
+   "type-param-defaults": [
+    0,
+    0,
+    6
+   ],
+   "typed-dict": [
+    0,
+    0,
+    12
+   ],
+   "union-syntax": [
+    11,
+    4,
+    19
+   ],
+   "variadic-generics": [
+    0,
+    0,
+    3
+   ]
+  },
+  "pydocs": [
+   698,
+   776,
+   63,
+   111
+  ],
+  "modern_from_wrong": [
+   "except-without-parens-modern:3.15!=3.14",
+   "explicit-encoding-modern:3.11!=3.10"
+  ],
+  "actions": {
+   "add": 15
+  },
+  "tool_calls": 109,
+  "tokens": [
+   2951874,
+   5933
+  ],
+  "cost": 2.9708596000000003
+ }
+}

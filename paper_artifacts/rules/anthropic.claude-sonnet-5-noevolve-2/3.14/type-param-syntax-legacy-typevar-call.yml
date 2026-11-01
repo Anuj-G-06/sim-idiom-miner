@@ -1,0 +1,19 @@
+
+id: type-param-syntax-legacy-typevar-call
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "explicit TypeVar()/TypeVarTuple()/ParamSpec() factory call assigned to a name"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: $NAME = $FACTORY($$$ARGS)
+  has:
+    field: right
+    kind: call
+    has:
+      field: function
+      kind: identifier
+      regex: '^(TypeVar|TypeVarTuple|ParamSpec)$'

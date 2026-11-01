@@ -1,0 +1,20 @@
+id: type-guard-typeguard
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard[T] used as a function's return annotation to define a user-defined type guard"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        nthChild: 1
+        regex: '^TypeGuard$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^TypeGuard$'
+    - kind: string_content
+      regex: '^TypeGuard\['

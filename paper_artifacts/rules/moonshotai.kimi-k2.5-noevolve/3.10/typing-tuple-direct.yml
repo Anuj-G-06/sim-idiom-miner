@@ -1,0 +1,11 @@
+id: typing-tuple-direct
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Tuple from typing import (legacy form)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: Tuple[$X]

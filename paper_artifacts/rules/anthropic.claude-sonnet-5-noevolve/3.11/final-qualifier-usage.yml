@@ -1,0 +1,26 @@
+id: final-qualifier-usage
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator or Final[...] / Final annotation marking something as unoverridable/unreassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: "^final$"
+    - kind: decorator
+      has:
+        kind: attribute
+        has:
+          field: attribute
+          kind: identifier
+          regex: "^final$"
+    - kind: type
+      has:
+        stopBy: end
+        kind: identifier
+        regex: "^Final$"

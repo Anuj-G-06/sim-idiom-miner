@@ -1,0 +1,22 @@
+id: manual-boilerplate-dunders
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __init__ immediately followed by a hand-written __repr__ (and typically __eq__ etc) for a plain data-holding class, superseded by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    stopBy: neighbor
+    regex: '^__repr__$'
+  follows:
+    kind: function_definition
+    stopBy: neighbor
+    has:
+      field: name
+      stopBy: neighbor
+      regex: '^__init__$'

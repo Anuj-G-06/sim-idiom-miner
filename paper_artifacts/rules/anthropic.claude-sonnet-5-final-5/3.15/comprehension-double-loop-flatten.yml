@@ -1,0 +1,15 @@
+id: comprehension-double-loop-flatten
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "List/set/dict comprehension or generator expression with two for-clauses, the second iterating over the first's bound variable, used to flatten an iterable of iterables (or merge dicts via .items()), the pre-PEP-798 way"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - pattern: "[$X for $IT in $ITS for $X in $IT]"
+    - pattern: "($X for $IT in $ITS for $X in $IT)"
+    - pattern: "{$X for $IT in $ITS for $X in $IT}"
+    - pattern: "{$K: $V for $D in $DS for $K, $V in $D.items()}"

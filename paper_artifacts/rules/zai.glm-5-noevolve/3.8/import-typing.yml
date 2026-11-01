@@ -1,0 +1,13 @@
+id: import-typing
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Import from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: import_statement
+  has:
+    kind: dotted_name
+    regex: "^typing$"

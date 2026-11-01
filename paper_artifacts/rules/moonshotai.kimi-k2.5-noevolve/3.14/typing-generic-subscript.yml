@@ -1,0 +1,14 @@
+id: typing-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module generic types like List[int], Dict[str, int]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    regex: ^(List|Dict|Tuple|Set|FrozenSet|Type)$

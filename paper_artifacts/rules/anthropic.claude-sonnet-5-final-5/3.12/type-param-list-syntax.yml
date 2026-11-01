@@ -1,0 +1,18 @@
+id: type-param-list-syntax
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "class or def statement with an inline [T] type parameter list declaring its generics, instead of a module-level TypeVar/ParamSpec/TypeVarTuple plus a Generic[...] base"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: type_parameters
+        kind: type_parameter
+    - kind: function_definition
+      has:
+        field: type_parameters
+        kind: type_parameter

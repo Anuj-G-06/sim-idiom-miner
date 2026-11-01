@@ -1,0 +1,21 @@
+id: literal-string-usage
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "typing.LiteralString used as a type annotation (or as a TypeVar bound), marking a value as composed only of string literals"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: identifier
+  regex: "^LiteralString$"
+  any:
+    - inside:
+        kind: type
+        stopBy: end
+    - inside:
+        kind: keyword_argument
+        stopBy: end
+        has:
+          field: name
+          regex: "^bound$"

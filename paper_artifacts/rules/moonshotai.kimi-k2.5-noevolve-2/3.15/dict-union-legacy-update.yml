@@ -1,0 +1,13 @@
+id: dict-union-legacy-update
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict update method - legacy way to merge dicts
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from:
+    - dict-union/pep-0584.rst
+rule:
+  kind: call
+  pattern: $A.update($B)

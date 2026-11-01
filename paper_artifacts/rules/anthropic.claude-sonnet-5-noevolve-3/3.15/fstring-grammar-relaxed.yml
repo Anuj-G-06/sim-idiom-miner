@@ -1,0 +1,15 @@
+id: fstring-grammar-relaxed
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string expression containing a nested string (quote reuse) or a comment, allowed by the relaxed PEP 701 grammar"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  has:
+    any:
+      - kind: string
+      - kind: comment
+    stopBy: end

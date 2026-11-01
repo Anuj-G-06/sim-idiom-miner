@@ -1,0 +1,14 @@
+id: type-param-syntax-generic-type-alias-explicit
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "a type alias declared with an explicit typing.TypeAlias annotation (optionally parameterized by a module-level TypeVar), the form replaced by the 'type' statement"
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    regex: '^(typing\.)?TypeAlias\b'

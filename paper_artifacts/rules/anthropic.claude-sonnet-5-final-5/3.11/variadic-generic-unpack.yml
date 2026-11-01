@@ -1,0 +1,35 @@
+id: variadic-generic-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Star-unpacking a TypeVarTuple or tuple type (e.g. Generic[DType, *Shape], Array[*Shape], *args: *Ts, Tuple[int, *Ts]), or the equivalent explicit Unpack[...] spelling, to parameterise a class, alias or Callable with an arbitrary number of types"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        stopBy: end
+        any:
+          - kind: splat_type
+          - kind: list_splat
+    - kind: subscript
+      all:
+        - has:
+            field: value
+            any:
+              - kind: identifier
+                regex: '^[A-Z]'
+              - kind: attribute
+                has: {field: attribute, regex: '^[A-Z]'}
+        - has: {kind: list_splat, stopBy: end}
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Unpack$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Unpack$'

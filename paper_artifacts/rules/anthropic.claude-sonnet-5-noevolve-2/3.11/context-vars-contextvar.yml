@@ -1,0 +1,13 @@
+id: context-vars-contextvar
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "contextvars module usage: ContextVar(...), copy_context(), or Context.run(...)"
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^ContextVar$)|(\.ContextVar$)|(^copy_context$)|(\.copy_context$)|(\.run$)'

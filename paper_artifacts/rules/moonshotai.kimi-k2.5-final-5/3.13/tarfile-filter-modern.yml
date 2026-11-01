@@ -1,0 +1,15 @@
+id: tarfile-filter-modern
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Tarfile extraction filters
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - kind: keyword_argument
+      has:
+        kind: identifier
+        regex: "^filter$"
+    - pattern: "$X.extraction_filter = $Y"

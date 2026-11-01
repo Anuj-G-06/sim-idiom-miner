@@ -1,0 +1,28 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a builtin/stdlib collection type directly, e.g. list[int], collections.abc.Iterable[int] (PEP 585)"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type|deque|defaultdict|ChainMap|OrderedDict|Counter)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type|deque|defaultdict|ChainMap|OrderedDict|Counter)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: '^(collections|contextlib|re)\.'
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: '^(collections|contextlib|re)\.'

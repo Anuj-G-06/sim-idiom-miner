@@ -1,0 +1,15 @@
+id: type-guard-modern
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: User-defined type guards with TypeGuard
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^TypeGuard$"
+    - pattern: TypeGuard[$T]

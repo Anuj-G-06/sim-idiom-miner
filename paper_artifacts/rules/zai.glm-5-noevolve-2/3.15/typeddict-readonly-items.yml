@@ -1,0 +1,19 @@
+id: typeddict-readonly-items
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: TypedDict with readonly items
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: "^TypedDict$"
+    - has:
+        kind: argument_list
+        regex: "readonly="

@@ -1,0 +1,32 @@
+id: dict-merge-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict.update(...), {**d1, **d2} unpacking, dict(d1, **d2), or ChainMap(...) used to merge mappings before the `|`/`|=` operators existed"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: '^update$'
+    - kind: dictionary
+      has:
+        kind: dictionary_splat
+    - kind: call
+      all:
+        - has:
+            field: function
+            regex: '^dict$'
+        - has:
+            kind: dictionary_splat
+    - kind: call
+      has:
+        field: function
+        regex: '^ChainMap$'

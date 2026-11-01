@@ -1,0 +1,49 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Use | operator to merge dicts (d1 | d2, d1 |= d2)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    # Dict literal on left side
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^\|$'
+        - has:
+            field: left
+            kind: dictionary
+    # Attribute on left side (like self.attrs | other)
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^\|$'
+        - has:
+            field: left
+            kind: attribute
+        - not:
+            inside:
+              kind: type
+    # Identifier on left side - must have underscore or longer name
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^\|$'
+        - has:
+            field: left
+            kind: identifier
+            regex: '_|^[a-z]{3,}$|^[a-z]+[0-9]'
+        - not:
+            inside:
+              kind: type
+    # Augmented assignment |=
+    - kind: augmented_assignment
+      has:
+        field: operator
+        regex: '^\|=$'

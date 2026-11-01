@@ -1,0 +1,14 @@
+id: type-form
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: TypeForm for runtime type representation
+  modern_from: "3.14"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: ^TypeForm$

@@ -1,0 +1,43 @@
+id: generic-class-explicit-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Generic class declared by subclassing Generic[...] (with type parameters allocated separately via TypeVar/ParamSpec/TypeVarTuple), the pre-PEP-695 way to parameterize a class"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  all:
+    - not:
+        has:
+          field: type_parameters
+          kind: type_parameter
+    - has:
+        field: superclasses
+        kind: argument_list
+        has:
+          any:
+            - kind: generic_type
+              has:
+                kind: identifier
+                regex: '^Generic$'
+            - kind: subscript
+              has:
+                field: value
+                kind: identifier
+                regex: '^Generic$'
+            - kind: generic_type
+              has:
+                kind: attribute
+                has:
+                  field: attribute
+                  regex: '^Generic$'
+            - kind: subscript
+              has:
+                field: value
+                kind: attribute
+                has:
+                  field: attribute
+                  regex: '^Generic$'

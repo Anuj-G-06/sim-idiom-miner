@@ -1,0 +1,15 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Using dict() or ChainMap for merging dicts
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      pattern: dict($DICT, $$$OTHERS)
+    - kind: call
+      pattern: ChainMap($$$DICTS)

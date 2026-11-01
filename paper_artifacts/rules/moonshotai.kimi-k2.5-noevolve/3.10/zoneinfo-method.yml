@@ -1,0 +1,12 @@
+id: zoneinfo-method
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.no_cache or ZoneInfo.from_file methods
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: ZoneInfo.no_cache($X)
+    - pattern: ZoneInfo.from_file($X)

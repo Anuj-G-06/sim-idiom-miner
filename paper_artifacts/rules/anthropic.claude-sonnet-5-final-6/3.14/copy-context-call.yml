@@ -1,0 +1,13 @@
+id: copy-context-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "contextvars.copy_context() call to snapshot/run code in a Context"
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "(^|\\.)copy_context$"

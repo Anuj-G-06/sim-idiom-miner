@@ -1,0 +1,11 @@
+id: dict-union-assignment
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary union augmented assignment d1 |= d2
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: assignment
+  regex: "\\|="

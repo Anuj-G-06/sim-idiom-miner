@@ -1,0 +1,21 @@
+id: builtin-generics-typing-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting the typing module's generic alias instead of the builtin type, e.g. typing.List[str]"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|Deque|Counter|OrderedDict|ChainMap)$'
+        nth_child: 1
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict|Deque|Counter|OrderedDict|ChainMap)$'

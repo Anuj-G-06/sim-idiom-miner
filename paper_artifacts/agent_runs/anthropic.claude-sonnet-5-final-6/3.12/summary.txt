@@ -1,0 +1,210 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: python_tool
+
+Tool #14: python_tool
+
+Tool #15: evaluate_rules
+
+Tool #16: evaluate_rules
+
+Tool #17: evaluate_rules
+
+Tool #18: evaluate_rules
+
+Tool #19: evaluate_rules
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: evaluate_rules
+
+Tool #24: python_tool
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: ast_grep
+
+Tool #30: ast_grep
+
+Tool #31: python_tool
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+
+Tool #34: file_read
+
+Tool #35: python_tool
+
+Tool #36: python_tool
+
+Tool #37: python_tool
+
+Tool #38: python_tool
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+
+Tool #45: add_rule
+
+Tool #46: run_rules
+
+Tool #47: add_rule
+
+Tool #48: evaluate_rules
+
+Tool #49: python_tool
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: add_rule
+
+Tool #53: add_rule
+
+Tool #54: evaluate_rules
+Now let's handle typed-kwargs, override-decorator, and tarfile-filter.
+Tool #55: add_rule
+
+Tool #56: add_rule
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: add_rule
+
+Tool #60: add_rule
+
+Tool #61: evaluate_rules
+
+Tool #62: evaluate_rules
+
+Tool #63: evaluate_rules
+
+Tool #64: ast_grep
+That part works. Let's test the second condition alone.
+Tool #65: ast_grep
+
+Tool #66: ast_grep
+Now let's fix the actual rule.
+Tool #67: modify_rule
+
+Tool #68: evaluate_rules
+All 5 brand-new idioms are done. Now let's tackle type-param-syntax, the most complex one.
+Tool #69: add_rule
+
+Tool #70: add_rule
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+Now let's fix and re-add.
+Tool #73: delete_rule
+It wasn't added since it errored. Let's add the corrected version.
+Tool #74: add_rule
+
+Tool #75: evaluate_rules
+
+Tool #76: add_rule
+
+Tool #77: evaluate_rules
+
+Tool #78: modify_rule
+
+Tool #79: evaluate_rules
+
+Tool #80: evaluate_rules
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: evaluate_rules
+
+Tool #84: python_tool
+
+Tool #85: python_tool
+
+Tool #86: compile_rules
+All rules compile cleanly. Let's do a final check of the full idiom list to make sure every idiom in the prompt is accounted for.
+Tool #87: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.12, which introduces six brand-new idioms (none of which had any rules yet) and causes one existing idiom's modern form to become legacy.
+
+**Added (new idioms, no prior rules existed):**
+- `type-param-bracket-syntax` + `type-alias-statement` (type-param-syntax, PEP 695) — the new `class C[T]:`/`def f[T](...)` syntax and the `type X = ...` statement.
+- `generic-base-class-declaration` (type-param-syntax, legacy) — `class C(Generic[T])`/`class C(Protocol[T])`, the pre-695 way to parameterize a class, now legacy as of 3.12.
+- `buffer-protocol-dunder-method` + `buffer-protocol-abc-usage` (PEP 688) — `__buffer__`/`__release_buffer__` and `collections.abc.Buffer` usage. No legacy form (buffer support was previously C-only).
+- `typed-kwargs-unpack` (PEP 692) — `**kwargs: Unpack[SomeTypedDict]`. No legacy form.
+- `override-decorator-usage` (PEP 698) — `@override`. No legacy form.
+- `fstring-quote-reuse` + `fstring-multiline-expression` (PEP 701) — f-strings whose expression part reuses the outer quote, or contains a comment/backslash/newline, all unparseable before 3.12. No legacy form.
+- `tarfile-extraction-filter-call` + `tarfile-extraction-filter-attribute` (PEP 706) — `extract(filter=...)`, `.extraction_filter`, and the `data_filter`/`tar_filter`/`fully_trusted_filter` functions. No legacy form (the old bare call isn't a distinct enough shape to single out).
+
+**Superseded:**
+- `type-alias-explicit` (`Name: TypeAlias = ...`): PEP 695 explicitly deprecates `typing.TypeAlias` in favor of the `type` statement, so this rule's `idiom_id` was reassigned from `type-alias` to `type-param-syntax` with `legacy_from: "3.12"` (mirroring how `Optional`/`List[int]` moved to `union-syntax`/`builtin-generics`).
+
+**Deliberately left unchanged:** plain `TypeVar()`/`ParamSpec()`/`TypeVarTuple()` declarations, and generic functions implicitly parameterized by a module-level `TypeVar` (type-param-syntax's own `legacy_02` example) — these remain legitimate, pervasive patterns outside of PEP 695's bracket syntax (back-compat, module-wide reuse), so marking them broadly legacy would violate "not every piece of code that could have used the idiom." `compile_rules` and `evaluate_rules` confirm all idioms now have correct, working rules.## Summary
+
+I brought the rule set up to date for Python 3.12, which introduces six brand-new idioms (none of which had any rules yet) and causes one existing idiom's modern form to become legacy.
+
+**Added (new idioms, no prior rules existed):**
+- `type-param-bracket-syntax` + `type-alias-statement` (type-param-syntax, PEP 695) — the new `class C[T]:`/`def f[T](...)` syntax and the `type X = ...` statement.
+- `generic-base-class-declaration` (type-param-syntax, legacy) — `class C(Generic[T])`/`class C(Protocol[T])`, the pre-695 way to parameterize a class, now legacy as of 3.12.
+- `buffer-protocol-dunder-method` + `buffer-protocol-abc-usage` (PEP 688) — `__buffer__`/`__release_buffer__` and `collections.abc.Buffer` usage. No legacy form (buffer support was previously C-only).
+- `typed-kwargs-unpack` (PEP 692) — `**kwargs: Unpack[SomeTypedDict]`. No legacy form.
+- `override-decorator-usage` (PEP 698) — `@override`. No legacy form.
+- `fstring-quote-reuse` + `fstring-multiline-expression` (PEP 701) — f-strings whose expression part reuses the outer quote, or contains a comment/backslash/newline, all unparseable before 3.12. No legacy form.
+- `tarfile-extraction-filter-call` + `tarfile-extraction-filter-attribute` (PEP 706) — `extract(filter=...)`, `.extraction_filter`, and the `data_filter`/`tar_filter`/`fully_trusted_filter` functions. No legacy form (the old bare call isn't a distinct enough shape to single out).
+
+**Superseded:**
+- `type-alias-explicit` (`Name: TypeAlias = ...`): PEP 695 explicitly deprecates `typing.TypeAlias` in favor of the `type` statement, so this rule's `idiom_id` was reassigned from `type-alias` to `type-param-syntax` with `legacy_from: "3.12"` (mirroring how `Optional`/`List[int]` moved to `union-syntax`/`builtin-generics`).
+
+**Deliberately left unchanged:** plain `TypeVar()`/`ParamSpec()`/`TypeVarTuple()` declarations, and generic functions implicitly parameterized by a module-level `TypeVar` (type-param-syntax's own `legacy_02` example) — these remain legitimate, pervasive patterns outside of PEP 695's bracket syntax (back-compat, module-wide reuse), so marking them broadly legacy would violate "not every piece of code that could have used the idiom." `compile_rules` and `evaluate_rules` confirm all idioms now have correct, working rules.
+
+usage {"inputTokens": 7693805, "outputTokens": 59871, "totalTokens": 7753676}

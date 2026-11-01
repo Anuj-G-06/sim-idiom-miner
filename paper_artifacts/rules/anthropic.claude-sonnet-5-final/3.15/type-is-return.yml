@@ -1,0 +1,16 @@
+id: type-is-return
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "TypeIs[...] used as a function's return type annotation to declare a user-defined type-narrowing function, including as a quoted forward reference"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^TypeIs\['
+    - kind: subscript
+      regex: '^TypeIs\['
+    - kind: string
+      regex: "^[\"']TypeIs\\["

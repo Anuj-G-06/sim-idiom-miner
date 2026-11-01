@@ -1,0 +1,13 @@
+id: numeric-underscores
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "numeric literal with underscores as digit-group separators (10_000_000.0, 0xCAFE_F00D)"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  any:
+    - kind: integer
+    - kind: float
+  regex: '_'

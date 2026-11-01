@@ -1,0 +1,17 @@
+id: protocol-legacy
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: ABC-based interface patterns (legacy)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      any:
+        - kind: identifier
+          regex: ^(Sized|Iterable|Iterator|Callable|Hashable|Container|Collection|Mapping|MutableMapping|Sequence|MutableSequence|Set|MutableSet)

@@ -1,0 +1,20 @@
+id: text-encoding-function
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Using io.text_encoding() to handle encoding parameter
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: attribute
+        has:
+          kind: identifier
+          regex: "^text_encoding$"
+    - kind: call
+      has:
+        kind: attribute
+        regex: "io\\.text_encoding"

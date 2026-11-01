@@ -1,0 +1,11 @@
+id: type-form-subscript
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: TypeForm type annotation
+  modern_from: "3.13"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  kind: subscript
+  regex: "^TypeForm\\["

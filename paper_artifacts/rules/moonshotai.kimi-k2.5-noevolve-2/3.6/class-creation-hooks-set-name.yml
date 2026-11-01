@@ -1,0 +1,13 @@
+id: class-creation-hooks-set-name
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ hook for descriptor initialization
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt, class-creation-hooks/modern_02.py]
+rule:
+  kind: function_definition
+  has:
+    kind: identifier
+    regex: __set_name__

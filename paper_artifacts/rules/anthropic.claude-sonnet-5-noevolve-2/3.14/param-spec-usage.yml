@@ -1,0 +1,23 @@
+
+id: param-spec-usage
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "ParamSpec declaration/use (P = ParamSpec('P'), P.args/P.kwargs, Concatenate)"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - pattern: $NAME = ParamSpec($$$ARGS)
+    - kind: attribute
+      has:
+        field: attribute
+        regex: '^(args|kwargs)$'
+    - kind: generic_type
+      regex: '^Concatenate\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Concatenate$'

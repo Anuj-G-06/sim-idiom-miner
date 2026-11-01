@@ -1,0 +1,22 @@
+id: union-syntax-modern
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using | operator (X | Y, X | None)
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+  note: Matches X | Y as binary_operator in type context
+rule:
+  any:
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: "^\\|$"
+    - kind: binary_operator
+      pattern: $A | None
+    - kind: binary_operator
+      pattern: None | $A
+constraints:
+  A:
+    kind: identifier

@@ -1,0 +1,15 @@
+id: numeric-underscores
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in numeric literals for digit grouping
+  modern_from: "3.6"
+  derived_from:
+    - numeric-underscores/pep-0515.rst
+rule:
+  any:
+    - kind: integer
+      regex: "_"
+    - kind: float
+      regex: "_"

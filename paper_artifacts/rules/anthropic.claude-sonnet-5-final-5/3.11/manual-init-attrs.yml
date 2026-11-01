@@ -1,0 +1,29 @@
+id: manual-init-attrs
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written __init__ that just copies a parameter onto a same-named instance attribute, the boilerplate the dataclass() decorator generates for you
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: name
+        regex: '^__init__$'
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: expression_statement
+          has:
+            pattern: self.$A = $A
+    - not:
+        inside:
+          kind: decorated_definition
+          stopBy: end
+          has:
+            kind: decorator
+            regex: 'dataclass'

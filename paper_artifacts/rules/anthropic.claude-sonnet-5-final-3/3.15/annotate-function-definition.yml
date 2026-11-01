@@ -1,0 +1,13 @@
+id: annotate-function-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "a hand-written __annotate__(format) method/function, the PEP 649 lazy-annotation-evaluation protocol"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__annotate__$'

@@ -1,0 +1,758 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: ast_grep
+
+Tool #21: ast_grep
+
+Tool #22: ast_grep
+
+Tool #23: file_read
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+Good, this works well. Let's check union-syntax examples themselves and other idioms' modern examples don't get mismatched.
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: file_read
+
+Tool #131: file_read
+
+Tool #132: file_read
+
+Tool #133: file_read
+
+Tool #134: file_read
+
+Tool #135: ast_grep
+
+Tool #136: ast_grep
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: file_read
+
+Tool #140: file_read
+
+Tool #141: file_read
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: file_read
+
+Tool #145: file_read
+
+Tool #146: file_read
+
+Tool #147: file_read
+
+Tool #148: file_read
+
+Tool #149: file_read
+
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: file_read
+
+Tool #153: ast_grep
+
+Tool #154: ast_grep
+
+Tool #155: ast_grep
+
+Tool #156: file_read
+
+Tool #157: file_read
+
+Tool #158: file_read
+
+Tool #159: file_read
+
+Tool #160: file_read
+
+Tool #161: file_read
+
+Tool #162: file_read
+
+Tool #163: file_read
+
+Tool #164: file_read
+
+Tool #165: file_read
+
+Tool #166: file_read
+
+Tool #167: file_read
+
+Tool #168: file_read
+
+Tool #169: file_read
+
+Tool #170: file_read
+
+Tool #171: file_read
+
+Tool #172: file_read
+
+Tool #173: file_read
+
+Tool #174: file_read
+
+Tool #175: file_read
+
+Tool #176: file_read
+
+Tool #177: file_read
+
+Tool #178: ast_grep
+
+Tool #179: ast_grep
+
+Tool #180: ast_grep
+
+Tool #181: ast_grep
+
+Tool #182: ast_grep
+
+Tool #183: ast_grep
+
+Tool #184: ast_grep
+
+Tool #185: ast_grep
+
+Tool #186: file_read
+
+Tool #187: file_read
+
+Tool #188: python_tool
+
+Tool #189: ast_grep
+
+Tool #190: file_read
+
+Tool #191: file_read
+
+Tool #192: file_read
+
+Tool #193: file_read
+
+Tool #194: python_tool
+
+Tool #195: python_tool
+
+Tool #196: ast_grep
+
+Tool #197: ast_grep
+
+Tool #198: ast_grep
+
+Tool #199: ast_grep
+
+Tool #200: file_read
+
+Tool #201: file_read
+
+Tool #202: file_read
+
+Tool #203: file_read
+
+Tool #204: file_read
+
+Tool #205: file_read
+
+Tool #206: file_read
+
+Tool #207: ast_grep
+
+Tool #208: ast_grep
+
+Tool #209: ast_grep
+
+Tool #210: ast_grep
+
+Tool #211: ast_grep
+
+Tool #212: ast_grep
+
+Tool #213: ast_grep
+
+Tool #214: ast_grep
+
+Tool #215: ast_grep
+
+Tool #216: ast_grep
+Good, all shapes confirmed. Now let's finalize and write all the rules in batches.
+Tool #217: add_rule
+
+Tool #218: add_rule
+
+Tool #219: add_rule
+
+Tool #220: add_rule
+
+Tool #221: add_rule
+Good to know — modern_from must be within the 3.0–3.15 enum. Let me fix those two.
+Tool #222: add_rule
+
+Tool #223: add_rule
+Now let's continue with protocol, positional-only-params, builtin-generics.
+Tool #224: add_rule
+
+Tool #225: add_rule
+
+Tool #226: add_rule
+
+Tool #227: add_rule
+
+Tool #228: add_rule
+
+Tool #229: add_rule
+
+Tool #230: add_rule
+
+Tool #231: add_rule
+
+Tool #232: add_rule
+
+Tool #233: add_rule
+
+Tool #234: add_rule
+
+Tool #235: add_rule
+
+Tool #236: add_rule
+
+Tool #237: add_rule
+
+Tool #238: add_rule
+
+Tool #239: add_rule
+
+Tool #240: ast_grep
+Now let's add this fixed version and continue with the remaining idioms.
+Tool #241: add_rule
+
+Tool #242: add_rule
+
+Tool #243: add_rule
+
+Tool #244: add_rule
+
+Tool #245: add_rule
+
+Tool #246: add_rule
+
+Tool #247: add_rule
+Now self-type, literal-string, dataclass-transform, buffer-protocol, typed-kwargs.
+Tool #248: add_rule
+
+Tool #249: add_rule
+
+Tool #250: add_rule
+
+Tool #251: add_rule
+
+Tool #252: add_rule
+
+Tool #253: add_rule
+
+Tool #254: add_rule
+
+Tool #255: add_rule
+
+Tool #256: add_rule
+
+Tool #257: add_rule
+
+Tool #258: add_rule
+
+Tool #259: add_rule
+
+Tool #260: add_rule
+
+Tool #261: add_rule
+
+Tool #262: add_rule
+
+Tool #263: add_rule
+
+Tool #264: add_rule
+
+Tool #265: add_rule
+
+Tool #266: add_rule
+
+Tool #267: add_rule
+
+Tool #268: add_rule
+
+Tool #269: add_rule
+
+Tool #270: add_rule
+
+Tool #271: add_rule
+
+Tool #272: ast_grep
+
+Tool #273: ast_grep
+
+Tool #274: ast_grep
+
+Tool #275: ast_grep
+Works well and also naturally covers the `except*` star variant. Let's add this and the parenthesized legacy rule.
+Tool #276: add_rule
+
+Tool #277: file_read
+
+Tool #278: ast_grep
+
+Tool #279: add_rule
+
+Tool #280: add_rule
+
+Tool #281: add_rule
+
+Tool #282: add_rule
+
+Tool #283: add_rule
+
+Tool #284: add_rule
+
+Tool #285: add_rule
+Now dict-union, exception-groups, async-generators, context-vars, breakpoint, str-affix-removal, exception-notes, template-strings, class-creation-hooks, dataclasses, zoneinfo, explicit-encoding, tarfile-filter.
+Tool #286: add_rule
+
+Tool #287: add_rule
+
+Tool #288: add_rule
+
+Tool #289: add_rule
+
+Tool #290: add_rule
+
+Tool #291: ast_grep
+
+Tool #292: ast_grep
+
+Tool #293: modify_rule
+
+Tool #294: add_rule
+
+Tool #295: add_rule
+
+Tool #296: add_rule
+
+Tool #297: add_rule
+
+Tool #298: add_rule
+
+Tool #299: add_rule
+
+Tool #300: add_rule
+
+Tool #301: add_rule
+
+Tool #302: add_rule
+
+Tool #303: add_rule
+
+Tool #304: add_rule
+
+Tool #305: add_rule
+
+Tool #306: add_rule
+
+Tool #307: add_rule
+
+Tool #308: add_rule
+
+Tool #309: ast_grep
+
+Tool #310: add_rule
+Now let's compile all rules and check for errors.
+Tool #311: compile_rules
+All 69 rules compile. Now let's run evaluate_rules to see how well they actually perform against the examples, and fix any issues.
+Tool #312: evaluate_rules
+
+Tool #313: ast_grep
+
+Tool #314: ast_grep
+
+Tool #315: ast_grep
+
+Tool #316: ast_grep
+
+Tool #317: modify_rule
+
+Tool #318: modify_rule
+
+Tool #319: modify_rule
+
+Tool #320: modify_rule
+
+Tool #321: modify_rule
+
+Tool #322: modify_rule
+
+Tool #323: modify_rule
+Now let's fix the generic_type/subscript duality across the affected rules.
+Tool #324: modify_rule
+
+Tool #325: modify_rule
+
+Tool #326: modify_rule
+
+Tool #327: modify_rule
+
+Tool #328: modify_rule
+
+Tool #329: modify_rule
+
+Tool #330: modify_rule
+
+Tool #331: modify_rule
+
+Tool #332: modify_rule
+
+Tool #333: modify_rule
+
+Tool #334: modify_rule
+
+Tool #335: modify_rule
+Now let's fix remaining issues: buffer-protocol, self-type cross-matches, exception-groups coverage, explicit-encoding, tarfile-filter, type-param-defaults ERROR-node forms, zoneinfo, context-vars remaining.
+Tool #336: file_read
+
+Tool #337: file_read
+
+Tool #338: file_read
+
+Tool #339: file_read
+
+Tool #340: file_read
+
+Tool #341: file_read
+
+Tool #342: file_read
+
+Tool #343: file_read
+
+Tool #344: modify_rule
+
+Tool #345: modify_rule
+
+Tool #346: modify_rule
+
+Tool #347: modify_rule
+
+Tool #348: modify_rule
+
+Tool #349: modify_rule
+Now let's re-run evaluate_rules to see overall progress.
+Tool #350: evaluate_rules
+
+Tool #351: file_read
+
+Tool #352: file_read
+
+Tool #353: file_read
+
+Tool #354: file_read
+
+Tool #355: file_read
+
+Tool #356: file_read
+
+Tool #357: file_read
+
+Tool #358: modify_rule
+
+Tool #359: modify_rule
+
+Tool #360: modify_rule
+
+Tool #361: modify_rule
+Now let's add a couple more targeted fixes (buffer-protocol isinstance case, builtin-generics cross-match note) and finalize with compile_rules.
+Tool #362: modify_rule
+Now let's run compile_rules once more to confirm everything is valid.
+Tool #363: compile_rules
+All 69 rules compile cleanly. Let's do a final evaluate pass to confirm the fixes landed well.
+Tool #364: evaluate_rules
+
+Tool #365: notebook
+## Summary
+
+Starting from an empty rule set, I built a complete rule set for Python 3.14 covering all 45 idioms (69 rules total, all passing `compile_rules`).
+
+**Approach:**
+1. Read each idiom's PEP(s) and example files, used `ast-grep --debug-query=ast/cst` to see how tree-sitter actually parses each shape (annotations use a `type` wrapper node and `generic_type` kind, but the *same* subscript outside annotation context, e.g. a base class or bare expression, parses as plain `subscript` — this tripped up many first drafts and had to be fixed by matching both kinds).
+2. For every idiom, added a modern rule (and a legacy rule only where the PEP genuinely replaces an older, distinctly-shaped form — e.g. `Optional[X]`/`Union[X,Y]` for `union-syntax`, `# type:` comments for `type-hints`/`variable-annotations`, `.update()`/`ChainMap` for `dict-union`, `ParamSpec`-less `Callable[..., R]` for `param-spec`, explicit `TypeVar()`/`Generic[...]` for `type-param-syntax`, `threading.local` for `context-vars`, `pdb.set_trace()` for `breakpoint`, manual `__aiter__`/`__anext__` for `async-generators`, manual dunder boilerplate/`namedtuple` for `dataclasses`, `%`/`.format()` for `fstring`, parenthesized `except (A, B):` for `except-without-parens`, `from __future__ import annotations` for `deferred-annotations`, etc.). Idioms that only add new capability (positional-only params, literal types, typed dict, final, annotated, type guard, Required/NotRequired, literal string, dataclass-transform, buffer protocol, typed kwargs, type-param-defaults, override, fstring-grammar, deprecated, readonly-items, type-is, pattern-matching, exception-groups/notes, template-strings, class-creation-hooks, zoneinfo, explicit-encoding, tarfile-filter) got modern-only rules, per the instructions.
+3. Verified every rule against its own idiom's examples and cross-checked against others via `evaluate_rules`, fixing real bugs along the way (e.g. `has:` with a `field:` alone isn't a positive matcher; `kind: call` conflicting with a `pattern:` whose root is actually `assignment`; needing `any:[generic_type, subscript]` pairs everywhere a typing construct can appear both inside and outside an annotation).
+4. One construct — PEP 696's new `class Foo[T = int]:` default-type-parameter bracket syntax — produces `ERROR` nodes in the bundled tree-sitter-python grammar even though it's valid in CPython 3.14, so per the rules I did **not** write a rule matching that shape; `type-param-defaults` only covers the pre-existing `TypeVar(..., default=...)` factory-call spelling.
+
+Remaining known gaps (acceptable per "not a linter" guidance, mostly single contrived PEP-text snippets rather than real code shapes): forward-referenced string annotations (e.g. `"TypeGuard[Person]"`), a handful of bare top-level `int | str == ...` demonstration lines in `union-syntax`, and a few `walrus`/`dataclasses` legacy examples whose "shape" spans arbitrarily different control flow with no common structural signature.
+
+Final state: 69 rules, all valid; `evaluate_rules` shows every idiom's modern and legacy rules matching the large majority (usually all or nearly all) of its examples, with cross-idiom matches being expected overlap (shared syntax like `|`, `Generic[...]`, or the foundational `type-hints` annotation shape underlying almost every other typing PEP).## Summary
+
+Starting from an empty rule set, I built a complete rule set for Python 3.14 covering all 45 idioms (69 rules total, all passing `compile_rules`).
+
+**Approach:**
+1. Read each idiom's PEP(s) and example files, used `ast-grep --debug-query=ast/cst` to see how tree-sitter actually parses each shape (annotations use a `type` wrapper node and `generic_type` kind, but the *same* subscript outside annotation context, e.g. a base class or bare expression, parses as plain `subscript` — this tripped up many first drafts and had to be fixed by matching both kinds).
+2. For every idiom, added a modern rule (and a legacy rule only where the PEP genuinely replaces an older, distinctly-shaped form — e.g. `Optional[X]`/`Union[X,Y]` for `union-syntax`, `# type:` comments for `type-hints`/`variable-annotations`, `.update()`/`ChainMap` for `dict-union`, `ParamSpec`-less `Callable[..., R]` for `param-spec`, explicit `TypeVar()`/`Generic[...]` for `type-param-syntax`, `threading.local` for `context-vars`, `pdb.set_trace()` for `breakpoint`, manual `__aiter__`/`__anext__` for `async-generators`, manual dunder boilerplate/`namedtuple` for `dataclasses`, `%`/`.format()` for `fstring`, parenthesized `except (A, B):` for `except-without-parens`, `from __future__ import annotations` for `deferred-annotations`, etc.). Idioms that only add new capability (positional-only params, literal types, typed dict, final, annotated, type guard, Required/NotRequired, literal string, dataclass-transform, buffer protocol, typed kwargs, type-param-defaults, override, fstring-grammar, deprecated, readonly-items, type-is, pattern-matching, exception-groups/notes, template-strings, class-creation-hooks, zoneinfo, explicit-encoding, tarfile-filter) got modern-only rules, per the instructions.
+3. Verified every rule against its own idiom's examples and cross-checked against others via `evaluate_rules`, fixing real bugs along the way (e.g. `has:` with a `field:` alone isn't a positive matcher; `kind: call` conflicting with a `pattern:` whose root is actually `assignment`; needing `any:[generic_type, subscript]` pairs everywhere a typing construct can appear both inside and outside an annotation).
+4. One construct — PEP 696's new `class Foo[T = int]:` default-type-parameter bracket syntax — produces `ERROR` nodes in the bundled tree-sitter-python grammar even though it's valid in CPython 3.14, so per the rules I did **not** write a rule matching that shape; `type-param-defaults` only covers the pre-existing `TypeVar(..., default=...)` factory-call spelling.
+
+Remaining known gaps (acceptable per "not a linter" guidance, mostly single contrived PEP-text snippets rather than real code shapes): forward-referenced string annotations (e.g. `"TypeGuard[Person]"`), a handful of bare top-level `int | str == ...` demonstration lines in `union-syntax`, and a few `walrus`/`dataclasses` legacy examples whose "shape" spans arbitrarily different control flow with no common structural signature.
+
+Final state: 69 rules, all valid; `evaluate_rules` shows every idiom's modern and legacy rules matching the large majority (usually all or nearly all) of its examples, with cross-idiom matches being expected overlap (shared syntax like `|`, `Generic[...]`, or the foundational `type-hints` annotation shape underlying almost every other typing PEP).
+
+usage {"inputTokens": 20795080, "outputTokens": 116972, "totalTokens": 20912052}

@@ -1,0 +1,14 @@
+id: type-alias-legacy
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Type alias as simple assignment without TypeAlias annotation
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  pattern: "$ALIAS = $TYPE"
+utils:
+  isUpperCase:
+    regex: "^[A-Z][a-zA-Z0-9_]*$"

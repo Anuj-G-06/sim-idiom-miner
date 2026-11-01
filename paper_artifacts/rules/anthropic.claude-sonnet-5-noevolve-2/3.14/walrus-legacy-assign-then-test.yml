@@ -1,0 +1,25 @@
+
+id: walrus-legacy-assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "assign a name then immediately test it in the following 'if NAME:'"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - pattern:
+        context: |
+          if True:
+              $NAME = $EXPR
+              if $NAME:
+                  $$$BODY
+        selector: block
+    - pattern:
+        context: |
+          $NAME = $EXPR
+          if $NAME:
+              $$$BODY
+        selector: module

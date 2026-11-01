@@ -1,0 +1,20 @@
+id: type-param-legacy
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "484"
+  legacy_from: "3.12"
+  description: TypeVar with Generic for generic classes (legacy)
+  modern_from: "3.5"
+  derived_from:
+    - type-param-syntax/pep-0695.rst
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: argument_list
+        has:
+          pattern: Generic
+    - has:
+        kind: assignment
+        pattern: $T = TypeVar($N)

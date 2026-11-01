@@ -1,0 +1,21 @@
+id: type-param-syntax-legacy
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: TypeVar declaration or Generic[...] in class bases
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - pattern: "$VAR = TypeVar($PARAMS)"
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: "^Generic$"

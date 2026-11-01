@@ -1,0 +1,21 @@
+id: manual-rich-comparison
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __eq__/__lt__/__le__/__gt__/__ge__/__ne__ methods comparing fields as tuples, instead of @dataclass(order=True)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: name
+        regex: "^__(eq|ne|lt|le|gt|ge)__$"
+    - has:
+        kind: return_statement
+        stopBy: end
+        has:
+          kind: identifier
+          regex: "^NotImplemented$"

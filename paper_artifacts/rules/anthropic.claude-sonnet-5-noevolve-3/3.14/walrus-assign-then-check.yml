@@ -1,0 +1,22 @@
+id: walrus-assign-then-check
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "assign a value on its own line, then immediately check it in an if (bare name, 'is (not) None', or 'not name') -- the classic precursor to the walrus operator"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  all:
+    - kind: if_statement
+    - has:
+        field: condition
+        any:
+          - kind: identifier
+          - pattern: "$X is not None"
+          - pattern: "$X is None"
+          - pattern: "not $X"
+    - follows:
+        kind: expression_statement
+        has: {kind: assignment}

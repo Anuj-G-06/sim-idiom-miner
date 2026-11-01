@@ -1,0 +1,15 @@
+id: fstring-legacy-format-meth
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "String .format() method (legacy form)"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    regex: "\\.format$"

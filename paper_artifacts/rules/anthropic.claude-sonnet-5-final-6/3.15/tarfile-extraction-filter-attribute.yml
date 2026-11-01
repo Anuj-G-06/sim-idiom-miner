@@ -1,0 +1,16 @@
+id: tarfile-extraction-filter-attribute
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "setting TarFile.extraction_filter, or referencing one of the tarfile.{fully_trusted,tar,data}_filter functions, to establish a default extraction filter"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - kind: attribute
+      regex: "\\.extraction_filter$"
+    - kind: attribute
+      regex: "\\.(fully_trusted_filter|tar_filter|data_filter)$"
+    - kind: identifier
+      regex: "^(fully_trusted_filter|tar_filter|data_filter)$"

@@ -1,0 +1,12 @@
+id: fstring-grammar-modern
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: Full expression grammar in f-strings (3.12+)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  has:
+    kind: list

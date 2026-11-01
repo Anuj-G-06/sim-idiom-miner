@@ -1,0 +1,18 @@
+id: except-clause-parenthesized-tuple
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except (A, B, ...): with the exception types wrapped in a parenthesized tuple, required before PEP 758 to catch more than one exception type"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  all:
+    - kind: except_clause
+    - has:
+        field: value
+        kind: tuple
+    - not:
+        has:
+          pattern: ","

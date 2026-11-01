@@ -1,0 +1,14 @@
+id: final-qualifier-var
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final variable annotation
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    kind: type
+    regex: "Final"
