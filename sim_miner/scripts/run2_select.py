@@ -236,6 +236,7 @@ def select() -> int:
         if n % 50 == 0:
             print("    general: gated %d of %d, passed %d" % (n, len(general), sum(
                 1 for x in done.values() if x["sample"] == "general" and x["verdict"] == "passed")), flush=True)
+            review(in_progress="general sample: %d of %d drawn repositories gated" % (n, len(general)))
 
     passed = sum(1 for d in done.values() if d["sample"] == "newer floor" and d["verdict"] == "passed")
     pos = 0
@@ -263,6 +264,7 @@ def select() -> int:
         pos += len(batch)
         print("    newer floor: read %d of %d remaining, passed %d" % (min(pos, len(remainder)), len(remainder), passed),
               flush=True)
+        review(in_progress="newer-floor sample: %d of %d found so far" % (passed, NEWER_TARGET))
     log.close()
 
     # Chances of selection, and the survivors in run 1's candidate schema.
@@ -298,6 +300,7 @@ def select() -> int:
                            for s in ("general", "newer floor")}}
     (OUT / "funnel.json").write_text(json.dumps(funnel, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(funnel["verdicts"]))
+    review()
     return 0
 
 
@@ -305,38 +308,47 @@ def _label(k: int | None) -> str:
     return "%d.%d" % divmod(k, 1000) if k else "none"
 
 
-def review() -> int:
-    rows = _read_jsonl(OUT / "candidates.jsonl")
-    funnel = json.loads((OUT / "funnel.json").read_text(encoding="utf-8"))
-    general = [r for r in rows if r["sample"] == "general"]
-    newer = sorted((r for r in rows if r["sample"] == "newer floor"), key=lambda r: r["position"])
-    lines = ["# Run 2: repositories proposed for download", "",
-             "Drawn as docs/10-run-2.md fixes. Nothing has been cloned. Each line: stars, created, last push, "
-             "and the floor a strict declaration states at HEAD.", "",
-             "| star band | population | drawn | passed the gates |", "|---|---|---|---|"]
-    for b in BANDS:
-        lines.append("| %s | %d | %d | %d |" % (b, funnel["band_sizes"].get(b, 0), funnel["general_draws"][b],
-                                               sum(1 for r in general if r["band"] == b)))
-    lines += ["", "Newer-floor sample: %d found by reading %s of the %d repositories left; option A keeps the "
-              "first 150, option B all of them." % (len(newer), funnel["newer_floor_read_at"], funnel["remainder"]), ""]
+def review(in_progress: str | None = None) -> int:
+    """data/raw/run2/review.md: every repository that passed, for approval.
 
-    def item(r, n=None):
-        return "%s[%s](%s) · %s stars · created %s · pushed %s · floor %s%s" % (
-            "%d. " % n if n else "- ", r["full_name"], r["repo_url"], f"{r['stars']:,}", r["first_commit_date"],
-            r["last_commit_date"], _label(r["floor_at_head"]),
-            " (%s)" % r["floor_source"] if r["floor_source"] else "")
+    Built from draws.jsonl, so it can be written while selection is still
+    running. A ticked box marks a repository to drop; a reason goes after it.
+    """
+    frame = {r["full_name"]: r for r in _read_jsonl(OUT / "frame.jsonl")}
+    draws = [d for d in _read_jsonl(OUT / "draws.jsonl") if d["verdict"] == "passed"]
+    general = [d for d in draws if d["sample"] == "general"]
+    newer = sorted((d for d in draws if d["sample"] == "newer floor"), key=lambda d: d["position"])
+    lines = ["# Run 2: repositories proposed for download", "",
+             ("**Still selecting: %s.** This file is rewritten as it goes; ticks made now are kept only if you "
+              "save a copy." % in_progress) if in_progress else "Selection is complete.", "",
+             "Drawn as docs/10-run-2.md fixes; nothing has been cloned. Each line gives stars, the creation date, "
+             "the last push, and the floor a strict declaration states at HEAD. **To drop a repository, tick its "
+             "box (`[x]`) and write the reason after the line.**", "",
+             "| star band | passed the gates |", "|---|---|"]
+    for b in BANDS:
+        lines.append("| %s | %d |" % (b, sum(1 for d in general if d["band"] == b)))
+    lines.append("")
+
+    def item(d, n=None):
+        r = frame[d["full_name"]]
+        return "%s [ ] [%s](%s) · %s stars · created %s · pushed %s · floor %s%s" % (
+            "%d." % n if n else "-", r["full_name"], r["html_url"], f"{r['stargazers_count']:,}",
+            (r["created_at"] or "")[:10], (r["pushed_at"] or "")[:10], _label(d.get("floor_at_head")),
+            " (%s)" % d["floor_source"] if d.get("floor_source") else "")
 
     lines += ["## General sample: %d" % len(general), ""]
     for b in BANDS:
-        part = [r for r in general if r["band"] == b]
-        lines += ["### %s stars: %d" % (b, len(part)), ""] + [item(r) for r in part] + [""]
-    lines += ["## Newer-floor sample, in shuffle order: %d" % len(newer), ""]
-    for n, r in enumerate(newer, 1):
+        part = sorted((d for d in general if d["band"] == b), key=lambda d: d["position"])
+        lines += ["### %s stars: %d" % (b, len(part)), ""] + [item(d) for d in part] + [""]
+    lines += ["## Newer-floor sample, in shuffle order: %d" % len(newer), "",
+              "Option A keeps the first 150, option B all of them.", ""]
+    for n, d in enumerate(newer, 1):
         if n == 151:
             lines += ["", "_Option A stops here; option B continues._", ""]
-        lines.append(item(r, n))
+        lines.append(item(d, n))
     (OUT / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("  wrote %s: %d general, %d newer floor" % (OUT / "review.md", len(general), len(newer)))
+    if not in_progress:
+        print("  wrote %s: %d general, %d newer floor" % (OUT / "review.md", len(general), len(newer)))
     return 0
 
 
