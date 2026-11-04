@@ -124,8 +124,10 @@ repository's split.
 ## Limitations
 
 - Wild rows are rule matches that nobody has checked by hand. Rules differ in precision, and
-  agreement across runs is a guide, not a label. Some single runs' rules are loose; rows without
-  consensus hold most of that noise.
+  agreement across runs is a guide, not a label. Some single runs' rules are loose: in version
+  1, 543,997 rows match Python 3.14 template strings in repositories whose declared minimum
+  Python is below 3.14, and 2 of them have consensus. Filter on `consensus` unless you are
+  studying the rules themselves.
 - Wild covers one commit per repository, the pin. Run 2 of the mining, about 960 more
   repositories, joins in a later version.
 - A project's declared minimum Python can be missing or out of date.
