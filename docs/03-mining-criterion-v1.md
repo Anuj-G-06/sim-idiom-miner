@@ -109,9 +109,10 @@ provisional.
 | `elig.floor_time` | a change takes effect at the first-parent commit whose files first show it; figures place it by that commit's committer date | Flint et al. MSR 2021: author dates suit when code was written, but order needs handling; amended 2026-10-28 (#34) |
 | `elig.floor_sources` | declared: `pyproject` `requires-python`, Poetry's `python` dependency, `setup.cfg` and `setup.py` `python_requires`; advisory: CI workflows, `tox.ini`, `.travis.yml`, `noxfile.py`, `.python-version`, trove classifiers | ours; Poetry added 2026-10-28 (#34) |
 | `elig.floor_precedence` | any declared source beats every advisory one; among declared, `pyproject` over `setup.cfg` over `setup.py`; among advisory, the lowest wins | ours, stated 2026-10-28 (#34): a floor set too high manufactures non-adoption, too low only loses data |
-| `elig.floor_parse` | PEP 440 specifiers in full and Poetry's `^` and `~`; the floor is the lowest minor version the specifier admits (`==3.14.*` gives 3.14, `~=3.8` gives 3.8, `>=3` gives 3.0); a value set in code counts only when it is a literal constant, otherwise the source is undeclared | PEP 440; Poetry; amended 2026-10-28 (#34) |
+| `elig.floor_parse` | PEP 440 specifiers in full and Poetry's `^` and `~`; the floor is the lowest minor version the specifier admits (`==3.14.*` gives 3.14, `~=3.8` gives 3.8, `>=3` gives 3.0), resolved with `packaging` as pip resolves `requires-python`, so `>3.9` gives 3.9; a value set in code counts only when it is a literal constant, otherwise the source is undeclared | PEP 440; Poetry; amended 2026-10-28 and 2026-11-04 (#34) |
 | `elig.floor_trust` | declared floor **plus** source-level validation, **plus** a stored-floor check: a seeded sample of first-parent commits per repository, re-read from their own files, must match | Peng et al. ICSE 2024 — 54% of releases have potential config issues, **68% invisible to version-level checks**. `requires-python` is not ground truth. Stored-floor check added 2026-10-28 (#34) |
 | `elig.floor_at_commit_time` | true: a file version is judged against the floor of the first-parent commit it belongs to | ours. Amended 2026-10-28 (#34): it read "the floor when the line was written", and run 1 took that as the floor at the commit's author date, on a history that included side branches |
+| `elig.floor_missing_policy` | in analysis only: a month with no floor takes the floor before it, months before a project's first declaration take its first declared floor, and a project that never declares stays unknown; the measured tables keep the gap | ours, decided 2026-11-04 after run 1 (#34); `notebooks/run1_floor_imputation.ipynb` shows filling leaves the findings unchanged |
 | `elig.backport_packages` | per idiom (`typing_extensions`, `dataclasses`, …) | ours — Python-specific: "could have used it" is a *dependency* question |
 | `elig.feature_kind` | per idiom: syntax / stdlib / typing / runtime | ours — syntax is an interpreter gate, libraries are a dependency gate |
 | `elig.test_code_policy` | separate stratum, reported both ways | ours |
@@ -122,6 +123,56 @@ lands on that line, and everything about it, its contents, its floor and its rul
 read from that commit's own files. Run 1 read file contents this way, but placed floors by
 author date on a history that included side branches and never expired a deleted source, so 23%
 of first-parent commits carried a floor their own files did not declare.
+
+Amendment of 2026-11-04 (#34): specifiers are resolved with `packaging`, so `>3.9` gives 3.9; a
+`python_requires` wrapped in brackets across lines is read; and `floor_last` is the floor at the pin.
+Re-measured, only giampaolo/pyftpdlib's floors changed.
+
+#### What the floor cannot see
+
+The floor is read from what a project's own files declare, so some cases cannot be resolved by any
+reading of them. Numbers are for the 188 run-1 repositories after the 4 November re-measure;
+project-months are active months from January 2020 (`notebooks/run1_floor_imputation.ipynb`).
+
+Limits of the method:
+
+- **A project that never states a floor.** 8 of 188 repositories declare none at any point. With
+  the silent months of the others, 1,110 of 8,703 active project-months since 2020 (13%) have no
+  floor. `elig.floor_missing_policy` fills them in analysis only; the 357 months of projects that
+  never declare stay unknown.
+- **A filled floor is an assumption.** Hiding known floors at the same distances as the real gaps,
+  the floor before a gap comes out too high 1 to 2% of the time and too low 42 to 45%; the first
+  declared floor, used before a project's first declaration, comes out too high 25% of the time.
+  Filling or not leaves the median share of allowed PEPs unused unchanged at the three moments
+  tested.
+- **Hints are not promises.** Without a strict declaration the floor comes from CI matrices or
+  package labels, which state what is tested or advertised, and a job that tests a single version
+  gives a floor far too high. In January 2020, 28% of active projects had a strict declaration; in
+  October 2026, 82%. Figures for the early years lean on hints.
+- **Stale declarations.** A declaration a project forgot to update cannot be seen from its files.
+  Peng et al. (ICSE 2024) found potential configuration issues in 54% of releases.
+- **Floors that drop.** Of 457 floor changes, 73 are drops, in 57 projects. Some are real:
+  pytorch/torchtitan raised `requires-python` to 3.12 and lowered it to 3.10 the next day. Others
+  are the reading switching from a hint to a declaration. The floor is not forced to only rise,
+  which would keep a hint that was too high.
+- **The main line only.** Maintenance branches with their own floors are not read, and a default
+  branch that is not the project's main line would misplace changes (#50).
+- **Whole versions and month ends.** A floor is a minor version, 3.9 rather than 3.9.1, and the
+  figures read each month at its end.
+
+Not handled yet, and reducible later:
+
+- **Floors stated in files not read.** A Dockerfile, `Pipfile`, `runtime.txt` or conda file names a
+  Python version for 7 of the 44 projects that rely on hints at the pin, and 6 of the 14 with no
+  floor there.
+- **One floor per repository.** 17 projects hold a package in a sub-folder whose floor differs
+  from the root's, and every file is judged against the root's.
+- **Backports and `from __future__`.** They make some features usable below the floor. Each file
+  records them, but hit status does not use them.
+- **Version checks in code.** Code behind `if sys.version_info >= (3, 10):` counts as ahead of its
+  floor; hits are counted without locations, so the check cannot be seen.
+- **Accuracy against a person.** Not measured yet (#27). The stored-floor check measures
+  consistency, not accuracy.
 
 ### B5 — What is one data point?
 

@@ -7,7 +7,7 @@ Catalogue version **0.2.0** — status: *draft - no values are binding until sta
 
 Every knob the mining pipeline exposes is listed here **before** stage 3 picks a
 value, so that *"we never decided this"* is visible on the page rather than buried
-in code. **176 parameters, 123 still unset.**
+in code. **176 parameters, 122 still unset.**
 
 | column | meaning |
 |---|---|
@@ -202,7 +202,7 @@ in code. **176 parameters, 123 still unset.**
 | `elig.floor_precedence` | list | `declared_beats_advisory`, `declared: pyproject > setup.cfg > setup.py`, `advisory: lowest wins` | den | clone | ours |
 | `elig.floor_parse` | string | `pep440_and_poetry` | den | clone | PEP 440; Poetry |
 | `elig.floor_trust` | enum | **unset** | den | analysis | Peng ICSE 2024 |
-| `elig.floor_missing_policy` | enum | **unset** | den | clone | sim/docs/repo-selection.md |
+| `elig.floor_missing_policy` | enum | `fill_from_known` | den | analysis | sim/docs/repo-selection.md |
 | `elig.floor_at_commit_time` | bool | `true` | den | history | ours |
 | `elig.backport_packages` | map | `per_idiom` | den | clone | ours |
 | `elig.dependency_sources` | list | **unset** | den | clone | ours |
@@ -228,9 +228,9 @@ in code. **176 parameters, 123 still unset.**
 - **`elig.floor_time`** — options: `landing_commit`, `author_date`, `committer_date` · Amended 2026-10-28 (#34). A change takes effect at the first-parent commit whose files first show it; figures place it by that commit's committer date. Author dates stay for when code was written (B3).
 - **`elig.floor_sources`** — Declared sources first, advisory after. Poetry's python dependency added 2026-10-28 (#34).
 - **`elig.floor_precedence`** — Stated 2026-10-28 (#34). A floor set too high manufactures non-adoption; too low only loses data.
-- **`elig.floor_parse`** — Amended 2026-10-28 (#34). The floor is the lowest minor version a specifier admits: ==3.14.* gives 3.14, ~=3.8 gives 3.8, ^3.10 gives 3.10, >=3 gives 3.0. A value set in code counts only when it is a literal constant; otherwise the source is undeclared.
+- **`elig.floor_parse`** — Amended 2026-10-28 (#34). The floor is the lowest minor version a specifier admits: ==3.14.* gives 3.14, ~=3.8 gives 3.8, ^3.10 gives 3.10, >=3 gives 3.0. A value set in code counts only when it is a literal constant; otherwise the source is undeclared. Amended 2026-11-04 (#34): resolved with packaging, as pip resolves requires-python, so >3.9 gives 3.9 (pip installs on 3.9.1); a specifier packaging rejects keeps its plain lower bound.
 - **`elig.floor_trust`** — options: `declared_only`, `source_level_validation`, `both_must_agree` · 54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth. Plus, from 2026-10-28 (#34), a stored-floor check: a seeded sample of first-parent commits per repository, re-read from their own files, must match.
-- **`elig.floor_missing_policy`** — options: `exclude_repo`, `exclude_idiom_pair`, `weaker_row`, `infer_from_syntax`
+- **`elig.floor_missing_policy`** — options: `exclude_repo`, `exclude_idiom_pair`, `weaker_row`, `infer_from_syntax`, `fill_from_known` · Decided 2026-11-04 (#34), after run 1, in analysis only: a month with no floor takes the floor before it, months before a project's first declaration take its first declared floor, and a project that never declares stays unknown. The measured tables keep the gap. notebooks/run1_floor_imputation.ipynb: filling leaves the median share of allowed PEPs unused unchanged at three moments. infer_from_syntax stays excluded: it reads the numerator.
 - **`elig.floor_at_commit_time`** — A file version is judged against the floor of the first-parent commit it belongs to, not the floor today. Amended 2026-10-28 (#34): it read 'the floor when the line was written', which run 1 took as the floor at the commit's author date.
 - **`elig.backport_packages`** — PYTHON-SPECIFIC. typing_extensions, the dataclasses backport, importlib_metadata. On Python 'could have used it' is a DEPENDENCY question, not only a version question.
 - **`elig.dependency_sources`** — requirements*.txt, pyproject, poetry.lock, setup.py install_requires, Pipfile, environment.yml
