@@ -67,11 +67,12 @@ _REQ = re.compile(
 ]*                            # start of line, no comment before it
         (?:requires-python|python_requires)   # both spellings
         \s*=\s*
+        (?:\(\s*)?                             # setup.py may wrap it in brackets, across lines
         (?:  "([^"]+)"                         # double quoted
           | '([^']+)'                          # single quoted
           | ([^
-,#]+?)                        # bare, as setup.cfg writes it
-        )\s*(?:,|\#|$)
+,#(]+?)                       # bare, as setup.cfg writes it
+        )\s*\)?\s*(?:,|\#|$)
     """,
     re.I | re.M | re.X,
 )

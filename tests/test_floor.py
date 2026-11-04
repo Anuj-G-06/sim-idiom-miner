@@ -91,8 +91,22 @@ def test_pep604_was_not_usable_in_requests_until_2026():
 # given 3.8 (#34). The floor is the lowest minor version the specifier admits.
 def test_every_pep440_operator_that_sets_a_lower_bound():
     cases = {"==3.14.*": (3, 14), "==3.12": (3, 12), "==3.11.4": (3, 11), "~=3.8": (3, 8),
-             "~=3.12.0": (3, 12), "===3.10": (3, 10), ">=3": (3, 0), "> 3.7": (3, 8)}
+             "~=3.12.0": (3, 12), "===3.10": (3, 10), ">=3": (3, 0)}
     assert {s: effective_floor(s, []) for s in cases} == cases
+
+
+def test_greater_than_admits_the_rest_of_that_line_as_pip_does():
+    # pip compares the interpreter's full version, and 3.7.1 > 3.7, so a
+    # package declaring ">3.7" installs on 3.7.1 and its code must run there.
+    # Reading it as 3.8 set the floor one line too high.
+    assert effective_floor("> 3.7", []) == (3, 7)
+    assert effective_floor(">2.7, !=3.0.*, !=3.5.*", []) == (2, 7)
+
+
+def test_a_specifier_pip_cannot_parse_is_still_read_by_its_lower_bound():
+    # ">=3.6.*" is not valid PEP 440, but its intent is plain, and reading it
+    # as undeclared would drop the project from every allowed figure.
+    assert effective_floor(">=3.6.*", []) == (3, 6)
 
 
 def test_poetry_constraints():
