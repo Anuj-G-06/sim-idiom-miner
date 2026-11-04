@@ -131,6 +131,32 @@ its moment, the interpreter floor that applied. It does not pair a modern block
 with the legacy one it replaced. A pair is a *task*, and tasks are built in
 [`sim_miner/evaluation/`](sim_miner/evaluation/) from these rows.
 
+## IdiomBench on Hugging Face
+
+The benchmark is published as a Hugging Face dataset with four configurations:
+
+| configuration | splits | one row is |
+| --- | --- | --- |
+| `idioms` | train | an idiom, its PEP and the release that introduced it |
+| `curated` | train, validation | an example with its code: train from the PEPs, read and labelled by hand; validation from the tests of pyupgrade, Ruff, CPython and the typing conformance suite, plus synthetic examples |
+| `wild` | train, validation, test | a rule match in a mined repository at its pinned commit, as a reference; split by repository |
+| `repositories` | train | a mined repository and its split |
+
+Each configuration is typed Parquet. The columns, their types and meanings are listed once,
+in `FIELDS` in [`sim_miner/benchmark/publish.py`](sim_miner/benchmark/publish.py), which
+writes both the schema and the field tables of the card,
+[`sim_miner/benchmark/hf_card.md`](sim_miner/benchmark/hf_card.md). The dataset is created
+private.
+
+```bash
+uv run --extra publish python -m sim_miner.benchmark.publish build   # data/processed/hf/
+uv run --extra publish hf auth login
+uv run --extra publish python -m sim_miner.benchmark.publish push OWNER/NAME
+```
+
+IdiomBench is built by Adarsh Rajesh, Aditya Oke and Anuj Gupta. The curated
+examples in [`dataset/python`](dataset/python) are Aditya Oke's work.
+
 ## Limitations
 
 Measured, not suspected.
@@ -180,7 +206,10 @@ MIT, see [LICENSE](LICENSE). The dataset is **references** (repository,
 commit, path, line span) and contains no source from any mined project, so
 no mined licence propagates. Resolving a reference fetches code from the
 project that published it, under that project's terms. Every repository's
-SPDX licence is recorded in `interim/repos.jsonl`.
+SPDX licence is recorded in `interim/repos.jsonl`. The curated examples on the
+Hub do carry code, from the PEPs (public domain or CC0-1.0), pyupgrade and Ruff
+(MIT), CPython and the typing conformance suite (PSF License Version 2), and
+this project (MIT); each row names its source's licence.
 
 ---
 
