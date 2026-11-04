@@ -1,0 +1,60 @@
+{
+  "train": [
+    "pre-commit-hooks",
+    "flake8",
+    "vnpy",
+    "GHunt",
+    "spotify-downloader",
+    "deepface",
+    "urllib3",
+    "fastapi",
+    "poetry",
+    "haystack",
+    "rich",
+    "pydantic",
+    "phidata",
+    "Pillow",
+    "sphinx",
+    "faceswap",
+    "streamlit",
+    "gradio",
+    "pip",
+    "black"
+  ],
+  "dev": [
+    "typer",
+    "pre-commit",
+    "flask",
+    "pdm",
+    "manim",
+    "nicegui",
+    "openai-python",
+    "taipy",
+    "OpenBB",
+    "capa"
+  ],
+  "test1": [
+    "private-gpt",
+    "gptme",
+    "paper-qa",
+    "pandas-ai",
+    "supervision",
+    "gpt4free",
+    "AutoGPT",
+    "mlc-llm",
+    "DB-GPT",
+    "vllm"
+  ],
+  "test2": [
+    "screenshot-to-code",
+    "exo",
+    "TEN-Agent",
+    "gpt-pilot",
+    "appworld",
+    "agents",
+    "lerobot",
+    "LLaMA-Factory",
+    "composio",
+    "unstract"
+  ]
+}

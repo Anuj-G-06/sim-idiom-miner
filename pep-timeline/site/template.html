@@ -1,0 +1,1350 @@
+<title>PEP Chronicle</title>
+<meta name="description" content="A time-indexed analysis of every Python Enhancement Proposal: lifecycles, releases, commit semantics, idiom adoption in 20 PyPI projects, and backtested forecasts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=Martian+Mono:wght@400;500;600&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --plane: #f3f4f1;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #7d7b75;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --wash: rgba(11, 11, 11, 0.05);
+  --link: #1c5cab;
+  --focus: #1c5cab;
+  --s1: #2a78d6;
+  --s2: #eb6834;
+  --s3: #1baf7a;
+  --s4: #eda100;
+  --deemph: #b4b3ab;
+  --o1: #86b6ef; --o2: #3987e5; --o3: #1c5cab; --o4: #0d366b;
+  --div-pos: #2a78d6;
+  --div-neg: #e34948;
+  --pill-yes-bg: #0b0b0b; --pill-yes-ink: #fcfcfb;
+  --pill-no-bg: transparent; --pill-no-ink: #52514e;
+  --mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --plane: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
+    --link: #86b6ef; --focus: #86b6ef;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --deemph: #5d5c57;
+    --o1: #184f95; --o2: #2a78d6; --o3: #6da7ec; --o4: #b7d3f6;
+    --div-pos: #3987e5; --div-neg: #e66767;
+    --pill-yes-bg: #ffffff; --pill-yes-ink: #1a1a19; --pill-no-ink: #c3c2b7;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #0d0d0d; --surface: #1a1a19; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #9a988f;
+  --grid: #2c2c2a; --axis: #383835; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
+  --link: #86b6ef; --focus: #86b6ef;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --deemph: #5d5c57;
+  --o1: #184f95; --o2: #2a78d6; --o3: #6da7ec; --o4: #b7d3f6;
+  --div-pos: #3987e5; --div-neg: #e66767;
+  --pill-yes-bg: #ffffff; --pill-yes-ink: #1a1a19; --pill-no-ink: #c3c2b7;
+}
+
+html { scroll-padding-top: 64px; }
+body { background: var(--plane); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.prose { max-width: 70ch; }
+.prose p { margin: 0 0 0.9em; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3rem); letter-spacing: -0.015em; margin: 0.4em 0 0.35em; }
+h2 { font-family: var(--sans); font-weight: 700; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.95rem); letter-spacing: -0.01em; margin: 0 0 0.5em; }
+h3 { font-size: 1.1rem; font-weight: 700; margin: 1.6em 0 0.4em; }
+.eyebrow { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 0.6rem; }
+.num { font-variant-numeric: tabular-nums; }
+sup { font-size: 0.7em; }
+
+/* ---- top bar ---- */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--plane) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+.bar .wrap { display: flex; align-items: center; gap: 18px; padding-block: 10px; }
+.brand { font-family: var(--mono); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.02em; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: 0.82rem; color: var(--ink-2); text-decoration: none; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.nav a:hover { background: var(--wash); color: var(--ink); }
+
+/* ---- PEP-style header block ---- */
+.masthead { padding-block: 34px 8px; }
+.pephead { font-family: var(--mono); font-size: 0.78rem; line-height: 1.75; display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; margin: 0; color: var(--ink); }
+.pephead dt { color: var(--ink-2); }
+.pephead dd { margin: 0; overflow-wrap: anywhere; }
+.lede { font-size: 1.14rem; color: var(--ink); max-width: 68ch; }
+
+/* ---- sections ---- */
+section.layer { padding-block: 56px 8px; border-top: 1px solid var(--border); margin-top: 40px; }
+.sub { color: var(--ink-2); margin: -0.2em 0 1.2em; max-width: 70ch; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; align-items: start; }
+
+/* ---- figures ---- */
+figure.fig { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin: 18px 0; padding: 16px 16px 10px; min-width: 0; }
+.cols figure.fig { margin: 0; }
+.fig-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 6px; }
+.fig-title { font-weight: 700; font-size: 1rem; margin: 0; }
+.fig-note { color: var(--ink-2); font-size: 0.86rem; margin: 2px 0 0; max-width: 78ch; }
+.tbtn { font: inherit; font-size: 0.78rem; color: var(--ink-2); background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+.tbtn:hover { color: var(--ink); background: var(--wash); }
+.chart { width: 100%; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--ink-2); margin: 4px 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.line { height: 2px; width: 16px; border-radius: 1px; }
+.sw.hollow { background: transparent !important; border: 1.5px dashed var(--ink-2); }
+figcaption { font-size: 0.8rem; color: var(--ink-2); margin-top: 8px; }
+.err { color: var(--ink-2); font-size: 0.85rem; padding: 12px; border: 1px dashed var(--axis); border-radius: 8px; }
+
+/* chart text */
+.ax text, .lbl { font-family: var(--sans); font-size: 11px; fill: var(--muted); }
+.lbl.ink { fill: var(--ink); }
+.lbl.ink2 { fill: var(--ink-2); }
+.lbl.strong { font-weight: 700; fill: var(--ink); font-size: 12px; }
+.gridline { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.baseline { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+
+/* ---- tooltip ---- */
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); padding: 9px 11px; font-size: 0.8rem; max-width: 320px; line-height: 1.4; }
+.tip .tt { font-weight: 700; margin-bottom: 4px; }
+.tip .row { display: flex; align-items: center; gap: 8px; }
+.tip .row b { font-variant-numeric: tabular-nums; }
+.tip .row span { color: var(--ink-2); }
+.tip .k { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.tip .note { color: var(--ink-2); margin-top: 4px; }
+
+/* ---- KPI tiles ---- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.kpi .v { font-size: 1.9rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; }
+.kpi .v small { font-size: 0.95rem; font-weight: 500; color: var(--ink-2); }
+.kpi .l { font-size: 0.84rem; color: var(--ink-2); margin-top: 4px; }
+
+/* ---- tables ---- */
+.table-wrap { overflow-x: auto; margin-top: 10px; border-top: 1px solid var(--grid); }
+.table-wrap.scroll { max-height: 440px; overflow-y: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+table.data th { text-align: left; font-weight: 700; color: var(--ink-2); padding: 7px 10px; border-bottom: 1px solid var(--axis); position: sticky; top: 0; background: var(--surface); white-space: nowrap; }
+table.data td { padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.data td.r, table.data th.r { text-align: right; }
+table.data tr:hover td { background: var(--wash); }
+
+/* ---- scoreboard ---- */
+.score td:first-child { font-family: var(--mono); font-size: 0.78rem; white-space: nowrap; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 700; border-radius: 999px; padding: 2px 9px; white-space: nowrap; border: 1px solid var(--ink); }
+.pill.yes { background: var(--pill-yes-bg); color: var(--pill-yes-ink); }
+.pill.no { background: var(--pill-no-bg); color: var(--pill-no-ink); border-color: var(--axis); }
+
+/* ---- filters ---- */
+.filters { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin: 4px 0 10px; }
+.chip { font: inherit; font-size: 0.8rem; border: 1px solid var(--border); background: var(--surface); color: var(--ink-2); border-radius: 999px; padding: 4px 10px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.chip[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-2); background: var(--wash); }
+.filters select, .filters input { font: inherit; font-size: 0.82rem; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; }
+.filters input { min-width: 0; width: 220px; max-width: 100%; }
+.detail { font-size: 0.86rem; background: var(--wash); border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+.detail .mono { font-family: var(--mono); font-size: 0.74rem; }
+
+.callout { border-left: 3px solid var(--axis); padding: 4px 0 4px 14px; margin: 14px 0; color: var(--ink); max-width: 72ch; }
+.small { font-size: 0.86rem; color: var(--ink-2); }
+.multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 18px; }
+.facet h4 { font-size: 0.86rem; margin: 0 0 2px; }
+.facet p { font-size: 0.74rem; color: var(--ink-2); margin: 0 0 4px; }
+.refs li { margin-bottom: 6px; font-size: 0.88rem; }
+.quote { font-size: 0.88rem; color: var(--ink-2); }
+footer { padding-block: 40px 60px; color: var(--ink-2); font-size: 0.82rem; }
+pre.mermaid { background: transparent; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media (max-width: 560px) { .pephead { grid-template-columns: 1fr; } .pephead dt { margin-top: 6px; } .kpi .v { font-size: 1.6rem; } }
+</style>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">PEP Chronicle</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#index">Index</a><a href="#releases">Releases</a>
+      <a href="#lifecycle">Lifecycle</a><a href="#outcomes">Outcomes</a><a href="#rhythm">Rhythm</a><a href="#people">People</a>
+      <a href="#commits">Commits</a><a href="#idioms">Idioms</a><a href="#forecasts">Forecasts</a><a href="#methods">Methods</a>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+<div class="wrap">
+  <header class="masthead">
+    <dl class="pephead">
+      <dt>Analysis:</dt><dd>PEP Chronicle</dd>
+      <dt>Scope:</dt><dd>{{total}} PEPs · {{commits}} commits to python/peps · {{n_releases_actual}} Python releases · {{n_repos}} PyPI projects</dd>
+      <dt>Snapshot:</dt><dd>{{snapshot}} — peps.python.org API; python/peps @ {{sha7}}</dd>
+      <dt>Status:</dt><dd>Independent analysis. Not a PEP; not affiliated with the Python Software Foundation.</dd>
+      <dt>Method:</dt><dd>Hypotheses pre-registered before testing; statistics computed from the data; external facts quoted from primary sources</dd>
+    </dl>
+    <h1>Twenty-six years of Python Enhancement Proposals, indexed by time</h1>
+    <p class="lede">Every PEP is placed on one time axis — when it was written, decided and shipped — and trends are layered on top of that index. Tests were fixed before any were run, and the null results appear alongside the rest.</p>
+  </header>
+
+  <section id="overview" aria-labelledby="h-overview">
+    <p class="eyebrow">Overview</p>
+    <h2 id="h-overview">PEPs created per year, by how each one ended</h2>
+    <figure class="fig" id="fig-hero">
+      <div class="fig-head">
+        <div>
+          <p class="fig-title">New PEPs per calendar year, stacked by current outcome</p>
+          <p class="fig-note">Ticks under the axis mark Python feature releases. 2026 is shown up to {{snapshot}}, with a nowcast for the rest of the year.</p>
+        </div>
+        <button class="tbtn" data-table="hero" aria-expanded="false">Show table</button>
+      </div>
+      <div class="legend" id="lg-hero"></div>
+      <div class="chart" id="c-hero" role="img" aria-label="Stacked columns of PEPs created each year from 2000 to 2026 by outcome"></div>
+      <div class="table-slot" id="t-hero"></div>
+      <figcaption>Two PEPs carry earlier Created dates (PEP 248, 08-May-1996 and PEP 249, 12-Apr-1999: the Python Database API specifications, added to the PEP index in 2001); they are in the index table but not in this chart.</figcaption>
+    </figure>
+    <div class="kpis">
+      <div class="kpi"><div class="v">{{total}}</div><div class="l">PEPs in the index ({{st}} Standards Track, {{info}} Informational, {{process}} Process)</div></div>
+      <div class="kpi"><div class="v">{{shipped}}</div><div class="l">Standards Track PEPs shipped in a released Python</div></div>
+      <div class="kpi"><div class="v">{{c2s_med}} <small>years</small></div><div class="l">median time from a PEP's creation to the release that shipped it (10th–90th percentile {{c2s_p10}}–{{c2s_p90}})</div></div>
+      <div class="kpi"><div class="v">{{acc_rate}}</div><div class="l">of decided Standards Track PEPs were accepted ({{acc_k}} of {{acc_n}}; 95% CI {{acc_lo}}–{{acc_hi}})</div></div>
+      <div class="kpi"><div class="v">{{authors}}</div><div class="l">distinct authors named across all PEPs</div></div>
+      <div class="kpi"><div class="v">≈{{now_point}}</div><div class="l">PEPs projected for all of 2026 ({{ytd}} so far; 80% interval {{now_lo}}–{{now_hi}})</div></div>
+    </div>
+    <div class="prose">
+      <p>The busiest year was {{peak_year}}, the first full year of the process, with {{peak_n}} new PEPs. {{max_since_year}} produced {{max_since_n}}, the most of any year since. Recent years look undecided mostly because they are recent: {{draft_recent}} of the {{open_draft}} PEPs still in Draft were created in 2023 or later. Another {{open_deferred}} are Deferred, most of them old ({{deferred_old}} created before 2019). The outcome and lifecycle layers below treat undecided PEPs as censored, not as failures.</p>
+    </div>
+  </section>
+
+  <section id="findings" class="layer" aria-labelledby="h-findings">
+    <p class="eyebrow">Findings at a glance</p>
+    <h2 id="h-findings">Nine questions, fixed before the data was tested</h2>
+    <p class="sub">Each hypothesis and its pass rule were written down before any test ran (<code>ANALYSIS_PLAN.md</code>). With nine tests, p-values are Holm-adjusted for multiple testing; a result that passes only before that adjustment is marked as not supported.</p>
+    <div class="table-wrap">
+      <table class="data score" id="scoreboard"></table>
+    </div>
+  </section>
+
+  <section id="index" class="layer" aria-labelledby="h-index">
+    <p class="eyebrow">Layer 0 · The time index</p>
+    <h2 id="h-index">Every PEP on one timeline</h2>
+    <p class="sub">The base layer everything else builds on: one dot per PEP at its Created date, in a lane for its type, colored by outcome. Select a dot for its full record. The filters scope both the chart and the table below it.</p>
+    <figure class="fig" id="fig-index">
+      <div class="filters" role="group" aria-label="Filter PEPs">
+        <span class="small">Outcome</span>
+        <button class="chip" data-g="acc" aria-pressed="true"><span class="sw" style="background:var(--s1)"></span>Accepted / Final / Active</button>
+        <button class="chip" data-g="rej" aria-pressed="true"><span class="sw" style="background:var(--s2)"></span>Rejected</button>
+        <button class="chip" data-g="wd" aria-pressed="true"><span class="sw" style="background:var(--s3)"></span>Withdrawn / Superseded</button>
+        <button class="chip" data-g="open" aria-pressed="true"><span class="sw" style="background:var(--deemph)"></span>Open (Draft / Deferred)</button>
+        <label class="small" for="f-topic">Topic</label>
+        <select id="f-topic"><option value="">Any</option><option value="typing">typing</option><option value="packaging">packaging</option><option value="governance">governance</option><option value="release">release</option></select>
+        <label class="small" for="f-q">Find</label>
+        <input id="f-q" type="search" placeholder="Number or words in the title" autocomplete="off">
+        <span class="small num" id="f-count"></span>
+      </div>
+      <div class="chart" id="c-index" role="img" aria-label="Dot timeline of all PEPs by created date and type"></div>
+      <div class="detail" id="pep-detail">Select a dot to see that PEP's full record here.</div>
+      <div class="table-wrap scroll"><table class="data" id="pep-table"></table></div>
+    </figure>
+  </section>
+
+  <section id="releases" class="layer" aria-labelledby="h-releases">
+    <p class="eyebrow">Layer 1 · Releases</p>
+    <h2 id="h-releases">What each Python release shipped</h2>
+    <p class="sub">A PEP counts as shipped in the earliest actual release its <code>Python-Version</code> header lists, provided it is Final, Accepted or Provisional, or Superseded after being accepted. Release dates come from the official release data published on peps.python.org and were cross-checked against python.org and endoflife.date; the only disagreements are for {{xcheck_versions}}, each by one day or, for 2.3, inside the official data itself.</p>
+    <figure class="fig" id="fig-releases">
+      <div class="fig-head">
+        <div><p class="fig-title">Standards Track PEPs shipped, per feature release</p>
+          <p class="fig-note">Python {{most_v}} shipped the most ({{most_n}}). The 3.15 and 3.16 columns are forecasts from the Forecasts section, not counts.</p></div>
+        <button class="tbtn" data-table="releases" aria-expanded="false">Show table</button>
+      </div>
+      <div class="chart" id="c-releases" role="img" aria-label="Columns of PEPs shipped per Python release"></div>
+      <div class="table-slot" id="t-releases"></div>
+    </figure>
+    <div class="cols">
+      <figure class="fig" id="fig-cadence">
+        <div class="fig-head"><div><p class="fig-title">Days between consecutive feature releases</p>
+          <p class="fig-note">PEP 602 set a 12-month cycle starting with 3.9; gaps since then are {{annual_gap_min}}–{{annual_gap_max}} days, against {{pre_gap_min}}–{{pre_gap_max}} for 3.1–3.8.</p></div>
+          <button class="tbtn" data-table="cadence" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-cadence"></div>
+        <div class="chart" id="c-cadence" role="img" aria-label="Days between releases in the 2.x and 3.x lines"></div>
+        <div class="table-slot" id="t-cadence"></div>
+      </figure>
+      <figure class="fig" id="fig-freezewin">
+        <div class="fig-head"><div><p class="fig-title">Days from feature freeze to release</p>
+          <p class="fig-note">Feature freeze is the official data's feature-freeze date, which equals beta 1 for every release except 2.0. For 3.8–3.14 the window was {{frz_new_min}}–{{frz_new_max}} days, against {{frz_old_min}}–{{frz_old_max}} for earlier releases.</p></div>
+          <button class="tbtn" data-table="freezewin" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-freezewin"></div>
+        <div class="chart" id="c-freezewin" role="img" aria-label="Days from feature freeze to release per version"></div>
+        <div class="table-slot" id="t-freezewin"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="lifecycle" class="layer" aria-labelledby="h-lifecycle">
+    <p class="eyebrow">Layer 2 · Lifecycle</p>
+    <h2 id="h-lifecycle">How long a PEP takes, and what "Final" really dates</h2>
+    <p class="sub">Decision dates are mined from the python/peps git history: the first commit that moves a PEP's <code>Status:</code> header into Accepted, Provisional, Final, Rejected, Withdrawn or Superseded. The mined final status matches the official API for {{val_match}} PEPs. Where a resolution link embeds its month, the mined decision month matches it for {{val_month}}; where the <code>Resolution</code> header carries a day, the median gap is {{val_day_med}} day ({{val_day_7}} of {{val_day_n}} within a week).</p>
+    <figure class="fig" id="fig-stages">
+      <div class="fig-head"><div><p class="fig-title">Stage durations for the {{c2s_n}} shipped PEPs, in years</p>
+        <p class="fig-note">Bar = middle half; line = 10th–90th percentile; tick = median. Negative values mean the second event came first.</p></div>
+        <button class="tbtn" data-table="stages" aria-expanded="false">Show table</button></div>
+      <div class="chart" id="c-stages" role="img" aria-label="Range bars of lifecycle stage durations"></div>
+      <div class="table-slot" id="t-stages"></div>
+    </figure>
+    <div class="prose">
+      <p>A shipped PEP typically reaches acceptance {{c2a_med}} years after creation and ships {{a2s_med}} years later. "Final" is paperwork, not shipping: PEP 1 defines it as the point where the reference implementation is "incorporated into the main source code repository", which usually happens before the release (median {{s2f_med}} years). The long tail runs the other way — a tenth of shipped PEPs were marked Final more than {{s2f_p90}} years after they shipped.</p>
+    </div>
+    <figure class="fig" id="fig-km">
+      <div class="fig-head"><div><p class="fig-title">Share of Standards Track PEPs still undecided, by years since creation</p>
+        <p class="fig-note">Kaplan–Meier estimates by creation era; PEPs still open are censored, not dropped. Median time to decision: {{km_0006}} y (2000–06), {{km_0712}} y (2007–12), {{km_1318}} y (2013–18), {{km_1926}} y (2019–26, {{km_1926_cens}} still open).</p></div>
+        <button class="tbtn" data-table="km" aria-expanded="false">Show table</button></div>
+      <div class="legend" id="lg-km"></div>
+      <div class="chart" id="c-km" role="img" aria-label="Survival curves of time to decision by era"></div>
+      <div class="table-slot" id="t-km"></div>
+      <figcaption>Log-rank χ²(3) = {{h3_chi}}, p = {{h3_p}} (H3, supported). {{sweep_share}} decision transitions were recorded in {{sweep_commits}} bulk "sweep" commits (for example, 18-May-2007: "Change the status of a whole lotta PEPs"); dropping those PEPs leaves χ² = {{h3_chi_nosweep}}.</figcaption>
+    </figure>
+  </section>
+
+  <section id="outcomes" class="layer" aria-labelledby="h-outcomes">
+    <p class="eyebrow">Layer 3 · Outcomes</p>
+    <h2 id="h-outcomes">Acceptance has become more likely</h2>
+    <p class="sub">Among decided Standards Track PEPs, the odds of acceptance rose by a factor of {{h2_or}} per decade of creation date (95% CI {{h2_lo}}–{{h2_hi}}; H2, supported). Nearly half of the last cohort is still undecided ({{last_open}} of {{last_n}}), so the primary model excludes cohorts that are more than a quarter open.</p>
+    <figure class="fig" id="fig-accept">
+      <div class="fig-head"><div><p class="fig-title">Share of decided Standards Track PEPs that were accepted, by creation cohort</p>
+        <p class="fig-note">Dots are observed shares; whiskers are 95% Wilson intervals. The hollow dot is provisional: {{last_open_pct}} of that cohort is undecided.</p></div>
+        <button class="tbtn" data-table="accept" aria-expanded="false">Show table</button></div>
+      <div class="chart" id="c-accept" role="img" aria-label="Acceptance rate by creation cohort with confidence intervals"></div>
+      <div class="table-slot" id="t-accept"></div>
+    </figure>
+    <div class="cols">
+      <figure class="fig" id="fig-fates">
+        <div class="fig-head"><div><p class="fig-title">Where a PEP ends up, from its current state</p>
+          <p class="fig-note">Absorbing Markov chain over status transitions since 2010: from Draft, {{fate_final}} end Final, {{fate_rej}} Rejected, {{fate_wd}} Withdrawn ({{fate_all_final}} Final when fitted on all years).</p></div>
+          <button class="tbtn" data-table="fates" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-fates"></div>
+        <div class="chart" id="c-fates" role="img" aria-label="Eventual outcome probabilities from Draft and Deferred"></div>
+        <div class="table-slot" id="t-fates"></div>
+      </figure>
+      <figure class="fig" id="fig-variants">
+        <div class="fig-head"><div><p class="fig-title">The most common status paths</p>
+          <p class="fig-note">Process variants across {{n_variants}} distinct paths. Draft → Accepted → Final covers {{var1}}.</p></div>
+          <button class="tbtn" data-table="variants" aria-expanded="false">Show table</button></div>
+        <div class="chart" id="c-variants" role="img" aria-label="Horizontal bars of the most frequent status paths"></div>
+        <div class="table-slot" id="t-variants"></div>
+      </figure>
+    </div>
+    <div class="callout">
+      <p><strong>Governance changed; the outcome difference does not survive correction.</strong> Guido van Rossum stepped back from deciding PEPs on 12-Jul-2018, and voting in the first Steering Council election (PEP 8100) closed on 04-Feb-2019. Decisions recorded before the first date accepted {{h4_bdfl}} ({{h4_bdfl_k}}/{{h4_bdfl_n}}) and those after the second accepted {{h4_sc}} ({{h4_sc_k}}/{{h4_sc_n}}). That difference has raw Fisher p = {{h4_p}} but p = {{h4_ph}} after Holm correction, and decision times show no significant difference (log-rank p = {{h4_tp}}). H4 is not supported because it fails the Holm correction; the eras are also confounded with the upward trend in acceptance (H2).</p>
+    </div>
+  </section>
+
+  <section id="rhythm" class="layer" aria-labelledby="h-rhythm">
+    <p class="eyebrow">Layer 4 · Rhythm</p>
+    <h2 id="h-rhythm">Acceptances pile up before feature freeze</h2>
+    <p class="sub">In the seven completed cycles from 3.8's feature freeze to 3.15's (Jun-2019 to May-2026), {{h5_share}} of the {{h5_n}} acceptances of CPython-targeted PEPs fell in the last quarter of their cycle, where a uniform spread would put 25% (KS D = {{h5_ks}}, p = {{h5_p}}; H5, supported). The two deciles just before beta 1 hold {{h5_last2}} of them.</p>
+    <div class="cols">
+      <figure class="fig" id="fig-freeze">
+        <div class="fig-head"><div><p class="fig-title">Acceptances by position in the release cycle</p>
+          <p class="fig-note">0 = previous feature freeze, 1 = next feature freeze (beta 1). The line is the uniform expectation.</p></div>
+          <button class="tbtn" data-table="freeze" aria-expanded="false">Show table</button></div>
+        <div class="chart" id="c-freeze" role="img" aria-label="Histogram of acceptances across the release cycle"></div>
+        <div class="table-slot" id="t-freeze"></div>
+      </figure>
+      <figure class="fig" id="fig-season">
+        <div class="fig-head"><div><p class="fig-title">New PEPs by month of year, 2001–2025</p>
+          <p class="fig-note">Ticks are what a uniform spread (weighted by days per month) would give. χ²(11) = {{season_chi}}, p = {{season_p}}: fewer in November and December, more in March. This is descriptive and not one of the nine tests.</p></div>
+          <button class="tbtn" data-table="season" aria-expanded="false">Show table</button></div>
+        <div class="chart" id="c-season" role="img" aria-label="PEP creations by month of year versus expectation"></div>
+        <div class="table-slot" id="t-season"></div>
+      </figure>
+    </div>
+    <figure class="fig" id="fig-cp">
+      <div class="fig-head"><div><p class="fig-title">Monthly new PEPs with change points</p>
+        <p class="fig-note">Exact optimal partitioning with a Poisson cost and BIC penalty. Breaks fall at {{cp_list}}: {{cp_rate_first}} PEPs a year in the founding burst, falling to {{cp_rate_low}}, then {{cp_rate_last}} a year since. At this penalty no break falls within a year of the 2018–19 governance change; a stricter penalty (2× BIC) places one at {{cp2_late}}, {{cp2_gap}} months before it. Breaks are listed next to documented events only after the fact; they were not fitted to them.</p></div>
+        <button class="tbtn" data-table="cp" aria-expanded="false">Show table</button></div>
+      <div class="chart" id="c-cp" role="img" aria-label="Monthly PEP creation counts with segment rates"></div>
+      <div class="table-slot" id="t-cp"></div>
+      <figcaption>Monthly commit counts to python/peps are too overdispersed for a Poisson cost, which splits them into {{commit_seg_min}}–{{commit_seg_max}} segments at every penalty tested, so they are not interpreted. Their seasonal strength (STL) is {{stl_fs}} on a 0–1 scale.</figcaption>
+    </figure>
+  </section>
+
+  <section id="people" class="layer" aria-labelledby="h-people">
+    <p class="eyebrow">Layer 5 · People and venues</p>
+    <h2 id="h-people">Who writes PEPs, and where they are argued</h2>
+    <div class="cols">
+      <figure class="fig" id="fig-authors">
+        <div class="fig-head"><div><p class="fig-title">Authors of the PEPs created each year</p>
+          <p class="fig-note">A first-time author is counted in the year of their first PEP. 2026 is a partial year.</p></div>
+          <button class="tbtn" data-table="authors" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-authors"></div>
+        <div class="chart" id="c-authors" role="img" aria-label="Lines of distinct and first-time authors per year"></div>
+        <div class="table-slot" id="t-authors"></div>
+      </figure>
+      <figure class="fig" id="fig-venues">
+        <div class="fig-head"><div><p class="fig-title">Where PEPs were posted, by posting date</p>
+          <p class="fig-note">Only postings whose <code>Post-History</code> entry links its thread ({{venue_linked}} of {{venue_all}}), so early years are sparse. The <code>Discussions-To</code> header is rewritten over time, so it cannot date a venue.</p></div>
+          <button class="tbtn" data-table="venues" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-venues"></div>
+        <div class="chart" id="c-venues" role="img" aria-label="Stacked columns of postings by venue per year"></div>
+        <div class="table-slot" id="t-venues"></div>
+      </figure>
+    </div>
+    <figure class="fig" id="fig-topics">
+      <div class="fig-head"><div><p class="fig-title">Topic-tagged PEPs per creation year</p>
+        <p class="fig-note">Topic tags cover only {{topic_cov}} PEPs, so this shows where tagged work concentrates, not the whole mix.</p></div>
+        <button class="tbtn" data-table="topics" aria-expanded="false">Show table</button></div>
+      <div class="legend" id="lg-topics"></div>
+      <div class="chart" id="c-topics" role="img" aria-label="Stacked columns of topic-tagged PEPs per year"></div>
+      <div class="table-slot" id="t-topics"></div>
+    </figure>
+    <details>
+      <summary class="small">Most prolific authors (all time)</summary>
+      <div class="table-wrap"><table class="data" id="authors-table"></table></div>
+    </details>
+  </section>
+
+  <section id="commits" class="layer" aria-labelledby="h-commits">
+    <p class="eyebrow">Layer 6 · What the commits say</p>
+    <h2 id="h-commits">Commit messages record decisions, but not reliably enough to label them</h2>
+    <p class="sub">{{n_commits_all}} commits to python/peps ({{n_merges}} merges excluded from the text analysis). Messages were tokenized, part-of-speech tagged and lemmatized with NLTK. The vocabulary was chosen on commits before 2015 ({{n_dev}}) and scored once on 2015 onward ({{n_hold}}), against what each diff actually did to the <code>Status:</code> header.</p>
+    <div class="cols">
+      <figure class="fig" id="fig-fw">
+        <div class="fig-head"><div><p class="fig-title">Words that separate status-changing commits from the rest</p>
+          <p class="fig-note">Log-odds ratio with an informative Dirichlet prior (z-score), commits before 2015. The strongest status word is "{{fw_top}}" (z = {{fw_top_z}}), not "accept".</p></div>
+          <button class="tbtn" data-table="fw" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-fw"></div>
+        <div class="chart" id="c-fw" role="img" aria-label="Diverging bars of distinguishing words"></div>
+        <div class="table-slot" id="t-fw"></div>
+      </figure>
+      <figure class="fig" id="fig-named">
+        <div class="fig-head"><div><p class="fig-title">Does the message name the new status?</p>
+          <p class="fig-note">Held-out status changes, 2015 onward, by plain word search (accept…, reject…, defer…). Acceptances are named {{named_acc}} of the time, rejections {{named_rej}}, deferrals {{named_def}}, moves to Final {{named_final}}.</p></div>
+          <button class="tbtn" data-table="named" aria-expanded="false">Show table</button></div>
+        <div class="chart" id="c-named" role="img" aria-label="Share of status changes whose message names the status"></div>
+        <div class="table-slot" id="t-named"></div>
+      </figure>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="v">{{nlp_f1}}</div><div class="l">held-out F1 of the lexicon {{{lexicon}}} (95% CI {{nlp_lo}}–{{nlp_hi}}); the pre-registered bar was 0.80</div></div>
+      <div class="kpi"><div class="v">{{nlp_p}}</div><div class="l">precision: share of flagged commits that really changed a status</div></div>
+      <div class="kpi"><div class="v">{{nlp_r}}</div><div class="l">recall: share of real status changes the message flags</div></div>
+      <div class="kpi"><div class="v">{{chain_med}}</div><div class="l">median commits touching one PEP (90th percentile {{chain_p90}})</div></div>
+    </div>
+    <div class="callout"><p><strong>Consequence for the whole analysis:</strong> because F1 falls below the pre-registered bar (H6, not supported), every event on this page is defined by what the diff changed. Commit messages are used only to describe that history.</p><p class="small">Exploratory check, not pre-registered: a plain status-word search (accept, reject, withdraw, defer, final and similar) does no better, with recall {{exp_r}}, precision {{exp_p}} and F1 {{exp_f1}}. When a status changes the message usually says so, but many messages that mention a status change none.</p></div>
+    <div class="cols">
+      <figure class="fig" id="fig-events">
+        <div class="fig-head"><div><p class="fig-title">What commits to python/peps did, per year</p>
+          <p class="fig-note">Status, creation and retargeting come from diffs; the other categories come from the messages' lead verbs and terms.</p></div>
+          <button class="tbtn" data-table="events" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-events"></div>
+        <div class="chart" id="c-events" role="img" aria-label="Shares of commit event types per year"></div>
+        <div class="table-slot" id="t-events"></div>
+      </figure>
+      <figure class="fig" id="fig-burst">
+        <div class="fig-head"><div><p class="fig-title">How bursty each PEP's commit chain is, by creation era</p>
+          <p class="fig-note">Burstiness B = (σ − μ)/(σ + μ) of gaps between commits: 0 is random, 1 is maximally bursty. {{bursty_share}} of chains are bursty. Measured over each chain's first two years only, the recent decline shrinks but persists ({{b2_1318}} → {{b2_1926}} for 2013–18 → 2019–26, against {{bf_1318}} → {{bf_1926}} for whole chains), returning to the 2000–06 level ({{b2_0006}}).</p></div>
+          <button class="tbtn" data-table="burst" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-burst"></div>
+        <div class="chart" id="c-burst" role="img" aria-label="Median burstiness by era for full chains and two-year windows"></div>
+        <div class="table-slot" id="t-burst"></div>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>One more test uses the commit chains. PEPs with more commits before their decision were more often accepted (odds ratio {{h7_or}} per log-unit, 95% CI {{h7_lo}}–{{h7_hi}}, adjusted for era; median {{h7_med_acc}} vs {{h7_med_not}} commits; H7, supported). The direction of cause is open, since a PEP headed for acceptance gets edited toward it.</p>
+    </div>
+  </section>
+
+  <section id="idioms" class="layer" aria-labelledby="h-idioms">
+    <p class="eyebrow">Layer 7 · Idioms in real code</p>
+    <h2 id="h-idioms">When PEP idioms actually show up in popular packages</h2>
+    <p class="sub">The {{n_repos}} most-downloaded PyPI projects (snapshot {{top_pypi_date}}) that pass fixed gates: GitHub source declared on PyPI, Python as primary language, not archived, history before Python 3.5.0, size ≤ 500 MB. {{corpus_examined}} candidates were examined to find them. Each repository was read at every quarter from 2013 ({{n_snapshots}} snapshots) and {{n_idioms}} idioms were counted with unit-tested syntax-tree detectors. Snapshots are used rather than <code>git blame</code> because blame only sees lines that survived.</p>
+    <figure class="fig" id="fig-adoption">
+      <div class="fig-head"><div><p class="fig-title">Modern form's share against its legacy form, median across repositories</p>
+        <p class="fig-note">Line = median share among repositories with at least 5 occurrences that quarter; band = middle half. The vertical line marks the idiom's Python release.</p></div>
+        <button class="tbtn" data-table="adoption" aria-expanded="false">Show table</button></div>
+      <div class="multiples" id="c-adoption"></div>
+      <div class="table-slot" id="t-adoption"></div>
+    </figure>
+    <div class="cols">
+      <figure class="fig" id="fig-firstuse">
+        <div class="fig-head"><div><p class="fig-title">Years from release to first use (Kaplan–Meier median)</p>
+          <p class="fig-note">Idioms released since 2013 ({{h8_n}} of {{n_idioms}}; zero-argument super() dates from 2008). {{h8_nr}} have not yet reached half the repositories and are ranked as tied longest. Spearman ρ = {{h8_rho}} (p = {{h8_p}}): no evidence that newer idioms were adopted faster (H8, not supported).</p></div>
+          <button class="tbtn" data-table="firstuse" aria-expanded="false">Show table</button></div>
+        <div class="chart" id="c-firstuse" role="img" aria-label="Dot plot of years to first use against release date"></div>
+        <div class="table-slot" id="t-firstuse"></div>
+      </figure>
+      <figure class="fig" id="fig-gate">
+        <div class="fig-head"><div><p class="fig-title">First uses of new syntax, relative to the requires-python floor</p>
+          <p class="fig-note">{{h9_k}} of {{h9_n}} first uses came once the declared floor allowed the syntax ({{h9_share}}, 95% CI {{h9_lo}}–{{h9_hi}}; H9, supported). All {{h9_early_ns}} early ones sit outside the shipped package (docs, tests, scripts), against {{h9_ontime_ns}} of {{h9_ontime}} on-time ones (Fisher p = {{h9_fisher}}; explanatory, added after the plan).</p></div>
+          <button class="tbtn" data-table="gate" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-gate"></div>
+        <div class="chart" id="c-gate" role="img" aria-label="Stacked bars of early versus on-time first uses by code location"></div>
+        <div class="table-slot" id="t-gate"></div>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>Annotation syntax is the exception, and it follows a documented mechanism. PEP 585 states that "Starting with Python 3.7, when <code>from __future__ import annotations</code> is used, function and variable annotations can parameterize standard collections directly". {{ann_before}} of {{ann_n}} first uses of <code>list[int]</code> or <code>X | None</code> came before the floor allowed them, {{ann_future}} of those in repositories already using that import. Consistent with that, unions reached half the repositories {{union_med}} years after 3.10 and built-in generics {{generics_med}} years after 3.9, sooner than f-strings ({{fstr_med}}); the data do not isolate the import as the cause. The newest idioms have barely appeared: type-parameter syntax (3.12) in {{tp_users}} of {{n_repos}} repositories so far, <code>except*</code> (3.11) in {{es_users}}.</p>
+    </div>
+    <details>
+      <summary class="small">The {{n_repos}} repositories</summary>
+      <div class="table-wrap"><table class="data" id="corpus-table"></table></div>
+    </details>
+  </section>
+
+  <section id="forecasts" class="layer" aria-labelledby="h-forecasts">
+    <p class="eyebrow">Forecasts</p>
+    <h2 id="h-forecasts">What the data says about PEPs to come</h2>
+    <p class="sub">Every count forecast here was backtested on past years before use, and the backtest results are shown with it; the idiom projection is an analog comparison, not a backtested model. These are projections, not facts.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">≈{{now_point}}</div><div class="l">new PEPs in 2026 (80% interval {{now_lo}}–{{now_hi}}); {{now_ytd}} known so far</div></div>
+      <div class="kpi"><div class="v">≈{{f27}}</div><div class="l">new PEPs in 2027 (80% interval {{f27_lo}}–{{f27_hi}}); "same as last year", so it inherits the 2026 nowcast's low bias</div></div>
+      <div class="kpi"><div class="v">{{rc15}}</div><div class="l">PEPs expected to ship in 3.15 on {{rc15_date}} (range {{rc15_lo}}–{{rc15_hi}})</div></div>
+      <div class="kpi"><div class="v">≈{{rc16}}</div><div class="l">PEPs expected to ship in 3.16 on {{rc16_date}} (range {{rc16_lo}}–{{rc16_hi}})</div></div>
+      <div class="kpi"><div class="v">≈{{open_1y}}</div><div class="l">of the {{open_n}} undecided Standards Track PEPs created since 2010 accepted within a year (80%: {{open_1y_lo}}–{{open_1y_hi}})</div></div>
+    </div>
+    <figure class="fig" id="fig-volume">
+      <div class="fig-head"><div><p class="fig-title">New PEPs per year: history, backtests and forecasts</p>
+        <p class="fig-note">The 2026 nowcast corrects the year-to-date count for reporting lag (median {{lag_med}} days, 90th percentile {{lag_p90}} from Created date to commit) and scales it by the share of a year's PEPs usually created by this date. Its interval is calibrated on 2012–2025 backtests, because the model's own interval covered only {{now_cov}} of them. Backtest MAE is {{now_mae}} PEPs, and the nowcast came in low in {{now_under_n}} of the last {{now_under_of}} years, a systematic low bias that the calibrated interval shifts upward to cover.</p></div>
+        <button class="tbtn" data-table="volume" aria-expanded="false">Show table</button></div>
+      <div class="legend" id="lg-volume"></div>
+      <div class="chart" id="c-volume" role="img" aria-label="Annual PEP counts with backtests and forecasts"></div>
+      <div class="table-slot" id="t-volume"></div>
+      <figcaption>For 2027, trend models did worse than "same as last year" in the 2012–2025 backtest (MAE {{mae_trend}} for a negative-binomial trend against {{mae_naive}} for the naive model), so the naive model is used and the trends are reported as having lost.</figcaption>
+    </figure>
+    <div class="cols">
+      <figure class="fig" id="fig-loo">
+        <div class="fig-head"><div><p class="fig-title">Shipped PEPs per release: predicted vs actual</p>
+          <p class="fig-note">Each past release is predicted from the others at the same lead time, using the PEPs that targeted it and their status then. Leave-one-out MAE is {{rc16_mae}} at the 3.16 lead time. For 3.15, feature freeze passed on {{rc15_freeze}} and {{rc15_final}} targeted PEPs are Final; {{rc15_hist_k}} of the {{rc15_hist_n}} drafts in that position before earlier releases shipped (the model uses a smoothed {{rc15_draft_rate}}).</p></div>
+          <button class="tbtn" data-table="loo" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-loo"></div>
+        <div class="chart" id="c-loo" role="img" aria-label="Predicted and actual shipped PEPs per release"></div>
+        <div class="table-slot" id="t-loo"></div>
+      </figure>
+      <figure class="fig" id="fig-env">
+        <div class="fig-head"><div><p class="fig-title">Share of repositories using a new syntax idiom, by years since release</p>
+          <p class="fig-note">Band = range across older syntax idioms (up to 7; fewer at longer horizons); line = their median. By year 5 the range is {{env5_lo}}–{{env5_hi}} (median {{env5_med}}). Because the data show no detectable trend in adoption speed (H8), older idioms are a reasonable guide for type-parameter syntax, now at {{tp_users}}/{{n_repos}}.</p></div>
+          <button class="tbtn" data-table="env" aria-expanded="false">Show table</button></div>
+        <div class="legend" id="lg-env"></div>
+        <div class="chart" id="c-env" role="img" aria-label="Envelope of adoption curves with recent idioms"></div>
+        <div class="table-slot" id="t-env"></div>
+      </figure>
+    </div>
+    <figure class="fig" id="fig-open">
+      <div class="fig-head"><div><p class="fig-title">Open Standards Track PEPs most likely to be decided within a year</p>
+        <p class="fig-note">Competing-risks model (Aalen–Johansen), fitted on PEPs created since 2010, conditioned on each PEP's age. Expected across these {{open_n}} (undecided Standards Track PEPs created since 2010; {{open_st_all}} are open in total): {{open_dec_1y}} decided and {{open_1y}} accepted within a year, {{open_ever}} accepted eventually (80%: {{open_ever_lo}}–{{open_ever_hi}}). The backtests under-predicted both times ({{cr_bt1}} from 2019, {{cr_bt2}} from 2022), so these counts may be low. Per-PEP probabilities barely beat a constant set to the realised rate: Brier {{brier19}} vs {{brier19c}} in the 2019 backtest (worse), {{brier22}} vs {{brier22c}} in 2022 (better).</p></div></div>
+      <div class="table-wrap"><table class="data" id="open-table"></table></div>
+    </figure>
+  </section>
+
+  <section id="methods" class="layer" aria-labelledby="h-methods">
+    <p class="eyebrow">Methods and sources</p>
+    <h2 id="h-methods">How this was built, and what it rests on</h2>
+    <pre class="mermaid">
+flowchart LR
+  A["peps.python.org API: 741 PEPs"] --> I["Time index: one row per PEP"]
+  B["python/peps git: status and version diffs"] --> I
+  R["Official release data"] --> I
+  I --> L["Trend layers"]
+  B --> N["NLTK message semantics: train before 2015, test after"]
+  N -->|"F1 below bar, so diffs define events"| L
+  P["Top PyPI projects: quarterly snapshots"] --> D["Idiom detectors: 17 idioms"]
+  D --> L
+  L --> H["Pre-registered tests, Holm-adjusted"]
+  L --> F["Backtested forecasts"]
+</pre>
+    <div class="cols">
+      <div>
+        <h3>Definitions</h3>
+        <ul class="small">
+          <li><strong>Created</strong>: the PEP's <code>Created:</code> header, from the official API.</li>
+          <li><strong>Decided</strong>: the first git commit moving <code>Status:</code> into Accepted, Provisional, Final, Rejected, Withdrawn or Superseded. Deferred is a pause, not a decision. The one PEP already decided at the 2000 import is excluded from timing.</li>
+          <li><strong>Shipped</strong>: Standards Track, released version listed, and Final, Accepted or Provisional (or Superseded after acceptance).</li>
+          <li><strong>Outcome groups</strong>: Accepted / Final / Active, Rejected, Withdrawn / Superseded, and Open (Draft, Deferred), by current status.</li>
+          <li><strong>Historical status spellings</strong> (Approved, Acepted, Complete, Finished, Replaced, Withdrawal, Postponed, Incomplete, April Fool!) are mapped to PEP 1's current vocabulary.</li>
+          <li><strong>Sweep commit</strong>: one commit recording decisions for five or more PEPs.</li>
+        </ul>
+        <h3>Limitations</h3>
+        <ul class="small">
+          <li>Git dates record when the PEP document changed, which can trail a pronouncement; Final dates especially are bookkeeping.</li>
+          <li>Topic tags cover {{topic_cov}} PEPs; posting links cover {{venue_linked}} of {{venue_all}} postings.</li>
+          <li>The idiom corpus is 20 popular, long-lived libraries, not Python code at large. Detectors are syntactic, so <code>os.path</code> against <code>pathlib</code> is a proxy.</li>
+          <li>Python 2-only files cannot be parsed with a Python 3.14 grammar and are reported as unparsed, not counted.</li>
+          <li>Status history follows file paths, so a renumbered PEP (837 became 840 on 16-Jul-2026) keeps its early history under the old number.</li>
+          <li>Governance comparisons are associations confounded with time; nothing here identifies causes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Verified facts quoted on this page</h3>
+        <ul class="refs" id="verified"></ul>
+      </div>
+    </div>
+    <h3>Data provenance</h3>
+    <div class="table-wrap"><table class="data" id="sources-table"></table></div>
+    <p class="small">python/peps pinned at <code>{{sha7}}</code> ({{commits}} commits; first commit {{first_import}}). The derived data, code and pre-registration live in <code>pep-timeline/</code>; <code>uv run python -m peptime.&lt;module&gt;</code> regenerates each stage.</p>
+    <h3>Method references</h3>
+    <ol class="refs" id="method-refs"></ol>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">PEP Chronicle · independent analysis · data snapshot {{snapshot}}. Python and PEP are the Python Software Foundation's; this page is not affiliated with it.</div></footer>
+
+<script id="pep-data" type="application/json">/*__DATA__*/null</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("pep-data").textContent);
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const fmtDate = (iso) => { if (!iso) return "—"; const [y, m, d] = iso.slice(0, 10).split("-"); return d + "-" + MON[+m - 1] + "-" + y; };
+  const pct = (x, d = 0) => (x == null ? "—" : (100 * x).toFixed(d) + "%");
+  const TABLES = {};
+  const CHARTS = [];
+  const GROUP = { acc: "Accepted / Final / Active", rej: "Rejected", wd: "Withdrawn / Superseded", open: "Open (Draft / Deferred)" };
+  const gcol = (g) => ({ acc: css("--s1"), rej: css("--s2"), wd: css("--s3"), open: css("--deemph") })[g];
+
+  // ---------------------------------------------------------------- tooltip
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.appendChild(tip);
+  function showTip(ev, title, rows, note) {
+    tip.replaceChildren();
+    const t = document.createElement("div"); t.className = "tt"; t.textContent = title; tip.appendChild(t);
+    for (const r of rows || []) {
+      const row = document.createElement("div"); row.className = "row";
+      if (r.color) { const k = document.createElement("i"); k.className = "k"; k.style.background = r.color; row.appendChild(k); }
+      const b = document.createElement("b"); b.textContent = r.value; row.appendChild(b);
+      if (r.label) { const s = document.createElement("span"); s.textContent = r.label; row.appendChild(s); }
+      tip.appendChild(row);
+    }
+    if (note) { const n = document.createElement("div"); n.className = "note"; n.textContent = note; tip.appendChild(n); }
+    tip.hidden = false; moveTip(ev);
+  }
+  function moveTip(ev) {
+    const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + pad, y = ev.clientY + pad;
+    if (x + w > window.innerWidth - 8) x = ev.clientX - w - pad;
+    if (y + h > window.innerHeight - 8) y = ev.clientY - h - pad;
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  // ------------------------------------------------------------ table views
+  function buildTable(tbl, cols, rows) {
+    tbl.replaceChildren();
+    const thead = tbl.createTHead(); const hr = thead.insertRow();
+    for (const c of cols) { const th = document.createElement("th"); th.textContent = c.h; if (c.r) th.className = "r"; hr.appendChild(th); }
+    const tb = tbl.createTBody();
+    for (const r of rows) { const tr = tb.insertRow(); for (const c of cols) { const td = tr.insertCell(); const v = c.f ? c.f(r) : r[c.k]; td.textContent = v == null ? "—" : String(v); if (c.r) td.className = "r"; } }
+  }
+  document.querySelectorAll(".tbtn[data-table]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.table, slot = document.getElementById("t-" + id), open = btn.getAttribute("aria-expanded") === "true";
+      if (open) { slot.replaceChildren(); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Show table"; return; }
+      const spec = TABLES[id]; if (!spec) return;
+      const wrap = document.createElement("div"); wrap.className = "table-wrap"; const t = document.createElement("table"); t.className = "data";
+      buildTable(t, spec.cols, spec.rows); wrap.appendChild(t); slot.replaceChildren(wrap);
+      btn.setAttribute("aria-expanded", "true"); btn.textContent = "Hide table";
+    });
+  });
+
+  function legend(id, items) {
+    const el = document.getElementById(id); if (!el) return; el.replaceChildren();
+    for (const it of items) {
+      const s = document.createElement("span"); const sw = document.createElement("i");
+      sw.className = "sw" + (it.line ? " line" : "") + (it.hollow ? " hollow" : ""); sw.style.background = it.color; s.appendChild(sw);
+      s.appendChild(document.createTextNode(it.label)); el.appendChild(s);
+    }
+  }
+
+  // --------------------------------------------------------------- helpers
+  function frame(el, height, m) {
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth || el.parentElement.clientWidth || 600);
+    const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${height}`).attr("width", W).attr("height", height);
+    const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
+    return { svg, g, W, H: height, w: W - m.l - m.r, h: height - m.t - m.b };
+  }
+  function yGrid(g, y, w, ticks, fmt) {
+    const t = y.ticks(ticks);
+    g.append("g").selectAll("line").data(t).join("line").attr("class", "gridline").attr("x1", 0).attr("x2", w).attr("y1", (d) => Math.round(y(d)) + 0.5).attr("y2", (d) => Math.round(y(d)) + 0.5);
+    g.append("g").attr("class", "ax").selectAll("text").data(t).join("text").attr("x", -8).attr("y", (d) => y(d)).attr("dy", "0.32em").attr("text-anchor", "end").text(fmt || ((d) => d3.format(",")(d)));
+  }
+  function xTimeAxis(g, x, h, ticks, fmt) {
+    const t = x.ticks(ticks);
+    g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", x.range()[1]).attr("y1", h + 0.5).attr("y2", h + 0.5);
+    g.append("g").attr("class", "ax").selectAll("text").data(t).join("text").attr("x", (d) => x(d)).attr("y", h + 16).attr("text-anchor", "middle").text(fmt || d3.utcFormat("%Y"));
+  }
+  function barPath(x, y, w, h, r) { // rounded top (data end), square base
+    if (h <= 0) return "";
+    r = Math.min(r, w / 2, h);
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+  }
+  function hbarPath(x, y, w, h, r) { // rounded right end
+    if (w <= 0) return "";
+    r = Math.min(r, h / 2, w);
+    return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+  }
+  const yearDate = (y) => new Date(Date.UTC(y, 0, 1));
+  const isoDate = (s) => new Date(s + "T00:00:00Z");
+  function safe(id, fn) {
+    const el = document.getElementById(id);
+    const run = () => { try { fn(el); } catch (e) { el.replaceChildren(); const d = document.createElement("div"); d.className = "err"; d.textContent = "This chart could not be drawn (" + e.message + "). Its data is in the table view."; el.appendChild(d); console.error(id, e); } };
+    CHARTS.push(run); run();
+  }
+
+  // =============================================================== HERO
+  safe("c-hero", (el) => {
+    const data = D.yearly, keys = ["acc", "rej", "wd", "open"], now = D.forecast.now;
+    const m = { t: 22, r: 12, b: 64, l: 38 }, f = frame(el, 380, m);
+    const x = d3.scaleBand().domain(data.map((d) => d.year)).range([0, f.w]).paddingInner(0.25).paddingOuter(0.1);
+    const ymax = Math.max(d3.max(data, (d) => d.total), now.pi80[1]);
+    const y = d3.scaleLinear().domain([0, ymax * 1.08]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5);
+    const bw = Math.min(24, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    for (const d of data) {
+      let acc = 0; const top = keys.filter((k) => d[k] > 0).slice(-1)[0];
+      for (const k of keys) {
+        if (!d[k]) continue;
+        const y0 = y(acc), y1 = y(acc + d[k]); acc += d[k];
+        const gap = acc === d[k] ? 0 : 1, hgt = Math.max(0, y0 - y1 - gap - (k === top ? 0 : 1));
+        f.g.append("path").attr("d", k === top ? barPath(x(d.year) + off, y1, bw, y0 - y1 - gap, 4) : `M${x(d.year) + off},${y1 + 1}h${bw}v${hgt}h${-bw}Z`).attr("fill", gcol(k));
+      }
+      if (d.partial) {
+        const yTop = y(d.total), yNow = y(now.point);
+        f.g.append("path").attr("d", barPath(x(d.year) + off, yNow, bw, yTop - yNow - 2, 4)).attr("fill", css("--wash")).attr("stroke", css("--ink-2")).attr("stroke-dasharray", "3 2").attr("stroke-width", 1);
+        const cx = x(d.year) + x.bandwidth() / 2;
+        f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(now.pi80[0])).attr("y2", y(now.pi80[1])).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+        for (const v of now.pi80) f.g.append("line").attr("x1", cx - 5).attr("x2", cx + 5).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+      }
+    }
+    for (const yr of [2001, 2025]) { const d = data.find((r) => r.year === yr); if (d) f.g.append("text").attr("class", "lbl strong").attr("x", x(yr) + x.bandwidth() / 2).attr("y", y(d.total) - 6).attr("text-anchor", "middle").text(d.total); }
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    f.g.append("g").attr("class", "ax").selectAll("text").data(data.filter((d) => d.year % (f.w < 520 ? 5 : 2) === 0)).join("text").attr("x", (d) => x(d.year) + x.bandwidth() / 2).attr("y", f.h + 15).attr("text-anchor", "middle").text((d) => d.year);
+    // release track
+    const rt = f.h + 34, dx = (iso) => { const dd = isoDate(iso), yr = dd.getUTCFullYear(); if (x(yr) == null) return null; const frac = (dd - yearDate(yr)) / (yearDate(yr + 1) - yearDate(yr)); return x(yr) + x.bandwidth() * frac; };
+    f.g.append("text").attr("class", "lbl").attr("x", -8).attr("y", rt + 4).attr("text-anchor", "end").text("Python");
+    f.g.append("line").attr("class", "gridline").attr("x1", 0).attr("x2", f.w).attr("y1", rt).attr("y2", rt);
+    const label = new Set(["2.0", "2.5", "3.0", "3.5", "3.9", "3.14"]);
+    for (const r of D.releases) {
+      const px = dx(r.date); if (px == null) continue;
+      const exp = r.state !== "actual";
+      const gg = f.g.append("g").style("cursor", "default");
+      gg.append("line").attr("x1", px).attr("x2", px).attr("y1", rt - 5).attr("y2", rt + 5).attr("stroke", exp ? css("--muted") : css("--ink")).attr("stroke-width", 1.5).attr("stroke-dasharray", exp ? "2 2" : null);
+      if (label.has(r.v) && f.w > 420) gg.append("text").attr("class", "lbl ink2").attr("x", px).attr("y", rt + 18).attr("text-anchor", "middle").text(r.v);
+      gg.append("rect").attr("x", px - 7).attr("y", rt - 10).attr("width", 14).attr("height", 22).attr("fill", "transparent")
+        .on("pointerenter pointermove", (ev) => showTip(ev, "Python " + r.v + (exp ? " (scheduled)" : ""), [{ value: fmtDate(r.date), label: exp ? "expected release" : "released" }, { value: String(r.n), label: "Standards Track PEPs shipped" }]))
+        .on("pointerleave", hideTip);
+    }
+    // hover per year
+    f.g.append("g").selectAll("rect").data(data).join("rect").attr("x", (d) => x(d.year)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent")
+      .attr("tabindex", 0).attr("aria-label", (d) => d.year + ": " + d.total + " PEPs")
+      .on("pointerenter pointermove focus", (ev, d) => {
+        const rows = keys.slice().reverse().map((k) => ({ color: gcol(k), value: String(d[k]), label: GROUP[k] }));
+        rows.unshift({ value: String(d.total), label: "PEPs created" + (d.partial ? " so far" : "") });
+        if (d.partial) rows.push({ value: "≈" + Math.round(now.point) + " (80%: " + Math.round(now.pi80[0]) + "–" + Math.round(now.pi80[1]) + ")", label: "full-year nowcast" });
+        showTip(ev.clientX ? ev : { clientX: el.getBoundingClientRect().left + x(d.year), clientY: el.getBoundingClientRect().top + 40 }, String(d.year), rows, d.partial ? "Partial year, up to the snapshot date." : null);
+      })
+      .on("pointerleave blur", hideTip);
+    legend("lg-hero", [...keys.map((k) => ({ color: gcol(k), label: GROUP[k] })), { color: "transparent", hollow: true, label: "2026 remainder (nowcast, 80% interval)" }]);
+    TABLES.hero = { cols: [{ h: "Year", k: "year" }, { h: "Accepted / Final / Active", k: "acc", r: 1 }, { h: "Rejected", k: "rej", r: 1 }, { h: "Withdrawn / Superseded", k: "wd", r: 1 }, { h: "Open", k: "open", r: 1 }, { h: "Total", k: "total", r: 1 }], rows: data };
+  });
+
+  // ========================================================== SCOREBOARD
+  (function () {
+    const tbl = document.getElementById("scoreboard");
+    const thead = tbl.createTHead(); const hr = thead.insertRow();
+    for (const h of ["Test", "Question", "Result", "Evidence", "p", "p (Holm)"]) { const th = document.createElement("th"); th.textContent = h; if (h.startsWith("p")) th.className = "r"; hr.appendChild(th); }
+    const tb = tbl.createTBody();
+    for (const r of D.hypotheses) {
+      const tr = tb.insertRow();
+      tr.insertCell().textContent = r.id;
+      tr.insertCell().textContent = r.q;
+      const c = tr.insertCell(); const pill = document.createElement("span"); pill.className = "pill " + (r.supported ? "yes" : "no");
+      pill.textContent = (r.supported ? "✓ Supported" : "✗ Not supported"); c.appendChild(pill);
+      if (r.raw_differs) { const n = document.createElement("div"); n.className = "small"; n.textContent = "passes before Holm adjustment only"; c.appendChild(n); }
+      tr.insertCell().textContent = r.evidence;
+      const p1 = tr.insertCell(); p1.className = "r"; p1.innerHTML = r.p;  // p is produced by the build script: digits and <sup> only
+      const p2 = tr.insertCell(); p2.className = "r"; p2.innerHTML = r.ph;
+    }
+  })();
+
+  // =============================================================== INDEX
+  const IDX = { groups: new Set(["acc", "rej", "wd", "open"]), topic: "", q: "" };
+  const matches = (p) => IDX.groups.has(p.g) && (!IDX.topic || p.topics.includes(IDX.topic)) && (!IDX.q || String(p.n) === IDX.q.trim() || p.t.toLowerCase().includes(IDX.q.trim().toLowerCase()));
+  function showDetail(p) {
+    const box = document.getElementById("pep-detail"); box.replaceChildren();
+    const h = document.createElement("div"); const a = document.createElement("a"); a.href = "https://peps.python.org/pep-" + String(p.n).padStart(4, "0") + "/"; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "PEP " + p.n + " — " + p.t; h.appendChild(a); box.appendChild(h);
+    const meta = document.createElement("div"); meta.className = "mono";
+    meta.textContent = ["Status: " + p.status, "Type: " + p.type, "Created: " + fmtDate(p.c), p.d ? "Decided: " + fmtDate(p.d) : null, p.f ? "Final: " + fmtDate(p.f) : null, p.s ? "Shipped: Python " + p.sv + " (" + fmtDate(p.s) + ")" : (p.pv ? "Python-Version: " + p.pv : null), "Status path: " + (p.path || "—"), "Postings: " + p.posts, p.rt ? "Retargeted: " + p.rt + "×" : null, "Authors: " + p.au.join(", ") + (p.nau > 3 ? " +" + (p.nau - 3) : "")].filter(Boolean).join("  ·  ");
+    box.appendChild(meta);
+  }
+  function renderIndexTable() {
+    const rows = D.peps.filter(matches).sort((a, b) => (a.c < b.c ? 1 : a.c > b.c ? -1 : b.n - a.n));
+    document.getElementById("f-count").textContent = rows.length + " of " + D.peps.length + " PEPs";
+    buildTable(document.getElementById("pep-table"), [{ h: "PEP", k: "n", r: 1 }, { h: "Title", k: "t" }, { h: "Type", k: "type" }, { h: "Status", k: "status" }, { h: "Created", f: (r) => fmtDate(r.c) }, { h: "Decided", f: (r) => fmtDate(r.d) }, { h: "Shipped in", f: (r) => (r.sv ? r.sv : "—") }, { h: "Postings", k: "posts", r: 1 }], rows);
+  }
+  safe("c-index", (el) => {
+    const lanes = [["Standards Track", 0.64], ["Informational", 0.2], ["Process", 0.16]];
+    const m = { t: 8, r: 12, b: 26, l: 106 }, f = frame(el, 330, m);
+    const x = d3.scaleUtc().domain([yearDate(2000), yearDate(2027)]).range([0, f.w]);
+    let acc = 0; const band = {};
+    for (const [name, share] of lanes) { band[name] = [acc * f.h, (acc + share) * f.h]; acc += share; }
+    for (const [name] of lanes) {
+      const [a, b] = band[name];
+      f.g.append("line").attr("class", "gridline").attr("x1", 0).attr("x2", f.w).attr("y1", b).attr("y2", b);
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", (a + b) / 2).attr("dy", "0.32em").attr("text-anchor", "end").text(name);
+    }
+    xTimeAxis(f.g, x, f.h, f.w < 520 ? 6 : 13);
+    const hash = (n) => { let h = (n * 2654435761) % 4294967296; return (h / 4294967296); };
+    const pts = D.peps.filter((p) => p.c >= "2000-01-01").map((p) => { const [a, b] = band[p.type]; return { p, px: x(isoDate(p.c)), py: a + 6 + hash(p.n) * (b - a - 12) }; });
+    const r = f.w < 520 ? 3 : 4;
+    const dots = f.g.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (d) => d.px).attr("cy", (d) => d.py).attr("r", r)
+      .attr("fill", (d) => gcol(d.p.g)).attr("stroke", css("--surface")).attr("stroke-width", 1.5);
+    const update = () => { dots.attr("opacity", (d) => (matches(d.p) ? 1 : 0.1)); renderIndexTable(); };
+    const delaunay = () => d3.Delaunay.from(pts.filter((d) => matches(d.p)), (d) => d.px, (d) => d.py);
+    let dl = delaunay(), vis = pts.filter((d) => matches(d.p));
+    const hl = f.g.append("circle").attr("r", r + 3).attr("fill", "none").attr("stroke", css("--ink")).attr("stroke-width", 1.5).attr("visibility", "hidden");
+    f.svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", f.w).attr("height", f.h).attr("fill", "transparent").style("cursor", "pointer")
+      .on("pointermove", (ev) => {
+        const [mx, my] = d3.pointer(ev, f.g.node()); const i = dl.find(mx, my); const d = vis[i]; if (!d) return;
+        if (Math.hypot(d.px - mx, d.py - my) > 24) { hl.attr("visibility", "hidden"); hideTip(); return; }
+        hl.attr("cx", d.px).attr("cy", d.py).attr("visibility", "visible");
+        showTip(ev, "PEP " + d.p.n + " · " + d.p.t, [{ color: gcol(d.p.g), value: d.p.status, label: d.p.type }, { value: fmtDate(d.p.c), label: "created" }, d.p.s ? { value: "Python " + d.p.sv, label: "shipped " + fmtDate(d.p.s) } : null].filter(Boolean), "Select to see the full record.");
+      })
+      .on("pointerleave", () => { hl.attr("visibility", "hidden"); hideTip(); })
+      .on("click", (ev) => { const [mx, my] = d3.pointer(ev, f.g.node()); const d = vis[dl.find(mx, my)]; if (d && Math.hypot(d.px - mx, d.py - my) <= 24) showDetail(d.p); });
+    document.querySelectorAll(".chip[data-g]").forEach((b) => { b.onclick = () => { const g = b.dataset.g; const on = b.getAttribute("aria-pressed") === "true"; b.setAttribute("aria-pressed", on ? "false" : "true"); if (on) IDX.groups.delete(g); else IDX.groups.add(g); vis = pts.filter((d) => matches(d.p)); dl = delaunay(); update(); }; });
+    document.getElementById("f-topic").onchange = (e) => { IDX.topic = e.target.value; vis = pts.filter((d) => matches(d.p)); dl = delaunay(); update(); };
+    document.getElementById("f-q").oninput = (e) => { IDX.q = e.target.value; vis = pts.filter((d) => matches(d.p)); dl = delaunay(); update(); };
+    update();
+  });
+
+  // ============================================================ RELEASES
+  safe("c-releases", (el) => {
+    const rel = D.releases.filter((r) => r.v !== "1.6"), rc = D.forecast.rc;
+    const m = { t: 24, r: 10, b: 40, l: 34 }, f = frame(el, 300, m);
+    const x = d3.scaleBand().domain(rel.map((r) => r.v)).range([0, f.w]).paddingInner(0.3).paddingOuter(0.1);
+    const val = (r) => (r.state === "actual" ? r.n : (rc[r.v] ? rc[r.v].forecast : 0));
+    const hi = (r) => (r.state === "actual" ? r.n : (rc[r.v] ? rc[r.v].interval[1] : 0));
+    const y = d3.scaleLinear().domain([0, d3.max(rel, hi) * 1.1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5);
+    const bw = Math.min(24, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    for (const r of rel) {
+      const fc = r.state !== "actual", v = val(r), px = x(r.v) + off;
+      f.g.append("path").attr("d", barPath(px, y(v), bw, f.h - y(v), 4)).attr("fill", fc ? css("--wash") : css("--s1")).attr("stroke", fc ? css("--ink-2") : null).attr("stroke-dasharray", fc ? "3 2" : null);
+      if (fc && rc[r.v]) { const cx = px + bw / 2, [a, b] = rc[r.v].interval; f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(a)).attr("y2", y(b)).attr("stroke", css("--ink")).attr("stroke-width", 1.5); }
+      if (r.v === "3.0" || fc) f.g.append("text").attr("class", "lbl strong").attr("x", px + bw / 2).attr("y", y(fc ? rc[r.v].interval[1] : v) - 6).attr("text-anchor", "middle").text(fc ? "≈" + Math.round(v) : v);
+    }
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    const every = f.w < 520 ? 3 : 1;
+    f.g.append("g").attr("class", "ax").selectAll("text").data(rel.filter((r, i) => i % every === 0)).join("text").attr("x", (r) => x(r.v) + x.bandwidth() / 2).attr("y", f.h + 15).attr("text-anchor", "middle").text((r) => r.v);
+    f.g.append("g").selectAll("rect").data(rel).join("rect").attr("x", (r) => x(r.v)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent").attr("tabindex", 0)
+      .on("pointerenter pointermove focus", (ev, r) => {
+        const fc = r.state !== "actual";
+        const rows = fc ? [{ value: "≈" + rc[r.v].forecast.toFixed(1), label: "forecast shipped (range " + rc[r.v].interval.map((v) => v.toFixed(0)).join("–") + ")" }, { value: fmtDate(r.date), label: "expected release" }]
+          : [{ color: css("--s1"), value: String(r.n), label: "PEPs shipped" }, { value: fmtDate(r.date), label: "released" }, { value: r.lag == null ? "—" : r.lag.toFixed(2) + " y", label: "median created → shipped" }];
+        showTip(ev.clientX ? ev : { clientX: el.getBoundingClientRect().left + x(r.v), clientY: el.getBoundingClientRect().top + 40 }, "Python " + r.v, rows, !fc && r.peps.length ? "PEPs " + r.peps.slice(0, 14).join(", ") + (r.peps.length > 14 ? ", …" : "") : (fc ? "Forecast, not a count." : null));
+      }).on("pointerleave blur", hideTip);
+    TABLES.releases = { cols: [{ h: "Version", k: "v" }, { h: "Release", f: (r) => fmtDate(r.date) }, { h: "State", k: "state" }, { h: "Shipped PEPs", f: (r) => (r.state === "actual" ? r.n : "forecast ≈" + Math.round(val(r))), r: 1 }, { h: "Median created → shipped (y)", f: (r) => (r.lag == null ? "—" : r.lag.toFixed(2)), r: 1 }, { h: "Cross-check", f: (r) => (Object.keys(r.xcheck).length ? Object.entries(r.xcheck).map(([k, v]) => k + " " + v).join("; ") : "agrees (" + r.compared + " sources)") }], rows: D.releases };
+  });
+
+  safe("c-cadence", (el) => {
+    const pts = D.releases.filter((r) => r.line_gap_days != null).map((r) => ({ v: r.v, line: r.v.startsWith("2") ? "2.x" : "3.x", date: isoDate(r.date), gap: r.line_gap_days }));
+    const m = { t: 14, r: 34, b: 28, l: 40 }, f = frame(el, 260, m);
+    const x = d3.scaleUtc().domain([yearDate(2000), yearDate(2027)]).range([0, f.w]);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (d) => d.gap) * 1.1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5); xTimeAxis(f.g, x, f.h, f.w < 420 ? 4 : 7);
+    f.g.append("line").attr("x1", x(isoDate("2020-10-05"))).attr("x2", f.w).attr("y1", y(365)).attr("y2", y(365)).attr("stroke", css("--ink-2")).attr("stroke-width", 1);
+    f.g.append("text").attr("class", "lbl ink2").attr("x", x(isoDate("2020-10-05"))).attr("y", y(365) + 16).attr("text-anchor", "middle").text("365 days (PEP 602)");
+    const col = { "2.x": css("--s2"), "3.x": css("--s1") };
+    for (const ln of ["2.x", "3.x"]) {
+      const s = pts.filter((d) => d.line === ln);
+      f.g.append("path").attr("d", d3.line().x((d) => x(d.date)).y((d) => y(d.gap))(s)).attr("fill", "none").attr("stroke", col[ln]).attr("stroke-width", 2).attr("stroke-linejoin", "round");
+      f.g.append("g").selectAll("circle").data(s).join("circle").attr("cx", (d) => x(d.date)).attr("cy", (d) => y(d.gap)).attr("r", 4).attr("fill", col[ln]).attr("stroke", css("--surface")).attr("stroke-width", 2)
+        .on("pointerenter pointermove", (ev, d) => showTip(ev, "Python " + d.v, [{ color: col[ln], value: d.gap + " days", label: "since previous " + ln + " release" }])).on("pointerleave", hideTip);
+      const last = s[s.length - 1]; f.g.append("text").attr("class", "lbl ink2").attr("x", x(last.date) + 7).attr("y", y(last.gap)).attr("dy", "0.32em").text(ln);
+    }
+    legend("lg-cadence", [{ color: col["2.x"], line: 1, label: "2.x line" }, { color: col["3.x"], line: 1, label: "3.x line" }]);
+    TABLES.cadence = { cols: [{ h: "Version", k: "v" }, { h: "Line", k: "line" }, { h: "Days since previous in line", k: "gap", r: 1 }], rows: pts };
+  });
+
+  safe("c-freezewin", (el) => {
+    const pts = D.releases.filter((r) => r.state === "actual" && r.freeze_days != null && r.v !== "1.6");
+    const m = { t: 14, r: 10, b: 40, l: 40 }, f = frame(el, 260, m);
+    const x = d3.scaleBand().domain(pts.map((r) => r.v)).range([0, f.w]).padding(0.35);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (r) => r.freeze_days) * 1.1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5);
+    const bw = Math.min(16, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    const recent = new Set(["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]);
+    f.g.append("g").selectAll("path").data(pts).join("path").attr("d", (r) => barPath(x(r.v) + off, y(r.freeze_days), bw, f.h - y(r.freeze_days), 4)).attr("fill", (r) => (recent.has(r.v) ? css("--s1") : css("--deemph")))
+      .on("pointerenter pointermove", (ev, r) => showTip(ev, "Python " + r.v, [{ value: r.freeze_days + " days", label: "feature freeze " + fmtDate(r.freeze) + " → release " + fmtDate(r.date) }])).on("pointerleave", hideTip);
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    const every = f.w < 460 ? 3 : 2;
+    f.g.append("g").attr("class", "ax").selectAll("text").data(pts.filter((r, i) => i % every === 0)).join("text").attr("x", (r) => x(r.v) + x.bandwidth() / 2).attr("y", f.h + 15).attr("text-anchor", "middle").text((r) => r.v);
+    legend("lg-freezewin", [{ color: css("--s1"), label: "3.8–3.14" }, { color: css("--deemph"), label: "earlier releases" }]);
+    TABLES.freezewin = { cols: [{ h: "Version", k: "v" }, { h: "Feature freeze", f: (r) => fmtDate(r.freeze) }, { h: "Release", f: (r) => fmtDate(r.date) }, { h: "Days", k: "freeze_days", r: 1 }], rows: pts };
+  });
+
+  // =========================================================== LIFECYCLE
+  safe("c-stages", (el) => {
+    const names = [["created_to_accepted", "Created → accepted"], ["accepted_to_ship", "Accepted → shipped"], ["created_to_ship", "Created → shipped"], ["ship_to_final", "Shipped → marked Final"]];
+    const rows = names.map(([k, label]) => ({ k, label, ...D.stages[k] }));
+    const m = { t: 10, r: 60, b: 30, l: 158 }, f = frame(el, 220, m);
+    const x = d3.scaleLinear().domain([Math.min(-1.2, d3.min(rows, (r) => r.p10)), Math.max(3, d3.max(rows, (r) => r.p90))]).nice().range([0, f.w]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([0, f.h]).padding(0.45);
+    x.ticks(6).forEach((t) => { f.g.append("line").attr("class", "gridline").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", f.h); f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t + (t === 0 ? "" : " y")); });
+    f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", f.h).attr("stroke", css("--ink-2")).attr("stroke-width", 1);
+    for (const r of rows) {
+      const cy = y(r.label) + y.bandwidth() / 2, col = r.k === "ship_to_final" ? css("--deemph") : css("--s1"), bh = Math.min(14, y.bandwidth());
+      f.g.append("line").attr("x1", x(r.p10)).attr("x2", x(r.p90)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2);
+      f.g.append("rect").attr("x", x(r.p25)).attr("y", cy - bh / 2).attr("width", Math.max(2, x(r.p75) - x(r.p25))).attr("height", bh).attr("rx", 4).attr("fill", col);
+      f.g.append("line").attr("x1", x(r.median)).attr("x2", x(r.median)).attr("y1", cy - bh / 2 - 3).attr("y2", cy + bh / 2 + 3).attr("stroke", css("--ink")).attr("stroke-width", 2);
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").text(r.label);
+      f.g.append("text").attr("class", "lbl strong").attr("x", x(r.p90) + 8).attr("y", cy).attr("dy", "0.32em").text(r.median.toFixed(2) + " y");
+      f.g.append("rect").attr("x", 0).attr("y", y(r.label)).attr("width", f.w).attr("height", y.bandwidth()).attr("fill", "transparent")
+        .on("pointerenter pointermove", (ev) => showTip(ev, r.label, [{ value: r.median.toFixed(2) + " y", label: "median" }, { value: r.p25.toFixed(2) + " to " + r.p75.toFixed(2) + " y", label: "middle half" }, { value: r.p10.toFixed(2) + " to " + r.p90.toFixed(2) + " y", label: "10th–90th percentile" }, { value: String(r.n), label: "PEPs" }])).on("pointerleave", hideTip);
+    }
+    TABLES.stages = { cols: [{ h: "Stage", k: "label" }, { h: "n", k: "n", r: 1 }, { h: "p10", k: "p10", r: 1 }, { h: "p25", k: "p25", r: 1 }, { h: "Median", k: "median", r: 1 }, { h: "p75", k: "p75", r: 1 }, { h: "p90", k: "p90", r: 1 }], rows };
+  });
+
+  safe("c-km", (el) => {
+    const eras = Object.keys(D.km), col = { [eras[0]]: css("--o1"), [eras[1]]: css("--o2"), [eras[2]]: css("--o3"), [eras[3]]: css("--o4") };
+    const m = { t: 12, r: 16, b: 32, l: 44 }, f = frame(el, 300, m);
+    const x = d3.scaleLinear().domain([0, 6]).range([0, f.w]), y = d3.scaleLinear().domain([0, 1]).range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5, (d) => pct(d));
+    x.ticks(6).forEach((t) => f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t + " y"));
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    const step = d3.line().curve(d3.curveStepAfter).x((d) => x(d.t)).y((d) => y(d.s));
+    for (const e of eras) f.g.append("path").attr("d", step(D.km[e].concat([{ t: 6, s: D.km[e][D.km[e].length - 1].s }]))).attr("fill", "none").attr("stroke", col[e]).attr("stroke-width", 2);
+    const sAt = (e, t) => { let s = 1; for (const p of D.km[e]) { if (p.t <= t) s = p.s; else break; } return s; };
+    const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+    f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent")
+      .on("pointermove", (ev) => { const [mx] = d3.pointer(ev); const t = Math.max(0, Math.min(6, x.invert(mx))); cross.attr("x1", x(t)).attr("x2", x(t)).attr("visibility", "visible"); showTip(ev, t.toFixed(1) + " years after creation", eras.map((e) => ({ color: col[e], value: pct(sAt(e, t)), label: "undecided, created " + e }))); })
+      .on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    legend("lg-km", eras.map((e) => ({ color: col[e], line: 1, label: "created " + e + " (median " + (D.km_medians[e].median_years == null ? "n/r" : D.km_medians[e].median_years.toFixed(2) + " y") + ")" })));
+    TABLES.km = { cols: [{ h: "Era", k: "era" }, { h: "PEPs", k: "n", r: 1 }, { h: "Decided", k: "events", r: 1 }, { h: "Still open (censored)", k: "censored", r: 1 }, { h: "Median years to decision", f: (r) => (r.median_years == null ? "not reached" : r.median_years.toFixed(2)), r: 1 }, { h: "Undecided at 1 y", f: (r) => pct(sAt(r.era, 1), 1), r: 1 }, { h: "Undecided at 3 y", f: (r) => pct(sAt(r.era, 3), 1), r: 1 }], rows: eras.map((e) => ({ era: e, ...D.km_medians[e] })) };
+  });
+
+  // ============================================================ OUTCOMES
+  safe("c-accept", (el) => {
+    const rows = D.cohorts;
+    const m = { t: 16, r: 12, b: 34, l: 44 }, f = frame(el, 280, m);
+    const x = d3.scaleBand().domain(rows.map((r) => r.cohort)).range([0, f.w]).padding(0.3), y = d3.scaleLinear().domain([0, 1]).range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5, (d) => pct(d));
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    const every = f.w < 480 ? 2 : 1;
+    f.g.append("g").attr("class", "ax").selectAll("text").data(rows.filter((r, i) => i % every === 0)).join("text").attr("x", (r) => x(r.cohort) + x.bandwidth() / 2).attr("y", f.h + 16).attr("text-anchor", "middle").text((r) => r.cohort);
+    const last = rows[rows.length - 1].cohort;
+    for (const r of rows) {
+      const cx = x(r.cohort) + x.bandwidth() / 2, prov = r.cohort === last;
+      f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(r.ci_lo)).attr("y2", y(r.ci_hi)).attr("stroke", css("--s1")).attr("stroke-width", 2);
+      f.g.append("circle").attr("cx", cx).attr("cy", y(r.acceptance_rate)).attr("r", 5).attr("fill", prov ? css("--surface") : css("--s1")).attr("stroke", prov ? css("--s1") : css("--surface")).attr("stroke-width", 2);
+      if (r === rows[0] || prov || r.cohort === "2021-2023") f.g.append("text").attr("class", "lbl strong").attr("x", cx + 9).attr("y", y(r.acceptance_rate)).attr("dy", "0.32em").text(pct(r.acceptance_rate));
+      f.g.append("rect").attr("x", x(r.cohort)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent")
+        .on("pointerenter pointermove", (ev) => showTip(ev, "Created " + r.cohort, [{ color: css("--s1"), value: pct(r.acceptance_rate, 1), label: "accepted (95% CI " + pct(r.ci_lo, 1) + "–" + pct(r.ci_hi, 1) + ")" }, { value: r.accepted + " / " + r.decided, label: "accepted / decided" }, { value: String(r.rejected), label: "rejected" }, { value: String(r.withdrawn), label: "withdrawn" }, { value: String(r.open), label: "still open" }], prov ? "Provisional: " + r.open + " of " + r.n + " PEPs in this cohort are still open." : null)).on("pointerleave", hideTip);
+    }
+    TABLES.accept = { cols: [{ h: "Cohort", k: "cohort" }, { h: "PEPs", k: "n", r: 1 }, { h: "Decided", k: "decided", r: 1 }, { h: "Accepted", k: "accepted", r: 1 }, { h: "Rejected", k: "rejected", r: 1 }, { h: "Withdrawn", k: "withdrawn", r: 1 }, { h: "Open", k: "open", r: 1 }, { h: "Rate", f: (r) => pct(r.acceptance_rate, 1), r: 1 }, { h: "95% CI", f: (r) => pct(r.ci_lo, 1) + "–" + pct(r.ci_hi, 1), r: 1 }], rows };
+  });
+
+  safe("c-fates", (el) => {
+    const F = D.fates["2010"], order = ["Final", "Rejected", "Withdrawn", "Superseded"], col = { Final: css("--s1"), Rejected: css("--s2"), Withdrawn: css("--s3"), Superseded: css("--deemph") };
+    const rows = ["Draft", "Deferred", "Accepted"].map((s) => ({ from: s, ...F[s] }));
+    const m = { t: 6, r: 10, b: 22, l: 84 }, f = frame(el, 170, m);
+    const x = d3.scaleLinear().domain([0, 1]).range([0, f.w]), y = d3.scaleBand().domain(rows.map((r) => r.from)).range([0, f.h]).padding(0.35);
+    for (const r of rows) {
+      let acc = 0; const bh = Math.min(24, y.bandwidth());
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", y(r.from) + y.bandwidth() / 2).attr("dy", "0.32em").attr("text-anchor", "end").text("From " + r.from);
+      for (const k of order) {
+        const v = r[k]; if (!v) continue; const x0 = x(acc), w = x(acc + v) - x0 - 2; acc += v;
+        const yy = y(r.from) + (y.bandwidth() - bh) / 2;
+        f.g.append("rect").attr("x", x0).attr("y", yy).attr("width", Math.max(0, w)).attr("height", bh).attr("rx", 3).attr("fill", col[k])
+          .on("pointerenter pointermove", (ev) => showTip(ev, "From " + r.from, [{ color: col[k], value: pct(v, 1), label: "eventually " + k }])).on("pointerleave", hideTip);
+        const txt = pct(v); if (w > 38) f.g.append("text").attr("class", "lbl").style("fill", k === "Superseded" ? css("--ink") : "#fff").style("font-weight", 700).attr("x", x0 + 6).attr("y", yy + bh / 2).attr("dy", "0.32em").text(txt);
+      }
+    }
+    [0, 0.5, 1].forEach((t) => f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 14).attr("text-anchor", t === 0 ? "start" : t === 1 ? "end" : "middle").text(pct(t)));
+    legend("lg-fates", order.map((k) => ({ color: col[k], label: k })));
+    const all = D.fates.all;
+    TABLES.fates = { cols: [{ h: "From", k: "from" }, ...order.map((k) => ({ h: k + " (2010+)", f: (r) => pct(r[k], 1), r: 1 })), ...order.map((k) => ({ h: k + " (all years)", f: (r) => pct(all[r.from][k], 1), r: 1 }))], rows };
+  });
+
+  safe("c-variants", (el) => {
+    const rows = D.variants;
+    const m = { t: 4, r: 50, b: 8, l: 10 }, f = frame(el, 30 + rows.length * 30, m);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.share)]).range([0, f.w * 0.55]);
+    rows.forEach((r, i) => {
+      const yy = i * 30 + 4;
+      f.g.append("text").attr("class", "lbl ink").attr("x", 0).attr("y", yy + 9).attr("dy", "0.32em").text(r.path.replace(/ > /g, " → "));
+      const x0 = f.w * 0.42;
+      f.g.append("path").attr("d", hbarPath(x0, yy + 2, x(r.share), 14, 4)).attr("fill", css("--s1"));
+      f.g.append("text").attr("class", "lbl strong").attr("x", x0 + x(r.share) + 6).attr("y", yy + 9).attr("dy", "0.32em").text(pct(r.share, 1));
+      f.g.append("rect").attr("x", 0).attr("y", yy - 2).attr("width", f.w).attr("height", 26).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, r.path.replace(/ > /g, " → "), [{ value: String(r.n), label: "Standards Track PEPs" }, { value: pct(r.share, 1), label: "of " + D.n_paths + " paths" }])).on("pointerleave", hideTip);
+    });
+    TABLES.variants = { cols: [{ h: "Status path", f: (r) => r.path.replace(/ > /g, " → ") }, { h: "PEPs", k: "n", r: 1 }, { h: "Share", f: (r) => pct(r.share, 1), r: 1 }], rows };
+  });
+
+  // ============================================================== RHYTHM
+  safe("c-freeze", (el) => {
+    const dec = D.freeze.deciles, n = D.freeze.n, exp = n / 10;
+    const rows = dec.map((v, i) => ({ bin: (i / 10).toFixed(1) + "–" + ((i + 1) / 10).toFixed(1), v, i }));
+    const m = { t: 18, r: 10, b: 34, l: 34 }, f = frame(el, 260, m);
+    const x = d3.scaleBand().domain(rows.map((r) => r.i)).range([0, f.w]).padding(0.25), y = d3.scaleLinear().domain([0, d3.max(dec) * 1.15]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4);
+    const bw = Math.min(24, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    for (const r of rows) {
+      f.g.append("path").attr("d", barPath(x(r.i) + off, y(r.v), bw, f.h - y(r.v), 4)).attr("fill", r.i >= 8 ? css("--s1") : css("--deemph"))
+        .on("pointerenter pointermove", (ev) => showTip(ev, "Cycle position " + r.bin, [{ value: String(r.v), label: "acceptances" }, { value: exp.toFixed(1), label: "expected if uniform" }])).on("pointerleave", hideTip);
+      if (r.i >= 8) f.g.append("text").attr("class", "lbl strong").attr("x", x(r.i) + x.bandwidth() / 2).attr("y", y(r.v) - 6).attr("text-anchor", "middle").text(r.v);
+    }
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(exp)).attr("y2", y(exp)).attr("stroke", css("--ink")).attr("stroke-width", 1);
+    f.g.append("text").attr("class", "lbl ink2").attr("x", 2).attr("y", y(exp) - 5).text("uniform: " + exp.toFixed(1) + " per bin");
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    [["previous freeze", 0, "start"], ["next freeze (beta 1)", f.w, "end"]].forEach(([t, px, a]) => f.g.append("text").attr("class", "lbl").attr("x", px).attr("y", f.h + 16).attr("text-anchor", a).text(t));
+    TABLES.freeze = { cols: [{ h: "Position in cycle", k: "bin" }, { h: "Acceptances", k: "v", r: 1 }, { h: "Expected (uniform)", f: () => exp.toFixed(1), r: 1 }], rows };
+  });
+
+  safe("c-season", (el) => {
+    const S = D.season, mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const rows = mon.map((mm, i) => ({ m: mm, obs: S.observed[i], exp: S.expected[i], z: S.std_residual[i] }));
+    const m = { t: 16, r: 10, b: 30, l: 34 }, f = frame(el, 260, m);
+    const x = d3.scaleBand().domain(mon).range([0, f.w]).padding(0.3), y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.obs, r.exp)) * 1.15]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4);
+    const bw = Math.min(24, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+    for (const r of rows) {
+      f.g.append("path").attr("d", barPath(x(r.m) + off, y(r.obs), bw, f.h - y(r.obs), 4)).attr("fill", css("--s1"));
+      f.g.append("line").attr("x1", x(r.m) + off - 3).attr("x2", x(r.m) + off + bw + 3).attr("y1", y(r.exp)).attr("y2", y(r.exp)).attr("stroke", css("--ink")).attr("stroke-width", 2);
+      if (Math.abs(r.z) >= 2) f.g.append("text").attr("class", "lbl strong").attr("x", x(r.m) + x.bandwidth() / 2).attr("y", y(Math.max(r.obs, r.exp)) - 6).attr("text-anchor", "middle").text(r.obs);
+      f.g.append("rect").attr("x", x(r.m)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, r.m + ", 2001–2025", [{ color: css("--s1"), value: String(r.obs), label: "PEPs created" }, { value: r.exp.toFixed(1), label: "expected if uniform" }, { value: (r.z > 0 ? "+" : "") + r.z.toFixed(2), label: "standardized residual" }])).on("pointerleave", hideTip);
+    }
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    f.g.append("g").attr("class", "ax").selectAll("text").data(mon).join("text").attr("x", (d) => x(d) + x.bandwidth() / 2).attr("y", f.h + 16).attr("text-anchor", "middle").text((d) => (f.w < 380 ? d[0] : d));
+    TABLES.season = { cols: [{ h: "Month", k: "m" }, { h: "Observed", k: "obs", r: 1 }, { h: "Expected", f: (r) => r.exp.toFixed(1), r: 1 }, { h: "Std. residual", f: (r) => r.z.toFixed(2), r: 1 }], rows };
+  });
+
+  safe("c-cp", (el) => {
+    const mo = D.monthly.map((d) => ({ d: isoDate(d.m + "-01"), y: d.y, m: d.m })), seg = D.segments;
+    const m = { t: 18, r: 12, b: 28, l: 34 }, f = frame(el, 260, m);
+    const x = d3.scaleUtc().domain([mo[0].d, d3.utcMonth.offset(mo[mo.length - 1].d, 1)]).range([0, f.w]);
+    const y = d3.scaleLinear().domain([0, d3.max(mo, (d) => d.y)]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4); xTimeAxis(f.g, x, f.h, f.w < 520 ? 6 : 13);
+    const bw = Math.max(1, f.w / mo.length - 1);
+    f.g.append("g").selectAll("rect").data(mo.filter((d) => d.y > 0)).join("rect").attr("x", (d) => x(d.d)).attr("y", (d) => y(d.y)).attr("width", bw).attr("height", (d) => f.h - y(d.y)).attr("fill", css("--deemph"));
+    for (const s of seg) {
+      const a = isoDate(s.start + "-01"), b = d3.utcMonth.offset(isoDate(s.end + "-01"), 1), yy = y(s.rate_per_month);
+      f.g.append("line").attr("x1", x(a)).attr("x2", x(b)).attr("y1", yy).attr("y2", yy).attr("stroke", css("--s1")).attr("stroke-width", 2.5);
+      f.g.append("text").attr("class", "lbl strong").attr("x", (x(a) + x(b)) / 2).attr("y", yy - 7).attr("text-anchor", "middle").text(s.per_year.toFixed(0) + "/yr");
+    }
+    const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+    f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent").on("pointermove", (ev) => {
+      const [mx] = d3.pointer(ev); const t = x.invert(mx); const i = Math.max(0, Math.min(mo.length - 1, d3.bisector((d) => d.d).right(mo, t) - 1)); const d = mo[i];
+      const s = seg.find((sg) => d.m >= sg.start && d.m <= sg.end); cross.attr("x1", x(d.d)).attr("x2", x(d.d)).attr("visibility", "visible");
+      showTip(ev, d.m, [{ value: String(d.y), label: "PEPs created" }, s ? { color: css("--s1"), value: s.per_year.toFixed(1) + "/yr", label: "segment " + s.start + " to " + s.end } : null].filter(Boolean));
+    }).on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    const fits = D.cp_fits, rates = D.cp_rates;
+    TABLES.cp = { cols: [{ h: "Penalty × BIC", k: "k" }, { h: "Change points", f: (r) => fits[r.k].join(", ") || "none" }, { h: "Segment rates (PEPs / year)", f: (r) => rates[r.k].map((v) => v.toFixed(1)).join(" → ") }], rows: Object.keys(fits).map((k) => ({ k })) };
+  });
+
+  // ============================================================== PEOPLE
+  safe("c-authors", (el) => {
+    const rows = D.authors.filter((r) => r.year >= 2000);
+    const m = { t: 14, r: 40, b: 28, l: 34 }, f = frame(el, 260, m);
+    const x = d3.scaleLinear().domain([2000, d3.max(rows, (r) => r.year)]).range([0, f.w]), y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.unique_authors) * 1.1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4);
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    x.ticks(f.w < 420 ? 4 : 7).forEach((t) => f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t));
+    const ser = [["unique_authors", css("--s1"), "distinct authors"], ["new_authors", css("--s2"), "first-time authors"]];
+    for (const [k, c, lab] of ser) {
+      f.g.append("path").attr("d", d3.line().x((r) => x(r.year)).y((r) => y(r[k]))(rows)).attr("fill", "none").attr("stroke", c).attr("stroke-width", 2).attr("stroke-linejoin", "round");
+      const l = rows[rows.length - 1]; f.g.append("circle").attr("cx", x(l.year)).attr("cy", y(l[k])).attr("r", 4).attr("fill", css("--surface")).attr("stroke", c).attr("stroke-width", 2);
+    }
+    const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+    f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent").on("pointermove", (ev) => {
+      const [mx] = d3.pointer(ev); const yr = Math.round(x.invert(mx)); const r = rows.find((q) => q.year === yr); if (!r) return;
+      cross.attr("x1", x(yr)).attr("x2", x(yr)).attr("visibility", "visible");
+      showTip(ev, String(yr) + (yr === rows[rows.length - 1].year ? " (partial)" : ""), ser.map(([k, c, lab]) => ({ color: c, value: String(r[k]), label: lab })));
+    }).on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    legend("lg-authors", ser.map(([k, c, lab]) => ({ color: c, line: 1, label: lab })));
+    TABLES.authors = { cols: [{ h: "Year", k: "year" }, { h: "Distinct authors", k: "unique_authors", r: 1 }, { h: "First-time authors", k: "new_authors", r: 1 }, { h: "Mean authors per PEP", f: (r) => r.mean_authors_per_pep.toFixed(2), r: 1 }], rows };
+  });
+
+  function stacked(elId, rows, keys, labels, cols, opts) {
+    safe(elId, (el) => {
+      const m = { t: 14, r: 10, b: 28, l: 34 }, f = frame(el, opts.height || 260, m);
+      const x = d3.scaleBand().domain(rows.map((r) => r.year)).range([0, f.w]).paddingInner(0.25).paddingOuter(0.1);
+      const tot = (r) => keys.reduce((s, k) => s + (r[k] || 0), 0);
+      const y = d3.scaleLinear().domain([0, opts.share ? 1 : d3.max(rows, tot) * 1.1]).nice().range([f.h, 0]);
+      yGrid(f.g, y, f.w, 4, opts.share ? (d) => pct(d) : null);
+      const bw = Math.min(24, x.bandwidth()), off = (x.bandwidth() - bw) / 2;
+      for (const r of rows) {
+        const T = tot(r); if (!T) continue; let acc = 0; const present = keys.filter((k) => r[k] > 0), top = present[present.length - 1];
+        for (const k of keys) {
+          const v = opts.share ? (r[k] || 0) / T : r[k] || 0; if (!v) continue;
+          const y0 = y(acc), y1 = y(acc + v); acc += v;
+          const h = y0 - y1 - (k === top ? 0 : 2);
+          f.g.append("path").attr("d", k === top ? barPath(x(r.year) + off, y1, bw, Math.max(0, y0 - y1), 4) : `M${x(r.year) + off},${y1 + 2}h${bw}v${Math.max(0, h)}h${-bw}Z`).attr("fill", cols[k]);
+        }
+      }
+      f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+      const step = f.w < 480 ? 5 : 2;
+      f.g.append("g").attr("class", "ax").selectAll("text").data(rows.filter((r) => r.year % step === 0)).join("text").attr("x", (r) => x(r.year) + x.bandwidth() / 2).attr("y", f.h + 16).attr("text-anchor", "middle").text((r) => r.year);
+      f.g.append("g").selectAll("rect").data(rows).join("rect").attr("x", (r) => x(r.year)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent")
+        .on("pointerenter pointermove", (ev, r) => showTip(ev, String(r.year), keys.slice().reverse().map((k) => ({ color: cols[k], value: opts.share ? pct((r[k] || 0) / (tot(r) || 1)) + " (" + (r[k] || 0) + ")" : String(r[k] || 0), label: labels[k] })))).on("pointerleave", hideTip);
+      legend(opts.legend, keys.map((k) => ({ color: cols[k], label: labels[k] })));
+      TABLES[opts.table] = { cols: [{ h: "Year", k: "year" }, ...keys.map((k) => ({ h: labels[k], k, r: 1 }))], rows };
+    });
+  }
+  stacked("c-venues", D.venues.filter((r) => r.year >= 2007), ["mail.python.org", "discuss.python.org"], { "mail.python.org": "mail.python.org (mailing lists)", "discuss.python.org": "discuss.python.org" }, { "mail.python.org": css("--s2"), "discuss.python.org": css("--s1") }, { legend: "lg-venues", table: "venues" });
+  stacked("c-topics", D.topics, ["packaging", "typing", "govrel"], { packaging: "packaging", typing: "typing", govrel: "governance or release" }, { packaging: css("--s1"), typing: css("--s2"), govrel: css("--s3") }, { legend: "lg-topics", table: "topics", height: 240 });
+
+  (function () {
+    buildTable(document.getElementById("authors-table"), [{ h: "Author", k: "author" }, { h: "PEPs", k: "peps", r: 1 }, { h: "First", k: "first", r: 1 }, { h: "Latest", k: "last", r: 1 }], D.top_authors);
+  })();
+
+  // ============================================================= COMMITS
+  safe("c-fw", (el) => {
+    const rows = D.fw_status.concat(D.fw_other.slice().reverse());
+    const m = { t: 6, r: 44, b: 24, l: 10 }, f = frame(el, 24 + rows.length * 19, m);
+    const lim = d3.max(rows, (r) => Math.abs(r.z));
+    const x = d3.scaleLinear().domain([-lim, lim]).range([0, f.w]), y = d3.scaleBand().domain(rows.map((r) => r.w)).range([0, f.h]).padding(0.25);
+    f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", f.h).attr("stroke", css("--ink-2"));
+    for (const r of rows) {
+      const pos = r.z > 0, bh = Math.min(14, y.bandwidth()), yy = y(r.w) + (y.bandwidth() - bh) / 2, col = pos ? css("--div-pos") : css("--div-neg");
+      const x0 = pos ? x(0) : x(r.z), w = Math.abs(x(r.z) - x(0));
+      f.g.append("rect").attr("x", x0).attr("y", yy).attr("width", w).attr("height", bh).attr("rx", 3).attr("fill", col);
+      f.g.append("text").attr("class", "lbl ink").attr("x", pos ? x(0) - 6 : x(0) + 6).attr("y", yy + bh / 2).attr("dy", "0.32em").attr("text-anchor", pos ? "end" : "start").text(r.w);
+      f.g.append("text").attr("class", "lbl").attr("x", pos ? x(r.z) + 5 : x(r.z) - 5).attr("y", yy + bh / 2).attr("dy", "0.32em").attr("text-anchor", pos ? "start" : "end").text(r.z.toFixed(1));
+      f.g.append("rect").attr("x", 0).attr("y", y(r.w)).attr("width", f.w).attr("height", y.bandwidth()).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, "“" + r.w + "”", [{ color: col, value: "z = " + r.z.toFixed(2), label: pos ? "leans to status changes" : "leans to other commits" }, { value: String(r.a), label: "status-change commits containing it" }, { value: String(r.b), label: "other commits containing it" }])).on("pointerleave", hideTip);
+    }
+    f.g.append("text").attr("class", "lbl").attr("x", f.w).attr("y", f.h + 16).attr("text-anchor", "end").text("status changes →");
+    f.g.append("text").attr("class", "lbl").attr("x", 0).attr("y", f.h + 16).text("← other commits");
+    legend("lg-fw", [{ color: css("--div-pos"), label: "more common in status-changing commits" }, { color: css("--div-neg"), label: "more common in other commits" }]);
+    TABLES.fw = { cols: [{ h: "Lemma", k: "w" }, { h: "z", f: (r) => r.z.toFixed(2), r: 1 }, { h: "Status-change commits", k: "a", r: 1 }, { h: "Other commits", k: "b", r: 1 }], rows };
+  });
+
+  safe("c-named", (el) => {
+    const rows = D.named;
+    const m = { t: 4, r: 90, b: 8, l: 86 }, f = frame(el, 16 + rows.length * 28, m);
+    const x = d3.scaleLinear().domain([0, 1]).range([0, f.w]);
+    rows.forEach((r, i) => {
+      const yy = i * 28 + 4;
+      f.g.append("rect").attr("x", 0).attr("y", yy + 2).attr("width", f.w).attr("height", 14).attr("rx", 4).attr("fill", css("--wash"));
+      f.g.append("path").attr("d", hbarPath(0, yy + 2, x(r.share), 14, 4)).attr("fill", css("--s1"));
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", yy + 9).attr("dy", "0.32em").attr("text-anchor", "end").text(r.cls);
+      f.g.append("text").attr("class", "lbl strong").attr("x", f.w + 8).attr("y", yy + 9).attr("dy", "0.32em").text(pct(r.share) + " (" + r.named + "/" + r.n + ")");
+      f.g.append("rect").attr("x", -80).attr("y", yy - 2).attr("width", f.w + 160).attr("height", 24).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, "Changed to " + r.cls, [{ color: css("--s1"), value: pct(r.share, 1), label: "messages name it" }, { value: r.named + " of " + r.n, label: "held-out commits" }])).on("pointerleave", hideTip);
+    });
+    TABLES.named = { cols: [{ h: "New status", k: "cls" }, { h: "Named in message", k: "named", r: 1 }, { h: "Status changes", k: "n", r: 1 }, { h: "Share", f: (r) => pct(r.share, 1), r: 1 }], rows };
+  });
+
+  stacked("c-events", D.events, ["diff", "content", "meta", "other"], { diff: "create / status / retarget (from diff)", content: "content edit", meta: "header, metadata or tooling", other: "unclassified" }, { diff: css("--s1"), content: css("--s2"), meta: css("--s3"), other: css("--deemph") }, { legend: "lg-events", table: "events", share: true, height: 250 });
+
+  safe("c-burst", (el) => {
+    const full = D.burst.full, two = D.burst.two_year, eras = full.map((r) => r.era);
+    const m = { t: 8, r: 20, b: 28, l: 80 }, f = frame(el, 210, m);
+    const x = d3.scaleLinear().domain([0, 0.4]).range([0, f.w]), y = d3.scaleBand().domain(eras).range([0, f.h]).padding(0.4);
+    x.ticks(4).forEach((t) => { f.g.append("line").attr("class", "gridline").attr("x1", x(t)).attr("x2", x(t)).attr("y1", 0).attr("y2", f.h); f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t.toFixed(1)); });
+    for (const e of eras) {
+      const a = full.find((r) => r.era === e).median, b = two.find((r) => r.era === e).median, cy = y(e) + y.bandwidth() / 2;
+      f.g.append("line").attr("x1", x(a)).attr("x2", x(b)).attr("y1", cy).attr("y2", cy).attr("stroke", css("--axis")).attr("stroke-width", 2);
+      f.g.append("circle").attr("cx", x(a)).attr("cy", cy).attr("r", 5).attr("fill", css("--surface")).attr("stroke", css("--ink-2")).attr("stroke-width", 2);
+      f.g.append("circle").attr("cx", x(b)).attr("cy", cy).attr("r", 5).attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", "end").text(e);
+      f.g.append("rect").attr("x", 0).attr("y", y(e)).attr("width", f.w).attr("height", y.bandwidth()).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, "Created " + e, [{ value: a.toFixed(3), label: "median B, whole chain" }, { color: css("--s1"), value: b.toFixed(3), label: "median B, first two years" }])).on("pointerleave", hideTip);
+    }
+    legend("lg-burst", [{ color: css("--surface"), hollow: true, label: "whole chain (biased by observation length)" }, { color: css("--s1"), label: "first two years only (like for like)" }]);
+    TABLES.burst = { cols: [{ h: "Era", k: "era" }, { h: "Chains", k: "n", r: 1 }, { h: "Median B (whole chain)", f: (r) => r.median.toFixed(3), r: 1 }, { h: "Median B (first 2 years)", f: (r) => two.find((q) => q.era === r.era).median.toFixed(3), r: 1 }], rows: full };
+  });
+
+  // ============================================================== IDIOMS
+  safe("c-adoption", (el) => {
+    el.replaceChildren();
+    const A = D.adoption, rows = [];
+    for (const k of A.paired) {
+      const meta = A.meta[k], cur = A.curves[k].map((d) => ({ ...d, dt: isoDate(d.d) }));
+      const box = document.createElement("div"); box.className = "facet"; el.appendChild(box);
+      const h = document.createElement("h4"); h.textContent = meta.label; box.appendChild(h);
+      const p = document.createElement("p"); p.textContent = "PEP " + meta.pep + " · Python " + meta.version + " · " + (meta.curve ? "share of functions with any annotation" : meta.modern + " vs " + meta.legacy); box.appendChild(p);
+      const holder = document.createElement("div"); box.appendChild(holder);
+      const m = { t: 6, r: 8, b: 22, l: 34 }, f = frame(holder, 150, m);
+      const x = d3.scaleUtc().domain([yearDate(2013), yearDate(2027)]).range([0, f.w]), y = d3.scaleLinear().domain([0, 1]).range([f.h, 0]);
+      yGrid(f.g, y, f.w, 2, (d) => pct(d)); xTimeAxis(f.g, x, f.h, 3);
+      const rel = isoDate(meta.release);
+      f.g.append("line").attr("x1", x(rel)).attr("x2", x(rel)).attr("y1", 0).attr("y2", f.h).attr("stroke", css("--ink-2")).attr("stroke-width", 1);
+      if (cur.length) {
+        f.g.append("path").attr("d", d3.area().x((d) => x(d.dt)).y0((d) => y(d.p25)).y1((d) => y(d.p75))(cur)).attr("fill", css("--s1")).attr("opacity", 0.14);
+        f.g.append("path").attr("d", d3.line().x((d) => x(d.dt)).y((d) => y(d.median))(cur)).attr("fill", "none").attr("stroke", css("--s1")).attr("stroke-width", 2);
+        const l = cur[cur.length - 1]; f.g.append("circle").attr("cx", x(l.dt)).attr("cy", y(l.median)).attr("r", 4).attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+        f.g.append("text").attr("class", "lbl strong").attr("x", x(l.dt) - 8).attr("y", y(l.median) < 16 ? y(l.median) + 16 : y(l.median) - 8).attr("text-anchor", "end").text(pct(l.median));
+        const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+        f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent").on("pointermove", (ev) => {
+          const [mx] = d3.pointer(ev); const i = Math.max(0, Math.min(cur.length - 1, d3.bisector((d) => d.dt).center(cur, x.invert(mx)))); const d = cur[i];
+          cross.attr("x1", x(d.dt)).attr("x2", x(d.dt)).attr("visibility", "visible");
+          showTip(ev, meta.label + " · " + d.d, [{ color: css("--s1"), value: pct(d.median), label: "median modern share" }, { value: pct(d.p25) + "–" + pct(d.p75), label: "middle half of repositories" }, { value: String(d.n_repos), label: meta.curve ? "repositories with ≥5 functions" : "repositories with ≥5 occurrences" }], meta.curve ? "Annotated functions ÷ all functions." : null);
+        }).on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+        for (const d of cur.filter((q, i) => i % 4 === 0 || i === cur.length - 1)) rows.push({ idiom: meta.label, q: d.d, median: pct(d.median), iqr: pct(d.p25) + "–" + pct(d.p75), n: d.n_repos });
+      }
+    }
+    TABLES.adoption = { cols: [{ h: "Idiom", k: "idiom" }, { h: "Quarter", k: "q" }, { h: "Median share", k: "median", r: 1 }, { h: "Middle half", k: "iqr", r: 1 }, { h: "Repositories", k: "n", r: 1 }], rows };
+  });
+
+  safe("c-firstuse", (el) => {
+    const rows = D.adoption.h8.map((r) => ({ ...r, dt: isoDate(r.release) }));
+    const band = 44, m = { t: 12 + band, r: 16, b: 28, l: 40 }, f = frame(el, 330, m);
+    const x = d3.scaleUtc().domain([yearDate(2014), yearDate(2025)]).range([0, f.w]), y = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.median || 0) + 1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5, (d) => d + " y"); xTimeAxis(f.g, x, f.h, f.w < 420 ? 4 : 6);
+    f.g.append("rect").attr("x", 0).attr("y", -band).attr("width", f.w).attr("height", band - 10).attr("rx", 6).attr("fill", css("--wash"));
+    f.g.append("text").attr("class", "lbl").attr("x", 6).attr("y", -band + 12).text("not reached: fewer than half of repositories use it yet");
+    const left = new Set(["funcann"]), labelIt = new Set(["union", "generics", "fstring", "pathlib", "funcann", "varann"]);
+    const nr = rows.filter((r) => r.median == null).sort((p, q) => p.dt - q.dt);
+    for (const r of rows) {
+      const reached = r.median != null, k = nr.indexOf(r), cy = reached ? y(r.median) : -band + 24 + (k % 2) * 6;
+      f.g.append("circle").attr("cx", x(r.dt)).attr("cy", cy).attr("r", 5).attr("fill", reached ? css("--s1") : css("--surface")).attr("stroke", reached ? css("--surface") : css("--s1")).attr("stroke-width", 2);
+      if (reached && labelIt.has(r.idiom)) f.g.append("text").attr("class", "lbl ink2").attr("x", x(r.dt) + (left.has(r.idiom) ? -8 : 8)).attr("y", cy).attr("dy", "0.32em").attr("text-anchor", left.has(r.idiom) ? "end" : "start").text(r.label);
+      f.g.append("circle").attr("cx", x(r.dt)).attr("cy", cy).attr("r", 12).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, r.label + " (PEP " + r.pep + ")", [{ color: css("--s1"), value: reached ? r.median.toFixed(1) + " y" : "not reached", label: "median years to first use" }, { value: r.users + " / " + r.n, label: "repositories using it now" }, { value: fmtDate(r.release), label: "released" }])).on("pointerleave", hideTip);
+    }
+    TABLES.firstuse = { cols: [{ h: "Idiom", k: "label" }, { h: "PEP", k: "pep", r: 1 }, { h: "Released", f: (r) => fmtDate(r.release) }, { h: "Median years to first use", f: (r) => (r.median == null ? "not reached" : r.median.toFixed(2)), r: 1 }, { h: "Repos using now", f: (r) => r.users + " / " + r.n, r: 1 }, { h: "Kind", k: "kind" }], rows };
+  });
+
+  safe("c-gate", (el) => {
+    const L = D.adoption.h9.explanatory_location;
+    const rows = [{ k: "Before the floor allowed it", shipped: L.early_shipped, other: L.early_nonshipped }, { k: "At or after the floor", shipped: L.ontime_shipped, other: L.ontime_nonshipped }];
+    const col = { shipped: css("--s1"), other: css("--deemph") };
+    const m = { t: 6, r: 10, b: 22, l: 158 }, f = frame(el, 150, m);
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.shipped + r.other)]).range([0, f.w]), y = d3.scaleBand().domain(rows.map((r) => r.k)).range([0, f.h]).padding(0.35);
+    for (const r of rows) {
+      const bh = Math.min(24, y.bandwidth()), yy = y(r.k) + (y.bandwidth() - bh) / 2; let acc = 0;
+      f.g.append("text").attr("class", "lbl ink2").attr("x", -10).attr("y", yy + bh / 2).attr("dy", "0.32em").attr("text-anchor", "end").text(r.k);
+      for (const key of ["shipped", "other"]) {
+        const v = r[key]; if (!v) continue; const x0 = x(acc), w = x(acc + v) - x0 - 2; acc += v;
+        f.g.append("rect").attr("x", x0).attr("y", yy).attr("width", Math.max(0, w)).attr("height", bh).attr("rx", 3).attr("fill", col[key]).on("pointerenter pointermove", (ev) => showTip(ev, r.k, [{ color: col[key], value: String(v), label: key === "shipped" ? "first uses inside the shipped package" : "first uses in docs, tests or scripts only" }])).on("pointerleave", hideTip);
+        if (w > 22) f.g.append("text").attr("class", "lbl").style("fill", key === "shipped" ? "#fff" : css("--ink")).style("font-weight", 700).attr("x", x0 + 6).attr("y", yy + bh / 2).attr("dy", "0.32em").text(v);
+      }
+    }
+    legend("lg-gate", [{ color: col.shipped, label: "inside the shipped package" }, { color: col.other, label: "docs, tests or scripts only" }]);
+    TABLES.gate = { cols: [{ h: "First use", k: "k" }, { h: "Shipped package", k: "shipped", r: 1 }, { h: "Docs / tests / scripts", k: "other", r: 1 }], rows };
+  });
+
+  (function () {
+    buildTable(document.getElementById("corpus-table"), [{ h: "PyPI rank", k: "rank", r: 1 }, { h: "Project", k: "project" }, { h: "Repository", k: "repo" }, { h: "History since", f: (r) => fmtDate(r.since) }, { h: "Floor now", f: (r) => r.floor || "undeclared" }, { h: "Snapshots from", f: (r) => fmtDate(r.first_snapshot) }], D.adoption.corpus);
+  })();
+
+  // =========================================================== FORECASTS
+  safe("c-volume", (el) => {
+    const F = D.forecast, ann = Object.entries(F.annual).map(([y, v]) => ({ year: +y, v }));
+    const bt = F.naive_bt.map((r) => ({ year: r.year, v: r.pred }));
+    const m = { t: 18, r: 64, b: 28, l: 34 }, f = frame(el, 300, m);
+    const x = d3.scaleLinear().domain([2001, 2027]).range([0, f.w]);
+    const y = d3.scaleLinear().domain([0, Math.max(d3.max(ann, (d) => d.v), F.f2027.pi80[1], F.now.pi80[1]) * 1.1]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 5);
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    x.ticks(f.w < 420 ? 5 : 9).forEach((t) => f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t));
+    f.g.append("path").attr("d", d3.line().x((d) => x(d.year)).y((d) => y(d.v))(ann)).attr("fill", "none").attr("stroke", css("--s1")).attr("stroke-width", 2);
+    f.g.append("g").selectAll("circle").data(bt).join("circle").attr("cx", (d) => x(d.year)).attr("cy", (d) => y(d.v)).attr("r", 4).attr("fill", css("--surface")).attr("stroke", css("--s2")).attr("stroke-width", 2);
+    const fc = [{ year: 2026, p: F.now.point, iv: F.now.pi80, lab: "2026 nowcast" }, { year: 2027, p: F.f2027.point, iv: F.f2027.pi80, lab: "2027 forecast" }];
+    for (const d of fc) {
+      const cx = x(d.year);
+      f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(d.iv[0])).attr("y2", y(d.iv[1])).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+      for (const v of d.iv) f.g.append("line").attr("x1", cx - 5).attr("x2", cx + 5).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+      f.g.append("circle").attr("cx", cx).attr("cy", y(d.p)).attr("r", 5).attr("fill", css("--ink")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+      f.g.append("text").attr("class", "lbl strong").attr("x", d.year === 2026 ? cx - 9 : cx + 9).attr("y", y(d.p)).attr("dy", "0.32em").attr("text-anchor", d.year === 2026 ? "end" : "start").text("≈" + Math.round(d.p));
+    }
+    const all = ann.map((d) => d.year).concat([2026, 2027]);
+    const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+    f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent").on("pointermove", (ev) => {
+      const [mx] = d3.pointer(ev); const yr = Math.max(2001, Math.min(2027, Math.round(x.invert(mx)))); cross.attr("x1", x(yr)).attr("x2", x(yr)).attr("visibility", "visible");
+      const a = ann.find((d) => d.year === yr), b = bt.find((d) => d.year === yr), c = fc.find((d) => d.year === yr);
+      showTip(ev, String(yr), [a ? { color: css("--s1"), value: String(a.v), label: "PEPs created" } : null, b ? { color: css("--s2"), value: b.v.toFixed(1), label: "backtest prediction (naive)" } : null, c ? { value: "≈" + c.p.toFixed(1) + " (80%: " + c.iv[0].toFixed(0) + "–" + c.iv[1].toFixed(0) + ")", label: c.lab } : null].filter(Boolean));
+    }).on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    legend("lg-volume", [{ color: css("--s1"), line: 1, label: "PEPs created" }, { color: css("--s2"), label: "backtest: prediction made the year before" }, { color: css("--ink"), label: "forecast with 80% interval" }]);
+    TABLES.volume = { cols: [{ h: "Model", k: "m" }, { h: "MAE 2012–2025 (PEPs / year)", f: (r) => r.v.toFixed(2), r: 1 }], rows: Object.entries(F.mae).map(([m2, v]) => ({ m: m2, v })) };
+  });
+
+  safe("c-loo", (el) => {
+    const rc = D.forecast.rc, loo = rc["3.16"].loo;
+    const rows = loo.map((r) => ({ v: r.version, pred: r.pred, actual: r.actual })).concat(["3.15", "3.16"].map((v) => ({ v, pred: rc[v].forecast, actual: null, iv: rc[v].interval })));
+    const m = { t: 12, r: 10, b: 28, l: 34 }, f = frame(el, 260, m);
+    const x = d3.scaleBand().domain(rows.map((r) => r.v)).range([0, f.w]).padding(0.4), y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.pred, r.actual || 0, r.iv ? r.iv[1] : 0)) * 1.15]).nice().range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4);
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    f.g.append("g").attr("class", "ax").selectAll("text").data(rows).join("text").attr("x", (r) => x(r.v) + x.bandwidth() / 2).attr("y", f.h + 16).attr("text-anchor", "middle").text((r) => r.v);
+    for (const r of rows) {
+      const cx = x(r.v) + x.bandwidth() / 2;
+      if (r.actual != null) {
+        f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(r.pred)).attr("y2", y(r.actual)).attr("stroke", css("--axis")).attr("stroke-width", 2);
+        f.g.append("circle").attr("cx", cx).attr("cy", y(r.actual)).attr("r", 5).attr("fill", css("--s1")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+      } else {
+        f.g.append("line").attr("x1", cx).attr("x2", cx).attr("y1", y(r.iv[0])).attr("y2", y(r.iv[1])).attr("stroke", css("--ink")).attr("stroke-width", 1.5);
+        f.g.append("text").attr("class", "lbl strong").attr("x", cx + 8).attr("y", y(r.pred)).attr("dy", "0.32em").text("≈" + Math.round(r.pred));
+      }
+      f.g.append("circle").attr("cx", cx).attr("cy", y(r.pred)).attr("r", 5).attr("fill", r.actual == null ? css("--ink") : css("--surface")).attr("stroke", r.actual == null ? css("--surface") : css("--s2")).attr("stroke-width", 2);
+      f.g.append("rect").attr("x", x(r.v)).attr("y", 0).attr("width", x.bandwidth()).attr("height", f.h).attr("fill", "transparent").on("pointerenter pointermove", (ev) => showTip(ev, "Python " + r.v, [r.actual != null ? { color: css("--s1"), value: String(r.actual), label: "actually shipped" } : null, { color: css("--s2"), value: r.pred.toFixed(1), label: r.actual != null ? "predicted (left out)" : "forecast" }, r.iv ? { value: r.iv.map((v) => v.toFixed(0)).join("–"), label: "range from backtest errors" } : null].filter(Boolean))).on("pointerleave", hideTip);
+    }
+    legend("lg-loo", [{ color: css("--s1"), label: "actually shipped" }, { color: css("--surface"), hollow: true, label: "predicted with that release left out" }, { color: css("--ink"), label: "forecast (3.15, 3.16)" }]);
+    TABLES.loo = { cols: [{ h: "Release", k: "v" }, { h: "Predicted", f: (r) => r.pred.toFixed(1), r: 1 }, { h: "Actual", f: (r) => (r.actual == null ? "—" : r.actual), r: 1 }], rows };
+  });
+
+  safe("c-env", (el) => {
+    const E = D.forecast.envelope, R = D.forecast.recent, ts = Object.keys(E).map(Number).sort((a, b) => a - b);
+    const band = ts.map((t) => ({ t, ...E[String(t)] }));
+    const m = { t: 12, r: 16, b: 28, l: 40 }, f = frame(el, 260, m);
+    const x = d3.scaleLinear().domain([0, 9]).range([0, f.w]), y = d3.scaleLinear().domain([0, 1]).range([f.h, 0]);
+    yGrid(f.g, y, f.w, 4, (d) => pct(d));
+    f.g.append("line").attr("class", "baseline").attr("x1", 0).attr("x2", f.w).attr("y1", f.h + 0.5).attr("y2", f.h + 0.5);
+    x.ticks(9).forEach((t) => f.g.append("text").attr("class", "lbl").attr("x", x(t)).attr("y", f.h + 16).attr("text-anchor", "middle").text(t + " y"));
+    f.g.append("path").attr("d", d3.area().x((d) => x(d.t)).y0((d) => y(d.min)).y1((d) => y(d.max))(band)).attr("fill", css("--s1")).attr("opacity", 0.14);
+    f.g.append("path").attr("d", d3.line().x((d) => x(d.t)).y((d) => y(d.median))(band)).attr("fill", "none").attr("stroke", css("--s1")).attr("stroke-width", 2);
+    const recentKeys = [["typeparams", "type-parameter syntax (3.12)"], ["except_star", "except* (3.11)"]];
+    for (const [k, lab] of recentKeys) {
+      const c = R[k]; if (!c) continue;
+      const pts = Object.entries(c.share_using_by).filter(([t, v]) => v != null).map(([t, v]) => ({ t: +t, v }));
+      f.g.append("g").selectAll("circle").data(pts).join("circle").attr("cx", (d) => x(d.t)).attr("cy", (d) => y(d.v)).attr("r", 4).attr("fill", k === "typeparams" ? css("--s2") : css("--s3")).attr("stroke", css("--surface")).attr("stroke-width", 2);
+    }
+    const cross = f.g.append("line").attr("stroke", css("--axis")).attr("y1", 0).attr("y2", f.h).attr("visibility", "hidden");
+    f.g.append("rect").attr("width", f.w).attr("height", f.h).attr("fill", "transparent").on("pointermove", (ev) => {
+      const [mx] = d3.pointer(ev); const t = Math.max(1, Math.min(9, Math.round(x.invert(mx)))); const b = E[String(t)]; if (!b) return;
+      cross.attr("x1", x(t)).attr("x2", x(t)).attr("visibility", "visible");
+      showTip(ev, t + " years after release", [{ color: css("--s1"), value: pct(b.median), label: "median of " + b.n_analogs + " older syntax idioms" }, { value: pct(b.min) + "–" + pct(b.max), label: "range" }].concat(recentKeys.map(([k, lab]) => { const v = R[k] && R[k].share_using_by[String(t)]; return v == null ? null : { color: k === "typeparams" ? css("--s2") : css("--s3"), value: pct(v), label: lab }; }).filter(Boolean)));
+    }).on("pointerleave", () => { cross.attr("visibility", "hidden"); hideTip(); });
+    legend("lg-env", [{ color: css("--s1"), line: 1, label: "median of older syntax idioms (band: range)" }, { color: css("--s2"), label: "type-parameter syntax, observed" }, { color: css("--s3"), label: "except*, observed" }]);
+    TABLES.env = { cols: [{ h: "Years since release", k: "t", r: 1 }, { h: "Min", f: (r) => pct(r.min), r: 1 }, { h: "Median", f: (r) => pct(r.median), r: 1 }, { h: "Max", f: (r) => pct(r.max), r: 1 }, { h: "Analog idioms", k: "n_analogs", r: 1 }], rows: band };
+  });
+
+  (function () {
+    buildTable(document.getElementById("open-table"), [{ h: "PEP", k: "n", r: 1 }, { h: "Title", k: "title" }, { h: "Status", k: "status" }, { h: "Age (y)", f: (r) => r.age_years.toFixed(1), r: 1 }, { h: "P(decided ≤1 y)", f: (r) => pct(r.p_decide_1y), r: 1 }, { h: "P(accepted ≤1 y)", f: (r) => pct(r.p_accept_1y), r: 1 }, { h: "P(accepted eventually)", f: (r) => pct(r.p_accept_ever), r: 1 }], D.forecast.open_peps);
+  })();
+
+  // ============================================================= SOURCES
+  (function () {
+    buildTable(document.getElementById("sources-table"), [{ h: "File", k: "file" }, { h: "Source", k: "url" }, { h: "Fetched (UTC)", k: "fetched" }, { h: "Bytes", f: (r) => r.bytes.toLocaleString("en-US"), r: 1 }, { h: "SHA-256 (first 16)", f: (r) => r.sha.slice(0, 16) }], D.sources);
+    const V = [
+      ["PEP 1", "https://peps.python.org/pep-0001/", "“When the reference implementation is complete and incorporated into the main source code repository, the status will be changed to “Final”.”"],
+      ["PEP 1", "https://peps.python.org/pep-0001/", "Deferred: “The PEP author or an editor can assign the PEP this status when no progress is being made on the PEP.”"],
+      ["PEP 602", "https://peps.python.org/pep-0602/", "“…a change in the release calendar for Python starting with Python 3.9… feature versions are released predictably every twelve months, in October every year.”"],
+      ["Guido van Rossum, “Transfer of power”, python-committers, Thu Jul 12 10:57:35 EDT 2018", "https://mail.python.org/pipermail/python-committers/2018-July/005664.html", "“I would like to remove myself entirely from the decision process.”"],
+      ["PEP 8016", "https://peps.python.org/pep-8016/", "“…accepted by a core developer vote described in PEP 8001 on Monday, December 17, 2018.” The python/peps commit recording it is dated the same day."],
+      ["PEP 8100", "https://peps.python.org/pep-8100/", "Voting period “January 21, 2019 12:00 UTC through February 4, 2019 12:00 UTC”."],
+      ["PEP 790", "https://peps.python.org/pep-0790/", "“3.15.0 beta 1: Thursday, 2026-05-07 (No new features beyond this point.)”"],
+      ["PEP 585", "https://peps.python.org/pep-0585/", "“Starting with Python 3.7, when from __future__ import annotations is used, function and variable annotations can parameterize standard collections directly.”"],
+      ["PEP 563", "https://peps.python.org/pep-0563/", "“…changing function annotations and variable annotations so that they are no longer evaluated at function definition time.”"],
+    ];
+    const ul = document.getElementById("verified");
+    for (const [who, url, q] of V) { const li = document.createElement("li"); const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = who; li.appendChild(a); const s = document.createElement("div"); s.className = "quote"; s.textContent = q; li.appendChild(s); ul.appendChild(li); }
+    const REFS = /*__REFS__*/[];
+    const ol = document.getElementById("method-refs");
+    for (const r of REFS) { const li = document.createElement("li"); li.appendChild(document.createTextNode(r.text + " ")); if (r.url) { const a = document.createElement("a"); a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = r.url.replace(/^https?:\/\//, ""); li.appendChild(a); } ol.appendChild(li); }
+  })();
+
+  // ---------------------------------------------- re-render on resize/theme
+  let t0 = null, lastW = window.innerWidth;
+  window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - lastW) < 40) return; lastW = window.innerWidth; clearTimeout(t0); t0 = setTimeout(() => CHARTS.forEach((f) => f()), 200); });
+  new MutationObserver(() => CHARTS.forEach((f) => f())).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => CHARTS.forEach((f) => f()));
+})();
+</script>

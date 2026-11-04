@@ -30,7 +30,7 @@ Six items, roughly a day and a half. Only **one** of them is Java-bound.
 
 | # | read | measured on | why now | extract |
 |---|---|---|---|---|
-| 0 | **our own** [`typybench-icml2025/AUDIT.md`](../../reproductions/typybench-icml2025/AUDIT.md) | **Python** | 10 minutes, and it is the closest published work to our task | what an unreproducible criterion looks like from the outside |
+| 0 | **our own** [`typybench-icml2025/AUDIT.md`](../reproductions/typybench-icml2025/AUDIT.md) | **Python** | 10 minutes, and it is the closest published work to our task | what an unreproducible criterion looks like from the outside |
 | 1 | **Dyer et al., *Actual and potential usage of Java language features*** (ICSE 2014) | **Java** | **D1.** The direct precedent for our design — count sites where a feature *could* have been used, track conversion after release. Read it for the **design only**; skip the results tables | their definition of a "potential use" site, and how they handle a file that predates the feature |
 | 2 | **Kalliamvakou et al., *Promises and perils of mining GitHub*** (MSR 2014 / EMSE 2016) | GitHub-level, **language-agnostic** | **D2.** The base rates that justify having any gate at all. Cheapest high-value read in the field | the perils list; which of the 13 apply to Python idiom mining specifically |
 | 3 | **Munaiah et al., *reaper*** (PeerJ preprint 2617v1 — **not** the paywalled EMSE version) | 7 languages, **Python included** ✓ | **D2.** The only paper that measures what a repository gate costs you. §4 and Tables 2–4 only, ~30 min | Table 4: ≥10 stars = 96% precision, **27% recall**. That row decides how we justify our threshold |
