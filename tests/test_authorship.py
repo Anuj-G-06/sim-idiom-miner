@@ -108,6 +108,13 @@ def test_the_sensitivity_date_moves_the_cutoff():
     assert label(row, P, human_era_end=dt.date(2022, 11, 30))["label"] == "human_era"
 
 
+def test_missing_fields_read_from_a_table_are_not_marks():
+    # pandas reads a missing string as NaN, a float; a main-line commit has no merge subject.
+    row = _row(via_merge_subject=float("nan"))
+    row["message"] = float("nan")
+    assert label(row, P)["label"] == "unknown"
+
+
 def test_a_merge_takes_one_label_or_mixed():
     assert merge_label(["human_era", "human_era"]) == "human_era"
     assert merge_label(["declared_ai", "unknown"]) == "mixed"
