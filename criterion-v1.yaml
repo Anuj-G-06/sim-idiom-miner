@@ -322,7 +322,9 @@ ai:
   # hypothesis date, 2022-11-30, unchanged): one sorts commits, the other splits periods.
 
   # Tier 2. Matched only in fields tools write, case-insensitive, never in free text.
-  # Names also match with a model suffix ("Claude Opus 5.5" matches "Claude").
+  # Names match exactly (a trailing [bot] ignored). Amended 2026-11-05 after the pilot:
+  # a prefix rule ("Claude Opus 5.5" matching "Claude") also matched a person, Claude
+  # Vessaz (zappa, 2016). Model-named trailers are caught by their e-mail.
   # Source: Robbes et al. 2026 (MSR, arXiv 2601.18345v1) Table 1, commit column, plus `lines`.
   marks:
     coauthor_or_author_email:
@@ -354,6 +356,9 @@ ai:
       - gemini-code-assist
       - gemini-cli
       - Gemini
+      - Gemini 2.5 Pro                # Robbes et al. Table 1
+      - Gemini 2.5 Flash              # Robbes et al. Table 1
+      - Copilot Autofix powered by AI # GitHub code-scanning autofix; seen in the pilot
       - gru-agent
       - google-labs-jules
       - Kilo Code

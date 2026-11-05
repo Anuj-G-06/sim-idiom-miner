@@ -54,6 +54,20 @@ def test_declared_marks(row, source, entry):
     assert label(row, P) == {"label": "declared_ai", "source": source, "entry": entry}
 
 
+def test_a_person_who_shares_a_tools_name_is_not_a_mark():
+    # Found on the pilot: zappa/Zappa, 2016, 13 Python commits labelled declared AI while names could
+    # match with more words after them. Names now match exactly.
+    assert label(_row(when="2016-09-24", name="Claude Vessaz", email="claude.vessaz@safe.com"), P)["label"] == "human_era"
+    assert label(_row(coauthors=["Claude Dupont <claude@example.org>"]), P)["label"] == "unknown"
+
+
+def test_exact_tool_names_still_match():
+    row = _row(coauthors=["Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>"])
+    assert label(row, P) == {"label": "declared_ai", "source": "coauthor", "entry": "Copilot Autofix powered by AI"}
+    assert label(_row(coauthors=["Gemini 2.5 Pro <gemini@example.com>"]), P)["entry"] == "Gemini 2.5 Pro"
+    assert label(_row(coauthors=["Claude <claude@zfs.local>"]), P)["entry"] == "Claude"
+
+
 def test_a_mark_wins_over_the_date():
     row = _row(when="2019-01-01", coauthors=["Claude <noreply@anthropic.com>"])
     assert label(row, P)["label"] == "declared_ai"

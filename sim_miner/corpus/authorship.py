@@ -51,11 +51,15 @@ def _bare(name: str) -> str:
 
 
 def _name_hit(name: str, entries: list[str]) -> str | None:
-    """The entry a name is, or starts as before a space ("Claude Opus 5.5")."""
+    """The entry a name is, exactly, ignoring case and a trailing [bot].
+
+    Not a prefix: letting "Claude" match "Claude Opus 5.5" also matched a
+    person, Claude Vessaz, on 13 of zappa's 2016 commits. Model-named
+    trailers are caught by their e-mail instead.
+    """
     n = _bare(name)
     for e in entries:
-        el = e.lower()
-        if n == el or n.startswith(el + " "):
+        if n == e.lower():
             return e
     return None
 
