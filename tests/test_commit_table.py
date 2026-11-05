@@ -57,12 +57,13 @@ ROWS = [
     _f("a.py", "c2", "2022-06-01", sloc=140),
     _f("a.py", "c3", "2023-03-09", sloc=160),
 ]
-FLOORS = {"2021-01-05": (3, 6), "2022-06-01": (3, 8), "2023-03-09": (3, 11)}
+FLOORS = {"c1": (3, 6), "c2": (3, 8), "c3": (3, 11)}
 
 
-def _floor_fn(ts):
-    # Receives a timezone-aware datetime now, not a date.
-    return FLOORS.get(ts.date().isoformat())
+def _floor_fn(sha):
+    # Receives the commit itself: a floor belongs to a first-parent commit's
+    # own files, not to a moment (#34, criterion B4).
+    return FLOORS.get(sha)
 
 
 def _rows(file_rows=ROWS, head="c3", log=LOG, floor_fn=_floor_fn):
@@ -85,7 +86,7 @@ def test_every_declared_column_is_present_and_no_others():
     assert set(_rows()[0]) == set(COMMIT_COLUMNS)
 
 
-def test_the_commit_carries_the_floor_in_effect_at_that_moment():
+def test_the_commit_carries_the_floor_of_its_own_commit():
     got = {r["commit_sha"]: (r["python_floor"], r["python_floor_key"]) for r in _rows()}
     assert got == {"c1": ("3.6", 3006), "c2": ("3.8", 3008), "c3": ("3.11", 3011)}
 

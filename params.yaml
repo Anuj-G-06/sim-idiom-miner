@@ -183,17 +183,31 @@ layers:
          note: "PYTHON-SPECIFIC, unhandled by any paper we read. `from __future__ import annotations` lets a file use a feature BEFORE the release that defaults it. Java's source level has no equivalent, so Dyer ICSE 2014 never modelled it."}
       - {id: elig.future_import_scan, type: bool, value: true, safety: denominator, cost: analysis,
          source: ours, note: "Per file, not per repo."}
-      - {id: elig.floor_sources, type: list, value: null, safety: denominator, cost: clone,
-         source: ours, options_note: "pyproject requires-python, setup.py, setup.cfg, tox.ini, CI matrix, trove classifiers, .python-version"}
-      - {id: elig.floor_precedence, type: list, value: null, safety: denominator, cost: clone, source: ours,
-         note: "These disagree in practice. State which wins."}
+      - {id: elig.floor_line, type: string, value: default_branch_first_parent, safety: denominator, cost: history,
+         source: ours, note: "Amended 2026-10-28 (#34). The default branch's first-parent history up to the pin, the same commits every other measure reads: the project's accepted line."}
+      - {id: elig.floor_read, type: enum, value: commit_tree, safety: denominator, cost: history,
+         options: [commit_tree, dated_timeline], source: ours,
+         note: "Amended 2026-10-28 (#34). Read from each first-parent commit's own files; a source absent from that commit, or declaring nothing, contributes nothing. Run 1 used a dated timeline in which a deleted source never expired."}
+      - {id: elig.floor_time, type: enum, value: landing_commit, safety: denominator, cost: history,
+         options: [landing_commit, author_date, committer_date], source: "Flint MSR 2021",
+         note: "Amended 2026-10-28 (#34). A change takes effect at the first-parent commit whose files first show it; figures place it by that commit's committer date. Author dates stay for when code was written (B3)."}
+      - {id: elig.floor_sources, type: list, safety: denominator, cost: clone, source: ours,
+         value: [pyproject.requires-python, pyproject.tool.poetry.dependencies.python, setup.cfg.python_requires, setup.py.python_requires,
+                 github_workflows, tox.ini, .travis.yml, noxfile.py, .python-version, trove_classifiers],
+         note: "Declared sources first, advisory after. Poetry's python dependency added 2026-10-28 (#34)."}
+      - {id: elig.floor_precedence, type: list, safety: denominator, cost: clone, source: ours,
+         value: [declared_beats_advisory, "declared: pyproject > setup.cfg > setup.py", "advisory: lowest wins"],
+         note: "Stated 2026-10-28 (#34). A floor set too high manufactures non-adoption; too low only loses data."}
+      - {id: elig.floor_parse, type: string, value: pep440_and_poetry, safety: denominator, cost: clone, source: "PEP 440; Poetry",
+         note: "Amended 2026-10-28 (#34). The floor is the lowest minor version a specifier admits: ==3.14.* gives 3.14, ~=3.8 gives 3.8, ^3.10 gives 3.10, >=3 gives 3.0. A value set in code counts only when it is a literal constant; otherwise the source is undeclared. Amended 2026-11-04 (#34): resolved with packaging, as pip resolves requires-python, so >3.9 gives 3.9 (pip installs on 3.9.1); a specifier packaging rejects keeps its plain lower bound."}
       - {id: elig.floor_trust, type: enum, value: null, safety: denominator, cost: analysis,
          options: [declared_only, source_level_validation, both_must_agree],
-         source: "Peng ICSE 2024", note: "54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth."}
-      - {id: elig.floor_missing_policy, type: enum, value: null, safety: denominator, cost: clone,
-         options: [exclude_repo, exclude_idiom_pair, weaker_row, infer_from_syntax], source: "sim/docs/repo-selection.md"}
+         source: "Peng ICSE 2024", note: "54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth. Plus, from 2026-10-28 (#34), a stored-floor check: a seeded sample of first-parent commits per repository, re-read from their own files, must match."}
+      - {id: elig.floor_missing_policy, type: enum, value: fill_from_known, safety: denominator, cost: analysis,
+         options: [exclude_repo, exclude_idiom_pair, weaker_row, infer_from_syntax, fill_from_known], source: "sim/docs/repo-selection.md",
+         note: "Decided 2026-11-04 (#34), after run 1, in analysis only: a month with no floor takes the floor before it, months before a project's first declaration take its first declared floor, and a project that never declares stays unknown. The measured tables keep the gap. notebooks/run1_floor_imputation.ipynb: filling leaves the median share of allowed PEPs unused unchanged at three moments. infer_from_syntax stays excluded: it reads the numerator."}
       - {id: elig.floor_at_commit_time, type: bool, value: true, safety: denominator, cost: history,
-         source: ours, note: "The floor at the time the line was written, not the floor today."}
+         source: ours, note: "A file version is judged against the floor of the first-parent commit it belongs to, not the floor today. Amended 2026-10-28 (#34): it read 'the floor when the line was written', which run 1 took as the floor at the commit's author date."}
       - {id: elig.backport_packages, type: map, value: per_idiom, safety: denominator, cost: clone,
          source: ours,
          note: "PYTHON-SPECIFIC. typing_extensions, the dataclasses backport, importlib_metadata. On Python 'could have used it' is a DEPENDENCY question, not only a version question."}

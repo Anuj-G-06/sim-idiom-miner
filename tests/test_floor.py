@@ -84,3 +84,60 @@ def test_pep604_was_not_usable_in_requests_until_2026():
     tl = build_timeline(REQUESTS)
     assert floor_at(tl, dt.date(2021, 10, 4)) < (3, 10)
     assert floor_at(tl, dt.date(2026, 2, 1)) >= (3, 10)
+
+
+# Run 1 parsed only ">=" and ">", so every other form read as "no floor" and a
+# stale CI floor took over: goauthentik/authentik declares ==3.14.* and was
+# given 3.8 (#34). The floor is the lowest minor version the specifier admits.
+def test_every_pep440_operator_that_sets_a_lower_bound():
+    cases = {"==3.14.*": (3, 14), "==3.12": (3, 12), "==3.11.4": (3, 11), "~=3.8": (3, 8),
+             "~=3.12.0": (3, 12), "===3.10": (3, 10), ">=3": (3, 0)}
+    assert {s: effective_floor(s, []) for s in cases} == cases
+
+
+def test_greater_than_admits_the_rest_of_that_line_as_pip_does():
+    # pip compares the interpreter's full version, and 3.7.1 > 3.7, so a
+    # package declaring ">3.7" installs on 3.7.1 and its code must run there.
+    # Reading it as 3.8 set the floor one line too high.
+    assert effective_floor("> 3.7", []) == (3, 7)
+    assert effective_floor(">2.7, !=3.0.*, !=3.5.*", []) == (2, 7)
+
+
+def test_a_specifier_pip_cannot_parse_is_still_read_by_its_lower_bound():
+    # ">=3.6.*" is not valid PEP 440, but its intent is plain, and reading it
+    # as undeclared would drop the project from every allowed figure.
+    assert effective_floor(">=3.6.*", []) == (3, 6)
+
+
+def test_poetry_constraints():
+    cases = {"^3.10": (3, 10), "^3.10.0": (3, 10), "^3": (3, 0), "~3.9": (3, 9),
+             "~3.9.1": (3, 9), "3.11.*": (3, 11), "3.9": (3, 9),
+             ">=3.8,<3.9 || >=3.10": (3, 8)}
+    assert {s: effective_floor(s, []) for s in cases} == cases
+
+
+def test_a_specifier_with_only_an_upper_bound_declares_no_floor():
+    assert effective_floor("<4", []) is None
+    assert effective_floor("*", []) is None
+
+
+from sim_miner.corpus.measure import declared_requires_python
+
+
+def test_poetry_declares_python_as_a_dependency():
+    # 6 of the 188 pinned repositories declare their floor only this way.
+    text = '[tool.poetry]\nname = "x"\n\n[tool.poetry.dependencies]\npython = "^3.10.0"\nrequests = "^2"\n'
+    assert declared_requires_python(text) == "^3.10.0"
+
+
+def test_requires_python_wins_over_poetry_when_both_are_present():
+    text = '[project]\nrequires-python = ">=3.11"\n\n[tool.poetry.dependencies]\npython = "^3.9"\n'
+    assert declared_requires_python(text) == ">=3.11"
+
+
+def test_a_setup_py_constant_is_resolved_and_an_unknown_name_is_undeclared():
+    # Sitoi/dailycheckin, vchoutas/smplx and tgbot-collection/YYeTsBot pass
+    # python_requires=REQUIRES_PYTHON; run 1 read the name as the specifier.
+    resolved = 'REQUIRES_PYTHON = ">=3.6.0"\n\nsetup(\n    name="x",\n    python_requires=REQUIRES_PYTHON,\n)\n'
+    assert declared_requires_python(resolved) == ">=3.6.0"
+    assert declared_requires_python("setup(\n    python_requires=MIN_PYTHON,\n)\n") is None

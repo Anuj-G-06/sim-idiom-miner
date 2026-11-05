@@ -45,6 +45,8 @@ sim_miner/sources/
 data/raw/
 data/interim/
 data/processed/
+# Compressed copies of retired data, with a sha256 per file (data/archive/README.md).
+data/archive/
 !data/external/
 
 # Checkout of github.com/python/peps, used to BUILD the registry. 39 MB of
@@ -60,3 +62,17 @@ data/processed/
 # but kept inside data/ so everything a run touches is in one place.
 data/external/repos/
 
+
+# The project folder holds two repositories (#55). Worktrees of this one, one per branch
+# in progress, live here.
+.worktrees/
+# Datasets the reproductions read, too large for git.
+data/external/ridiom/
+data/external/typybench/
+# pep-timeline: its clones, derived outputs and vendored NLTK models stay local; its
+# source, raw inputs and the built page are committed.
+pep-timeline/cache/
+pep-timeline/data/derived/
+pep-timeline/data/nltk_data/
+# refactorbench is its own repository, kept here as a clone.
+reproductions/code-refactor-benchmarks/

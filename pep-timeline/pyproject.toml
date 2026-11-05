@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "peptime"
+version = "0.1.0"
+description = "Time-based analysis of Python Enhancement Proposals: a dated PEP index, trend layers, idiom adoption in real code, and forecasts."
+readme = "README.md"
+# 3.13's ast parses every syntax form the adoption detectors look for
+# (match, except*, PEP 695 type parameters), so historical snapshots are
+# parsed with one grammar.
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.2",
+    "scipy>=1.14",
+    "statsmodels>=0.14.4",
+    # requires-python specifier evaluation for the per-repo floor history
+    "packaging>=24.1",
+    "nltk>=3.10.3",
+    "scikit-learn>=1.9.1",
+    "networkx>=3.6.1",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

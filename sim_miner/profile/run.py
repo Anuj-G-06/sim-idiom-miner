@@ -14,6 +14,7 @@ a time; nothing holds the corpus in memory.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import hashlib
 import json
 import random
@@ -27,7 +28,10 @@ import yaml
 
 from .. import paths
 from ..benchmark.hits import newest_folders
-from ..corpus.version import pack, parse
+from ..corpus.content import read_many
+from ..corpus.floor import build_timeline
+from ..corpus.measure import MANIFESTS, _source_reading, ci_tracked_paths
+from ..corpus.version import pack, pack_or_none, parse
 from .timeline import RuleMeta, rebuild
 
 _NAME = re.compile(rb'^\{"full_name": "([^"]+)"')
@@ -107,17 +111,36 @@ def load_meta(rules_root, catalogue_dir=None) -> tuple[dict, dict]:
     return meta, prints
 
 
-def verify(repo_dir: Path, rows: list[dict], k: int, seed: str) -> dict:
-    """Alive counts against `git ls-tree` at the pin and k seeded-random commits.
+def floor_in_tree(repo_dir: Path, sha: str, sources: list[str]) -> int | None:
+    """The floor one commit's own files declare, read and resolved afresh.
 
-    Ground truth, not measure's running py_files_total, which over-counts where
-    a file changes only inside a merge. `-z` so a path git would quote, such as
-    a non-ASCII name, is counted rather than read as not ending in .py.
+    Independent of the walk in measure.floor_history, which carries floors
+    forward from commit to commit: this reads every source at `sha` alone. It
+    shares only the parsing of a single file.
     """
+    texts = read_many(repo_dir, [(sha, p) for p in sources])
+    when = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+    timeline = build_timeline([_source_reading(p, texts.get((sha, p)), when) for p in sources])
+    return pack_or_none(timeline[-1].floor) if timeline else None
+
+
+def verify(repo_dir: Path, rows: list[dict], k: int, seed: str) -> dict:
+    """Alive counts against `git ls-tree`, and stored floors against the commit's own files.
+
+    Both at the pin and k seeded-random commits. Ground truth for files, not
+    measure's running py_files_total, which over-counts where a file changes
+    only inside a merge; `-z` so a path git would quote, such as a non-ASCII
+    name, is counted rather than read as not ending in .py. Ground truth for
+    floors is criterion B4: what that first-parent commit's own files declare
+    (#34).
+    """
+    empty = {"checked": 0, "wrong": 0, "examples": [],
+             "floor_checked": 0, "floor_wrong": 0, "floor_examples": []}
     if not rows or not (repo_dir / ".git").exists():
-        return {"checked": 0, "wrong": 0, "examples": []}
+        return empty
     picks = rows[-1:] + random.Random(seed).sample(rows[:-1], min(k, len(rows) - 1))
-    wrong = []
+    sources = list(MANIFESTS) + [p for p in ci_tracked_paths(repo_dir) if p not in MANIFESTS]
+    wrong, floor_wrong = [], []
     for r in picks:
         out = subprocess.run(
             ["git", "-C", str(repo_dir), "ls-tree", "-r", "-z", "--name-only", r["commit_sha"]],
@@ -125,7 +148,12 @@ def verify(repo_dir: Path, rows: list[dict], k: int, seed: str) -> dict:
         truth = sum(1 for p in out.split("\0") if p.endswith(".py"))
         if truth != r["alive_files"]:
             wrong.append([r["commit_sha"], r["alive_files"], truth])
-    return {"checked": len(picks), "wrong": len(wrong), "examples": wrong[:3]}
+        declared = floor_in_tree(repo_dir, r["commit_sha"], sources)
+        if declared != r.get("python_floor_key"):
+            floor_wrong.append([r["commit_sha"], r.get("python_floor_key"), declared])
+    return {"checked": len(picks), "wrong": len(wrong), "examples": wrong[:3],
+            "floor_checked": len(picks), "floor_wrong": len(floor_wrong),
+            "floor_examples": floor_wrong[:3]}
 
 
 def _month(date: str | None) -> int | None:
@@ -254,7 +282,8 @@ def main(argv: list[str] | None = None) -> int:
 
             def emit(r):
                 tl.write(json.dumps(r) + "\n")
-                rows.append({"commit_sha": r["commit_sha"], "alive_files": r["alive_files"]})
+                rows.append({"commit_sha": r["commit_sha"], "alive_files": r["alive_files"],
+                             "python_floor_key": r["python_floor_key"]})
                 points.add(r)
 
             _, life = rebuild(name, got["commits"], got["files"], got["removals"], hits, meta,
@@ -280,8 +309,9 @@ def main(argv: list[str] | None = None) -> int:
                     coverage[run][rule]["repos_at_pin"] += 1
                     coverage[run][rule]["hits_at_pin"] += n
             v = life["verify"]
-            print("  %3d/%d  %-40s %6d rows  ls-tree %d/%d%s" % (
+            print("  %3d/%d  %-40s %6d rows  ls-tree %d/%d  floors %d/%d%s" % (
                 i, len(names), name[:40], len(rows), v["checked"] - v["wrong"], v["checked"],
+                v["floor_checked"] - v["floor_wrong"], v["floor_checked"],
                 "" if life["pin_matches_tree"] else "  PIN != TREE"), flush=True)
 
     with (out_dir / "monthly.jsonl").open("w", encoding="utf-8") as fh:

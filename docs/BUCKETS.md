@@ -8,7 +8,7 @@ itself. [`../params.yaml`](../params.yaml) is the machine-readable source of tru
 
 | # | bucket | decides | v1 status | open it |
 |---|---|---|---|---|
-| **B1** | Is this a real Python project? | which repos enter | **decided** — ≥500 stars, top 200 by multi-metric rank | [v1 §B1](03-mining-criterion-v1.md) · [reaper audit](../../reproductions/reaper-emse2017/AUDIT.md) |
+| **B1** | Is this a real Python project? | which repos enter | **decided** — ≥500 stars, top 200 by multi-metric rank | [v1 §B1](03-mining-criterion-v1.md) · [reaper audit](../reproductions/reaper-emse2017/AUDIT.md) |
 | **B2** | Is the data clean? | dedup, vendored, generated | **decided** — thresholds set, rate to be published | [v1 §B2](03-mining-criterion-v1.md) |
 | **B3** | Can we trust the clock? | which commits, which dates | **decided** — author date, per-idiom windows | [schedule](idiom-schedule.md) |
 | **B4** | Could the idiom have been used? | the denominator | **partly blocked** — needs pre-release dates | [idiom analysis](idiom-analysis.md) |
@@ -26,9 +26,9 @@ B2, B3 and B4 fail *silently* — a bad value there still produces a plausible-l
 | setting | v1 | grounded in |
 |---|---|---|
 | frame | SEART GHS + GitHub API, snapshot date recorded | [Dabić MSR 2021](references.md) · GHTorrent's service is [gone](01-literature.md) |
-| stars | **≥500** — precision over recall, deliberately | [reaper Table 4](../../reproductions/reaper-emse2017/AUDIT.md): ≥50 stars = 100% precision / **11% recall** |
+| stars | **≥500** — precision over recall, deliberately | [reaper Table 4](../reproductions/reaper-emse2017/AUDIT.md): ≥50 stars = 100% precision / **11% recall** |
 | corpus | **top 200**, ranked on several metrics, not stars alone | matches reaper's own 200-repo validation protocol |
-| quality signal | reaper's **eight dimensions** as a checklist; its detectors rewritten | [limitation register L1–L7](../../reproductions/reaper-emse2017/AUDIT.md) |
+| quality signal | reaper's **eight dimensions** as a checklist; its detectors rewritten | [limitation register L1–L7](../reproductions/reaper-emse2017/AUDIT.md) |
 | activity | ≥2 committers ever *(deviation: Nagappan's 12-month clause dropped)* | [Nagappan FSE 2013](references.md) |
 | archived | **kept** — a temporal study wants dead projects | ours |
 | star meaning | caveat printed wherever the threshold appears | [Borges & Valente JSS 2018](references.md) |
@@ -36,7 +36,7 @@ B2, B3 and B4 fail *silently* — a bad value there still produces a plausible-l
 > **Blocking:** reaper's CI detector lists Travis, Hound, Appveyor, Shippable, MagnumCI,
 > Solano, CircleCI, Wercker — **no GitHub Actions**, and four are defunct. One of eight
 > dimensions is structurally wrong on 2026 data. `repo.reaper_score_min` stays unset until the
-> re-run. → [AUDIT L1](../../reproductions/reaper-emse2017/AUDIT.md)
+> re-run. → [AUDIT L1](../reproductions/reaper-emse2017/AUDIT.md)
 
 > **Cost of the star gate, to state in the paper:** very low recall by design; age-biased
 > (stars accumulate, and age pushes recent-PEP adoption *down*); a popularity sample, not a
@@ -134,7 +134,7 @@ Wave 1, from [idiom-schedule.md](idiom-schedule.md) and [idiom-analysis.md](idio
 
 | setting | v1 | grounded in |
 |---|---|---|
-| pinning | SHA on every instance — **non-negotiable** | [TypyBench ships none](../../reproductions/typybench-icml2025/AUDIT.md), which kills temporal analysis on its artifact |
+| pinning | SHA on every instance — **non-negotiable** | [TypyBench ships none](../reproductions/typybench-icml2025/AUDIT.md), which kills temporal analysis on its artifact |
 | record | url, sha, path, line span, author date, idiom, detector version | standing rule 2 |
 | funnel | counts removed at every stage | standing rule 5 |
 | versioning | `ops.criterion_version`, cited beside every number | ours — this is the "evolving" mechanism |
@@ -156,8 +156,8 @@ Wave 1, from [idiom-schedule.md](idiom-schedule.md) and [idiom-analysis.md](idio
 | **Mining unit + team handoff** | [`04-mining-interface.md`](04-mining-interface.md) |
 | **The idiom table (7 semantic buckets)** | [`idiom-table.md`](idiom-table.md) |
 | Idiom analysis (official PEPs) | [`idiom-analysis.md`](idiom-analysis.md) · [`../idiom-analysis.json`](../idiom-analysis.json) |
-| reaper reproduction | [`reaper-emse2017/AUDIT.md`](../../reproductions/reaper-emse2017/AUDIT.md) |
-| TypyBench audit | [`typybench-icml2025/AUDIT.md`](../../reproductions/typybench-icml2025/AUDIT.md) |
+| reaper reproduction | [`reaper-emse2017/AUDIT.md`](../reproductions/reaper-emse2017/AUDIT.md) |
+| TypyBench audit | [`typybench-icml2025/AUDIT.md`](../reproductions/typybench-icml2025/AUDIT.md) |
 | SIM's repo-selection design | [`sim/docs/repo-selection.md`](../../sim/docs/repo-selection.md) |
 
 ## What blocks mining today

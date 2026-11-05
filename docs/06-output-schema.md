@@ -57,7 +57,8 @@ to the top N; everything below describes both.
 | `parse_failures`, `parse_failure_rate` | the evidence for the parse guard — **not** a ranking term, see below |
 | `test_files`, `excluded_files` | counted, never silently dropped |
 | **`floor_chain`** | the interpreter floor as a **step function**: one entry per period, each with `from`, `to`, `version`, `key`, `source`, `confidence` |
-| `floor_first`, `floor_last` | the ends of that chain, for a quick scan |
+| `floor_first` | the first floor the project declared, for a quick scan |
+| `floor_last` | the floor at the pinned commit. Null when the source of the last floor was deleted or stopped declaring one; the chain still shows that floor and when it ended |
 | `floor_first_key`, `floor_last_key` | the same, as **order-preserving integers** — sort on these |
 | `n_floor_changes` | how many times the project moved its floor |
 | **`eligibility_testable`** | false when the project declares no floor anywhere. 8 of 20 in the 5 Oct 2026 sample. Those repos contribute files but no denominator |

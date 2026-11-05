@@ -23,7 +23,7 @@ job — selecting Python repositories for a typing benchmark — and that borrow
 published structure beats inventing one.
 
 That reasoning was right in general and wrong about this paper. The audit in
-[`../../reproductions/typybench-icml2025/AUDIT.md`](../../reproductions/typybench-icml2025/AUDIT.md)
+[`../reproductions/typybench-icml2025/AUDIT.md`](../reproductions/typybench-icml2025/AUDIT.md)
 found the criterion **describable but not reproducible**: α, β and γ are never
 published, none of the three terms is ever defined, the candidate pool has no
 snapshot date (and GitHub trending is a rolling list, so it cannot be
