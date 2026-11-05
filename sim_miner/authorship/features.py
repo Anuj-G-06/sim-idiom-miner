@@ -114,12 +114,17 @@ def add_timing(df: pd.DataFrame, cap_minutes: float = 1440.0) -> pd.DataFrame:
 
 def add_relative(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
     """Each input over the median of the same author's earlier commits in the repository, plus one."""
+    assert df.index.is_unique, "add_relative needs a unique index"
     s = _author_order(df)
-    g = s.groupby(["full_name", "_author"], sort=False)
     out = df.copy()
     for c in cols:
-        earlier = g[c].transform(lambda x: x.expanding().median().shift(1))
-        out["rel_" + c] = (s[c] / (earlier + 1.0)).reindex(df.index)
+        # Vectorised: an expanding median per author, then shifted one commit back so a commit never
+        # sees itself. Rows of each group keep their time order through both steps.
+        med = s.groupby(["full_name", "_author"], sort=False)[c].expanding().median()
+        med = med.reset_index(level=[0, 1], drop=True)
+        keys = [s["full_name"].reindex(med.index), s["_author"].reindex(med.index)]
+        earlier = med.groupby(keys, sort=False).shift(1)
+        out["rel_" + c] = (s[c] / (earlier.reindex(s.index) + 1.0)).reindex(df.index)
     return out
 
 
