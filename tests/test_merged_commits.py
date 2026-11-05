@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from sim_miner.corpus import measure
-from sim_miner.corpus.merged_commits import MERGED_COLUMNS, brought_in, collect
+from sim_miner.corpus.merged_commits import MERGED_COLUMNS, all_commits, brought_in, collect
 
 
 def test_each_branch_commit_maps_to_the_main_line_merge_that_brought_it_in():
@@ -109,6 +109,17 @@ def test_measure_writes_them_beside_the_commit_table(tmp_path, monkeypatch):
     repo_row = json.loads((out / "repos.jsonl").read_text(encoding="utf-8"))
     assert repo_row["merged_commits"] == 2
     assert repo_row["ai_config_first_added_path"] is None
+
+
+def test_all_commits_adds_the_main_lines_own_commits(tmp_path):
+    # Every non-merge commit reachable from HEAD is on the main line or came
+    # in through a merge, so this is the whole population a label applies to.
+    repo, git = _repo(tmp_path)
+    rows = {r["subject"]: r for r in all_commits(repo, "o/r", measure.git)}
+    assert sorted(rows) == ["Add notes", "Add x", "c1", "c2"]
+    assert rows["c1"]["via_merge"] is None and rows["c1"]["via_merge_subject"] is None
+    assert rows["c1"]["py_paths"] == ["a.py"]
+    assert rows["Add x"]["via_merge"] == git("rev-parse", "HEAD")
 
 
 def test_a_history_without_merges_has_no_merged_commits(tmp_path):

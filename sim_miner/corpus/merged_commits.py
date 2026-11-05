@@ -103,15 +103,29 @@ def collect(repo, full_name: str, git) -> list[dict]:
     the history: the graph, the main line, the merges' subjects, and each
     commit's fields. None reads file contents.
     """
+    via = _via(repo, git)
+    return _rows(repo, full_name, git, via, only_merged=True) if via else []
+
+
+def all_commits(repo, full_name: str, git) -> list[dict]:
+    """Every non-merge commit reachable from HEAD, oldest first.
+
+    Each is on the main line (`via_merge` None) or came in through a merge,
+    so this is the whole population criterion B6 labels.
+    """
+    return _rows(repo, full_name, git, _via(repo, git), only_merged=False)
+
+
+def _via(repo, git) -> dict[str, str]:
     parents: dict[str, list[str]] = {}
     for line in git(repo, *GRAPH_ARGS).splitlines():
         shas = line.split()
         if shas:
             parents[shas[0]] = shas[1:]
-    via = brought_in(git(repo, *MAIN_ARGS).split(), parents)
-    if not via:
-        return []
+    return brought_in(git(repo, *MAIN_ARGS).split(), parents)
 
+
+def _rows(repo, full_name: str, git, via: dict[str, str], only_merged: bool) -> list[dict]:
     subjects = dict(
         line.split(_NUL, 1) for line in git(repo, *SUBJECT_ARGS).splitlines() if _NUL in line
     )
@@ -119,15 +133,15 @@ def collect(repo, full_name: str, git) -> list[dict]:
     for chunk in git(repo, *DETAIL_ARGS).split(_START)[1:]:
         head, _, names = chunk.partition(_END)
         sha, at, ct, an, ae, cn, ce, body = head.split(_NUL, 7)
-        if sha not in via:
+        if only_merged and sha not in via:
             continue
         py = sorted(p for p in names.splitlines() if p.strip() and _is_py(p))
         rows.append(
             {
                 "full_name": full_name,
                 "commit_sha": sha,
-                "via_merge": via[sha],
-                "via_merge_subject": subjects.get(via[sha]),
+                "via_merge": via.get(sha),
+                "via_merge_subject": subjects.get(via.get(sha)),
                 "author_date": _iso(int(at)),
                 "author_timestamp": int(at),
                 "committer_date": _iso(int(ct)),
