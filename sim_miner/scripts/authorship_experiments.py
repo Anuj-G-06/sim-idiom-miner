@@ -1,0 +1,137 @@
+"""Run the tier 3 experiments of docs/09 and save what the notebook reads.
+
+    python -m sim_miner.scripts.authorship_experiments build    --sample pilot=DIR --sample run2=DIR --out DIR
+    python -m sim_miner.scripts.authorship_experiments discover --sample pilot=DIR --sample run2=DIR --out DIR
+    python -m sim_miner.scripts.authorship_experiments run      --out DIR
+
+build writes dataset.parquet, repos.parquet and build_report.json. discover
+writes discover.csv, the recurring identities and lines the catalogue misses,
+for a person to read before any model is trained (E9). run reads the dataset
+and writes results.pkl and the out-of-fold scores.
+"""
+
+from __future__ import annotations
+
+import argparse
+import pickle
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from ..authorship import experiments as ex
+from ..authorship.dataset import build, load, save_report
+from ..authorship.discover import recurring_marks
+from ..corpus.authorship import load_params
+
+
+def _samples(pairs: list[str]) -> dict[str, Path]:
+    return {k: Path(v) for k, v in (p.split("=", 1) for p in pairs)}
+
+
+def _log(msg: str) -> None:
+    print(time.strftime("%H:%M:%S"), msg, flush=True)
+
+
+def stage_build(args) -> None:
+    P = load_params()
+    commits, churn, repos = load(_samples(args.sample))
+    _log(f"loaded {len(commits):,} commits, {len(churn):,} line counts, {len(repos):,} repositories")
+    # docs/09, deduplication step 1: a repository in both samples is kept once, from the first sample given
+    first = repos.drop_duplicates("full_name", keep="first")
+    report_repos = {"repositories": len(repos), "repositories_in_two_samples": len(repos) - len(first)}
+    keep = set(zip(first["full_name"], first["sample"]))
+    commits = commits[[(n, s) in keep for n, s in zip(commits["full_name"], commits["sample"])]]
+    df, report = build(commits, churn, P)
+    report = {**report_repos, **report}
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    cols = [c for c in df.columns if c not in ("message", "coauthors", "py_paths")]
+    df[cols].to_parquet(out / "dataset.parquet", index=False)
+    first.to_parquet(out / "repos.parquet", index=False)
+    save_report(report, out / "build_report.json")
+    _log(f"dataset: {len(df):,} rows; {report}")
+
+
+def stage_discover(args) -> None:
+    P = load_params()
+    commits, _, _ = load(_samples(args.sample))
+    commits = commits[commits["changes_py"].astype(bool)]
+    found = recurring_marks(commits, P, min_repos=3)
+    Path(args.out).mkdir(parents=True, exist_ok=True)
+    found.to_csv(Path(args.out) / "discover.csv", index=False)
+    _log(f"{len(found)} recurring identities and lines the catalogue misses")
+    print(found.head(60).to_string(index=False))
+
+
+def stage_run(args) -> None:
+    out = Path(args.out)
+    df = pd.read_parquet(out / "dataset.parquet")
+    P = load_params()
+    cut = pd.Timestamp(P["human_era_end"])
+    sens = pd.Timestamp(P["human_era_sensitivity"][0])
+    df = df[df["label"] != "bot"].reset_index(drop=True)
+    R: dict = {"seed": args.seed}
+    _log(f"run on {len(df):,} non-bot Python commits")
+
+    for design in ("A", "B"):
+        d = ex.design_a(df, cut, args.seed) if design == "A" else ex.design_b(df)
+        _log(f"design {design}: {len(d):,} rows, {int(d.y.sum()):,} positives, {d.full_name.nunique()} repositories")
+        held, p = ex.heldout_repos(d, design, seed=args.seed)
+        _log(f"  held-out repositories: AUC {held['auc']:.3f}")
+        lao = ex.leave_agent_out(d, seed=args.seed)
+        _log(f"  leave one agent out:\n{lao.to_string(index=False)}")
+        late = ex.later_quarters(d, design, seed=args.seed)
+        _log(f"  later quarters:\n{late.to_string(index=False)}")
+        v = ex.verdict(held, lao, late)
+        _log(f"  verdict: {v}")
+        R[design] = {"heldout": held, "leave_agent_out": lao, "later_quarters": late, "verdict": v,
+                     "size_matched": ex.size_matched(d, p, design)}
+        d[["full_name", "commit_sha", "y", "agent", "year", "quarter"]].assign(score=p).to_parquet(
+            out / f"oof_{design}.parquet", index=False)
+        if not args.quick:
+            R[design]["ablations"] = ex.ablations(d, seed=args.seed)
+            _log(f"  ablations:\n{R[design]['ablations'].to_string(index=False)}")
+            R[design]["weighting"] = ex.weighting(d, seed=args.seed)
+            _log(f"  weighting:\n{R[design]['weighting'].to_string(index=False)}")
+            R[design]["text"] = ex.text_challenger(d, seed=args.seed)
+            _log(f"  text challenger: held-out AUC {R[design]['text']['heldout_repo_auc']:.3f}")
+        if design == "A":
+            R["A"]["human_era_by_year"] = ex.human_era_scores_by_year(df, d, cut, seed=args.seed)
+        else:
+            pu, c = ex.pu_scores(d, p)
+            R["B"]["labelled_share_c"] = c
+            d[["full_name", "commit_sha", "y", "agent", "year", "quarter"]].assign(score=p, p_ai=pu).to_parquet(
+                out / "oof_B.parquet", index=False)
+            _log(f"  share of AI commits that carry a mark, c = {c:.3f}")
+        with (out / "results.pkl").open("wb") as fh:
+            pickle.dump(R, fh)
+
+    R["drift"] = ex.input_drift(df)
+    if not args.quick:
+        d8 = ex.design_a(df, sens, args.seed)
+        held8, _ = ex.heldout_repos(d8, "A", seed=args.seed)
+        R["A_cutoff_2022"] = {"heldout": held8, "human_era_by_year": ex.human_era_scores_by_year(df, d8, sens,
+                                                                                              seed=args.seed)}
+        _log(f"design A, cutoff 2022-11-30: held-out AUC {held8['auc']:.3f}")
+    with (out / "results.pkl").open("wb") as fh:
+        pickle.dump(R, fh)
+    _log("done")
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("stage", choices=["build", "discover", "run"])
+    ap.add_argument("--sample", action="append", default=[], help="name=DIR, in order of precedence")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--quick", action="store_true", help="the pre-registered test only")
+    args = ap.parse_args(argv)
+    {"build": stage_build, "discover": stage_discover, "run": stage_run}[args.stage](args)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
