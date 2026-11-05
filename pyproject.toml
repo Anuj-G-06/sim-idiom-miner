@@ -24,6 +24,9 @@ dependencies = [
 # pipeline runs without it, and because the agent is normally run inside
 # docker/Dockerfile, which pins the same version.
 agent = ["strands-agents==1.59.0"]
+# Publishing IdiomBench to the Hugging Face Hub (sim_miner/benchmark/publish.py, #53):
+# pyarrow writes its typed Parquet files, huggingface_hub pushes them.
+publish = ["huggingface_hub>=0.34", "pyarrow>=17"]
 
 [dependency-groups]
 dev = ["pytest>=8.0"]

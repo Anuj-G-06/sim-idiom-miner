@@ -355,7 +355,7 @@ Named so they are visible limitations rather than oversights:
 
 | # | decision | chosen | consequence recorded |
 |---|---|---|---|
-| 1 | Quality signal | **Reproduce reaper, register its limitations, feed them in** | [`reproductions/reaper-emse2017/AUDIT.md`](../../reproductions/reaper-emse2017/AUDIT.md). Blocking finding: reaper's CI detector predates GitHub Actions, so one of its eight dimensions is structurally wrong on 2026 data. `repo.reaper_score_min` stays unset until the re-run |
+| 1 | Quality signal | **Reproduce reaper, register its limitations, feed them in** | [`reproductions/reaper-emse2017/AUDIT.md`](../reproductions/reaper-emse2017/AUDIT.md). Blocking finding: reaper's CI detector predates GitHub Actions, so one of its eight dimensions is structurally wrong on 2026 data. `repo.reaper_score_min` stays unset until the re-run |
 | 2 | Stars | **Gate at ≥500 for a clean sample** (lowered from ≥1000 on 2026-09-27) | Deliberate precision-over-recall choice. reaper measured ≥50 stars at 100% precision / 11% recall, so expect to discard the overwhelming majority of real projects. The corpus is explicitly *not* a sample of Python practice, and every finding must be stated as being about popular, well-starred Python projects |
 | 3 | Corpus size | **Top 200, ranked on multiple metrics** | Gate at ≥500 stars, rank on several metrics (not stars alone), take the top 200. Every repo stays hand-auditable, matching reaper's own 200-repo validation protocol |
 | 4 | Time window | **Per-idiom: release date ± 1 year** | [`idiom-schedule.md`](idiom-schedule.md), generated from verified release dates |

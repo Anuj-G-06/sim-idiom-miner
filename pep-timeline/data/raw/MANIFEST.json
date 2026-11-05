@@ -1,0 +1,66 @@
+{
+  "sources": [
+    {
+      "file": "peps.json",
+      "url": "https://peps.python.org/api/peps.json",
+      "final_url": "https://peps.python.org/api/peps.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:39+00:00",
+      "bytes": 426650,
+      "sha256": "f555c32e450a050d62ef75656ee848289901b4a9b4bb4604c9cc8a9d16351114"
+    },
+    {
+      "file": "python-releases.json",
+      "url": "https://peps.python.org/api/python-releases.json",
+      "final_url": "https://peps.python.org/api/python-releases.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:40+00:00",
+      "bytes": 91895,
+      "sha256": "9bb2242dc1363d6d4787bb145ce090c522e90d3723a8a4613d6c97851d85cd24"
+    },
+    {
+      "file": "release-cycle.json",
+      "url": "https://peps.python.org/api/release-cycle.json",
+      "final_url": "https://peps.python.org/api/release-cycle.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:40+00:00",
+      "bytes": 3612,
+      "sha256": "bfad427643c0a2dce8dddc55cece7bd6674d9774a704c8c3d2b7c267981b97b2"
+    },
+    {
+      "file": "pyorg-releases.json",
+      "url": "https://www.python.org/api/v2/downloads/release/?is_published=true",
+      "final_url": "https://www.python.org/api/v2/downloads/release/?is_published=true",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:40+00:00",
+      "bytes": 173351,
+      "sha256": "1ebc81ec19ac774b76a5e15a1ce4870b300386b9ed03a9333e0af81afcd38ea9"
+    },
+    {
+      "file": "endoflife-python.json",
+      "url": "https://endoflife.date/api/python.json",
+      "final_url": "https://endoflife.date/api/python.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:40+00:00",
+      "bytes": 2755,
+      "sha256": "559313f5c9e129e3385d7b2b237302c75eece86e06d2adb8a32c105df6c90790"
+    },
+    {
+      "file": "top-pypi-packages.json",
+      "url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages.min.json",
+      "final_url": "https://hugovk.dev/top-pypi-packages/top-pypi-packages.min.json",
+      "http_status": 200,
+      "fetched_at_utc": "2026-09-18T05:45:40+00:00",
+      "bytes": 788942,
+      "sha256": "9f7d002b3d0972f798e66d0de29921d6fafa1c67368b0a7e3ac34449de2e0a6c"
+    }
+  ],
+  "peps_repo": {
+    "repo": "https://github.com/python/peps",
+    "local_clone": "C:\\Cosmi\\CMU\\Courses\\Dat Sci Cap\\_cache\\pep-timeline\\peps",
+    "head_sha": "e6f69cf9ed0b3f75bbde042251815986cc43543f",
+    "head_commit_date": "2026-09-18T00:21:59+03:00",
+    "commit_count": 11615,
+    "first_commit": "41021a4bf9c3d410c7082cb514d8805e1eea2c8d|2000-07-13T06:33:08Z|Barry Warsaw|Initial set of Python Enhancement Proposals"
+  }
+}
