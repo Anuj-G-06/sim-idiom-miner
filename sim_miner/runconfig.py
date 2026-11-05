@@ -44,7 +44,9 @@ DEFAULTS: dict = {
         # No star check here: the frame query already filters per band, so
         # re-testing it was redundant. Star bands live under `frame`.
         "min_committers": 2,  # reaper: single-author skews to scripts
-        "min_py_files": 30,  # reaper; the largest gate, -121 of 440
+        # Optional, OFF since 4 November 2026 (run 2): the user found it serves
+        # no question the study asks. Run 1 applied 30 (reaper, TypyBench).
+        "min_py_files": None,
         "exclude_archived": False,  # archived code was still written
         "exclude_mirrors": True,
         "exclude_templates": True,
@@ -60,7 +62,7 @@ DEFAULTS: dict = {
             "ISC",
             "PSF-2.0",
         ],
-        "max_notebook_share": None,  # OFF; min_py_files mostly covers it
+        "max_notebook_share": None,  # OFF
     },
     "measure": {
         "at_head": False,  # true is faster and wrong for temporal work

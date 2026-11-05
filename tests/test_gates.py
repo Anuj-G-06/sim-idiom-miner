@@ -50,6 +50,20 @@ def test_awesome_python_is_rejected_despite_323501_stars():
         DEFAULTS,
     )
     assert not v.passed
+    # The file minimum is off by default (4 November 2026); the missing
+    # packaging manifest still keeps it out.
+    assert v.failed_gate == "require_packaging_manifest"
+
+
+def test_the_file_minimum_is_off_by_default_so_a_small_package_passes():
+    # Optional since 4 November 2026: null turns it off, a number turns it on.
+    assert DEFAULTS["min_py_files"] is None
+    assert apply_gates(_cand(py_files=3), DEFAULTS).passed
+
+
+def test_the_file_minimum_still_applies_when_a_run_sets_one():
+    on = dict(DEFAULTS, min_py_files=30)
+    v = apply_gates(_cand(full_name="vinta/awesome-python", py_files=9), on)
     assert v.failed_gate == "min_py_files"
 
 

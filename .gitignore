@@ -45,6 +45,8 @@ sim_miner/sources/
 data/raw/
 data/interim/
 data/processed/
+# Compressed copies of retired data, with a sha256 per file (data/archive/README.md).
+data/archive/
 !data/external/
 
 # Checkout of github.com/python/peps, used to BUILD the registry. 39 MB of
