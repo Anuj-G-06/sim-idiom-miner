@@ -120,7 +120,8 @@ That leaves two known gaps:
   such branches against 305 trailers. In git, that shows only in merge subjects.
 
 Both make `declared_ai` a lower bound. If many squashed commits after 2025 end up `unknown`, the
-`(#N)` at the end of their subject lets an amendment look up only those PRs.
+`(#N)` at the end of their subject lets an amendment look up only those PRs. AIDev, a published
+dataset of agent PRs, could do this from a download. #59 keeps it as an optional step.
 
 ## Repository level: agent config files
 
