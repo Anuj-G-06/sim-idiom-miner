@@ -172,15 +172,18 @@ not.
 
 The lower-bound caveat sits next to every AI number.
 
-## What the miner has to collect (for #57)
+## Where this lives in the code
 
-- **Every merged commit**, with the commit table's fields, the merge that brought it in
-  (`via_merge`), and the `.py` files it changed.
-- **Merge subjects.** These are already in the commit table.
-- **Each repository's first agent config file**, and its date.
+- **`sim_miner/corpus/merged_commits.py`** writes `merged_commits.jsonl`: every commit a main-line
+  merge brought in, raw, with the merge (`via_merge`) and the `.py` paths it changed.
+- **`sim_miner/corpus/agent_config.py`** records each repository's first agent config file in
+  `repos.jsonl`.
+- **`sim_miner/corpus/authorship.py`** reads both tables and `repo_commits.jsonl`, and gives each
+  commit its label. Mining itself never classifies.
 
-**A clone without file contents** (`--filter=blob:none`) is enough for all three, so the pilot can
-be labelled without measuring it again.
+`measure` runs the first two on every repository. Neither reads file contents, so a clone made
+without them (`--filter=blob:none`) is enough, and the pilot can be labelled without being
+measured again.
 
 ## Sources
 
