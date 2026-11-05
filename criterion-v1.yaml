@@ -313,6 +313,7 @@ ai:
   measured_on: main_line            # idioms are counted on what landed; merged commits give authorship only
   merge_file_label: from_merged_commits   # per file; differing labels -> mixed (blame split decided after the pilot)
   date_field: author                # each merged commit by its own author date
+  identity_fields: [author, coauthors]   # never the committer: it names whoever applied the commit
   labels: [declared_ai, bot, human_era, unknown]   # first that applies wins
   unknown_is_human: false
   human_era_end: 2021-06-29         # GitHub Copilot technical preview
@@ -382,7 +383,8 @@ ai:
 
   # Repository level, never a commit label. Robbes et al. Table 1, file column;
   # CONVENTIONS.md excluded as they excluded it. ~20% of projects gitignore these.
-  config_files: [CLAUDE.md, .claude/, .claudeignore, .github/workflows/claude, AGENTS.md, AGENT.md,
+  # Paths from the repository root; a trailing / is a directory, * a glob.
+  config_files: [CLAUDE.md, .claude/, .claudeignore, .github/workflows/claude*, AGENTS.md, AGENT.md,
                  .cursor/, .cursorrules, CURSOR.md, .github/copilot-instructions.md,
                  copilot_instructions.md, .github/instructions/, .copilotignore, .copilot/,
                  .github/workflows/copilot/, GEMINI.md, .gemini/, .aider.conf.yml, .codex/,
