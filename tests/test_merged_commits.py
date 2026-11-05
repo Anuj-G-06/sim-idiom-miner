@@ -126,3 +126,16 @@ def test_a_history_without_merges_has_no_merged_commits(tmp_path):
     repo, git = _repo(tmp_path)
     git("reset", "-q", "--hard", "HEAD^1")  # back to c2: no merge on the main line
     assert collect(repo, "o/r", measure.git) == []
+
+
+def test_control_characters_in_a_message_do_not_split_the_record(tmp_path):
+    # Found on run 2: sipyourdrink-ltd/bernstein has a message holding \x02 and \x03, the single
+    # bytes the parser used to split records on.
+    repo, git = _repo(tmp_path)
+    (repo / "b.py").write_text("z = 1\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "Odd \x02 bytes \x03 here\n\nbody", when="2025-01-01T00:00:00+00:00")
+    rows = {r["subject"]: r for r in all_commits(repo, "o/r", measure.git)}
+    assert "Odd \x02 bytes \x03 here" in rows
+    assert rows["Odd \x02 bytes \x03 here"]["py_paths"] == ["b.py"]
+    assert len(rows) == 5

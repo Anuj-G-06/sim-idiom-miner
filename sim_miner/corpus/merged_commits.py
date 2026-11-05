@@ -22,7 +22,9 @@ import datetime as dt
 
 from .commit_table import _COAUTHOR, _is_py
 
-_NUL, _START, _END = "\x00", "\x02", "\x03"
+# Record markers long enough that no commit message holds them. Single control bytes were not:
+# sipyourdrink-ltd/bernstein has a message containing \x02 and \x03.
+_NUL, _START, _END = "\x00", "\x02sim:commit\x1f", "\x03sim:end\x1f"
 
 # Every commit reachable from HEAD, with its parents.
 GRAPH_ARGS = ("log", "--format=%H %P", "HEAD")
@@ -39,7 +41,7 @@ DETAIL_ARGS = (
     "--no-merges",
     "--no-renames",
     "--name-only",
-    "--format=%x02%H%x00%at%x00%ct%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x03",
+    "--format=%x02sim:commit%x1f%H%x00%at%x00%ct%x00%an%x00%ae%x00%cn%x00%ce%x00%B%x03sim:end%x1f",
     "HEAD",
 )
 
