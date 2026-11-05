@@ -91,6 +91,7 @@ match only exactly. Trailers that carry a model name, such as `Claude Opus 5.5
 <noreply@anthropic.com>`, are still caught by their e-mail address.
 
 The same check found three names the loose rule had been catching, now listed exactly:
+
 - `Copilot Autofix powered by AI`, GitHub's code-scanning fixer;
 - `Gemini 2.5 Pro` and `Gemini 2.5 Flash`, from Robbes et al. Table 1.
 
