@@ -289,6 +289,21 @@ period, and no result uses it.
 any score is used. The model's settings are fixed and not tuned (300 trees, learning rate 0.06, 31
 leaves per tree, L2 penalty 1.0), so no setting is chosen on the test data.
 
+**Three details, fixed before training:**
+
+- **Design A's negatives:** at most 300 human-era commits per repository, drawn at random
+  (seed 0). Every repository already carries equal weight, so further commits from the same
+  repository add little, and the full set would make each fit many times slower. Design B uses
+  all its commits.
+- **Calibration:**
+  - Design A is calibrated with its training weights, so its classes count equally. Its 0.5
+    then means even odds, which is the "unsure" point.
+  - Design B is calibrated with every commit counted once, because the positive-unlabelled
+    correction needs the chance of being marked as it occurs.
+- **The later-quarter bar** applies at each cutoff (2025 Q3, 2025 Q4, 2026 Q1, 2026 Q2) whose
+  test part holds at least 200 marked commits. Every such cutoff must reach an AUC of 0.70. Test
+  repositories are always ones the model did not train on.
+
 **Exploratory experiments**, reported as such, which cannot change the pass or fail:
 
 - E1. **What deduplication removed**, and the label counts per sample.
