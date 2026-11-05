@@ -191,8 +191,7 @@ known human before mid-2021, known AI from 2025. Human commits also grew over th
 (Horikawa et al., Finding #3), so a model trained on one against the other may learn the year
 rather than the author. Both designs are built, and the test below decides between them.
 
-- **A, known against known:** `declared_ai` against `human_era`. The context inputs are left out,
-  because before 2021 they are always zero and would give the year away.
+- **A, known against known:** `declared_ai` against `human_era`.
 - **B, same period:** `declared_ai` against the `unknown` commits of the same repositories and
   quarters, from 2025 on. This is positive-unlabelled learning (Elkan & Noto, KDD 2008): the
   chance of AI is the chance of being marked, divided by the share of AI commits that carry a
@@ -212,11 +211,14 @@ inflate results.
   day), and lines added per minute.
 - **Relative to the author:** each message and change input divided by the same author's median
   over their earlier commits in that repository.
-- **Context (design B only):**
-  - the author's declared-AI share in the 30 days around the commit, not counting the commit
-    itself;
-  - whether the repository had an agent config file by then;
-  - the repository's declared-AI share that quarter, not counting the commit.
+- **No context inputs.** A first draft used the author's and the repository's nearby
+  declared-AI shares, and whether the repository had an agent config file. They were dropped the
+  same day, before any training.
+  - They measure whether people sign their AI commits, not whether they use AI. An author who
+    always signs probably wrote their unsigned commits by hand, yet these inputs would push those
+    commits toward AI.
+  - That breaks design B's assumption that marking does not depend on the commit.
+  - Exposure belongs in the repository comparison, not inside the score.
 - **Never used:**
   - code content, or embeddings of code: they would let idiom use feed the score;
   - the commit's date, which is the confound;

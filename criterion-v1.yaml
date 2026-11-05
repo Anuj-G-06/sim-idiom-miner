@@ -403,7 +403,7 @@ ai:
     output: calibrated_chance_of_ai   # 0 to 1 per unknown Python commit, with a 95% interval; never a label
     designs: [known_vs_known, positive_unlabelled_same_period]   # both trained; the test picks, B if both pass
     model: hist_gradient_boosting_isotonic   # 200 repository-resampled fits for the interval
-    inputs: [message, change, timing, relative_to_author, context_b_only]   # marks masked first
+    inputs: [message, change, timing, relative_to_author]   # marks masked first; no context inputs (docs/09)
     never: [code_content, code_embeddings, commit_date, repository_identity]
     pass_bar: {heldout_repo_auc: 0.75, leave_agent_out_auc: 0.70, later_quarter_auc: 0.70, brier_beats_base_rate: true}
     scope: 2025-01-01                 # earlier unknown commits are scored but flagged, and no result uses them
