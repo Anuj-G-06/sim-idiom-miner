@@ -65,7 +65,7 @@ A corpus assembled without gates is mostly one-person, six-commit, nine-day repo
 | Vendome et al., *License usage and changes* ° | EMSE 2017 | 56 (S2) | 16,221 Java projects, 1.7M commits | Licences are added, removed and swapped mid-history, so a licence filter applied at HEAD misstates the corpus |
 
 **TypyBench (ICML 2025)** is audited separately in
-[`../../reproductions/typybench-icml2025/AUDIT.md`](../../reproductions/typybench-icml2025/AUDIT.md).
+[`../reproductions/typybench-icml2025/AUDIT.md`](../reproductions/typybench-icml2025/AUDIT.md).
 
 ### Who actually filtered on stars
 

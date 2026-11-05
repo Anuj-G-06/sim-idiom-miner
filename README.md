@@ -183,11 +183,17 @@ sim_miner/
   evaluation/  turn those facts into scored tasks
   rules/       ast-grep rules, one file per idiom
 data/
-  external/    committed inputs + the clone cache (gitignored)
+  external/    committed inputs + the clone cache and the reproductions' datasets (gitignored)
   raw/         pulled unchanged, immutable
   interim/     transformed
   processed/   the dataset
+pep-timeline/  when each PEP and Python release happened: the release dates the criterion uses
+reproductions/ audits of the papers we build on (TypyBench, reaper); refactorbench, its own repo
+.worktrees/    one worktree per branch in progress (gitignored)
 ```
+
+The project folder holds two repositories, this one and the paper, plus course material.
+Everything the research needs lives inside one of them.
 
 [`criterion-v1.yaml`](criterion-v1.yaml) is the pre-registered mining criterion:
 every threshold and why, including retired stages and the reason they went.
