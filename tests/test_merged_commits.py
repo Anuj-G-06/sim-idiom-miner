@@ -89,6 +89,28 @@ def test_rows_record_each_branch_commit_raw_with_its_merge(tmp_path):
     assert rows["Add notes"]["changes_py"] is False
 
 
+def test_measure_writes_them_beside_the_commit_table(tmp_path, monkeypatch):
+    import json
+    repo, git = _repo(tmp_path)
+    head = git("rev-parse", "HEAD")
+    (tmp_path / "candidates.jsonl").write_text('{"full_name": "o/r"}\n', encoding="utf-8")
+    monkeypatch.setattr(measure, "clone", lambda name, dest, pin=None: head)
+    out = tmp_path / "out"
+    out.mkdir()
+    assert measure.main([
+        "--corpus", str(tmp_path / "candidates.jsonl"), "--manifest", str(tmp_path / "m.jsonl"),
+        "--out", str(out / "files.jsonl"), "--repos-out", str(out / "repos.jsonl"),
+        "--commits-out", str(out / "repo_commits.jsonl"),
+        "--removals-out", str(out / "file_removals.jsonl"), "--workdir", str(tmp_path),
+    ]) == 0
+    merged = [json.loads(l) for l in (out / "merged_commits.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert sorted(r["subject"] for r in merged) == ["Add notes", "Add x"]
+    assert {r["via_merge"] for r in merged} == {head}
+    repo_row = json.loads((out / "repos.jsonl").read_text(encoding="utf-8"))
+    assert repo_row["merged_commits"] == 2
+    assert repo_row["ai_config_first_added_path"] is None
+
+
 def test_a_history_without_merges_has_no_merged_commits(tmp_path):
     repo, git = _repo(tmp_path)
     git("reset", "-q", "--hard", "HEAD^1")  # back to c2: no merge on the main line
