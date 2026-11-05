@@ -172,6 +172,87 @@ not.
 - the floor is `declared_ai`;
 - the ceiling is `declared_ai` plus `unknown`.
 
+### Amendment, 5 November 2026: a score for unknown commits
+
+Decided after the pilot distribution (`notebooks/pilot_authorship.ipynb`) and before any model
+is trained. Everything below, including the pass bar, is fixed now. A change needs another dated
+amendment.
+
+**What it gives.** Every `unknown` Python commit gets a score from 0 to 1, the calibrated chance
+it was AI-written, with a 95% interval.
+
+- `declared_ai` stays 1 and `human_era` stays 0. Bots are left out.
+- The score is never cut into labels, and results use it only as corrected shares.
+- Calibrated means a score of 0.3 is right about 30% of the time. Most unknown commits will sit
+  near the base rate, not at 0.5. A commit is "unsure" when its interval contains 0.5.
+
+**Two designs, trained and tested the same way.** The known commits come from different years:
+known human before mid-2021, known AI from 2025. Human commits also grew over those years
+(Horikawa et al., Finding #3), so a model trained on one against the other may learn the year
+rather than the author. Both designs are built, and the test below decides between them.
+
+- **A, known against known:** `declared_ai` against `human_era`. The context inputs are left out,
+  because before 2021 they are always zero and would give the year away.
+- **B, same period:** `declared_ai` against the `unknown` commits of the same repositories and
+  quarters, from 2025 on. This is positive-unlabelled learning (Elkan & Noto, KDD 2008): the
+  chance of AI is the chance of being marked, divided by the share of AI commits that carry a
+  mark, which is estimated on held-out marked commits.
+  - It assumes marked AI commits look like unmarked ones.
+  - The per-agent results show whether that holds.
+
+**Inputs.** Every mark is removed from the message before any input is computed: trailers, tool
+lines, branch names and agent account names. Horikawa et al. show that marks left in the text
+inflate results.
+
+- **Message:** characters, words, lines, bullet lines, Markdown headers, code fences, a
+  conventional-commit prefix, section words ("Summary", "Changes", "Test plan").
+- **Change:** files changed, added and deleted; lines added and deleted; lines per file; the
+  `.py` share of files; test files touched; binary files.
+- **Timing:** minutes since the same author's previous commit in the repository (capped at a
+  day), and lines added per minute.
+- **Relative to the author:** each message and change input divided by the same author's median
+  over their earlier commits in that repository.
+- **Context (design B only):**
+  - the author's declared-AI share in the 30 days around the commit, not counting the commit
+    itself;
+  - whether the repository had an agent config file by then;
+  - the repository's declared-AI share that quarter, not counting the commit.
+- **Never used:**
+  - code content, or embeddings of code: they would let idiom use feed the score;
+  - the commit's date, which is the confound;
+  - the repository's identity.
+- **A text embedding of the masked message** is allowed only as a challenger. It is used only if
+  it beats the hand-made inputs on both held-out repositories and held-out agents.
+
+**Model.** Gradient-boosted trees (scikit-learn's `HistGradientBoostingClassifier`) with balanced
+class weights, calibrated by isotonic regression on held-out folds. The interval comes from 200
+models, each trained on a resample of whole repositories.
+
+**Test.**
+
+- Five folds split by repository.
+- Leave one agent out, for every agent with at least 20 commits in at least 2 repositories.
+- Train on earlier quarters and test on later ones, from 2025 Q2 to 2026 Q3.
+- Pairs matched on repository, quarter and size.
+- Reported: ROC AUC, PR-AUC, precision and recall at the observed share, the Brier score and a
+  calibration curve. All come with 95% intervals from resampling repositories.
+- In design B the negatives are unknown commits, which include unmarked AI. Its measured AUC is
+  therefore a lower bound on the true one.
+
+**Pass bar.** A design's scores are used only if all of these hold:
+
+- AUC at least 0.75 on held-out repositories;
+- AUC at least 0.70 for Claude Code and for Copilot when each is left out of training;
+- AUC at least 0.70 on later quarters;
+- a Brier score better than always predicting the base rate.
+
+If both designs pass, B is used, because it does not compare different years. If neither passes,
+there is no tier 3 score, and AI-era figures stay the range above.
+
+**Scope.** Scores count only for commits from 2025 on, where marked AI commits exist to test
+against. Commits from mid-2021 to 2024 get a score in the table, flagged as outside the tested
+period, and no result uses it.
+
 ## How results are shown
 
 **Every figure that covers time after 2021-06-29 comes in three views:**
