@@ -24,6 +24,9 @@ import bisect
 import datetime as dt
 import re
 from dataclasses import dataclass
+from functools import lru_cache
+
+from packaging.specifiers import InvalidSpecifier, SpecifierSet
 
 Version = tuple[int, int]
 
@@ -47,16 +50,74 @@ def _excluded(spec: str) -> set[Version]:
     return out
 
 
-def _lower_bound(spec: str) -> Version | None:
-    for clause in spec.split(","):
-        clause = clause.strip()
-        if clause.startswith(">="):
-            return _parse_version(clause)
-        if clause.startswith(">"):
-            v = _parse_version(clause)
-            if v:
-                return (v[0], v[1] + 1)
+_MAJOR_MINOR = re.compile(r"(\d+)(?:\.(\d+))?")
+
+
+def _clause_floor(clause: str) -> Version | None:
+    """The lowest minor version one clause admits, or None if it sets no lower bound.
+
+    PEP 440 (`>=`, `>`, `~=`, `==`, `===`, with `.*` wildcards) and Poetry
+    (`^`, `~`, and a bare version, which Poetry reads as `==`). Run 1 read only
+    `>=` and `>`, so `==3.14.*` was no floor at all and a stale CI floor took
+    its place (#34).
+    """
+    clause = clause.strip()
+    if not clause or clause.startswith(("<", "!=")) or clause == "*":
+        return None
+    op = re.match(r"(===|==|~=|>=|>|\^|~)?\s*", clause)
+    m = _MAJOR_MINOR.match(clause[op.end():])
+    if not m:
+        return None
+    # "> 3.7" sets the same line as ">= 3.7": pip compares the interpreter's
+    # full version, and 3.7.1 > 3.7.
+    return (int(m.group(1)), int(m.group(2)) if m.group(2) is not None else 0)
+
+
+# Every release line a floor can name, and enough patch releases per line to
+# see whether a specifier admits any version within it.
+_LINES = [(2, n) for n in range(8)] + [(3, n) for n in range(41)] + [(4, 0)]
+_PATCHES = range(41)
+
+
+def _as_pep440(clause: str) -> str:
+    """One Poetry clause as PEP 440: `^` and `~` bound below at their version, a bare version is `==`."""
+    clause = clause.strip()
+    if clause[:1] in ("^", "~") and not clause.startswith("~="):
+        return ">=" + clause[1:].strip()
+    return "==" + clause if clause[:1].isdigit() else clause
+
+
+@lru_cache(maxsize=None)
+def _lowest_line(spec: str) -> Version | None:
+    """The lowest release line with a version the specifier admits, by pip's own test."""
+    s = SpecifierSet(spec)
+    for line in _LINES:
+        if s.contains("%d.%d" % line) or any(s.contains("%d.%d.%d" % (*line, p)) for p in _PATCHES):
+            return line
     return None
+
+
+def _lower_bound(spec: str) -> Version | None:
+    """The lowest minor version a whole specifier admits.
+
+    Comma-joined clauses must all hold, and Poetry's `||` alternatives need
+    only one, so the loosest alternative wins. Each is resolved with
+    `packaging`, the library pip enforces requires-python with; a specifier it
+    rejects, such as ">=3.6.*", is read by its tightest plain lower bound.
+    """
+    floors = []
+    for alternative in spec.split("||"):
+        clauses = [c.strip() for c in alternative.split(",") if c.strip()]
+        bounds = [b for b in (_clause_floor(c) for c in clauses) if b]
+        if not bounds:
+            continue  # only upper bounds or exclusions: no floor
+        try:
+            floor = _lowest_line(",".join(_as_pep440(c) for c in clauses))
+        except InvalidSpecifier:
+            floor = max(bounds)
+        if floor:
+            floors.append(floor)
+    return min(floors) if floors else None
 
 
 def effective_floor(

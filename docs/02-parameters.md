@@ -7,7 +7,7 @@ Catalogue version **0.2.0** — status: *draft - no values are binding until sta
 
 Every knob the mining pipeline exposes is listed here **before** stage 3 picks a
 value, so that *"we never decided this"* is visible on the page rather than buried
-in code. **172 parameters, 125 still unset.**
+in code. **176 parameters, 122 still unset.**
 
 | column | meaning |
 |---|---|
@@ -26,7 +26,7 @@ in code. **172 parameters, 125 still unset.**
 - **L0** — [Frame - what universe are we sampling from](#l0-frame--what-universe-are-we-sampling-from) (11)
 - **L1** — [Repository gates - cheap metadata, applied before any scoring](#l1-repository-gates--cheap-metadata-applied-before-any-scoring) (41)
 - **L2** — [Time - getting the clock right](#l2-time--getting-the-clock-right) (14)
-- **L3** — [Eligibility - could this code have used the idiom? (our contribution)](#l3-eligibility--could-this-code-have-used-the-idiom-our-contribution) (23)
+- **L3** — [Eligibility - could this code have used the idiom? (our contribution)](#l3-eligibility--could-this-code-have-used-the-idiom-our-contribution) (27)
 - **L3b** — [Adoption dimensions - how a rate is reported, and per what](#l3b-adoption-dimensions--how-a-rate-is-reported-and-per-what) (6)
 - **L4** — [Instance - what counts as one mined item](#l4-instance--what-counts-as-one-mined-item) (12)
 - **L5** — [Deduplication - before any counting or splitting](#l5-deduplication--before-any-counting-or-splitting) (11)
@@ -195,10 +195,14 @@ in code. **172 parameters, 125 still unset.**
 | `elig.anticipation_mechanism` | enum | **unset** | — | analysis | Dyer ICSE 2014 attributes Java's to compiler support |
 | `elig.future_import_name` | string | `per_idiom` | den | analysis | ours |
 | `elig.future_import_scan` | bool | `true` | den | analysis | ours |
-| `elig.floor_sources` | list | **unset** | den | clone | ours |
-| `elig.floor_precedence` | list | **unset** | den | clone | ours |
+| `elig.floor_line` | string | `default_branch_first_parent` | den | history | ours |
+| `elig.floor_read` | enum | `commit_tree` | den | history | ours |
+| `elig.floor_time` | enum | `landing_commit` | den | history | Flint MSR 2021 |
+| `elig.floor_sources` | list | `pyproject.requires-python`, `pyproject.tool.poetry.dependencies.python`, `setup.cfg.python_requires`, `setup.py.python_requires`, `github_workflows`, `tox.ini`, `.travis.yml`, `noxfile.py`, `.python-version`, `trove_classifiers` | den | clone | ours |
+| `elig.floor_precedence` | list | `declared_beats_advisory`, `declared: pyproject > setup.cfg > setup.py`, `advisory: lowest wins` | den | clone | ours |
+| `elig.floor_parse` | string | `pep440_and_poetry` | den | clone | PEP 440; Poetry |
 | `elig.floor_trust` | enum | **unset** | den | analysis | Peng ICSE 2024 |
-| `elig.floor_missing_policy` | enum | **unset** | den | clone | sim/docs/repo-selection.md |
+| `elig.floor_missing_policy` | enum | `fill_from_known` | den | analysis | sim/docs/repo-selection.md |
 | `elig.floor_at_commit_time` | bool | `true` | den | history | ours |
 | `elig.backport_packages` | map | `per_idiom` | den | clone | ours |
 | `elig.dependency_sources` | list | **unset** | den | clone | ours |
@@ -219,11 +223,15 @@ in code. **172 parameters, 125 still unset.**
 - **`elig.anticipation_mechanism`** — options: `prerelease_interpreter`, `future_import`, `pypi_backport`, `unknown` · Record WHICH mechanism made the early use possible. This is the Python-specific part Dyer could not study.
 - **`elig.future_import_name`** — PYTHON-SPECIFIC, unhandled by any paper we read. `from __future__ import annotations` lets a file use a feature BEFORE the release that defaults it. Java's source level has no equivalent, so Dyer ICSE 2014 never modelled it.
 - **`elig.future_import_scan`** — Per file, not per repo.
-- **`elig.floor_sources`** — pyproject requires-python, setup.py, setup.cfg, tox.ini, CI matrix, trove classifiers, .python-version
-- **`elig.floor_precedence`** — These disagree in practice. State which wins.
-- **`elig.floor_trust`** — options: `declared_only`, `source_level_validation`, `both_must_agree` · 54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth.
-- **`elig.floor_missing_policy`** — options: `exclude_repo`, `exclude_idiom_pair`, `weaker_row`, `infer_from_syntax`
-- **`elig.floor_at_commit_time`** — The floor at the time the line was written, not the floor today.
+- **`elig.floor_line`** — Amended 2026-10-28 (#34). The default branch's first-parent history up to the pin, the same commits every other measure reads: the project's accepted line.
+- **`elig.floor_read`** — options: `commit_tree`, `dated_timeline` · Amended 2026-10-28 (#34). Read from each first-parent commit's own files; a source absent from that commit, or declaring nothing, contributes nothing. Run 1 used a dated timeline in which a deleted source never expired.
+- **`elig.floor_time`** — options: `landing_commit`, `author_date`, `committer_date` · Amended 2026-10-28 (#34). A change takes effect at the first-parent commit whose files first show it; figures place it by that commit's committer date. Author dates stay for when code was written (B3).
+- **`elig.floor_sources`** — Declared sources first, advisory after. Poetry's python dependency added 2026-10-28 (#34).
+- **`elig.floor_precedence`** — Stated 2026-10-28 (#34). A floor set too high manufactures non-adoption; too low only loses data.
+- **`elig.floor_parse`** — Amended 2026-10-28 (#34). The floor is the lowest minor version a specifier admits: ==3.14.* gives 3.14, ~=3.8 gives 3.8, ^3.10 gives 3.10, >=3 gives 3.0. A value set in code counts only when it is a literal constant; otherwise the source is undeclared. Amended 2026-11-04 (#34): resolved with packaging, as pip resolves requires-python, so >3.9 gives 3.9 (pip installs on 3.9.1); a specifier packaging rejects keeps its plain lower bound.
+- **`elig.floor_trust`** — options: `declared_only`, `source_level_validation`, `both_must_agree` · 54% of releases have potential config issues and 68% are invisible to version-level checks. `requires-python` is NOT ground truth. Plus, from 2026-10-28 (#34), a stored-floor check: a seeded sample of first-parent commits per repository, re-read from their own files, must match.
+- **`elig.floor_missing_policy`** — options: `exclude_repo`, `exclude_idiom_pair`, `weaker_row`, `infer_from_syntax`, `fill_from_known` · Decided 2026-11-04 (#34), after run 1, in analysis only: a month with no floor takes the floor before it, months before a project's first declaration take its first declared floor, and a project that never declares stays unknown. The measured tables keep the gap. notebooks/run1_floor_imputation.ipynb: filling leaves the median share of allowed PEPs unused unchanged at three moments. infer_from_syntax stays excluded: it reads the numerator.
+- **`elig.floor_at_commit_time`** — A file version is judged against the floor of the first-parent commit it belongs to, not the floor today. Amended 2026-10-28 (#34): it read 'the floor when the line was written', which run 1 took as the floor at the commit's author date.
 - **`elig.backport_packages`** — PYTHON-SPECIFIC. typing_extensions, the dataclasses backport, importlib_metadata. On Python 'could have used it' is a DEPENDENCY question, not only a version question.
 - **`elig.dependency_sources`** — requirements*.txt, pyproject, poetry.lock, setup.py install_requires, Pipfile, environment.yml
 - **`elig.site_definition`** — THE central definition. What counts as a place the idiom could have been used.

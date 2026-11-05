@@ -163,6 +163,21 @@ def test_the_span_summarises_the_chain_for_a_quick_scan():
     assert r["n_floor_changes"] == 3
 
 
+def test_a_floor_that_ended_before_the_pin_is_not_the_last_floor():
+    # Under B4 a floor ends when its source is deleted or stops declaring one.
+    # The chain keeps the ended floor with its end date, but floor_last is the
+    # floor at the pin, and there is none. Taking the chain's last entry named
+    # an ended floor in 6 of 188 repos after the 28 Oct re-run.
+    ended = TIMELINE[:2] + [
+        FloorPeriod(dt.date(2024, 1, 1), None, None, None, "setup.py", "declared")
+    ]
+    r = _row(timeline=ended)
+    assert [c["version"] for c in r["floor_chain"]] == ["3.6", "3.8"]
+    assert r["floor_chain"][-1]["to"] == "2024-01-01"
+    assert r["floor_last"] is None and r["floor_last_key"] is None
+    assert r["floor_first"] == "3.6"
+
+
 def test_a_repo_that_declares_no_floor_says_so_in_every_floor_column():
     # 9 of 20 repos in the 5 Oct 2026 audit. Null, never a default: a floor of
     # 0 would make every idiom eligible and manufacture adoption.

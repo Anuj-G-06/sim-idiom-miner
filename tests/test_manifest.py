@@ -57,6 +57,15 @@ def test_a_set_expression_survives_intact():
     assert declared_requires_python('python_requires="%s",' % spec) == spec
 
 
+def test_a_setup_py_value_wrapped_in_brackets_is_read():
+    # giampaolo/pyftpdlib until Feb 2026. The bare branch, meant for setup.cfg,
+    # read the opening bracket as the specifier, so the floor fell back to a
+    # CI job that tests only 3.13.
+    text = 'setup(\n    python_requires=(\n        ">2.7, !=3.0.*, !=3.5.*"\n    ),\n)\n'
+    assert declared_requires_python(text) == ">2.7, !=3.0.*, !=3.5.*"
+    assert declared_requires_python('python_requires=(">=3.8"),') == ">=3.8"
+
+
 def test_nothing_declared_returns_none():
     for text in (
         "",

@@ -179,7 +179,10 @@ def build_repo_row(
 ) -> dict:
     chain = floor_chain(timeline)
     first = chain[0] if chain else None
-    last = chain[-1] if chain else None
+    # The floor at the pin, so only an entry still in effect. A floor ends when
+    # its source is deleted or stops declaring one, and the chain skips the
+    # floorless period after it, so its last entry can be a floor that ended.
+    last = chain[-1] if chain and chain[-1]["to"] is None else None
 
     row = {k: candidate.get(k) for k in _FROM_CANDIDATE}
     row.update({k: profile.get(k) for k in _FROM_PROFILE})

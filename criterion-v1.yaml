@@ -322,9 +322,25 @@ eligibility:
   performed_here: false
   rationale: a join on python_floor_key, not a stage; derivable downstream
   layer_1_supplies: [python_floor_key, floor_chain, eligibility_testable]
-  floor_sources: [pyproject.requires-python, setup.cfg, setup.py,
-                  ci_matrix, tox.ini, trove_classifiers]
-  floor_precedence: as_listed
+  # Amended 2026-10-28 (#34), decided after run 1. The unit is the project's
+  # accepted line, the default branch's first-parent history up to the pin.
+  # A floor is read from each first-parent commit's own files: a source
+  # absent from that commit, or declaring nothing, contributes nothing, and a
+  # change takes effect at the commit where it lands. Run 1 placed floors by
+  # author date on a history that included side branches and never expired a
+  # deleted source, so 23% of first-parent commits carried a floor their own
+  # files did not declare.
+  floor_line: default_branch_first_parent
+  floor_read: commit_tree
+  floor_time: landing_commit
+  floor_sources: [pyproject.requires-python, pyproject.tool.poetry.dependencies.python,
+                  setup.cfg, setup.py, ci_matrix, tox.ini, trove_classifiers]
+  # Any declared source beats every advisory one; among declared,
+  # pyproject over setup.cfg over setup.py; among advisory, the lowest wins.
+  floor_precedence: declared_then_lowest_advisory
+  # PEP 440 in full and Poetry's ^ and ~: the lowest minor version the
+  # specifier admits. A value set in code counts only as a literal constant.
+  floor_parse: pep440_and_poetry
   confidence_levels: [declared, inferred_from_ci, inferred_from_classifiers]
 
   # CI config is read because six of twenty measured repositories declared
