@@ -187,6 +187,7 @@ data/
   raw/         pulled unchanged, immutable
   interim/     transformed
   processed/   the dataset
+  archive/     compressed copies of retired data (gitignored)
 pep-timeline/  when each PEP and Python release happened: the release dates the criterion uses
 reproductions/ audits of the papers we build on (TypyBench, reaper); refactorbench, its own repo
 .worktrees/    one worktree per branch in progress (gitignored)
