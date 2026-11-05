@@ -46,8 +46,11 @@ gates:
   # scripts rather than engineered projects.
   min_committers: 2
 
-  # reaper. The largest single gate: it removed 121 of 440.
-  min_py_files: 30
+  # Optional; null turns it off. Run 1 applied 30 (reaper; TypyBench ICML
+  # 2025), the largest single gate: it removed 138 of 440. Off from run 2
+  # (4 November 2026, the user's decision): the number of .py files serves no
+  # question the study asks. A number here turns it back on.
+  min_py_files: null
 
   # An archived project still contains code that was written. Dropping them
   # would bias the corpus toward currently-active projects, which is the

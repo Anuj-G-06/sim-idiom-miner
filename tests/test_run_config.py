@@ -20,7 +20,7 @@ from sim_miner.runconfig import DEFAULTS, load_config, merge
 
 def test_the_shipped_config_parses():
     cfg = load_config(ROOT / "config.yaml")
-    assert cfg["gates"]["min_py_files"] == 30
+    assert cfg["gates"]["min_py_files"] is None  # optional, off
     assert cfg["gates"]["min_committers"] == 2
     assert cfg["frame"]["star_bands"][0][0] == 500
 

@@ -69,8 +69,9 @@ def apply_gates(c: Candidate, cfg: dict) -> Verdict:
         return fail(
             "min_committers", f"{c.committers} committers < {cfg['min_committers']}"
         )
-    if c.py_files < cfg["min_py_files"]:
-        return fail("min_py_files", f"{c.py_files} .py files < {cfg['min_py_files']}")
+    floor = cfg.get("min_py_files")  # optional: None turns it off
+    if floor is not None and c.py_files < floor:
+        return fail("min_py_files", f"{c.py_files} .py files < {floor}")
     # The allowlist is part of requiring a licence, not a separate gate.
     # Checking it independently removed a further 45 repositories for a
     # decision nobody had made twice.

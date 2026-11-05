@@ -4,6 +4,7 @@ docs/10-run-2.md fixes the procedure before anything is drawn; this carries it o
 
     python -m sim_miner.scripts.run2_select enumerate   # the whole population, every search page
     python -m sim_miner.scripts.run2_select select      # the general sample, then the newer-floor sample
+    python -m sim_miner.scripts.run2_select regate      # gate again draws rejected by a gate now off
     python -m sim_miner.scripts.run2_select review      # data/raw/run2/review.md: every link, for approval
 
 Everything is written to data/raw/run2/ as it is decided, and a decided
@@ -42,7 +43,7 @@ SEED = 20261104
 GENERAL_TARGET = 700
 NEWER_FLOOR = 3012  # 3.12, packed as measure packs it
 NEWER_TARGET = 300
-NEWER_OPTIONS = (150, 300)
+REGATED = "2026-11-04"  # the file minimum turned off (docs/10-run-2.md, amendment)
 # Run 1's gate pass rate in each band: survivors of the 110 drawn from it.
 RUN1_PASS = {"500..999": 30 / 110, "1000..2499": 41 / 110, "2500..9999": 51 / 110, ">=10000": 66 / 110}
 # The declared manifests in measure's order of precedence (floor.py, _MANIFEST_RANK).
@@ -68,6 +69,35 @@ def inclusion(*, drawn: int, size: int, read: int, remainder: int) -> float:
     """Chance of selection: drawn in the general sample, or else read in the pooled remainder."""
     p = drawn / size
     return p + (1 - p) * (read / remainder if remainder else 0.0)
+
+
+def chance(*, floor_at_head: int | None, drawn: int, size: int, read: int, remainder: int) -> float:
+    """A repository's chance of selection, from what it is rather than the path that found it.
+
+    One declaring 3.12 or later at HEAD could have been drawn in the general
+    sample or read in the remainder; any other only drawn.
+    """
+    newer = floor_at_head is not None and floor_at_head >= NEWER_FLOOR
+    return inclusion(drawn=drawn, size=size, read=read if newer else 0, remainder=remainder)
+
+
+def gate_is_off(verdict: str, cfg: dict) -> bool:
+    """A recorded rejection by a gate the current config no longer applies."""
+    return verdict == "min_py_files" and cfg.get("min_py_files") is None
+
+
+def latest(log) -> list[dict]:
+    """Each repository's last record, in first-seen order. A re-gate appends; nothing is rewritten."""
+    out: dict[str, dict] = {}
+    for d in log:
+        out[d["full_name"]] = d
+    return list(out.values())
+
+
+def newer_read(log) -> int:
+    """How much of the shuffled remainder was read: everything up to the last position recorded."""
+    pos = [d["position"] for d in log if d["sample"] == "newer floor"]
+    return max(pos) + 1 if pos else 0
 
 
 def strict_floor(texts: dict[str, str | None]) -> tuple[int | None, str | None]:
@@ -268,9 +298,9 @@ def select() -> int:
     log.close()
 
     # Chances of selection, and the survivors in run 1's candidate schema.
-    found = sorted((d for d in done.values() if d["sample"] == "newer floor" and d["verdict"] == "passed"),
-                   key=lambda d: d["position"])
-    read_at = {k: (found[k - 1]["position"] + 1 if len(found) >= k else None) for k in NEWER_OPTIONS}
+    # The user kept every repository read before the stop (4 November 2026),
+    # so the share read is fixed by the last position, not by a count of passes.
+    read = newer_read(done.values())
     by_name = {r["full_name"]: r for r in pop}
     out = []
     for d in sorted(done.values(), key=lambda d: (d["sample"], BANDS.index(d["band"]), d["position"])):
@@ -284,23 +314,48 @@ def select() -> int:
                "files_per_project": d["py_files"], "committers_per_project": d["committers"], "license": d["license"],
                "funnel_stage_admitted": "gates", "sample": d["sample"], "band": b, "position": d["position"],
                "floor_at_head": d.get("floor_at_head"), "floor_source": d.get("floor_source")}
-        for k in NEWER_OPTIONS:
-            if d["sample"] == "newer floor" and (read_at[k] is None or d["position"] >= read_at[k]):
-                row["p_selection_if_%d" % k] = None  # beyond this option's cut
-            else:
-                row["p_selection_if_%d" % k] = inclusion(drawn=draws[b], size=sizes[b],
-                                                         read=read_at[k] or 0, remainder=len(remainder)) \
-                    if d["sample"] == "newer floor" else draws[b] / sizes[b]
+        row["verdict_before"] = d.get("verdict_before")  # set if admitted by the re-gate
+        row["p_selection"] = chance(floor_at_head=d.get("floor_at_head"), drawn=draws[b], size=sizes[b],
+                                    read=read, remainder=len(remainder))
         out.append(row)
     _write_jsonl(OUT / "candidates.jsonl", out)
 
     funnel = {"population": len(pop), "removed_run1": len(frame) - len(pop), "f": f, "general_draws": draws,
-              "band_sizes": dict(sizes), "remainder": len(remainder), "newer_floor_read_at": read_at,
+              "band_sizes": dict(sizes), "remainder": len(remainder), "newer_floor_read": read, "gates": cfg,
+              "regated": dict(Counter(d["verdict"] for d in done.values() if d.get("verdict_before"))),
               "verdicts": {s: dict(Counter(d["verdict"] for d in done.values() if d["sample"] == s))
                            for s in ("general", "newer floor")}}
     (OUT / "funnel.json").write_text(json.dumps(funnel, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(funnel["verdicts"]))
     review()
+    return 0
+
+
+def regate() -> int:
+    """Gate again every draw rejected by a gate the config no longer applies.
+
+    The new record is appended with the old verdict kept as verdict_before, so
+    draws.jsonl still shows what each gate decided and when. A rerun skips what
+    is already re-gated.
+    """
+    frame = {r["full_name"]: r for r in _read_jsonl(OUT / "frame.jsonl")}
+    cfg = gate_config(load_config(None))
+    stale = [d for d in latest(_read_jsonl(OUT / "draws.jsonl")) if gate_is_off(d["verdict"], cfg)]
+    print("  re-gating %d draws rejected by a gate now off" % len(stale), flush=True)
+    with (OUT / "draws.jsonl").open("a", encoding="utf-8") as log:
+        for n, d in enumerate(stale, 1):
+            r = frame[d["full_name"]]
+            verdict, cand = _gate(r, cfg)
+            new = {**d, "verdict": verdict, "verdict_before": d["verdict"], "regated": REGATED,
+                   "py_files": getattr(cand, "py_files", d.get("py_files")),
+                   "committers": getattr(cand, "committers", d.get("committers")),
+                   "license": getattr(cand, "license_spdx", d.get("license"))}
+            if verdict == "passed" and d["sample"] == "general":
+                new.update(_screen(r))
+            log.write(json.dumps(new) + "\n")
+            log.flush()
+            if n % 50 == 0 or n == len(stale):
+                print("    re-gated %d of %d" % (n, len(stale)), flush=True)
     return 0
 
 
@@ -315,7 +370,7 @@ def review(in_progress: str | None = None) -> int:
     running. A ticked box marks a repository to drop; a reason goes after it.
     """
     frame = {r["full_name"]: r for r in _read_jsonl(OUT / "frame.jsonl")}
-    draws = [d for d in _read_jsonl(OUT / "draws.jsonl") if d["verdict"] == "passed"]
+    draws = [d for d in latest(_read_jsonl(OUT / "draws.jsonl")) if d["verdict"] == "passed"]
     general = [d for d in draws if d["sample"] == "general"]
     newer = sorted((d for d in draws if d["sample"] == "newer floor"), key=lambda d: d["position"])
     lines = ["# Run 2: repositories proposed for download", "",
@@ -324,6 +379,9 @@ def review(in_progress: str | None = None) -> int:
              "Drawn as docs/10-run-2.md fixes; nothing has been cloned. Each line gives stars, the creation date, "
              "the last push, and the floor a strict declaration states at HEAD. **To drop a repository, tick its "
              "box (`[x]`) and write the reason after the line.**", "",
+             "4 November 2026: the user kept every repository listed, all 300 of the newer-floor sample, and then "
+             "turned the 30-file minimum off. Repositories marked **new** were admitted by that change and have "
+             "not been approved yet.", "",
              "| star band | passed the gates |", "|---|---|"]
     for b in BANDS:
         lines.append("| %s | %d |" % (b, sum(1 for d in general if d["band"] == b)))
@@ -331,21 +389,18 @@ def review(in_progress: str | None = None) -> int:
 
     def item(d, n=None):
         r = frame[d["full_name"]]
-        return "%s [ ] [%s](%s) · %s stars · created %s · pushed %s · floor %s%s" % (
+        return "%s [ ] [%s](%s) · %s stars · created %s · pushed %s · %s .py files · floor %s%s%s" % (
             "%d." % n if n else "-", r["full_name"], r["html_url"], f"{r['stargazers_count']:,}",
-            (r["created_at"] or "")[:10], (r["pushed_at"] or "")[:10], _label(d.get("floor_at_head")),
-            " (%s)" % d["floor_source"] if d.get("floor_source") else "")
+            (r["created_at"] or "")[:10], (r["pushed_at"] or "")[:10], f"{d['py_files']:,}",
+            _label(d.get("floor_at_head")), " (%s)" % d["floor_source"] if d.get("floor_source") else "",
+            " · **new**" if d.get("verdict_before") else "")
 
     lines += ["## General sample: %d" % len(general), ""]
     for b in BANDS:
         part = sorted((d for d in general if d["band"] == b), key=lambda d: d["position"])
         lines += ["### %s stars: %d" % (b, len(part)), ""] + [item(d) for d in part] + [""]
-    lines += ["## Newer-floor sample, in shuffle order: %d" % len(newer), "",
-              "Option A keeps the first 150, option B all of them.", ""]
-    for n, d in enumerate(newer, 1):
-        if n == 151:
-            lines += ["", "_Option A stops here; option B continues._", ""]
-        lines.append(item(d, n))
+    lines += ["## Newer-floor sample, in shuffle order: %d" % len(newer), ""]
+    lines += [item(d, n) for n, d in enumerate(newer, 1)]
     (OUT / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if not in_progress:
         print("  wrote %s: %d general, %d newer floor" % (OUT / "review.md", len(general), len(newer)))
@@ -354,12 +409,15 @@ def review(in_progress: str | None = None) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("phase", choices=["enumerate", "select", "review", "all"])
+    ap.add_argument("phase", choices=["enumerate", "select", "regate", "review", "all"])
     a = ap.parse_args(argv)
     if a.phase in ("enumerate", "all") and not (a.phase == "all" and (OUT / "frame.jsonl").exists()):
         enumerate_frame()
     if a.phase in ("select", "all"):
         select()
+    if a.phase == "regate":
+        regate()
+        select()  # rebuilds candidates.jsonl, funnel.json and review.md from the log
     if a.phase in ("review", "all"):
         review()
     return 0
