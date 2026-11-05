@@ -255,6 +255,61 @@ there is no tier 3 score, and AI-era figures stay the range above.
 against. Commits from mid-2021 to 2024 get a score in the table, flagged as outside the tested
 period, and no result uses it.
 
+### Data, deduplication, weights and the experiments (fixed 5 November 2026, before training)
+
+**Data.**
+
+- The pilot's 187 repositories (pins of 21 October).
+- The run 2 draw's 1,325 repositories (pins of 5 November), which have no repository in common
+  with the pilot.
+- Every non-merge commit reachable from each pin, with its line counts.
+
+**Deduplication, in this order, each step counted:**
+
+1. A repository in both samples is kept once, from the pilot.
+2. A commit id found in more than one repository, as forks and mirrors share history, is kept in
+   the first repository in alphabetical order.
+3. Commits with the same author e-mail, author time to the second and subject are one change,
+   rebased or cherry-picked under a new id, and are kept once.
+4. Bots are left out of training and of every share.
+
+**Weights.**
+
+- **In training**, so that no repository, agent or class dominates:
+  - each class gets equal total weight;
+  - within a class, each repository gets equal weight;
+  - within declared AI, each agent gets equal weight before the repositories are balanced.
+- **In the test**, metrics are weighted the same way, so one large repository cannot carry a
+  result.
+- **For population figures**, each run 2 repository is weighted by 1 over its chance of being
+  drawn (`p_selection`). The pilot was not a random draw, so it feeds training and testing but no
+  population figure.
+
+**The pre-registered test** is the one above, run on both designs. Its pass bar decides whether
+any score is used. The model's settings are fixed and not tuned (300 trees, learning rate 0.06, 31
+leaves per tree, L2 penalty 1.0), so no setting is chosen on the test data.
+
+**Exploratory experiments**, reported as such, which cannot change the pass or fail:
+
+- E1. **What deduplication removed**, and the label counts per sample.
+- E2. **How the inputs drift by year** within human-era commits, which measures how much of
+  design A could be learning the year.
+- E3. **Design A scores on human-era commits by year.** All of them are human, so any rise with
+  the year is drift.
+- E4. **Feature families removed one at a time**, and the three-input baseline of Horikawa et al.
+  (message words, changed lines, changed files).
+- E5. **Weighting:** none, classes only, classes and repositories, and classes, repositories and
+  agents, compared on the same held-out repositories.
+- E6. **A text challenger:** TF-IDF of the masked message with logistic regression, under the same
+  test.
+- E7. **Pairs matched on repository, quarter and size.**
+- E8. **The human-era cutoff moved to 2022-11-30** for design A's negatives.
+- E9. **Frequency discovery of marks across both samples** (identities and trailer lines in three
+  or more repositories that the catalogue misses). Confirmed entries join by dated amendment
+  before any model is trained.
+- E10. **For a design that passes:** scores of unknown commits by year, and the share of AI among
+  2025 and 2026 Python commits, weighted by the run 2 design weights, with intervals.
+
 ## How results are shown
 
 **Every figure that covers time after 2021-06-29 comes in three views:**
