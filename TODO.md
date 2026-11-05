@@ -20,8 +20,9 @@ PEPs the parser cannot see (#37), symlinks (#41), path quoting (#40), line endin
 3. Intervals for every PEP figure, bootstrapping over projects (#23).
 4. Tell legacy code from code with no place for the PEP: old-form rules for the remaining PEPs and
    adoption depth (#24).
-5. Separate human-written from AI-written code: write up the literature review as
-   `docs/09-ai-authorship.md`, amend criterion B6, then the three tiers (#25).
+5. Separate human-written from AI-written code (#25). The parameters are fixed in
+   `docs/09-ai-authorship.md`. Next: the collector (merged commits, marks, config files), then the
+   tier 1 and 2 distribution on the pilot, which decides whether anything past tier 2 is needed.
 6. Run the corpus once, designed and written down before the draw, after #25 settles what tier 2
    collects (#57). Runs 1 and 2 are not combined; run 1 is the pilot.
 7. Measure detector accuracy for every idiom (#7).

@@ -1,0 +1,192 @@
+# 09: Who wrote each commit
+
+Issue #25. Decided on 5 November 2026, before any corpus commit is labelled. The values are in the
+`ai:` block of [`criterion-v1.yaml`](../criterion-v1.yaml), and criterion B6 in
+[`03-mining-criterion-v1.md`](03-mining-criterion-v1.md) carries a dated amendment pointing here.
+
+AI tools tend to write the newest idioms, so a rise in modern idioms after 2021 could be
+developers adopting them or tools writing them. This document fixes how every commit is sorted by
+who wrote it, before any commit is counted.
+
+## What gets a label
+
+**The unit is a commit that changes at least one `.py` file.** Other commits get no label: the
+study is about Python code.
+
+**Two kinds of commit are labelled:**
+
+- every commit on the main line (the first-parent walk the miner already uses);
+- every commit that a main-line merge brings in, `git rev-list --no-merges M^1..M^2`.
+
+The second kind matters. In NVIDIA/auto-ontology:
+
+- 166 of the 314 main-line commits are merges, and they bring in 963 commits;
+- a merge's own message is written by git ("Merge pull request #405 from ..."), so it never
+  carries a mark;
+- 16 merges bring in at least one marked commit, and 10 of those also bring in unmarked ones.
+
+Labelling a whole merge by "any mark inside" would therefore call human commits AI in 10 of 16.
+Each merged commit is labelled on its own, by its own author date and its own marks.
+
+**Idioms are still counted on what lands on main** ([`07-pipeline.md`](07-pipeline.md),
+unchanged). Merged commits give authorship, not measurements: a branch can add code and remove it
+again before it merges, and counting branch states would count code that never reached main.
+
+**A merge's code takes the labels of the merged commits that wrote it, file by file:**
+
+- a file version changed only by commits with one label takes that label;
+- a file changed by commits with different labels is `mixed`.
+
+The pilot will show how common `mixed` is. Only then do we decide whether to split those files line
+by line with `git blame`.
+
+## The four labels
+
+Checked in this order, and the first that applies wins:
+
+1. **`declared_ai`:** the commit carries a mark from the catalogue below. A mark wins over the
+   date.
+2. **`bot`:** the author or committer is an automation account (dependabot, renovate,
+   pre-commit-ci, github-actions, or any `[bot]` login not in the catalogue), or a rule-based
+   fixer (`sourcery-ai`, `deepsource-autofix`). These are not people, and not language models
+   writing code either. Bots are left out of every human view.
+3. **`human_era`:** the author date is before **2021-06-29**.
+4. **`unknown`:** everything else. These commits were written on or after 2021-06-29 with no mark.
+   **Unknown is never read as human.** Robbes et al. (2026, §5.2) find no commit-level marker in
+   more than 40% of projects that show other signs of coding agents.
+
+## Tier 1: the date
+
+**`human_era_end` is 2021-06-29**, the GitHub Copilot technical preview. This was the first AI
+code assistant broadly available to Python developers. Horikawa et al. (2026, §3.1) end their
+pre-LLM era on the same date.
+
+**Sensitivity test: 2022-11-30**, the public release of ChatGPT. It is fixed now, and every
+result that uses `human_era` is reported at both dates. Further dates enter only by a dated
+amendment.
+
+**One limitation is stated, not modelled:** neural code completion existed before 2021 (Deep
+TabNine, 2019).
+
+**This is not the hypothesis date.** The pre-registered prediction, that idiom use changes after
+ChatGPT, keeps `ai.breakpoint_date: 2022-11-30` in B6 and `time.analysis_windows.ai_era`. That
+parameter decides which period is compared with which. `human_era_end` decides which commits count
+as human-written. Neither changes the other.
+
+## Tier 2: declared marks
+
+**Only fields that tools write themselves are matched, never free text.** Searching messages for a
+tool's name fails. In auto-ontology, "cursor" appears as a database cursor ("The connection,
+cursor, bind parameters"), and Cursor is named in prose about MCP clients. Neither commit was
+written by Cursor.
+
+**The catalogue is Table 1 of Robbes et al. (2026)**, the commit author and co-author column. They
+validated it with targeted searches and manual checks (§4). Four documented lines are added. The
+exact strings are in the yaml. Matching is case-insensitive, and a name also matches when a model
+name follows it, so `Claude Opus 5.5` matches `Claude`.
+
+**Where a mark can be:**
+
+- **A `Co-authored-by:` trailer** whose name or email is in the catalogue, for example
+  `Claude <noreply@anthropic.com>`, `Cursor <cursoragent@cursor.com>` or
+  `aider (<model>) <aider@aider.chat>`.
+- **The author or committer** is a catalogue account: `Copilot`, `copilot-swe-agent[bot]`,
+  `devin-ai-integration[bot]`, `google-labs-jules[bot]`, `openhands-agent`, `Claude`, and others.
+  An author name ending in `(aider)` also counts, from aider's documentation.
+- **A fixed line the tool writes:**
+  - `Made-with: Cursor` (Cursor's git documentation; 26 commits in auto-ontology);
+  - `Generated by: Claude` (Robbes et al. §4.2);
+  - Claude Code's `Generated with [Claude Code]`;
+  - Copilot's `Agent-Logs-Url:` trailer (GitHub changelog, 20 March 2026).
+- **An agent branch prefix**, where git keeps one. That is only in a merge commit's subject
+  ("Merge pull request #12 from owner/codex/..."). The commits that merge brings in take
+  `declared_ai` with the source `branch`. The prefixes are `claude/`, `codex/`, `copilot/`,
+  `cursor/`, `devin/`, `jules/`, `sweep/`, `codegen-bot/`, `gru/`, `openhands/` and `open-swe/`.
+
+**There is no hand-rating of marks.** The strings are exact, and the list was checked by its
+authors. Each run prints how many commits every catalogue entry matched, per repository, so a
+stray entry stands out.
+
+**The catalogue changes only by a dated amendment** that says what was added and why. A new tool
+found after the first count does not quietly join the list.
+
+**No pull-request data is collected** (decided 5 November 2026). Everything above comes from git.
+That leaves two known gaps:
+
+- **Squash merges.** A squash commit usually carries the PR's commit messages and their trailers,
+  but never the branch name. When a repository sets its squash message to the PR description, the
+  trailers go too.
+- **Codex.** It mostly marks its work with a `codex/` branch: Robbes et al. count about 2.1 million
+  such branches against 305 trailers. In git, that shows only in merge subjects.
+
+Both make `declared_ai` a lower bound. If many squashed commits after 2025 end up `unknown`, the
+`(#N)` at the end of their subject lets an amendment look up only those PRs.
+
+## Repository level: agent config files
+
+**Config files mark the repository, not any commit.** For each repository, the run records:
+
+- the first commit that adds any agent configuration or context file (`CLAUDE.md`, `.claude/`,
+  `AGENTS.md`, `.cursor/`, `.cursorrules`, `.github/copilot-instructions.md`, `GEMINI.md` and the
+  rest of the file column of Robbes et al. Table 1, as listed in the yaml);
+- which file it was.
+
+`CONVENTIONS.md` is left out, as Robbes et al. left it out: most such files are written for people.
+
+**What it is for:** marking repositories as "uses AI tools since" a date, and as a possible input
+if a tier 3 is ever built. A missing file means nothing, because about 20% of projects with agent
+configuration exclude all of it from git (Robbes et al. §5.2).
+
+## Tier 3: not built
+
+**`unknown` stays `unknown`.** Whether anything more is needed is decided after the tier 1 and 2
+distribution on the pilot has been seen.
+
+**The evidence so far is against a detector:**
+
+- Horikawa et al. (2026) trained detectors on 7.8 million commits. At the real agent share of
+  5.9%, at most a third of the commits flagged were agent commits (precision 0.332).
+- Most of their signal was message length, not code.
+- An agent left out of training fell to an AUC of 0.524.
+- Accuracy moved from month to month as the tools changed their message templates.
+
+A share corrected by a detector's error rates needs those rates to hold steady, and here they do
+not.
+
+**If the AI era must be reported anyway, it is reported as a range:**
+
+- the floor is `declared_ai`;
+- the ceiling is `declared_ai` plus `unknown`.
+
+## How results are shown
+
+**Every figure that covers time after 2021-06-29 comes in three views:**
+
+- all commits;
+- without `declared_ai` and `bot`;
+- `human_era` only.
+
+The lower-bound caveat sits next to every AI number.
+
+## What the miner has to collect (for #57)
+
+- **Every merged commit**, with the commit table's fields, the merge that brought it in
+  (`via_merge`), and the `.py` files it changed.
+- **Merge subjects.** These are already in the commit table.
+- **Each repository's first agent config file**, and its date.
+
+**A clone without file contents** (`--filter=blob:none`) is enough for all three, so the pilot can
+be labelled without measuring it again.
+
+## Sources
+
+- Robbes, Matricon, Degueule, Hora, Zacchiroli. *Promises, Perils, and (Timely) Heuristics for
+  Mining Coding Agent Activity.* MSR 2026. arXiv 2601.18345v1. Read: Table 1, §4, §5.2 and §7.
+- Horikawa, Li, Kashiwa, Ouatiti, Sayagh, Adams, Iida, Hassan. *Agent or Human? Detecting Commits
+  by AI Coding Agents in the Absence of Authorship Signatures.* Preprint, arXiv 2610.36229v1,
+  26 October 2026. Read: pp. 1 to 9 and 15 to 18; RQ2 and RQ3 results (pp. 10 to 14) not read.
+- GitHub. *Introducing GitHub Copilot: your AI pair programmer,* 29 June 2021. OpenAI.
+  *Introducing ChatGPT,* 30 November 2022.
+- Cursor, *Git integration* (attribution trailer). GitHub changelog, *Trace any Copilot coding
+  agent commit to its session logs,* 20 March 2026. Aider, *Git integration* (attribution).
+- Bots: Dey et al., BIMAN (MSR 2020); Golzadeh et al., BoDeGHa (JSS 2021), as in B6.
