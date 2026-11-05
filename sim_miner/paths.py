@@ -52,6 +52,8 @@ load_env(Path(__file__).resolve().parent.parent)
 
 # sim_miner/paths.py -> sim_miner/ -> the repo root
 REPO = Path(__file__).resolve().parent.parent
+# The mining criterion; its `ai:` block is criterion B6 (docs/09).
+CRITERION = REPO / "criterion-v1.yaml"
 
 DATA = Path(os.environ.get("SIM_DATA") or (REPO / "data"))
 
@@ -74,6 +76,8 @@ FUNNEL = RAW / "funnel.json"
 # ---- interim: transformed ------------------------------------------------
 REPOS = INTERIM / "repos.jsonl"
 REPO_COMMITS = INTERIM / "repo_commits.jsonl"
+# The commits each main-line merge brought in, for criterion B6 (docs/09).
+MERGED_COMMITS = INTERIM / "merged_commits.jsonl"
 FILES = INTERIM / "files.jsonl"
 FILE_REMOVALS = INTERIM / "file_removals.jsonl"
 # Every rule of every run over every (file, commit): counts, not spans.
