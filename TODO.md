@@ -1,32 +1,30 @@
 # To do
 
 Ordered by priority, and within each priority in the order to work in. Each item links its issue,
-which holds the evidence and a checklist. Updated 2026-10-28 after the second audit of run 1:
-37 open issues.
+which holds the evidence and a checklist. The second audit of run 1 (28 October) added #34 to #48.
+Updated 5 November: #34 is done (#51), and the corpus restarts as one run (#57).
 
 ## Before the next run
 
-These change what a run measures, so fixing them first keeps the next run clean: #34 (floors by
-first-parent order), #21 (rules that match far more than their idiom), #36 (parse failures), the
+These change what a run measures, so fixing them first keeps the next run clean: #25 (what the AI
+authorship tiers need collected), #21 (rules that match far more than their idiom), #36 (parse failures), the
 PEPs the parser cannot see (#37), symlinks (#41), path quoting (#40), line endings for checksums
 (#43) and `sim dataset` loading no rules (#29).
 
 ## High: could change run 1's conclusions
 
-1. Place floors by first-parent commit order, read from each commit's tree (#34). Every
-   allowed-based figure depends on it.
-2. Audit the agent rules that fire in every repository or disagree between runs, and fix their
+1. Audit the agent rules that fire in every repository or disagree between runs, and fix their
    version metadata (#21, the concrete part of #7).
-3. Record the PEP-level definitions as an exploratory amendment to `docs/08-run-1.md` and run the
+2. Record the PEP-level definitions as an exploratory amendment to `docs/08-run-1.md` and run the
    sensitivity checks (#22).
-4. Intervals for every PEP figure, bootstrapping over projects (#23).
-5. Tell legacy code from code with no place for the PEP: old-form rules for the remaining PEPs and
+3. Intervals for every PEP figure, bootstrapping over projects (#23).
+4. Tell legacy code from code with no place for the PEP: old-form rules for the remaining PEPs and
    adoption depth (#24).
-6. Separate human-written from AI-written code: write up the literature review as
+5. Separate human-written from AI-written code: write up the literature review as
    `docs/09-ai-authorship.md`, amend criterion B6, then the three tiers (#25).
-7. Grow the corpus where it is thin: pilot the floor-stratified search, then add about 80 active
-   repositories declaring Python 3.12 or later (#26).
-8. Measure detector accuracy for every idiom (#7).
+6. Run the corpus once, designed and written down before the draw, after #25 settles what tier 2
+   collects (#57). Runs 1 and 2 are not combined; run 1 is the pilot.
+7. Measure detector accuracy for every idiom (#7).
 
 ## Medium: weakens a claim or a figure
 
