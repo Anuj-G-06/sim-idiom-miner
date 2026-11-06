@@ -10,7 +10,7 @@ from ast_grep_py import SgRoot
 
 REPO = Path(sys.argv[1]); DS = REPO / 'dataset/python'
 VS = ['3.6','3.7','3.8','3.9','3.10','3.11','3.12','3.13','3.14','3.15']
-ROOTS = [REPO / 'paper_artifacts', DS]  # the final runs, then the noevolve runs still in the dataset
+ROOTS = [REPO / 'paper_artifacts', REPO / 'paper_artifacts/ablations']  # the final runs, and the noevolve (from scratch) runs
 LOC = {d.name: root for root in ROOTS for d in (root / 'agent_runs').iterdir() if 'final' in d.name or 'noevolve' in d.name}
 RUNS = sorted(LOC)
 MODEL = lambda r: re.sub(r'-(final|noevolve)(-\d)?$', '', r)
