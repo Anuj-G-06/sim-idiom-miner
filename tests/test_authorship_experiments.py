@@ -77,6 +77,20 @@ def test_verdict_needs_every_check():
     assert v["leave_agent_out_auc"] is False and v["passes"] is False
 
 
+def test_population_share_weights_repositories_by_their_draw_chance():
+    d = pd.DataFrame({
+        "full_name": ["a", "a", "b", "b", "b", "b"],
+        "label": ["declared_ai", "unknown", "unknown", "unknown", "unknown", "unknown"],
+        "year": [2025] * 6, "sample": ["run2"] * 6,
+        "p_ai": [np.nan, 0.5, 0.0, 0.0, 0.0, 0.0],
+    })
+    repos = pd.DataFrame({"full_name": ["a", "b"], "p_selection": [0.5, 0.1]})  # weights 2 and 10
+    out = ex.population_share(d, repos, B=50).set_index("year")
+    # floor: (2 * 1) / (2 * 2 + 10 * 4) = 2 / 44; estimate: (2 * 1.5) / 44 = 3 / 44
+    assert out.loc[2025, "declared_share"] == pytest.approx(2 / 44)
+    assert out.loc[2025, "ai_share"] == pytest.approx(3 / 44)
+
+
 def test_exploratory_experiments_run(df):
     a = ex.design_a(df, CUT)
     by_year = ex.human_era_scores_by_year(df, a, CUT)

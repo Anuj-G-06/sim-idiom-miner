@@ -226,3 +226,51 @@ def size_matched(d: pd.DataFrame, p: np.ndarray, design: str) -> dict:
 def pu_scores(d_b: pd.DataFrame, p_b: np.ndarray) -> tuple[np.ndarray, float]:
     """Design B's calibrated out-of-fold chance of being marked, turned into a chance of AI."""
     return pu_correct(p_b, d_b["y"].to_numpy(), np.ones(len(d_b)))
+
+
+# ---- E10: scores for unknown commits, and population shares ---------------------------------------
+def score_unknowns(df: pd.DataFrame, d_b: pd.DataFrame, p_oof_b: np.ndarray, B: int = 200, seed: int = 0):
+    """Design B's chance of AI for every unknown Python commit, with a 95% interval.
+
+    Commits before 2025 are scored too but flagged out of scope (docs/09).
+    """
+    from .score import bootstrap_scores, calibrator
+    w = training_weights(d_b, "y", agent_col="agent")
+    m, iso = calibrator(d_b[FEATURES], d_b["y"], w, d_b["full_name"], seed=seed, calib_w=np.ones(len(d_b)))
+    _, c = pu_correct(p_oof_b, d_b["y"].to_numpy())
+
+    def transform(raw):
+        return np.clip(iso.predict(raw) / c, 0.0, 1.0)
+
+    unk = df[df["label"] == "unknown"]
+    p = transform(m.predict_proba(unk[FEATURES])[:, 1])
+    lo, mid, hi = bootstrap_scores(d_b[FEATURES], d_b["y"], w, d_b["full_name"], unk[FEATURES], B=B, seed=seed,
+                                   transform=transform)
+    cols = ["full_name", "commit_sha", "sample", "when", "year", "quarter"]
+    out = unk[cols].assign(p_ai=p, lo=lo, mid=mid, hi=hi, in_scope=(unk["when"] >= AI_ERA).to_numpy())
+    return out, c
+
+
+def population_share(d: pd.DataFrame, repos: pd.DataFrame, by: str = "year", B: int = 1000, seed: int = 0):
+    """Share of AI among non-bot Python commits, run 2 only, each repository weighted 1 / p_selection.
+
+    declared_share counts declared AI only (the floor); ai_share adds each
+    unknown commit's p_ai. Intervals resample whole repositories.
+    """
+    d = d[(d["sample"] == "run2") & d["label"].isin(["declared_ai", "unknown"])].copy()
+    d["a"] = np.where(d["label"] == "declared_ai", 1.0, d["p_ai"].fillna(0.0))
+    d["dec"] = (d["label"] == "declared_ai").astype(float)
+    dw = (1.0 / repos.set_index("full_name")["p_selection"])
+    per = d.groupby([by, "full_name"]).agg(a=("a", "sum"), dec=("dec", "sum"), n=("a", "size")).reset_index()
+    per["dw"] = per["full_name"].map(dw)
+    assert per["dw"].notna().all(), "a run 2 repository without a selection chance"
+    rows = []
+    rng = np.random.default_rng(seed)
+    for key, g in per.groupby(by):
+        est = lambda t: ((t.dw * t.a).sum() / (t.dw * t.n).sum(), (t.dw * t.dec).sum() / (t.dw * t.n).sum())
+        ai, dec = est(g)
+        boots = np.array([est(g.iloc[rng.integers(0, len(g), len(g))]) for _ in range(B)])
+        lo, hi = np.percentile(boots, [2.5, 97.5], axis=0)
+        rows.append({by: key, "repositories": len(g), "commits": int(g.n.sum()), "declared_share": dec,
+                     "declared_lo": lo[1], "declared_hi": hi[1], "ai_share": ai, "ai_lo": lo[0], "ai_hi": hi[0]})
+    return pd.DataFrame(rows)

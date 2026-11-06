@@ -3,6 +3,7 @@
     python -m sim_miner.scripts.authorship_experiments build    --sample pilot=DIR --sample run2=DIR --out DIR
     python -m sim_miner.scripts.authorship_experiments discover --sample pilot=DIR --sample run2=DIR --out DIR
     python -m sim_miner.scripts.authorship_experiments run      --out DIR
+    python -m sim_miner.scripts.authorship_experiments score    --out DIR
 
 build writes dataset.parquet, repos.parquet and build_report.json. discover
 writes discover.csv, the recurring identities and lines the catalogue misses,
@@ -121,15 +122,44 @@ def stage_run(args) -> None:
     _log("done")
 
 
+def stage_score(args) -> None:
+    """E10, only for a design that passed: design B is used if it passed (docs/09)."""
+    out = Path(args.out)
+    with (out / "results.pkl").open("rb") as fh:
+        R = pickle.load(fh)
+    if not R["B"]["verdict"]["passes"]:
+        R["E10"] = {"used": None, "reason": "design B did not pass" + (
+            "; design A passed, but its scores are calibrated at even odds and give no population share"
+            if R["A"]["verdict"]["passes"] else "; neither design passed")}
+        _log(R["E10"]["reason"])
+    else:
+        df = pd.read_parquet(out / "dataset.parquet")
+        df = df[df["label"] != "bot"].reset_index(drop=True)
+        repos = pd.read_parquet(out / "repos.parquet")
+        d_b = ex.design_b(df)
+        oof = pd.read_parquet(out / "oof_B.parquet")
+        assert (oof["commit_sha"].to_numpy() == d_b["commit_sha"].to_numpy()).all(), "design B rows moved"
+        scores, c = ex.score_unknowns(df, d_b, oof["score"].to_numpy(), B=args.boot, seed=args.seed)
+        scores.to_parquet(out / "scores_unknown.parquet", index=False)
+        d = df.merge(scores[["full_name", "commit_sha", "p_ai"]], on=["full_name", "commit_sha"], how="left")
+        d = d[d["when"] >= ex.AI_ERA]
+        R["E10"] = {"used": "B", "c": c, "by_year": ex.population_share(d, repos, "year", seed=args.seed),
+                    "by_quarter": ex.population_share(d, repos, "quarter", seed=args.seed)}
+        _log(f"population share by year:\n{R['E10']['by_year'].to_string(index=False)}")
+    with (out / "results.pkl").open("wb") as fh:
+        pickle.dump(R, fh)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["build", "discover", "run"])
+    ap.add_argument("stage", choices=["build", "discover", "run", "score"])
     ap.add_argument("--sample", action="append", default=[], help="name=DIR, in order of precedence")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="the pre-registered test only")
+    ap.add_argument("--boot", type=int, default=200, help="refits behind each commit's interval (docs/09: 200)")
     args = ap.parse_args(argv)
-    {"build": stage_build, "discover": stage_discover, "run": stage_run}[args.stage](args)
+    {"build": stage_build, "discover": stage_discover, "run": stage_run, "score": stage_score}[args.stage](args)
     return 0
 
 
