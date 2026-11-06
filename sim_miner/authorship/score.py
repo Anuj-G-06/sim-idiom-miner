@@ -222,4 +222,7 @@ def repo_bootstrap(y, p, w, groups, metric, B: int = 1000, seed: int = 0) -> tup
         if len(np.unique(y[idx])) < 2:
             continue
         vals.append(metric(y[idx], p[idx], w[idx]))
+    # When most resamples hold a single class, the remaining ones are not a fair sample: no interval.
+    if len(vals) < 0.9 * B:
+        return float("nan"), float("nan")
     return float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))

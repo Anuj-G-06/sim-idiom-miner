@@ -73,11 +73,16 @@ def leave_agent_out(d: pd.DataFrame, features=FEATURES, seed: int = 0) -> pd.Dat
     rows = []
     for agent, (train, test) in leave_agent_out_splits(d, "y", "agent"):
         tr, te = d.loc[train], d.loc[test]
+        row = {"agent": agent, "test_positives": int(te["y"].sum()), "test_negatives": int((te["y"] == 0).sum()),
+               "test_repositories": te["full_name"].nunique()}
+        if te["y"].nunique() < 2 or tr["y"].nunique() < 2:
+            # e.g. design A, when the agent's repositories are too young to hold human-era commits
+            rows.append({**row, "auc": np.nan, "auc_ci": (np.nan, np.nan)})
+            continue
         m = model(seed).fit(tr[features], tr["y"], sample_weight=training_weights(tr, "y", agent_col="agent"))
         p = m.predict_proba(te[features])[:, 1]
         w = training_weights(te, "y", agent_col="agent")
-        rows.append({"agent": agent, "test_positives": int(te["y"].sum()), "test_repositories": te["full_name"].nunique(),
-                     "auc": weighted_auc(te["y"], p, w),
+        rows.append({**row, "auc": weighted_auc(te["y"], p, w),
                      "auc_ci": repo_bootstrap(te["y"], p, w, te["full_name"], weighted_auc, B=300, seed=seed)})
     return pd.DataFrame(rows)
 
@@ -202,6 +207,9 @@ def text_challenger(d: pd.DataFrame, seed: int = 0) -> dict:
     lao = []
     for agent, (train, test) in leave_agent_out_splits(d, "y", "agent"):
         tr, te = d.loc[train], d.loc[test]
+        if te["y"].nunique() < 2 or tr["y"].nunique() < 2:
+            lao.append({"agent": agent, "auc": np.nan})
+            continue
         m = _Text(seed).fit(tr[["masked"]], tr["y"], training_weights(tr, "y", agent_col="agent"))
         pt = m.predict_proba(te[["masked"]])[:, 1]
         lao.append({"agent": agent, "auc": weighted_auc(te["y"], pt, training_weights(te, "y", agent_col="agent"))})

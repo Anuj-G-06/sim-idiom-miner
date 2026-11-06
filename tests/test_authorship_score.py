@@ -60,6 +60,15 @@ def test_leave_agent_out_keeps_the_agents_repositories_out_of_training():
     assert df.loc[test, "agent"].isin(["Copilot", None]).all()
 
 
+def test_repo_bootstrap_is_nan_when_resamples_rarely_hold_both_classes():
+    from sim_miner.authorship.score import repo_bootstrap
+    # one repository of positives, one of negatives: half the resamples hold a single class
+    y = np.array([1, 1, 0, 0])
+    lo, hi = repo_bootstrap(y, np.array([0.9, 0.8, 0.1, 0.2]), np.ones(4), np.array(["a", "a", "b", "b"]),
+                            weighted_auc, B=200, seed=0)
+    assert np.isnan(lo) and np.isnan(hi)
+
+
 def test_bootstrap_intervals_bracket_the_score_and_respect_repositories():
     from sim_miner.authorship.score import bootstrap_scores
     rng = np.random.default_rng(2)
