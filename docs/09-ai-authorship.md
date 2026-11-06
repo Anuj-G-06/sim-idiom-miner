@@ -82,8 +82,18 @@ written by Cursor.
 
 **The catalogue is Table 1 of Robbes et al. (2026)**, the commit author and co-author column. They
 validated it with targeted searches and manual checks (§4). Four documented lines are added. The
-exact strings are in the yaml. Matching is case-insensitive, and a name also matches when a model
-name follows it, so `Claude Opus 5.5` matches `Claude`.
+exact strings are in the yaml. Matching ignores case, and a name must match exactly.
+
+**Amended on 5 November 2026, after the pilot.** A first version also let a name match when more
+words followed it, so that `Claude Opus 5.5` matched `Claude`. On the pilot that rule also matched a
+person, Claude Vessaz, and labelled 13 of zappa's 2016 Python commits as declared AI. Names now
+match only exactly. Trailers that carry a model name, such as `Claude Opus 5.5
+<noreply@anthropic.com>`, are still caught by their e-mail address.
+
+The same check found three names the loose rule had been catching, now listed exactly:
+
+- `Copilot Autofix powered by AI`, GitHub's code-scanning fixer;
+- `Gemini 2.5 Pro` and `Gemini 2.5 Flash`, from Robbes et al. Table 1.
 
 **Where a mark can be:**
 

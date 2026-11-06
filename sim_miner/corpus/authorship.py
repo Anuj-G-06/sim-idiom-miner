@@ -40,30 +40,41 @@ def load_params(criterion=None) -> dict:
         return yaml.safe_load(fh)["ai"]
 
 
+def _text(v) -> str:
+    """A string field, or "" when missing: pandas reads a missing string as NaN."""
+    return v if isinstance(v, str) else ""
+
+
 def _bare(name: str) -> str:
     n = (name or "").strip().lower()
     return n[: -len("[bot]")].strip() if n.endswith("[bot]") else n
 
 
 def _name_hit(name: str, entries: list[str]) -> str | None:
-    """The entry a name is, or starts as before a space ("Claude Opus 5.5")."""
+    """The entry a name is, exactly, ignoring case and a trailing [bot].
+
+    Not a prefix: letting "Claude" match "Claude Opus 5.5" also matched a
+    person, Claude Vessaz, on 13 of zappa's 2016 commits. Model-named
+    trailers are caught by their e-mail instead.
+    """
     n = _bare(name)
     for e in entries:
-        el = e.lower()
-        if n == el or n.startswith(el + " "):
+        if n == e.lower():
             return e
     return None
 
 
 def _identities(row: dict):
     """(source, name, email) for each co-author trailer, then the author."""
-    for c in row.get("coauthors") or []:
+    coauthors = row.get("coauthors")
+    for c in coauthors if isinstance(coauthors, (list, tuple)) else []:
         m = _IDENT.match(c)
         yield ("coauthor", m.group(1), m.group(2)) if m else ("coauthor", c, "")
-    yield "author", row.get("author_name") or "", row.get("author_email") or ""
+    yield "author", _text(row.get("author_name")), _text(row.get("author_email"))
 
 
 def _merged_branch(subject: str | None) -> str | None:
+    subject = _text(subject)
     m = subject and (_MERGE_PR.match(subject) or _MERGE_BRANCH.match(subject))
     if not m:
         return None
@@ -84,11 +95,11 @@ def find_mark(row: dict, p: dict) -> tuple[str, str] | None:
         hit = _name_hit(name, m["coauthor_or_author_name"])
         if hit:
             return source, hit
-    author = (row.get("author_name") or "").strip().lower()
+    author = _text(row.get("author_name")).strip().lower()
     for suffix in m["author_name_suffix"]:
         if author.endswith(suffix.lower()):
             return "author", suffix
-    for line in (row.get("message") or "").splitlines():
+    for line in _text(row.get("message")).splitlines():
         text = _LEAD.sub("", line.strip()).lower()
         for entry in m["lines"]:
             if text.startswith(entry.lower()):
@@ -108,12 +119,12 @@ def find_bot(row: dict, p: dict) -> tuple[str, str] | None:
         for fixer in b["rule_based_fixers"]:
             if _bare(name) == fixer.lower():
                 return source, fixer
-    author = _bare(row.get("author_name") or "")
+    author = _bare(_text(row.get("author_name")))
     for account in b["accounts"]:
         a = account.lower()
         if author == a or author.startswith(a + "-"):
             return "author", account
-    raw = (row.get("author_name") or "").lower() + " " + (row.get("author_email") or "").lower()
+    raw = (_text(row.get("author_name")) + " " + _text(row.get("author_email"))).lower()
     if b["any_bracket_bot_login"] and "[bot]" in raw:
         return "author", "[bot]"
     return None

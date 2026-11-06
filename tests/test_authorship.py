@@ -54,6 +54,20 @@ def test_declared_marks(row, source, entry):
     assert label(row, P) == {"label": "declared_ai", "source": source, "entry": entry}
 
 
+def test_a_person_who_shares_a_tools_name_is_not_a_mark():
+    # Found on the pilot: zappa/Zappa, 2016, 13 Python commits labelled declared AI while names could
+    # match with more words after them. Names now match exactly.
+    assert label(_row(when="2016-09-24", name="Claude Vessaz", email="claude.vessaz@safe.com"), P)["label"] == "human_era"
+    assert label(_row(coauthors=["Claude Dupont <claude@example.org>"]), P)["label"] == "unknown"
+
+
+def test_exact_tool_names_still_match():
+    row = _row(coauthors=["Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>"])
+    assert label(row, P) == {"label": "declared_ai", "source": "coauthor", "entry": "Copilot Autofix powered by AI"}
+    assert label(_row(coauthors=["Gemini 2.5 Pro <gemini@example.com>"]), P)["entry"] == "Gemini 2.5 Pro"
+    assert label(_row(coauthors=["Claude <claude@zfs.local>"]), P)["entry"] == "Claude"
+
+
 def test_a_mark_wins_over_the_date():
     row = _row(when="2019-01-01", coauthors=["Claude <noreply@anthropic.com>"])
     assert label(row, P)["label"] == "declared_ai"
@@ -106,6 +120,13 @@ def test_the_sensitivity_date_moves_the_cutoff():
     row = _row(when="2022-01-01")
     assert label(row, P)["label"] == "unknown"
     assert label(row, P, human_era_end=dt.date(2022, 11, 30))["label"] == "human_era"
+
+
+def test_missing_fields_read_from_a_table_are_not_marks():
+    # pandas reads a missing string as NaN, a float; a main-line commit has no merge subject.
+    row = _row(via_merge_subject=float("nan"))
+    row["message"] = float("nan")
+    assert label(row, P)["label"] == "unknown"
 
 
 def test_a_merge_takes_one_label_or_mixed():
