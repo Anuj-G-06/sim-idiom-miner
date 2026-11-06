@@ -40,6 +40,18 @@ def test_masking_removes_every_mark_and_tool_name():
     assert mask_message("Use Copilot suggestions in cursor loop") == "Use TOOL suggestions in TOOL loop"
 
 
+@pytest.mark.parametrize("message, kept", [
+    # found in the full dataset: squash-merge bullets with the trailer at the end of the line
+    ("* Add CHANGELOG entry Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>", "* Add CHANGELOG entry"),
+    # a literal backslash-n where a line break should be
+    ("Resolve lookups\\n\\nCo-authored-by: KK1 <k@x>", "Resolve lookups\\n\\n"),
+    ("Fix it Made-with: Cursor", "Fix it"),
+    ("Tidy Assisted-by: OpenAI Codex", "Tidy"),
+])
+def test_masking_cuts_trailers_wherever_they_sit(message, kept):
+    assert mask_message(message) == kept
+
+
 def test_message_features_count_structure():
     f = message_features(mask_message(CLAUDE_MSG))
     assert f["msg_subject_chars"] == len("Add retry to the fetcher")

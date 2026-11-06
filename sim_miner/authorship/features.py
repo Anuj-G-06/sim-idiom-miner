@@ -33,10 +33,20 @@ _TOOL = re.compile(
 )
 
 
+# A trailer that does not start its line, cut from where it starts to the end of the line, or to a
+# literal backslash-n. Squash merges fold "* Fix x Co-Authored-By: ..." into one bullet, and some
+# messages carry "\n" as two characters instead of a line break (both found in the full dataset).
+_INLINE = re.compile(
+    r"\s*(?:(?<=\\n)|(?<![A-Za-z0-9\\-]))([A-Za-z][A-Za-z0-9-]*-by|agent-logs-url|made-with|generated-by)\s*:"
+    r".*?(?=\\n|$)",
+    re.I,
+)
+
+
 def mask_message(message) -> str:
     if not isinstance(message, str):
         return ""
-    kept = [line for line in message.splitlines() if not _DROP_LINE.search(line)]
+    kept = [_INLINE.sub("", line) for line in message.splitlines() if not _DROP_LINE.search(line)]
     text = "\n".join(kept).strip()
     return _TOOL.sub("TOOL", text)
 
