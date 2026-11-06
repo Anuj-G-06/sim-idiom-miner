@@ -14,6 +14,14 @@ from sim_miner.corpus.authorship import load_params  # noqa: E402
 P = load_params()
 
 
+def test_the_masking_check_reads_whole_words():
+    from sim_miner.authorship.dataset import _assert_masked
+    _assert_masked(pd.Series(["docs can be regenerated without re-running", "a stand-by node"]), P)
+    for leak in ("Fix it Generated with TOOL", "x co-authored-by y", "Assisted-by TOOL"):
+        with pytest.raises(AssertionError):
+            _assert_masked(pd.Series([leak]), P)
+
+
 def test_every_catalogue_entry_names_an_agent():
     m = P["marks"]
     entries = (m["coauthor_or_author_email"] + m["coauthor_or_author_name"] + m["author_name_suffix"]
