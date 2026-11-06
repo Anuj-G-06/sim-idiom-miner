@@ -28,6 +28,7 @@ import argparse
 import csv
 import json
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -67,6 +68,29 @@ def read_repo_content(repo_dir: Path, pairs: list[tuple[str, str]]) -> dict:
     if not (repo_dir / ".git").exists():
         return {}
     return read_many(repo_dir, pairs)
+
+
+def scratch(prefix: str) -> tempfile.TemporaryDirectory:
+    """A temporary folder under paths.TMP, where the tools read their copies of file versions."""
+    paths.TMP.mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(prefix=prefix, dir=paths.TMP)
+
+
+def unreadable(folder: Path, names) -> set[str]:
+    """The files in `folder` that cannot be read back, once a tool has run over them (#64).
+
+    Windows Defender takes some files from security repositories for malware, such as an
+    exploit or a hacking tool, and blocks every read of them. ast-grep then skips such a file
+    without an error, so it would count as a file with no matches; reading each file back
+    finds the ones no tool could read.
+    """
+    out = set()
+    for name in names:
+        try:
+            (folder / name).read_bytes()
+        except OSError:
+            out.add(name)
+    return out
 
 
 def slice_lines(text: str, line_start: int, line_end: int) -> str:

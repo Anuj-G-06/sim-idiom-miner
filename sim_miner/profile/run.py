@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 
 from .. import paths
-from ..benchmark.hits import newest_folders
+from ..benchmark.hits import by_version, newest_folders
 from ..corpus.content import read_many
 from ..corpus.floor import build_timeline
 from ..corpus.measure import MANIFESTS, _source_reading, ci_tracked_paths
@@ -275,7 +275,8 @@ def main(argv: list[str] | None = None) -> int:
             if name not in idx["hits"]:
                 unscanned.append(name)
             got = {k: read(tables[k], idx[k].get(name, [])) for k in tables}
-            hits = {(h["commit_sha"], h["file_path"]): h["hits"] for h in got["hits"]}
+            hits = by_version(got["hits"])
+            paths_unread = len({h["file_path"] for h in got["hits"] if h.get("unread")})
             # Each row is written as it is made, keeping only what verify and
             # the monthly series need: a long history is never held whole.
             rows, points = [], MonthPoints()
@@ -290,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
                               emit=emit)
             del got
             life["hits_scanned"] = name in idx["hits"]
+            life["paths_unread"] = paths_unread  # left out whole: Defender blocked a version (#64)
             life["pin_matches_tree"] = life["paths_at_pin"] == pinned_files.get(name)
             life["verify"] = verify(Path(args.cache) / name.replace("/", "__"), rows,
                                     args.verify, name)

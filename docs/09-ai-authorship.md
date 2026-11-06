@@ -128,6 +128,27 @@ coding product or vendor.
 
 The full list is `data/processed/authorship/discover.csv`.
 
+**Amended on 6 November 2026, after frequency discovery over the corpus of docs/11 and before tier 3
+was retrained on it.** Discovery over the corpus listed 502 identities and trailer lines the
+catalogue missed, under the same rule as before:
+
+- **E-mails:**
+  - `hermes@nousresearch.com`, Hermes Agent (3 repositories, 20 commits);
+  - `agent@warp.dev` and `oz-agent@warp.dev`, Warp's agents (3 repositories each, 23 commits).
+- **Lines:** the `Claude-Session:` prefix, a `claude.ai/code` session link written by Claude Code.
+- **A bot:** `Mend Renovate`, Renovate under a display name the account rule missed (3 repositories,
+  24 commits).
+
+**Seen and not added, left to the user's decision:**
+
+- `triepod-ai`, `breken-ai` and `LauraGPT`: accounts named for AI that may belong to people.
+- `PR Bot <pr-bot@minimaxi.com>`: automation, but nothing says an AI wrote it.
+- The template again (`Confidence:`, `Scope-risk:`, `Reversibility:`): 282 commits in 8 repositories.
+- `renovate[bot]` and `pre-commit-ci-lite[bot]` as co-authors: whether a person's commit that
+  automation co-wrote is the person's or the bot's is still open.
+
+The list is `data/processed/authorship-corpus/discover.csv`.
+
 **Amended on 5 November 2026, after reading the most frequent unknown commits.**
 
 - **GitHub logins are now read.** A GitHub noreply address, `ID+login@users.noreply.github.com`,

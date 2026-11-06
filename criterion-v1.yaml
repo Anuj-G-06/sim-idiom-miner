@@ -352,6 +352,11 @@ ai:
       - github@multica.ai             # Multica agent
       - noreply@paperclip.ing         # Paperclip
       - yesreply@happy.engineering    # Happy, a client for Claude Code and Codex
+      # added 2026-11-06 by frequency discovery over the corpus of docs/11 (docs/09, E9), before
+      # tier 3 was retrained on it: AI agents writing as co-authors, in 3+ repositories each
+      - hermes@nousresearch.com       # Hermes Agent, Nous Research; 20 commits
+      - agent@warp.dev                # Warp's agent; 18 commits
+      - oz-agent@warp.dev             # Oz, Warp's agent; 5 commits
     coauthor_or_author_name:
       - Claude
       - Copilot
@@ -410,6 +415,7 @@ ai:
       - "Agent-Logs-Url:"             # Copilot agent, GitHub changelog 2026-03-20 (prefix)
       - "Assisted-by: OpenAI Codex"   # added 2026-11-05, frequency discovery (docs/09, E9)
       - "Assisted-by: Claude"         # added 2026-11-05, frequency discovery (docs/09, E9)
+      - "Claude-Session:"             # added 2026-11-06, discovery over the corpus: a claude.ai/code session link
     merge_branch_prefix:              # only in merge subjects: "Merge pull request #N from owner/<prefix>..."
       [claude/, codex/, copilot/, cursor/, devin/, jules/, sweep/, codegen-bot/, gru/, openhands/, open-swe/]
   hand_rating: none                 # exact strings; per-entry hit counts printed with every run
@@ -417,7 +423,7 @@ ai:
   is_lower_bound: true
 
   bots:
-    accounts: [dependabot, renovate, pre-commit-ci, github-actions]
+    accounts: [dependabot, renovate, pre-commit-ci, github-actions, Mend Renovate]   # Mend Renovate: 2026-11-06, corpus discovery
     any_bracket_bot_login: true     # "[bot]" logins not matched by marks above
     rule_based_fixers: [sourcery-ai, deepsource-autofix, autofix-ci]   # not people, not LLMs writing code;
                                     # autofix-ci added 2026-11-05: it applies formatters such as ruff and pyupgrade

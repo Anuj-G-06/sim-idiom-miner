@@ -1,12 +1,13 @@
-"""Collect who wrote every commit of the pilot's repositories (criterion B6, docs/09).
+"""Collect who wrote every commit of a manifest's repositories (criterion B6, docs/09).
 
-For each repository in the manifest, a clone without file contents at its
-pinned commit, then the raw rows of every non-merge commit reachable from it
-(merged_commits.all_commits) and its first agent config file. No labels are
-written: notebooks/pilot_authorship.ipynb makes them with authorship.label,
-so the sensitivity date is applied there and nothing here needs re-running.
+For each repository in the manifest (the pilot's, or the corpus's of docs/11),
+its clone at the pinned commit, reused when it is already on disk, then the raw
+rows of every non-merge commit reachable from it (merged_commits.all_commits)
+and its first agent config file. No labels are written: authorship.label makes
+them where they are used, so the sensitivity date is applied there and nothing
+here needs re-running.
 
-    python -m sim_miner.scripts.pilot_authorship --cache DIR --out DIR [--workers 8]
+    python -m sim_miner.scripts.collect_authorship --manifest FILE --out DIR [--workers 8]
 
 Resumable: a repository whose rows are on disk is skipped. ROOT/r/ holds one
 file per repository; the run ends by joining them into ROOT/commits.jsonl and
@@ -53,7 +54,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default=str(paths.MANIFEST))
     ap.add_argument("--cache", default=str(paths.CACHE))
-    ap.add_argument("--out", default=str(paths.INTERIM / "pilot-authorship"))
+    ap.add_argument("--out", required=True, help="the output folder, such as data/interim/corpus-authorship")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args(argv)
 
