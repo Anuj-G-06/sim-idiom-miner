@@ -47,6 +47,10 @@ def test_masking_removes_every_mark_and_tool_name():
     ("Resolve lookups\\n\\nCo-authored-by: KK1 <k@x>", "Resolve lookups\\n\\n"),
     ("Fix it Made-with: Cursor", "Fix it"),
     ("Tidy Assisted-by: OpenAI Codex", "Tidy"),
+    # found next: a disclosure in prose, without the colon (ansible/awx)
+    ("* fix unit tests assisted-by Claude", "* fix unit tests"),
+    # but words that merely end in -by stay
+    ("Keep the stand-by replica warm", "Keep the stand-by replica warm"),
 ])
 def test_masking_cuts_trailers_wherever_they_sit(message, kept):
     assert mask_message(message) == kept

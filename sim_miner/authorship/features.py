@@ -36,8 +36,11 @@ _TOOL = re.compile(
 # A trailer that does not start its line, cut from where it starts to the end of the line, or to a
 # literal backslash-n. Squash merges fold "* Fix x Co-Authored-By: ..." into one bullet, and some
 # messages carry "\n" as two characters instead of a line break (both found in the full dataset).
+# The AI-disclosure words are cut without a colon too ("fix tests assisted-by Claude", ansible/awx);
+# other -by words need the colon, so "stand-by" stays.
 _INLINE = re.compile(
-    r"\s*(?:(?<=\\n)|(?<![A-Za-z0-9\\-]))([A-Za-z][A-Za-z0-9-]*-by|agent-logs-url|made-with|generated-by)\s*:"
+    r"\s*(?:(?<=\\n)|(?<![A-Za-z0-9\\-]))"
+    r"(?:([A-Za-z][A-Za-z0-9-]*-by|agent-logs-url|made-with|generated-by)\s*:|(?:assisted-by|co-authored-by|made-with)\b)"
     r".*?(?=\\n|$)",
     re.I,
 )
