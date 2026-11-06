@@ -41,11 +41,13 @@ from pathlib import Path, PurePosixPath
 # The repo-wide data tree; see sim_miner/paths.py.
 _D = Path(__file__).resolve().parents[2] / "data"
 
+from .agent_config import config_entries, first_agent_config
 from .content import backfill, read_many
 from .ci_config import CI_PATHS, ci_python_versions
 from .commit_table import LOG_ARGS, build_commit_rows, parse_commit_log
 from .file_table import build_file_row, parse_commit_chain, removals
 from .floor import FloorChange, build_timeline, floor_at
+from .merged_commits import collect as collect_merged
 from .rank import repo_profiles
 from .repo_table import build_repo_row, history_summary
 
@@ -117,13 +119,26 @@ def declared_requires_python(text: str) -> str | None:
     return value
 
 
-def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:
-    cmd = ["git"] + (["-C", str(cwd)] if cwd else []) + list(args)
+# Seconds one git call may take, unless the call names its own; `--timeout`
+# sets it. Thirty minutes covered 1,998 of the corpus's 2,000 repositories.
+# In the other two, `log --numstat -M` over the whole history ran longer:
+# bitwire-it/ipblocklist rewrites lists of millions of lines in its commits,
+# and Jman-Github/Patch-Bundle-Registry has commits of thousands of files for
+# rename detection to pair up. Both were measured alone with a longer limit.
+GIT_TIMEOUT = 1800
+
+
+def git(cwd: Path | None, *args: str, timeout: int | None = None) -> str:
+    # Paths as UTF-8, not quoted: git quotes a non-ASCII path ("caf\303\251.py"),
+    # so it ended in `.py"` and was skipped as not Python (#40). 22 corpus
+    # repositories have such a path in their main line, and at the pins they
+    # hold 2,250 .py files that were lost that way.
+    cmd = ["git", "-c", "core.quotePath=false"] + (["-C", str(cwd)] if cwd else []) + list(args)
     p = subprocess.run(
         cmd,
         capture_output=True,
         text=True,
-        timeout=timeout,
+        timeout=timeout or GIT_TIMEOUT,
         encoding="utf-8",
         errors="replace",
     )
@@ -431,6 +446,7 @@ def purge_incomplete(paths, done: set[str]) -> dict[str, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global GIT_TIMEOUT
     ap = argparse.ArgumentParser(
         prog="sim_miner.corpus.measure",
         description=__doc__,
@@ -455,6 +471,13 @@ def main(argv: list[str] | None = None) -> int:
         "rebuilt as it stood at any commit",
     )
     ap.add_argument(
+        "--merged-out",
+        default=None,
+        help="one row per commit a main-line merge brought in, with its own "
+        "author, date and trailers, for criterion B6 (docs/09). Defaults to "
+        "merged_commits.jsonl beside --commits-out",
+    )
+    ap.add_argument(
         "--at-head",
         action="store_true",
         help="read every file at HEAD instead of at its own commit. "
@@ -472,7 +495,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     ap.add_argument("--resume", action="store_true",
                     help="append, skipping repositories already measured")
+    ap.add_argument("--timeout", type=int, default=GIT_TIMEOUT,
+                    help="seconds one git call may take")
     args = ap.parse_args(argv)
+    GIT_TIMEOUT = args.timeout
+    # Beside the commit table it joins, so a run that names its outputs
+    # never writes this one somewhere else.
+    args.merged_out = args.merged_out or str(
+        Path(args.commits_out).with_name("merged_commits.jsonl")
+    )
 
     rows = [
         json.loads(l)
@@ -495,7 +526,8 @@ def main(argv: list[str] | None = None) -> int:
     done = already_measured(Path(args.repos_out)) if args.resume else set()
     if args.resume:
         dropped = purge_incomplete(
-            [args.out, args.commits_out, args.removals_out, args.repos_out], done
+            [args.out, args.commits_out, args.removals_out, args.merged_out, args.repos_out],
+            done,
         )
         for table, n_dropped in dropped.items():
             print("  resuming: dropped %d half-written rows from %s" % (n_dropped, table))
@@ -538,7 +570,10 @@ def main(argv: list[str] | None = None) -> int:
     repos_out = Path(args.repos_out).open(mode, encoding="utf-8")
     commits_out = Path(args.commits_out).open(mode, encoding="utf-8")
     removals_out = Path(args.removals_out).open(mode, encoding="utf-8")
+    merged_out = Path(args.merged_out).open(mode, encoding="utf-8")
+    agent_config_paths = config_entries()
     total = 0
+    total_merged = 0
     total_commits = 0
     for i, r in enumerate(rows, 1):
         save_manifest()
@@ -670,6 +705,11 @@ def main(argv: list[str] | None = None) -> int:
                 observed=(dates[0], dates[-1]),
                 history=history_summary(crows, len(tracked)),
             )
+            # Who wrote what landed through each merge (criterion B6). Only
+            # commit fields and file names are read, so this adds no blobs.
+            merged = collect_merged(dest, name, git)
+            repo_row["merged_commits"] = len(merged)
+            repo_row.update(first_agent_config(dest, git, agent_config_paths))
 
             # Written only once the repo is fully measured: files and commits
             # first, the repo row last, each flushed. A repo row on disk thus
@@ -680,13 +720,16 @@ def main(argv: list[str] | None = None) -> int:
             commits_out.writelines(json.dumps(x) + "\n" for x in crows)
             gone = removals(name, chain)
             removals_out.writelines(json.dumps(x) + "\n" for x in gone)
+            merged_out.writelines(json.dumps(x) + "\n" for x in merged)
             out.flush()
             commits_out.flush()
             removals_out.flush()
+            merged_out.flush()
             repos_out.write(json.dumps(repo_row) + "\n")
             repos_out.flush()
             total += n
             total_commits += len(crows)
+            total_merged += len(merged)
 
             manifest.append(
                 {
@@ -694,6 +737,7 @@ def main(argv: list[str] | None = None) -> int:
                     "head_sha": sha,
                     "file_rows": n,
                     "commit_rows": len(crows),
+                    "merged_rows": len(merged),
                     "files": len(tracked),
                     "files_ever": len(ever),
                     "removals": len(gone),
@@ -729,6 +773,7 @@ def main(argv: list[str] | None = None) -> int:
     repos_out.close()
     commits_out.close()
     removals_out.close()
+    merged_out.close()
     save_manifest()
     print("\n  wrote %-20s %7d rows   one per repo" % (args.repos_out, len(manifest)))
     print(
@@ -736,6 +781,10 @@ def main(argv: list[str] | None = None) -> int:
         % (args.commits_out, total_commits)
     )
     print("  wrote %-20s %7d rows   one per (file, commit)" % (args.out, total))
+    print(
+        "  wrote %-20s %7d rows   one per commit a merge brought in"
+        % (args.merged_out, total_merged)
+    )
     print("  joined on full_name, and on (full_name, commit_sha) for a moment")
     print(
         "  content read at: %s"

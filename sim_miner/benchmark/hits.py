@@ -8,9 +8,12 @@ the 6 Oct corpus 41 rules had already produced 1.46 million spans.
 
     {"full_name", "commit_sha", "file_path", "hits": {run: {rule_id: n}}}
 
-One row per file version that could be read, hits or not, so a version with
-no hits stays distinguishable from one never scanned. Each run is scanned with
-its newest Python-version folder, which holds that run's complete rule set.
+One row per file version that git could read, hits or not, so a version with
+no hits stays distinguishable from one never scanned. A version that ast-grep
+could not read, because Windows Defender blocked it as malware (#64), has
+`"unread": true` and no hits; `by_version` leaves its path out. Each run is
+scanned with its newest Python-version folder, which holds that run's complete
+rule set.
 
 The scan is ast-grep's CLI, pinned to the same version as ast-grep-py
 (pyproject.toml). It runs all 671 rules in one pass per file version, where
@@ -29,7 +32,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -39,7 +41,7 @@ import yaml
 from .. import paths
 from ..corpus.measure import purge_incomplete
 from ..corpus.version import parse as parse_version
-from .build import read_repo_content
+from .build import read_repo_content, scratch, unreadable
 from .detect import load_rules
 
 # File versions per job, read from git at once, so a long history need not
@@ -143,7 +145,7 @@ def _scan(job) -> tuple[str, int, list[dict]]:
     full_name, parts, pairs, cache, config = job
     blobs = read_repo_content(Path(cache) / full_name.replace("/", "__"), pairs)
     names: dict[str, tuple[str, str]] = {}
-    with tempfile.TemporaryDirectory(prefix="sim-hits-") as tmp:
+    with scratch("sim-hits-") as tmp:
         for i, (sha, path) in enumerate(pairs):
             text = blobs.get((sha, path))
             if text is None:
@@ -152,8 +154,13 @@ def _scan(job) -> tuple[str, int, list[dict]]:
             Path(tmp, "%d.py" % i).write_text(text, encoding="utf-8", newline="")
         del blobs
         counts = cli_counts(config, Path(tmp)) if names else {}
+        unread = unreadable(Path(tmp), names)
     rows = []
     for name, (sha, path) in names.items():
+        if name in unread:
+            rows.append({"full_name": full_name, "commit_sha": sha, "file_path": path, "hits": {},
+                         "unread": True})
+            continue
         by_run: dict[str, dict[str, int]] = {}
         for key, n in sorted(counts.get(name, {}).items()):
             run, _, rule_id = key.partition("/")
@@ -164,9 +171,46 @@ def _scan(job) -> tuple[str, int, list[dict]]:
     return full_name, parts, rows
 
 
-def _jobs(files: Path, cache: str, skip: set[str], config: Path):
+def by_version(rows: list[dict]) -> dict[tuple[str, str], dict]:
+    """(commit, path) -> hits, from one repository's rows, leaving out every version of a path
+    that has an unread version (#64). Such a path reads as no matches throughout: counted as
+    empty only where it was blocked, it would show instances that vanish and come back."""
+    unread = {r["file_path"] for r in rows if r.get("unread")}
+    return {(r["commit_sha"], r["file_path"]): r["hits"] for r in rows if r["file_path"] not in unread}
+
+
+def _window(name: str, pairs: list, commits: Path, spans: dict, since: float) -> list:
+    """The versions a window starting at `since` needs: every version committed from then on, and
+    each path's last version before it, which is the state the window opens with.
+
+    Earlier versions cannot change anything inside the window: a version stands until the path's
+    next one (profile.timeline.rebuild), and a version with no scan row reads as no matches.
+    """
+    from ..profile.run import read  # noqa: PLC0415
+
+    rows = read(commits, spans.get(name, []))
+    when = {r["commit_sha"]: (r["committer_timestamp"], r["commit_order"]) for r in rows}
+    keep, last_before = [], {}
+    for sha, path in pairs:
+        t, order = when.get(sha, (None, -1))
+        if t is not None and t >= since:
+            keep.append((sha, path))
+        elif path not in last_before or order > last_before[path][0]:
+            last_before[path] = (order, sha)
+    keep.extend((sha, path) for path, (_o, sha) in last_before.items())
+    return keep
+
+
+def _jobs(files: Path, cache: str, skip: set[str], config: Path, since: float | None = None):
     """Each repository's versions in jobs of at most CHUNK, tagged with how many it has."""
+    spans = None
+    if since is not None:
+        from ..profile.run import index  # noqa: PLC0415
+
+        spans = index(paths.REPO_COMMITS)
     for name, pairs in _repos(files, skip):
+        if since is not None:
+            pairs = _window(name, pairs, paths.REPO_COMMITS, spans, since)
         parts = -(-len(pairs) // CHUNK)
         for i in range(parts):
             yield name, parts, pairs[i * CHUNK : (i + 1) * CHUNK], cache, config
@@ -221,6 +265,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--resume", action="store_true",
                     help="append, skipping repositories already scanned")
+    ap.add_argument("--since", default=None,
+                    help="YYYY-MM-DD: scan only the versions a window from this date needs (docs/12): "
+                         "those committed from then on, and each path's last version before it")
     args = ap.parse_args(argv)
 
     out = Path(args.out)
@@ -236,7 +283,16 @@ def main(argv: list[str] | None = None) -> int:
     print("  %d rules; %d repositories already scanned" % (n_rules, len(done)), flush=True)
 
     mode = "a" if args.resume else "w"
-    jobs = _jobs(Path(args.files), args.cache, done, config)
+    since = None
+    if args.since:
+        import datetime as _dt  # noqa: PLC0415
+
+        since = _dt.datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=_dt.timezone.utc).timestamp()
+    # What was scanned, beside the output: tables over a whole history read a windowed scan as
+    # "no matches" before the window.
+    out.with_name(out.stem + ".scope.json").write_text(
+        json.dumps({"since": args.since, "files": str(args.files)}, indent=1) + "\n", encoding="utf-8")
+    jobs = _jobs(Path(args.files), args.cache, done, config, since)
     pool = None
     if args.workers > 1:
         pool = Pool(args.workers)

@@ -27,7 +27,8 @@ from pathlib import Path
 from .. import paths
 
 TABLES = {"--out": "files.jsonl", "--repos-out": "repos.jsonl",
-          "--commits-out": "repo_commits.jsonl", "--removals-out": "file_removals.jsonl"}
+          "--commits-out": "repo_commits.jsonl", "--removals-out": "file_removals.jsonl",
+          "--merged-out": "merged_commits.jsonl"}
 # measure prints CLONE FAILED and exits 0, so a clean exit without a repo row is a failure.
 NO_REPO_ROW = 99
 
@@ -56,21 +57,24 @@ def prepare(row: dict, root: Path) -> Path:
     return d
 
 
-def command(d: Path, manifest: Path, cache: Path) -> list[str]:
+def command(d: Path, manifest: Path, cache: Path, timeout: int | None = None) -> list[str]:
     argv = [sys.executable, "-m", "sim_miner.corpus.measure",
             "--corpus", str(d / "candidates.jsonl"), "--manifest", str(manifest),
             "--workdir", str(cache)]
     for flag, table in TABLES.items():
         argv += [flag, str(d / table)]
+    if timeout:
+        argv += ["--timeout", str(timeout)]
     return argv
 
 
-def _measure(row: dict, root: Path, manifest: Path, cache: Path) -> tuple[str, int, float]:
+def _measure(row: dict, root: Path, manifest: Path, cache: Path,
+             timeout: int | None = None) -> tuple[str, int, float]:
     d = prepare(row, root)
     t0 = time.time()
     with (d / "measure.log").open("w", encoding="utf-8") as log:
-        rc = subprocess.run(command(d, manifest, cache), stdout=log, stderr=subprocess.STDOUT,
-                            cwd=paths.REPO).returncode
+        rc = subprocess.run(command(d, manifest, cache, timeout), stdout=log,
+                            stderr=subprocess.STDOUT, cwd=paths.REPO).returncode
     if rc == 0 and not _done(d, row["full_name"]):
         rc = NO_REPO_ROW
     return row["full_name"], rc, (time.time() - t0) / 60
@@ -84,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("root")
     ap.add_argument("--cache", default=str(paths.CACHE))
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--timeout", type=int, default=None,
+                    help="seconds one git call may take; measure's own default when unset")
     a = ap.parse_args(argv)
     root, manifest, cache = Path(a.root), Path(a.manifest).resolve(), Path(a.cache).resolve()
     rows = [json.loads(l) for l in Path(a.candidates).read_text(encoding="utf-8").splitlines()
@@ -93,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
           % (len(rows), len(rows) - len(todo), len(todo)), flush=True)
     failed = 0
     with ThreadPoolExecutor(a.workers) as pool, (root / "exit.log").open("a", encoding="utf-8") as ex:
-        futures = [pool.submit(_measure, r, root, manifest, cache) for r in todo]
+        futures = [pool.submit(_measure, r, root, manifest, cache, a.timeout) for r in todo]
         for i, fut in enumerate(as_completed(futures), 1):
             name, rc, minutes = fut.result()
             failed += rc != 0

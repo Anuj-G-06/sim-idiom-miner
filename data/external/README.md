@@ -9,7 +9,8 @@ verify with `python scripts/verify_reference.py` (13 checks, no network).
 |---|---|---|
 | `pep_registry.json` | PEP metadata + per-idiom git history, from the official **github.com/python/peps** repo, pinned to an upstream SHA | 744 PEPs, 528 with a Python version |
 | `python_releases.json` | version → release date, from `peps.python.org/api/python-releases.json`, cross-checked against endoflife.date | 26 versions, 1.6 – 3.16 |
-| `corpus-manifest.jsonl` | the mined corpus as **references pinned to a commit SHA**, so anyone can fetch exactly what was measured | 142 repos |
+| `corpus-manifest.jsonl` | the corpus of `docs/11-corpus.md` as **references pinned to a commit SHA**, so anyone can fetch exactly what was measured: permissively licensed, drawn with equal chance, pinned on 6 November 2026 | 2,000 repos |
+| `pilot-manifest.jsonl` | run 1, the pilot (`docs/08-run-1.md`), reported on its own | 188 repos |
 
 ## Fetching the corpus
 
@@ -23,7 +24,7 @@ HEAD happens to be that day, two people measure different code, and neither can 
 
 This file pins. It does not choose. Which repositories to work on is a decision for
 whoever is writing rules against them, and it depends on the idiom, so the manifest
-carries all 142 and any selection happens downstream.
+carries all 2,000 and any further selection happens downstream.
 
 ```bash
 uv run sim manifest                   # regenerate
@@ -42,7 +43,7 @@ for r in rows:                        # slice or filter `rows` to take a subset
 PY
 ```
 
-All 142 is roughly 7 GB and takes hours. `--filter=blob:none` keeps each clone small,
+All 2,000 with full history and contents came to 161 GB on 6 November 2026. `--filter=blob:none` keeps each clone small,
 and file contents are backfilled on demand by `sim_miner/corpus/content.py`.
 
 Pinning costs one `git ls-remote` per repository and never clones, so regenerating the

@@ -197,6 +197,24 @@ Not handled yet, and reducible later:
 | `ai.breakpoint_method` | **both reported** — fit the change point *and* test the pre-registered date | ours |
 | `ai.bot_exclusion` | true | BoDeGHa (JSS 2021, F1 0.98, needs ≥10 comments); BIMAN (MSR 2020, AUC 0.90) |
 
+**Amendment, 5 November 2026 (#25).** B6 is now set out in full in
+[`09-ai-authorship.md`](09-ai-authorship.md), with the values in the `ai:` block of
+`criterion-v1.yaml`. Five changes to the table above:
+
+- **What gets labelled:** every commit that changes a `.py` file, on the main line and on the
+  branches its merges bring in, each by its own author date and marks.
+- **A new date for who counts as human:** `ai.human_era_end` is 2021-06-29, the Copilot
+  preview, and 2022-11-30 is its sensitivity test. `ai.breakpoint_date` is unchanged. It is the
+  hypothesis date, not a labelling rule.
+- **The signals:** `ai.positive_signals` becomes an exact catalogue from Robbes et al. Table 1,
+  matched only in trailers, author fields, fixed tool lines and merge branch names. Config files
+  mark the repository, not commits. No pull-request data is collected.
+- **Bots:** coding agent accounts are AI, not bots, so `ai.bot_exclusion` removes only automation
+  accounts and rule-based fixers.
+- **No tier 3 detector:** `ai.per_instance_labelling` stays false. Commits after 2021-06-29 with
+  no mark are `unknown`, and AI-era figures, where needed, are a range from declared AI to
+  declared AI plus unknown.
+
 ### B7 — How do we report a rate?
 
 | param | v1 value | grounded in |

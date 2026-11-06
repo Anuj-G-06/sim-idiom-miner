@@ -8,6 +8,12 @@ rely on, and merges the manifests. It refuses to write if a repository
 appears in two shards or has a repo row in none.
 
     python -m sim_miner.scripts.merge_measure_shards data/interim/run1-shards/s*
+
+A folder with no repos.jsonl of its own is read as a folder of shards, one per
+subdirectory in name order: the corpus has 2,000, and their paths together run
+past what Windows allows on one command line.
+
+    python -m sim_miner.scripts.merge_measure_shards data/interim/corpus-measure/r
 """
 
 from __future__ import annotations
@@ -24,6 +30,7 @@ TABLES = {
     "repo_commits.jsonl": paths.REPO_COMMITS,
     "file_removals.jsonl": paths.FILE_REMOVALS,
     "repos.jsonl": paths.REPOS,
+    "merged_commits.jsonl": paths.MERGED_COMMITS,
 }
 
 
@@ -32,7 +39,10 @@ def main(argv: list[str] | None = None) -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("shards", nargs="+")
     args = ap.parse_args(argv)
-    shards = [Path(s) for s in args.shards]
+    shards = []
+    for s in map(Path, args.shards):
+        shards += [s] if (s / "repos.jsonl").exists() else sorted(
+            d for d in s.iterdir() if d.is_dir())
 
     owner: dict[str, Path] = {}
     for s in shards:

@@ -52,6 +52,7 @@ list for its study design, which is the thing we are copying.
 | **Peng et al., *Configuration Issues in the PyPI Ecosystem***, ICSE 2024 | **Python / PyPI** | **D1.** Our "could this project have used the idiom?" gate depends on interpreter version — and 68% of issues are invisible to version-level checks. `requires-python` is not ground truth |
 | **Robbes et al., *Heuristics for Mining Coding Agent Activity*** + **Li et al., *AIDev***, MSR 2026 | commit metadata, **language-agnostic** | **D5.** The only defensible substrate for the AI dimension. ~40% of agent-using projects leave no commit-level trace |
 | **Xu et al., *Perplexity in Detecting LLM-Generated Code*** (TOSEM) — numbers only | reports **Python** separately ✓ | **D5.** ~64% AUC on Python; 69.8% below 20 LOC. This is why we do not label per instance |
+| **Horikawa et al., *Agent or Human? Detecting Commits by AI Coding Agents in the Absence of Authorship Signatures***, preprint, arXiv 2610.36229v1 (October 2026). Read pp. 1 to 9 and 15 to 18 on 5 November 2026; RQ2 and RQ3 results not read | 7.8M default-branch commits, **multi-language** | **D5.** Signature-free detection reaches AUC 0.859 but precision at most 0.332 at the real agent share (5.9%), falls to 0.524 on an unseen agent, and drifts by month. Why tier 3 is not built ([`09-ai-authorship.md`](09-ai-authorship.md)) |
 
 ---
 

@@ -1,9 +1,14 @@
 """IdiomBench on the Hugging Face Hub (#53): build the configurations, write the card, push.
 
     uv run --extra publish python -m sim_miner.benchmark.publish build            # data/processed/hf/
+    uv run --extra publish python -m sim_miner.benchmark.publish finish           # after stock, baselines
     uv run --extra publish python -m sim_miner.benchmark.publish push OWNER/NAME  # created private
 
-Four configurations, each typed Parquet whose columns are listed in FIELDS:
+The build has two stages because the authorship configuration is drawn from the wild one:
+`build` scans the pins and writes the first four configurations, `python -m
+sim_miner.profile.authors stock` reads that wild build, and `finish` adds authorship and
+baselines and writes the card once every count exists. Six configurations, each typed Parquet
+whose columns are listed in FIELDS:
 
     idioms        the catalogue: one row per idiom, its PEP and the release that introduced it
     curated       examples with their code. train: code blocks from the PEPs
@@ -12,6 +17,8 @@ Four configurations, each typed Parquet whose columns are listed in FIELDS:
     wild          idiom matches in the mined repositories at their pinned commits, as
                   references (repository, commit, file, lines), never the code: build.py's rule
     repositories  one row per mined repository, with its split
+    authorship    for each consensus match in wild, the commit that last changed it and its label
+    baselines     what Ruff, pyupgrade and vermin flag in each file at the pin
 
 The configurations share one vocabulary: `repo` is owner/name; `idiom_id`, `pep` and
 `introduced_in` come from the catalogue; `form` is modern, legacy, unchanged or other. FIELDS
@@ -29,7 +36,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 from pathlib import Path
@@ -37,7 +43,7 @@ from pathlib import Path
 from .. import paths
 from ..corpus.version import parse as parse_version
 from ..profile.run import load_meta
-from .build import read_repo_content
+from .build import read_repo_content, scratch, unreadable
 from .hits import _NO_IGNORE, _binary, write_cli_rules
 
 OUT = paths.PROCESSED / "hf"
@@ -117,6 +123,29 @@ FIELDS = {
         ("allowed_at_pin", "bool", "whether the minimum Python the project declared at the pin allows the "
                                    "idiom; null where that minimum is unknown"),
     ),
+    "authorship": (
+        ("instance_id", "string", "the `wild` row this belongs to"),
+        ("repo", "string", "the repository, `owner/name`"),
+        ("last_commit_sha", "string", "the most recent of the commits that last changed the match's lines at "
+                                      "the pin, by `git blame`; null where blame could not be read"),
+        ("last_change_month", "string", "that commit's month, `YYYY-MM`, from its committer date"),
+        ("label", "string", "that commit's authorship label (tiers 1 and 2 of docs/09): `declared_ai`, `bot`, "
+                            "`human_era` or `unknown`. `unknown` is not human: most AI-written code carries no mark"),
+    ),
+    "baselines": (
+        ("repo", "string", "the repository, `owner/name`"),
+        ("commit_sha", "string", "the pinned commit"),
+        ("file_path", "string", "the file, from the repository's root"),
+        ("ruff_idioms", "list<string>", "the idioms whose Ruff codes Ruff 0.17.2 reports in the file at target "
+                                         "py315: legacy forms"),
+        ("ruff_codes", "list<string>", "those codes"),
+        ("pyupgrade_rewrites", "bool", "whether pyupgrade 3.21.2 with --py314-plus rewrites the file; it names no "
+                                       "idiom"),
+        ("vermin_idioms", "list<string>", "the idioms whose own construct vermin 1.6.0 reports in the file: "
+                                           "modern forms"),
+        ("vermin_minimum", "string", "the oldest Python vermin says the file needs; null where vermin, which "
+                                     "runs under Python 3.13, could not read it"),
+    ),
     "repositories": (
         ("repo", "string", "the repository, `owner/name`"),
         ("repo_url", "string", "its GitHub address"),
@@ -129,7 +158,7 @@ FIELDS = {
         ("py_files_at_pin", "int32", "its `.py` files at the pin"),
         ("committers", "int32", "its committers"),
         ("license", "string", "its licence, as GitHub reports it"),
-        ("run", "int8", "the mining run that drew it"),
+        ("run", "int8", "the mining run that drew it: 1 for the pilot, 3 for the corpus of docs/11"),
         ("split", "string", "the `wild` split its matches are in"),
     ),
 }
@@ -318,13 +347,37 @@ def band_of(stars: int) -> str:
         else ">=10000"
 
 
-def repository_rows(repos: list[dict]) -> list[dict]:
-    """Run 1's repository table in the shared vocabulary, with each repository's split."""
+def corpus_extras() -> dict[str, dict]:
+    """What the corpus's repository rows leave empty: creation date from the frame, committers from
+    the collected commits (distinct author e-mails, counted here and never written out)."""
+    out: dict[str, dict] = defaultdict(dict)
+    frame = paths.RAW / "corpus" / "frame.jsonl"
+    if frame.exists():
+        for line in frame.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                r = json.loads(line)
+                out[r["full_name"]]["created"] = (r.get("created_at") or "")[:10] or None
+    commits = paths.INTERIM / "corpus-authorship" / "commits.jsonl"
+    if commits.exists():
+        emails: dict[str, set] = defaultdict(set)
+        with commits.open(encoding="utf-8") as fh:
+            for line in fh:
+                r = json.loads(line)
+                emails[r["full_name"]].add((r.get("author_email") or "").lower())
+        for name, e in emails.items():
+            out[name]["committers"] = len(e - {""})
+    return out
+
+
+def repository_rows(repos: list[dict], run: int = 1) -> list[dict]:
+    """The repository table in the shared vocabulary, with each repository's split."""
+    extra = corpus_extras() if run == 3 else {}
     rows = [{"repo": r["full_name"], "repo_url": r["repo_url"], "commit_sha": r["commit_sha"],
              "snapshot_date": r["snapshot_date"], "stars": r["stars"], "band": band_of(r["stars"]),
-             "created": r["first_commit_date"], "floor_at_pin": r.get("floor_last"),
-             "py_files_at_pin": r.get("py_files_at_head"), "committers": r.get("committers_per_project"),
-             "license": r.get("license"), "run": 1, "split": None} for r in repos]
+             "created": r.get("first_commit_date") or extra.get(r["full_name"], {}).get("created"),
+             "floor_at_pin": r.get("floor_last"), "py_files_at_pin": r.get("py_files_at_head"),
+             "committers": r.get("committers_per_project") or extra.get(r["full_name"], {}).get("committers"),
+             "license": r.get("license"), "run": run, "split": None} for r in repos]
     split_of = assign_splits(rows, SEED, FRACTIONS)
     for row in rows:
         row["split"] = split_of[row["repo"]]
@@ -358,11 +411,12 @@ def _cli(config: Path, directory: Path) -> str:
     return p.stdout
 
 
-def _pin_scan(job) -> tuple[str, int, int]:
+def _pin_scan(job) -> tuple[str, int, int, int]:
     """Every .py file at the pinned commit, scanned with every rule of every run.
 
     Rows go straight to `part`: a large repository gives hundreds of thousands, too many to
-    hold in a worker and pass back.
+    hold in a worker and pass back. Files ast-grep could not read, because Windows Defender
+    blocked them as malware (#64), give no rows and are counted.
     """
     repo, sha, floor, cache, config, meta, covering, introduced, part = job
     repo_dir = Path(cache) / repo.replace("/", "__")
@@ -371,24 +425,28 @@ def _pin_scan(job) -> tuple[str, int, int]:
     if ls.returncode != 0:
         raise RuntimeError("%s: git ls-tree %s failed: %s" % (repo, sha, ls.stderr[:200]))
     files = [p for p in ls.stdout.split("\0") if p.endswith(".py")]
-    n = 0
+    n = blocked = 0
     with open(part, "w", encoding="utf-8", newline="\n") as fh:
         for i in range(0, len(files), CHUNK):
             chunk = files[i:i + CHUNK]
             blobs = read_repo_content(repo_dir, [(sha, p) for p in chunk])
             names: dict[str, str] = {}
-            with tempfile.TemporaryDirectory(prefix="sim-hf-") as tmp:
+            with scratch("sim-hf-") as tmp:
                 for j, p in enumerate(chunk):
                     text = blobs.get((sha, p))
                     if text is not None:
                         names["%d.py" % j] = p
                         Path(tmp, "%d.py" % j).write_text(text, encoding="utf-8", newline="")
                 found = parse_github_matches(_cli(config, Path(tmp))) if names else {}
+                unread = unreadable(Path(tmp), names)
+            blocked += len(unread)
             for name, p in names.items():
+                if name in unread:
+                    continue
                 for row in span_rows(repo, sha, p, found.get(name, []), meta, covering, introduced, floor):
                     fh.write(json.dumps(row, ensure_ascii=False) + "\n")
                     n += 1
-    return repo, len(files), n
+    return repo, len(files), n, blocked
 
 
 def write_parquet(dest: Path, config: str, rows) -> int:
@@ -418,7 +476,11 @@ def write_parquet(dest: Path, config: str, rows) -> int:
     return n
 
 
-def build(out: Path = OUT, cache: Path = paths.CACHE, workers: int = 8) -> dict:
+def build(out: Path = OUT, cache: Path = paths.CACHE, workers: int = 8, rules: Path = paths.RULES,
+          run: int = 3) -> dict:
+    """Stage one: the catalogue, the curated examples, the repositories and the wild scan.
+
+    `run` names where data/interim's tables come from: 1 for the pilot, 3 for the corpus."""
     # push uploads `out` whole, so it starts empty: nothing from an earlier build rides along.
     shutil.rmtree(out, ignore_errors=True)
     counts: dict = {}
@@ -432,15 +494,15 @@ def build(out: Path = OUT, cache: Path = paths.CACHE, workers: int = 8) -> dict:
     counts["curated_by_source"] = {s: dict(Counter(r["source"] for r in rows)) for s, rows in curated.items()}
 
     raw = [json.loads(line) for line in paths.REPOS.read_text(encoding="utf-8").splitlines() if line.strip()]
-    repos = repository_rows(raw)
+    repos = repository_rows(raw, run=run)
     counts["repositories"] = write_parquet(out / "repositories" / "repositories.parquet", "repositories", repos)
     counts["repositories_by_split"] = dict(Counter(r["split"] for r in repos))
 
-    meta = rule_forms(load_meta(paths.RULES, paths.IDIOMS_DIR)[0])
+    meta = rule_forms(load_meta(rules, paths.IDIOMS_DIR)[0])
     covering: dict[tuple, set] = defaultdict(set)
     for key, (idiom_id, _, form) in meta.items():
         covering[(idiom_id, form)].add(key.split("/", 1)[0])
-    config = write_cli_rules(paths.RULES, None, paths.INTERIM / "hf.sgrules")
+    config = write_cli_rules(rules, None, paths.INTERIM / "hf.sgrules")
     floor = {r["full_name"]: r.get("floor_last_key") for r in raw}
     # Each repository's rows land in a part file outside `out`, which is uploaded whole, and
     # are joined per split in name order, so the files do not depend on which worker ends first.
@@ -449,9 +511,12 @@ def build(out: Path = OUT, cache: Path = paths.CACHE, workers: int = 8) -> dict:
     part_of = {r["repo"]: parts / ("%s.jsonl" % r["repo"].replace("/", "__")) for r in repos}
     jobs = [(r["repo"], r["commit_sha"], floor[r["repo"]], str(cache), config, meta, dict(covering), introduced,
              str(part_of[r["repo"]])) for r in repos]
+    counts["wild_unread_files"] = 0
     with Pool(workers) as pool:
-        for n, (repo, nfiles, nrows) in enumerate(pool.imap_unordered(_pin_scan, jobs), 1):
-            print("  %3d/%d %-45s %6d files %8d matches" % (n, len(jobs), repo, nfiles, nrows), flush=True)
+        for n, (repo, nfiles, nrows, blocked) in enumerate(pool.imap_unordered(_pin_scan, jobs), 1):
+            counts["wild_unread_files"] += blocked
+            print("  %3d/%d %-45s %6d files %8d matches%s" % (
+                n, len(jobs), repo, nfiles, nrows, "  %d unread" % blocked if blocked else ""), flush=True)
     import pyarrow.compute as pc  # noqa: PLC0415
     import pyarrow.parquet as pq  # noqa: PLC0415
 
@@ -462,21 +527,79 @@ def build(out: Path = OUT, cache: Path = paths.CACHE, workers: int = 8) -> dict:
             json.loads(line) for name in names for line in part_of[name].open(encoding="utf-8")))
         counts["wild_consensus/" + s] = pc.sum(pq.read_table(dest, columns=["consensus"])["consensus"]).as_py()
     shutil.rmtree(parts)
+    (out / "counts.json").write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
+    return counts
+
+
+def finish(out: Path = OUT) -> dict:
+    """Stage two, after `profile.authors stock` and `benchmark.baselines corpus`: add the
+    authorship and baselines configurations, then write the card and the counts."""
+    import pyarrow.parquet as pq  # noqa: PLC0415
+
+    counts = json.loads((out / "counts.json").read_text(encoding="utf-8"))
+    repos = pq.read_table(out / "repositories" / "repositories.parquet", columns=["repo", "split"]).to_pylist()
+    split_of = {r["repo"]: r["split"] for r in repos}
+    counts.update(build_authorship(out, split_of))
+    counts.update(build_baselines(out, split_of))
     (out / "README.md").write_text(card(counts), encoding="utf-8", newline="\n")
     (out / "counts.json").write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
     return counts
 
 
-def push(repo_id: str, out: Path = OUT) -> None:
+def build_authorship(out: Path, split_of: dict[str, str]) -> dict:
+    """Who last changed each consensus match at the pin (profile.authors stock), split as `wild`."""
+    import pandas as pd  # noqa: PLC0415
+
+    src = paths.PROCESSED / "corpus" / "stock.parquet"
+    if not src.exists():
+        raise FileNotFoundError("%s is missing: run python -m sim_miner.profile.authors stock first" % src)
+    df = pd.read_parquet(src)
+    counts = {}
+    for s in SPLITS:
+        part = df[df["repo"].map(split_of) == s]
+        rows = ({"instance_id": r.instance_id, "repo": r.repo, "last_commit_sha": r.last_sha,
+                 "last_change_month": r.last_month if isinstance(r.last_month, str) else None,
+                 "label": r.last_label} for r in part.itertuples())
+        counts["authorship/" + s] = write_parquet(out / "authorship" / ("%s.parquet" % s), "authorship", rows)
+    return counts
+
+
+def build_baselines(out: Path, split_of: dict[str, str]) -> dict:
+    """The three tools' findings per file at the pin (benchmark.baselines corpus), split as `wild`."""
+    root = paths.INTERIM / "baselines" / "r"
+    if not root.exists():
+        raise FileNotFoundError("%s is missing: run python -m sim_miner.benchmark.baselines corpus first" % root)
+    by_split = defaultdict(list)
+    unread = 0
+    for f in sorted(root.glob("*.jsonl")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if not r.get("read", True):  # blocked by Windows Defender, so no tool read it (#64)
+                unread += 1
+                continue
+            by_split[split_of.get(r["full_name"])].append({
+                "repo": r["full_name"], "commit_sha": r["commit_sha"], "file_path": r["file_path"],
+                "ruff_idioms": sorted(r["ruff"]), "ruff_codes": sorted({c for cs in r["ruff"].values() for c in cs}),
+                "pyupgrade_rewrites": r["pyupgrade"], "vermin_idioms": sorted(r["vermin"]),
+                "vermin_minimum": r["vermin_min"] if r.get("vermin_read") else None})
+    counts = {"baselines/" + s: write_parquet(out / "baselines" / ("%s.parquet" % s), "baselines", by_split[s])
+              for s in SPLITS}
+    counts["baselines_unread_files"] = unread
+    return counts
+
+
+def push(repo_id: str, out: Path = OUT, message: str = "IdiomBench") -> None:
     """Create repo_id as a private dataset, if it is not there, and upload the build."""
     from huggingface_hub import HfApi  # noqa: PLC0415  (the `publish` extra)
 
     readme = out / "README.md"
+    if not readme.exists():
+        raise SystemExit("%s has no card yet: run `publish finish` before pushing" % out)
     readme.write_text(readme.read_text(encoding="utf-8").replace(REPO_ID, repo_id), encoding="utf-8", newline="\n")
     api = HfApi()
     api.create_repo(repo_id, repo_type="dataset", private=True, exist_ok=True)
     api.upload_folder(folder_path=str(out), repo_id=repo_id, repo_type="dataset",
-                      commit_message="IdiomBench: curated examples and run 1's mined matches (#53)")
+                      commit_message=message)
     print("  pushed %s to https://huggingface.co/datasets/%s (private)" % (out, repo_id))
 
 
@@ -485,13 +608,21 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--workers", type=int, default=8)
+    b.add_argument("--rules-root", default=str(paths.RULES),
+                   help="the rule runs to scan with; default the ones in dataset/python/rules")
+    b.add_argument("--run", type=int, choices=(1, 3), default=3,
+                   help="where data/interim's tables come from: 1 for the pilot, 3 for the corpus")
+    sub.add_parser("finish")
     p = sub.add_parser("push")
     p.add_argument("repo_id")
+    p.add_argument("--message", default="IdiomBench", help="the Hub commit message")
     a = ap.parse_args(argv)
     if a.cmd == "build":
-        print(json.dumps(build(workers=a.workers), indent=1))
+        print(json.dumps(build(workers=a.workers, rules=Path(a.rules_root), run=a.run), indent=1))
+    elif a.cmd == "finish":
+        print(json.dumps(finish(), indent=1))
     else:
-        push(a.repo_id)
+        push(a.repo_id, message=a.message)
     return 0
 
 
