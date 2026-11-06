@@ -119,13 +119,26 @@ def declared_requires_python(text: str) -> str | None:
     return value
 
 
-def git(cwd: Path | None, *args: str, timeout: int = 1800) -> str:
-    cmd = ["git"] + (["-C", str(cwd)] if cwd else []) + list(args)
+# Seconds one git call may take, unless the call names its own; `--timeout`
+# sets it. Thirty minutes covered 1,998 of the corpus's 2,000 repositories.
+# In the other two, `log --numstat -M` over the whole history ran longer:
+# bitwire-it/ipblocklist rewrites lists of millions of lines in its commits,
+# and Jman-Github/Patch-Bundle-Registry has commits of thousands of files for
+# rename detection to pair up. Both were measured alone with a longer limit.
+GIT_TIMEOUT = 1800
+
+
+def git(cwd: Path | None, *args: str, timeout: int | None = None) -> str:
+    # Paths as UTF-8, not quoted: git quotes a non-ASCII path ("caf\303\251.py"),
+    # so it ended in `.py"` and was skipped as not Python (#40). 22 corpus
+    # repositories have such a path in their main line, and at the pins they
+    # hold 2,250 .py files that were lost that way.
+    cmd = ["git", "-c", "core.quotePath=false"] + (["-C", str(cwd)] if cwd else []) + list(args)
     p = subprocess.run(
         cmd,
         capture_output=True,
         text=True,
-        timeout=timeout,
+        timeout=timeout or GIT_TIMEOUT,
         encoding="utf-8",
         errors="replace",
     )
@@ -433,6 +446,7 @@ def purge_incomplete(paths, done: set[str]) -> dict[str, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    global GIT_TIMEOUT
     ap = argparse.ArgumentParser(
         prog="sim_miner.corpus.measure",
         description=__doc__,
@@ -481,7 +495,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repos", type=int, default=0, help="only the first N repos")
     ap.add_argument("--resume", action="store_true",
                     help="append, skipping repositories already measured")
+    ap.add_argument("--timeout", type=int, default=GIT_TIMEOUT,
+                    help="seconds one git call may take")
     args = ap.parse_args(argv)
+    GIT_TIMEOUT = args.timeout
     # Beside the commit table it joins, so a run that names its outputs
     # never writes this one somewhere else.
     args.merged_out = args.merged_out or str(

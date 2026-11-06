@@ -4,12 +4,17 @@ Reuses the clones collect_authorship.py walked, fetches any file contents they
 deferred (content.backfill), then writes every non-merge commit's counts
 (commit_churn.churn). Resumable per repository.
 
-    python -m sim_miner.scripts.collect_churn --manifest FILE --out DIR [--workers 4]
+    python -m sim_miner.scripts.collect_churn --manifest FILE --out DIR [--workers 4] [--timeout 1800]
+
+One git call may take `--timeout` seconds. Thirty minutes covers every corpus
+repository but one: bitwire-it/ipblocklist rewrites lists of millions of lines
+in each commit, and its count was finished alone with a longer limit.
 """
 
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import sys
 import time
@@ -23,13 +28,13 @@ from ..corpus.measure import git
 from .collect_authorship import slug
 
 
-def one(name: str, cache: Path, root: Path) -> tuple[str, int, float]:
+def one(name: str, cache: Path, root: Path, run=git) -> tuple[str, int, float]:
     t0 = time.time()
     dest = cache / slug(name)
     if not (dest / ".git").exists() and not (dest / "HEAD").exists():
         raise FileNotFoundError("no clone at %s; run collect_authorship first" % dest)
-    backfill(dest, git)
-    counts = churn(dest, git)
+    backfill(dest, run)
+    counts = churn(dest, run)
     part = root / "r" / (slug(name) + ".churn.jsonl")
     tmp = part.with_suffix(".tmp")
     with tmp.open("w", encoding="utf-8") as fh:
@@ -44,7 +49,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache", default=str(paths.CACHE))
     ap.add_argument("--out", required=True, help="the output folder, such as data/interim/corpus-authorship")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--timeout", type=int, default=1800, help="seconds one git call may take")
     args = ap.parse_args(argv)
+    run = functools.partial(git, timeout=args.timeout)
 
     root, cache = Path(args.out), Path(args.cache)
     names = [json.loads(l)["full_name"] for l in Path(args.manifest).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -55,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
 
     errors = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(one, n, cache, root): n for n in todo}
+        futures = {pool.submit(one, n, cache, root, run): n for n in todo}
         for i, f in enumerate(as_completed(futures), 1):
             name = futures[f]
             try:
