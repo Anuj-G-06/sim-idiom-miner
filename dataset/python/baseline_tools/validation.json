@@ -1,0 +1,1238 @@
+{
+ "pydocs/3.15": {
+  "annotated": {
+   "vermin_modern_found": [
+    0,
+    10
+   ]
+  },
+  "async-generators": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    7,
+    11
+   ]
+  },
+  "breakpoint": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    2,
+    2
+   ]
+  },
+  "buffer-protocol": {
+   "vermin_modern_found": [
+    2,
+    3
+   ]
+  },
+  "builtin-generics": {
+   "ruff_legacy_found": [
+    1,
+    1
+   ],
+   "vermin_modern_found": [
+    7,
+    7
+   ]
+  },
+  "class-creation-hooks": {
+   "vermin_modern_found": [
+    0,
+    4
+   ]
+  },
+  "comprehension-unpacking": {
+   "ruff_legacy_found": [
+    0,
+    11
+   ],
+   "vermin_modern_found": [
+    0,
+    15
+   ]
+  },
+  "context-vars": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    12
+   ]
+  },
+  "dataclass-transform": {
+   "vermin_modern_found": [
+    9,
+    9
+   ]
+  },
+  "dataclasses": {
+   "ruff_legacy_found": [
+    0,
+    3
+   ],
+   "vermin_modern_found": [
+    0,
+    16
+   ]
+  },
+  "deferred-annotations": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    4
+   ]
+  },
+  "deprecated-decorator": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "dict-union": {
+   "ruff_legacy_found": [
+    0,
+    21
+   ],
+   "vermin_modern_found": [
+    2,
+    25
+   ]
+  },
+  "disjoint-base": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "except-without-parens": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    5
+   ]
+  },
+  "exception-groups": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    22,
+    26
+   ]
+  },
+  "exception-notes": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "explicit-encoding": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "final-qualifier": {
+   "vermin_modern_found": [
+    9,
+    11
+   ]
+  },
+  "frozendict": {
+   "vermin_modern_found": [
+    0,
+    8
+   ]
+  },
+  "fstring": {
+   "ruff_legacy_found": [
+    6,
+    9
+   ],
+   "vermin_modern_found": [
+    30,
+    30
+   ]
+  },
+  "fstring-grammar": {
+   "ruff_legacy_found": [
+    0,
+    3
+   ],
+   "vermin_modern_found": [
+    0,
+    7
+   ]
+  },
+  "lazy-imports": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    0,
+    23
+   ]
+  },
+  "literal-string": {
+   "vermin_modern_found": [
+    2,
+    21
+   ]
+  },
+  "literal-types": {
+   "vermin_modern_found": [
+    5,
+    18
+   ]
+  },
+  "numeric-underscores": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "override-decorator": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "param-spec": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    3,
+    16
+   ]
+  },
+  "pattern-matching": {
+   "vermin_modern_found": [
+    17,
+    17
+   ]
+  },
+  "positional-only-params": {
+   "vermin_modern_found": [
+    5,
+    5
+   ]
+  },
+  "protocol": {
+   "ruff_legacy_found": [
+    0,
+    4
+   ],
+   "vermin_modern_found": [
+    12,
+    31
+   ]
+  },
+  "readonly-items": {
+   "vermin_modern_found": [
+    0,
+    20
+   ]
+  },
+  "required-notrequired": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    18
+   ]
+  },
+  "self-type": {
+   "ruff_legacy_found": [
+    4,
+    8
+   ],
+   "vermin_modern_found": [
+    6,
+    16
+   ]
+  },
+  "sentinel": {
+   "ruff_legacy_found": [
+    0,
+    3
+   ],
+   "vermin_modern_found": [
+    0,
+    6
+   ]
+  },
+  "str-affix-removal": {
+   "ruff_legacy_found": [
+    2,
+    4
+   ],
+   "vermin_modern_found": [
+    1,
+    6
+   ]
+  },
+  "tarfile-filter": {
+   "vermin_modern_found": [
+    0,
+    6
+   ]
+  },
+  "template-strings": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    31
+   ]
+  },
+  "type-alias": {
+   "ruff_legacy_found": [
+    0,
+    4
+   ],
+   "vermin_modern_found": [
+    0,
+    7
+   ]
+  },
+  "type-form": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    19
+   ]
+  },
+  "type-guard": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    5
+   ]
+  },
+  "type-hints": {
+   "ruff_legacy_found": [
+    4,
+    10
+   ],
+   "vermin_modern_found": [
+    65,
+    66
+   ]
+  },
+  "type-is": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    0,
+    9
+   ]
+  },
+  "type-param-defaults": {
+   "vermin_modern_found": [
+    0,
+    20
+   ]
+  },
+  "type-param-syntax": {
+   "ruff_legacy_found": [
+    3,
+    4
+   ],
+   "vermin_modern_found": [
+    8,
+    32
+   ]
+  },
+  "typed-dict": {
+   "vermin_modern_found": [
+    1,
+    15
+   ]
+  },
+  "typed-kwargs": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    0,
+    15
+   ]
+  },
+  "typeddict-extra-items": {
+   "vermin_modern_found": [
+    0,
+    18
+   ]
+  },
+  "union-syntax": {
+   "vermin_modern_found": [
+    0,
+    10
+   ]
+  },
+  "variable-annotations": {
+   "ruff_legacy_found": [
+    0,
+    3
+   ],
+   "vermin_modern_found": [
+    25,
+    25
+   ]
+  },
+  "variadic-generics": {
+   "ruff_legacy_found": [
+    0,
+    2
+   ],
+   "vermin_modern_found": [
+    2,
+    45
+   ]
+  },
+  "walrus": {
+   "ruff_legacy_found": [
+    0,
+    15
+   ],
+   "vermin_modern_found": [
+    34,
+    34
+   ]
+  },
+  "zoneinfo": {
+   "vermin_modern_found": [
+    0,
+    9
+   ]
+  }
+ },
+ "pyupgrade_tests/3.15": {
+  "builtin-generics": {
+   "ruff_legacy_found": [
+    6,
+    6
+   ],
+   "vermin_modern_found": [
+    6,
+    6
+   ],
+   "vermin_false_alarm": [
+    0,
+    3
+   ],
+   "ruff_false_alarm": [
+    1,
+    3
+   ]
+  },
+  "comprehension-unpacking": {
+   "ruff_legacy_found": [
+    0,
+    18
+   ],
+   "vermin_modern_found": [
+    0,
+    18
+   ],
+   "vermin_false_alarm": [
+    0,
+    10
+   ],
+   "ruff_false_alarm": [
+    0,
+    10
+   ]
+  },
+  "deferred-annotations": {
+   "ruff_legacy_found": [
+    18,
+    27
+   ],
+   "vermin_modern_found": [
+    0,
+    27
+   ],
+   "vermin_false_alarm": [
+    0,
+    17
+   ],
+   "ruff_false_alarm": [
+    1,
+    17
+   ]
+  },
+  "explicit-encoding": {
+   "ruff_legacy_found": [
+    0,
+    3
+   ],
+   "vermin_modern_found": [
+    0,
+    3
+   ],
+   "vermin_false_alarm": [
+    0,
+    5
+   ],
+   "ruff_false_alarm": [
+    2,
+    5
+   ]
+  },
+  "fstring": {
+   "ruff_legacy_found": [
+    15,
+    18
+   ],
+   "vermin_modern_found": [
+    18,
+    18
+   ],
+   "vermin_false_alarm": [
+    0,
+    21
+   ],
+   "ruff_false_alarm": [
+    7,
+    21
+   ]
+  },
+  "lazy-imports": {
+   "ruff_legacy_found": [
+    0,
+    4
+   ],
+   "vermin_modern_found": [
+    0,
+    4
+   ],
+   "vermin_false_alarm": [
+    0,
+    3
+   ],
+   "ruff_false_alarm": [
+    0,
+    3
+   ]
+  },
+  "sentinel": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ],
+   "vermin_false_alarm": [
+    0,
+    3
+   ],
+   "ruff_false_alarm": [
+    0,
+    3
+   ]
+  },
+  "str-affix-removal": {
+   "ruff_legacy_found": [
+    6,
+    8
+   ],
+   "vermin_modern_found": [
+    0,
+    8
+   ],
+   "vermin_false_alarm": [
+    0,
+    5
+   ],
+   "ruff_false_alarm": [
+    0,
+    5
+   ]
+  },
+  "type-param-defaults": {
+   "ruff_legacy_found": [
+    6,
+    6
+   ],
+   "vermin_modern_found": [
+    0,
+    6
+   ],
+   "vermin_false_alarm": [
+    0,
+    2
+   ],
+   "ruff_false_alarm": [
+    1,
+    2
+   ]
+  },
+  "typed-dict": {
+   "ruff_legacy_found": [
+    12,
+    12
+   ],
+   "vermin_modern_found": [
+    8,
+    12
+   ],
+   "vermin_false_alarm": [
+    11,
+    12
+   ],
+   "ruff_false_alarm": [
+    4,
+    12
+   ]
+  },
+  "union-syntax": {
+   "ruff_legacy_found": [
+    19,
+    19
+   ],
+   "vermin_modern_found": [
+    0,
+    19
+   ],
+   "vermin_false_alarm": [
+    0,
+    5
+   ],
+   "ruff_false_alarm": [
+    5,
+    5
+   ]
+  },
+  "variadic-generics": {
+   "ruff_legacy_found": [
+    3,
+    3
+   ],
+   "vermin_modern_found": [
+    2,
+    3
+   ],
+   "vermin_false_alarm": [
+    1,
+    3
+   ],
+   "ruff_false_alarm": [
+    0,
+    3
+   ]
+  }
+ },
+ "ruff_tests/3.15": {
+  "comprehension-unpacking": {
+   "vermin_modern_found": [
+    0,
+    4
+   ]
+  },
+  "context-vars": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "dataclasses": {
+   "vermin_modern_found": [
+    2,
+    6
+   ]
+  },
+  "except-without-parens": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "exception-groups": {
+   "vermin_modern_found": [
+    2,
+    4
+   ]
+  },
+  "fstring-grammar": {
+   "vermin_modern_found": [
+    0,
+    4
+   ],
+   "vermin_false_alarm": [
+    0,
+    3
+   ],
+   "ruff_false_alarm": [
+    0,
+    3
+   ]
+  },
+  "lazy-imports": {
+   "vermin_modern_found": [
+    0,
+    4
+   ],
+   "vermin_false_alarm": [
+    0,
+    1
+   ],
+   "ruff_false_alarm": [
+    0,
+    1
+   ]
+  },
+  "literal-types": {
+   "vermin_modern_found": [
+    1,
+    3
+   ]
+  },
+  "pattern-matching": {
+   "vermin_modern_found": [
+    0,
+    24
+   ],
+   "vermin_false_alarm": [
+    0,
+    4
+   ],
+   "ruff_false_alarm": [
+    0,
+    4
+   ]
+  },
+  "positional-only-params": {
+   "vermin_modern_found": [
+    0,
+    3
+   ]
+  },
+  "template-strings": {
+   "vermin_modern_found": [
+    0,
+    4
+   ]
+  },
+  "type-param-defaults": {
+   "vermin_modern_found": [
+    0,
+    8
+   ]
+  },
+  "type-param-syntax": {
+   "vermin_modern_found": [
+    0,
+    14
+   ],
+   "vermin_false_alarm": [
+    0,
+    1
+   ],
+   "ruff_false_alarm": [
+    0,
+    1
+   ]
+  },
+  "variadic-generics": {
+   "vermin_modern_found": [
+    0,
+    9
+   ],
+   "vermin_false_alarm": [
+    0,
+    1
+   ],
+   "ruff_false_alarm": [
+    0,
+    1
+   ]
+  },
+  "walrus": {
+   "vermin_modern_found": [
+    37,
+    37
+   ]
+  }
+ },
+ "typing_tests/3.15": {
+  "annotated": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "builtin-generics": {
+   "vermin_modern_found": [
+    2,
+    2
+   ]
+  },
+  "dataclass-transform": {
+   "vermin_modern_found": [
+    5,
+    5
+   ]
+  },
+  "dataclasses": {
+   "vermin_modern_found": [
+    10,
+    10
+   ]
+  },
+  "deprecated-decorator": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "disjoint-base": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "final-qualifier": {
+   "vermin_modern_found": [
+    4,
+    4
+   ]
+  },
+  "literal-string": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "literal-types": {
+   "vermin_modern_found": [
+    3,
+    3
+   ]
+  },
+  "override-decorator": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "param-spec": {
+   "vermin_modern_found": [
+    5,
+    5
+   ]
+  },
+  "protocol": {
+   "vermin_modern_found": [
+    12,
+    12
+   ]
+  },
+  "readonly-items": {
+   "vermin_modern_found": [
+    0,
+    5
+   ]
+  },
+  "required-notrequired": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "self-type": {
+   "vermin_modern_found": [
+    5,
+    5
+   ]
+  },
+  "sentinel": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "type-alias": {
+   "vermin_modern_found": [
+    2,
+    2
+   ]
+  },
+  "type-form": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "type-guard": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "type-hints": {
+   "vermin_modern_found": [
+    23,
+    25
+   ]
+  },
+  "type-is": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "type-param-defaults": {
+   "vermin_modern_found": [
+    0,
+    3
+   ]
+  },
+  "type-param-syntax": {
+   "vermin_modern_found": [
+    3,
+    6
+   ]
+  },
+  "typed-dict": {
+   "vermin_modern_found": [
+    6,
+    6
+   ]
+  },
+  "typed-kwargs": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "typeddict-extra-items": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "variadic-generics": {
+   "vermin_modern_found": [
+    8,
+    9
+   ]
+  }
+ },
+ "cpython_tests/3.15": {
+  "async-generators": {
+   "vermin_modern_found": [
+    2,
+    3
+   ]
+  },
+  "breakpoint": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "class-creation-hooks": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "context-vars": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "dataclasses": {
+   "vermin_modern_found": [
+    15,
+    15
+   ]
+  },
+  "dict-union": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "exception-notes": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "frozendict": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "numeric-underscores": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "tarfile-filter": {
+   "vermin_modern_found": [
+    0,
+    2
+   ]
+  },
+  "zoneinfo": {
+   "vermin_modern_found": [
+    1,
+    5
+   ]
+  }
+ },
+ "synthetic_tests/3.15": {
+  "annotated": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "buffer-protocol": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "dataclass-transform": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "deferred-annotations": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "deprecated-decorator": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "final-qualifier": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "literal-string": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "override-decorator": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "param-spec": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "protocol": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "readonly-items": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "required-notrequired": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "self-type": {
+   "ruff_legacy_found": [
+    1,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "type-alias": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "type-guard": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "type-hints": {
+   "ruff_legacy_found": [
+    1,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "type-is": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "type-param-defaults": {
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "type-param-syntax": {
+   "ruff_legacy_found": [
+    1,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "typed-dict": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "typed-kwargs": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "union-syntax": {
+   "ruff_legacy_found": [
+    1,
+    1
+   ],
+   "vermin_modern_found": [
+    0,
+    1
+   ]
+  },
+  "variable-annotations": {
+   "ruff_legacy_found": [
+    0,
+    1
+   ],
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  },
+  "variadic-generics": {
+   "vermin_modern_found": [
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -44,7 +44,7 @@ over-matching rule, not against a blind spot all runs share.
 
 - The tools are pinned to Ruff 0.17.2, pyupgrade 3.21.2 and vermin 1.6.0.
 - Their maps to idioms were measured on the curated examples first, in
-  `dataset/python/baselines/validation.json`.
+  `dataset/python/baseline_tools/validation.json`.
 - On mined code there are no labels, so tools and rules are compared by agreement, never scored
   for accuracy.
 
