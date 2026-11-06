@@ -15,8 +15,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import random
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -297,6 +299,18 @@ def _acquire_one(w: dict) -> dict:
         dest = old  # cloned before under its earlier name
     t = time.time()
     try:
+        if not (dest / ".git").exists():
+            # One full clone, rather than measure.clone's blobless one followed by a refetch that
+            # downloads the history a second time. --no-checkout and core.bare as measure.clone.
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                git(None, "clone", "--quiet", "--no-checkout", "https://github.com/%s.git" % name, str(dest),
+                    timeout=4 * 3600)
+                git(dest, "config", "core.bare", "true")
+            except Exception:
+                # a clone cut short would pass for a finished one on the next run
+                shutil.rmtree(dest, onerror=lambda f, p, _: (os.chmod(p, stat.S_IWRITE), f(p)))
+                raise
         sha = clone(name, dest, w["commit_sha"])
         backfill(dest, git)
         ok = sha == w["commit_sha"] and not _still_partial(dest)
