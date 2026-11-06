@@ -83,6 +83,12 @@ Instances are credited to authors in two ways, each used where it fits:
 - **Flow:** what a commit writes. A commit is credited with the instances of each (PEP, form) that
   it adds to a file, the rise in that file's count from its previous version. This is the reading
   for H2.6, which is about what commits write.
+  - A version's count is the median over the runs that have a rule for that idiom and form.
+  - A version the scan has no row for has an unknown count, and no rise is credited across it.
+  - A file renamed in starts from what the old path held, so a move is credited only with what it
+    changes. History is read with git's rename detection.
+  - A merge on the main line is credited to the merged commits that changed the file, or marked
+    `mixed` when their labels disagree.
 - **Stock:** who holds the code now. An instance present at the pin belongs to the last commit
   that changed its lines (`git blame` on the matched span). This is the user's rule of
   5 November: "if that area is edited in next commit by a different person then it would be
@@ -144,3 +150,6 @@ Overview first, detail after. The chart forms follow run 1's notebooks and the d
 - **The floor a project really runs on.** Declared floors can lag, and few projects are allowed
   the 3.14 and 3.15 PEPs yet.
 - **Undeclared AI.** Unknown commits are unknown. The tier 3 fill is an estimate with a band.
+- **Moves git does not see.** A file moved and heavily changed in one commit falls below git's
+  rename similarity and reads as deleted and added, so that commit is credited in the flow with
+  everything the file holds.
