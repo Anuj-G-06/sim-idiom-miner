@@ -95,6 +95,39 @@ The same check found three names the loose rule had been catching, now listed ex
 - `Copilot Autofix powered by AI`, GitHub's code-scanning fixer;
 - `Gemini 2.5 Pro` and `Gemini 2.5 Flash`, from Robbes et al. Table 1.
 
+**Amended on 5 November 2026, after frequency discovery (E9) and before any model was trained.**
+Discovery over the pilot and run 2 listed 861 identities and trailer lines that recur in three or
+more repositories, first appear after 29 June 2021, and that the catalogue missed. Most belong to
+people who contribute to many projects. An entry joined only when the identity itself names an AI
+coding product or vendor.
+
+- **E-mails:**
+  - `noreply@openai.com`, the Codex CLI (37 repositories, 1,538 commits);
+  - `noreply@moonshot.cn` (Kimi Code);
+  - `noreply@commandcode.ai` (Command Code);
+  - `noreply@codebuff.com` (Codebuff);
+  - `omx@oh-my-codex.dev` (oh-my-codex);
+  - `github@multica.ai` (Multica);
+  - `noreply@paperclip.ing` (Paperclip);
+  - `yesreply@happy.engineering` (Happy, a client for Claude Code and Codex).
+- **Accounts:**
+  - `coderabbitai`, the account's real login, where Robbes et al. list `coderabbit`;
+  - `greptile-apps`, `codeflash-ai`, `ellipsis-dev` and `cubic-dev-ai`.
+- **Lines:** `Assisted-by: OpenAI Codex` and `Assisted-by: Claude`.
+- **A new bot:** `autofix-ci` joins the rule-based fixers. It applies formatters such as ruff and
+  pyupgrade, which modernise idioms, so its commits are not a person's.
+
+**Seen and not added:**
+
+- **A structured trailer template** (`Confidence:`, `Scope-risk:`, `Directive:`, `Tested:`), in
+  12 repositories with 4,375 of its commits in one. It travels with agent commits, but no tool
+  documents it as its mark.
+- **Identities that could be a person or a company account** without naming a coding tool, for
+  example `Aiden <aiden@weco.ai>`, `Isaac <no-reply@databricks.com>` and
+  `PR Bot <pr-bot@minimaxi.com>`.
+
+The full list is `data/processed/authorship/discover.csv`.
+
 **Where a mark can be:**
 
 - **A `Co-authored-by:` trailer** whose name or email is in the catalogue, for example

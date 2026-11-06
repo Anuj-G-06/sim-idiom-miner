@@ -68,6 +68,27 @@ def test_exact_tool_names_still_match():
     assert label(_row(coauthors=["Claude <claude@zfs.local>"]), P)["entry"] == "Claude"
 
 
+@pytest.mark.parametrize("row, entry", [
+    # added 2026-11-05 from frequency discovery across the pilot and run 2 (docs/09, E9)
+    (_row(coauthors=["Codex gpt-6-astra <noreply@openai.com>"]), "noreply@openai.com"),
+    (_row(coauthors=["coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>"]), "coderabbitai"),
+    (_row(coauthors=["greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>"]), "greptile-apps"),
+    (_row(coauthors=["Kimi Code <noreply@moonshot.cn>"]), "noreply@moonshot.cn"),
+    (_row(message="Fix\n\nAssisted-by: OpenAI Codex"), "Assisted-by: OpenAI Codex"),
+])
+def test_marks_added_after_discovery(row, entry):
+    assert label(row, P)["entry"] == entry and label(row, P)["label"] == "declared_ai"
+
+
+def test_autofix_ci_as_coauthor_is_a_bot():
+    row = _row(coauthors=["autofix-ci[bot] <114827586+autofix-ci[bot]@users.noreply.github.com>"])
+    assert label(row, P) == {"label": "bot", "source": "coauthor", "entry": "autofix-ci"}
+
+
+def test_an_unattributed_template_is_not_a_mark():
+    assert label(_row(message="Fix\n\nConfidence: high\nScope-risk: narrow"), P)["label"] == "unknown"
+
+
 def test_a_mark_wins_over_the_date():
     row = _row(when="2019-01-01", coauthors=["Claude <noreply@anthropic.com>"])
     assert label(row, P)["label"] == "declared_ai"

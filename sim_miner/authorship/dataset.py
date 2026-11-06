@@ -48,6 +48,13 @@ AGENT_OF = {
     "codegen-sh": "Codegen", "codegen-bot/": "Codegen", "coderabbit": "CodeRabbit", "gru-agent": "Gru",
     "gru/": "Gru", "Kilo Code": "Kilo Code", "open-swe": "Open SWE", "open-swe/": "Open SWE",
     "sweep-ai": "Sweep", "sweep/": "Sweep",
+    # added 2026-11-05 by frequency discovery (docs/09, E9)
+    "Assisted-by: OpenAI Codex": "Codex", "Assisted-by: Claude": "Claude Code",
+    "omx@oh-my-codex.dev": "Codex", "yesreply@happy.engineering": "Happy",
+    "noreply@moonshot.cn": "Kimi Code", "noreply@commandcode.ai": "Command Code", "noreply@codebuff.com": "Codebuff",
+    "github@multica.ai": "Multica", "noreply@paperclip.ing": "Paperclip",
+    "coderabbitai": "CodeRabbit", "greptile-apps": "Greptile", "codeflash-ai": "Codeflash",
+    "ellipsis-dev": "Ellipsis", "cubic-dev-ai": "cubic",
 }
 
 PLAUSIBLE_FROM = pd.Timestamp("1995-01-01")
