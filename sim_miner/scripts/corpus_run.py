@@ -3,7 +3,9 @@
     python -m sim_miner.scripts.corpus_run enumerate             # the whole population, every page
     python -m sim_miner.scripts.corpus_run draw                  # licence rule, seeded proportional draw
     python -m sim_miner.scripts.corpus_run pin                   # resolve each drawn repo's HEAD, one day
+    python -m sim_miner.scripts.corpus_run repin                 # move pins a force-push removed
     python -m sim_miner.scripts.corpus_run acquire --workers 4   # clone at the pin, then every blob
+    python -m sim_miner.scripts.corpus_run verify --workers 8    # each clone whole, at its pin
 
 Everything is written to data/raw/corpus/ as it is decided. pin and acquire skip what is already
 done, so an interrupted run resumes. Searches keep to GitHub's 30 a minute; pins are read 50 to a
@@ -281,6 +283,39 @@ def pin() -> int:
     return 0
 
 
+def repin() -> int:
+    """Move a pin whose commit has left GitHub to the repository's current HEAD, on the pin day.
+
+    GitHub answers "not our ref" when a pinned commit is no longer reachable, which a force-push
+    after the pin causes. The repository stays in the corpus, as drawn; only its pin moves, and
+    the old one is kept as `repinned_from`.
+    """
+    last: dict[str, dict] = {}
+    for r in _read_jsonl(OUT / "acquired.jsonl"):
+        last[r["full_name"]] = r
+    gone = sorted(k for k, r in last.items() if not r["ok"] and "not our ref" in (r.get("error") or ""))
+    if not gone:
+        _log("no vanished pins")
+        return 0
+    walked = _read_jsonl(OUT / "walked.jsonl")
+    by_name = {w["full_name"]: w for w in walked if w["verdict"] == "pinned"}
+    snapshot = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for name, now in zip(gone, _lookup([by_name[n]["now_name"] for n in gone])):
+        w = by_name[name]
+        if not now or not now.get("defaultBranchRef"):
+            _log(f"{name}: unreachable now, left as it is")
+            continue
+        sha = now["defaultBranchRef"]["target"]["oid"]
+        if sha == w["commit_sha"]:
+            _log(f"{name}: still at its pin on GitHub, so the failure was local; pin kept")
+            continue
+        w.update(repinned_from=w["commit_sha"], commit_sha=sha, snapshot_date=snapshot)
+        _log(f"{name}: {w['repinned_from'][:10]} -> {sha[:10]}")
+    _write_jsonl(OUT / "walked.jsonl", walked)
+    _write_jsonl(OUT / "manifest.jsonl", [w for w in walked if w["verdict"] == "pinned"])
+    return 0
+
+
 # ---- acquire ----------------------------------------------------------------------------------
 
 
@@ -295,11 +330,15 @@ def _acquire_one(w: dict) -> dict:
                 "error": f"stopped: {free:.0f} GB free", "seconds": 0}
     dest = paths.CACHE / name.replace("/", "__")
     old = paths.CACHE / w["full_name"].replace("/", "__")
-    if not (dest / ".git").exists() and (old / ".git").exists():
+    if not _is_repo(dest) and _is_repo(old):
         dest = old  # cloned before under its earlier name
     t = time.time()
     try:
-        if not (dest / ".git").exists():
+        if dest.exists() and not _is_repo(dest):
+            # A clone killed part-way leaves a .git folder git does not accept. Taken for a clone,
+            # it sent every command up to the enclosing repository (6 November): remove it.
+            shutil.rmtree(dest, onerror=lambda f, p, _: (os.chmod(p, stat.S_IWRITE), f(p)))
+        if not dest.exists():
             # One full clone, rather than measure.clone's blobless one followed by a refetch that
             # downloads the history a second time. --no-checkout and core.bare as measure.clone.
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -321,18 +360,36 @@ def _acquire_one(w: dict) -> dict:
                 "error": str(e)[:300], "seconds": round(time.time() - t)}
 
 
-def _still_partial(dest: Path) -> bool:
-    """True while the blob filter or the backfill's pending flag is set (content.backfill)."""
+def _is_repo(dest: Path) -> bool:
+    """True when git itself takes dest/.git as a repository, not merely when the folder exists."""
+    if not (dest / ".git").is_dir():
+        return False
     try:
-        git(dest, "config", "--get-regexp", "remote.origin.partialclonefilter|sim.backfill", timeout=60)
-        return True
+        found = git(dest, "rev-parse", "--absolute-git-dir", timeout=60).strip()
     except RuntimeError:
-        return False  # git exits 1 when no key matches: a full clone
+        return False
+    return Path(found).resolve() == (dest / ".git").resolve()
+
+
+def _still_partial(dest: Path) -> bool:
+    """True while the blob filter or the backfill's pending flag is set (content.backfill).
+
+    git exits 1 when no key matches, which is a full clone. Any other failure is an error, not a
+    clean answer: on 6 November four clones passed as full because a failed check read as "no".
+    """
+    p = subprocess.run(["git", "-C", str(dest), "config", "--get-regexp",
+                        "remote.origin.partialclonefilter|sim.backfill"], capture_output=True, text=True)
+    if p.returncode == 0:
+        return True
+    if p.returncode == 1 and not p.stderr.strip():
+        return False
+    raise RuntimeError("git config check failed in %s: %s" % (dest, p.stderr[:200]))
 
 
 def acquire(workers: int) -> int:
     manifest = _read_jsonl(OUT / "manifest.jsonl")
-    done = {r["full_name"] for r in _read_jsonl(OUT / "acquired.jsonl") if r["ok"]}
+    last = {r["full_name"]: r for r in _read_jsonl(OUT / "acquired.jsonl")}  # the latest record wins
+    done = {k for k, r in last.items() if r["ok"]}
     todo = [w for w in manifest if w["full_name"] not in done]
     _log(f"{len(done)} already acquired, {len(todo)} to go")
     with ThreadPoolExecutor(workers) as pool, (OUT / "acquired.jsonl").open("a", encoding="utf-8") as fh:
@@ -343,15 +400,47 @@ def acquire(workers: int) -> int:
             fh.flush()
             if n % 25 == 0 or not r["ok"]:
                 _log(f"{n}/{len(todo)} {r['now_name']}: {'ok' if r['ok'] else r['error']}")
-    rows = _read_jsonl(OUT / "acquired.jsonl")
-    ok = {r["full_name"] for r in rows if r["ok"]}
-    _log(f"{len(ok)} of {len(manifest)} acquired")
+    last = {r["full_name"]: r for r in _read_jsonl(OUT / "acquired.jsonl")}
+    _log(f"{sum(r['ok'] for r in last.values())} of {len(manifest)} acquired")
     return 0
 
 
+def _verify_one(w: dict) -> dict:
+    dest = paths.CACHE / w["now_name"].replace("/", "__")
+    row = {"full_name": w["full_name"], "path": str(dest)}
+    if not _is_repo(dest):
+        return {**row, "ok": False, "error": "not a repository"}
+    head = git(dest, "rev-parse", "HEAD", timeout=60).strip()
+    missing = sum(1 for line in git(dest, "rev-list", "--objects", "--missing=print", w["commit_sha"],
+                                    timeout=4 * 3600).splitlines() if line.startswith("?"))
+    ok = head == w["commit_sha"] and not _still_partial(dest) and missing == 0
+    return {**row, "ok": ok, "head": head, "missing_objects": missing,
+            "error": None if ok else "head %s, %d missing objects" % (head[:10], missing)}
+
+
+def verify(workers: int) -> int:
+    """Every pinned repository: a repository git accepts, at its pin, with every object of its history."""
+    manifest = _read_jsonl(OUT / "manifest.jsonl")
+    rows = []
+    with ThreadPoolExecutor(workers) as pool:
+        for n, r in enumerate(as_completed([pool.submit(_verify_one, w) for w in manifest]), 1):
+            rows.append(r.result())
+            if not rows[-1]["ok"]:
+                _log(f"FAILED {rows[-1]['full_name']}: {rows[-1]['error']}")
+            if n % 250 == 0:
+                _log(f"{n}/{len(manifest)} checked")
+    _write_jsonl(OUT / "verified.jsonl", sorted(rows, key=lambda r: r["full_name"]))
+    bad = [r for r in rows if not r["ok"]]
+    _log(f"{len(rows) - len(bad)} of {len(rows)} complete at their pins; {len(bad)} not")
+    return 1 if bad else 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    # git must never look above a clone's folder for a repository: a broken clone would otherwise
+    # be read, fetched into and moved as the repository that holds the data folder.
+    os.environ["GIT_CEILING_DIRECTORIES"] = str(paths.CACHE.resolve())
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["enumerate", "draw", "pin", "acquire"])
+    ap.add_argument("stage", choices=["enumerate", "draw", "pin", "repin", "acquire", "verify"])
     ap.add_argument("--size", type=int, default=SIZE)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--workers", type=int, default=4)
@@ -363,6 +452,10 @@ def main(argv: list[str] | None = None) -> int:
         return draw(a.size, a.seed)
     if a.stage == "pin":
         return pin()
+    if a.stage == "repin":
+        return repin()
+    if a.stage == "verify":
+        return verify(a.workers)
     return acquire(a.workers)
 
 

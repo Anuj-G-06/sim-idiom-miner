@@ -192,3 +192,42 @@ again.
 - **"Pushed since 2020" is the last push**, so it shows some activity since 2020, not activity
   throughout.
 - **The frame is a snapshot of one day.** Stars, names and licences change after it.
+
+## Result, 6 November 2026: block 1 is done
+
+**Pins.** All 2,000 drawn repositories were pinned on 6 November, between 06:53 and 06:55 UTC.
+Each band's draws came from the first repositories of its shuffle, and nothing was skipped: no
+repository was unreachable, none had changed licence, and none was a renamed copy of another.
+
+**Download.** All 2,000 are cloned with full history and every file version: 161 GB in
+`data/external/repos/`. 162 clones made for runs 1 and 2 were reused. `corpus_run verify` then
+checked each one separately:
+
+- git accepts the folder as a repository;
+- its HEAD is its pin;
+- no clone setting is left part-way;
+- no object reachable from the pin is missing.
+
+All 2,000 pass.
+
+**Two faults, found and fixed during the download.** Neither changed what was drawn.
+
+- **Half-made clones read as finished ones.** Pausing the download cut three clones short. That
+  left `.git` folders that git does not accept as repositories. The resume took them for
+  finished clones, and git, finding no repository there, searched upwards into this repository.
+  The pin fetch failed there before anything was written; this repository's settings and HEAD
+  were checked and are unchanged. Two fixes:
+  - `acquire` now removes a folder git does not accept, and clones it again;
+  - the corpus stages run with `GIT_CEILING_DIRECTORIES`, so git cannot look above a clone.
+- **A check that read errors as "no".** Five reused clones passed the download's own check:
+  - four still configured as blob-filtered, though every object was present;
+  - one, huggingface/trl, missing 13 objects.
+  The check had taken any git error for "no filter". `verify` caught all five, and they were
+  cloned again from scratch.
+
+**Manifests.** The pins are in `data/external/corpus-manifest.jsonl`, the file `measure` and
+the collectors read by default. Run 1's moved to `data/external/pilot-manifest.jsonl`.
+
+**Old clones deleted.** The 1,351 clones from runs 1 and 2 that are not in the corpus (113 GB)
+were deleted. Both runs' pins are kept, so any of them can be cloned again exactly:
+`data/external/pilot-manifest.jsonl` and `data/archive/corpus-manifest-run2.jsonl`.
