@@ -164,9 +164,38 @@ def _scan(job) -> tuple[str, int, list[dict]]:
     return full_name, parts, rows
 
 
-def _jobs(files: Path, cache: str, skip: set[str], config: Path):
+def _window(name: str, pairs: list, commits: Path, spans: dict, since: float) -> list:
+    """The versions a window starting at `since` needs: every version committed from then on, and
+    each path's last version before it, which is the state the window opens with.
+
+    Earlier versions cannot change anything inside the window: a version stands until the path's
+    next one (profile.timeline.rebuild), and a version with no scan row reads as no matches.
+    """
+    from ..profile.run import read  # noqa: PLC0415
+
+    rows = read(commits, spans.get(name, []))
+    when = {r["commit_sha"]: (r["committer_timestamp"], r["commit_order"]) for r in rows}
+    keep, last_before = [], {}
+    for sha, path in pairs:
+        t, order = when.get(sha, (None, -1))
+        if t is not None and t >= since:
+            keep.append((sha, path))
+        elif path not in last_before or order > last_before[path][0]:
+            last_before[path] = (order, sha)
+    keep.extend((sha, path) for path, (_o, sha) in last_before.items())
+    return keep
+
+
+def _jobs(files: Path, cache: str, skip: set[str], config: Path, since: float | None = None):
     """Each repository's versions in jobs of at most CHUNK, tagged with how many it has."""
+    spans = None
+    if since is not None:
+        from ..profile.run import index  # noqa: PLC0415
+
+        spans = index(paths.REPO_COMMITS)
     for name, pairs in _repos(files, skip):
+        if since is not None:
+            pairs = _window(name, pairs, paths.REPO_COMMITS, spans, since)
         parts = -(-len(pairs) // CHUNK)
         for i in range(parts):
             yield name, parts, pairs[i * CHUNK : (i + 1) * CHUNK], cache, config
@@ -221,6 +250,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--resume", action="store_true",
                     help="append, skipping repositories already scanned")
+    ap.add_argument("--since", default=None,
+                    help="YYYY-MM-DD: scan only the versions a window from this date needs (docs/12): "
+                         "those committed from then on, and each path's last version before it")
     args = ap.parse_args(argv)
 
     out = Path(args.out)
@@ -236,7 +268,16 @@ def main(argv: list[str] | None = None) -> int:
     print("  %d rules; %d repositories already scanned" % (n_rules, len(done)), flush=True)
 
     mode = "a" if args.resume else "w"
-    jobs = _jobs(Path(args.files), args.cache, done, config)
+    since = None
+    if args.since:
+        import datetime as _dt  # noqa: PLC0415
+
+        since = _dt.datetime.strptime(args.since, "%Y-%m-%d").replace(tzinfo=_dt.timezone.utc).timestamp()
+    # What was scanned, beside the output: tables over a whole history read a windowed scan as
+    # "no matches" before the window.
+    out.with_name(out.stem + ".scope.json").write_text(
+        json.dumps({"since": args.since, "files": str(args.files)}, indent=1) + "\n", encoding="utf-8")
+    jobs = _jobs(Path(args.files), args.cache, done, config, since)
     pool = None
     if args.workers > 1:
         pool = Pool(args.workers)

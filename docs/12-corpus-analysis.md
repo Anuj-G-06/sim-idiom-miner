@@ -17,6 +17,14 @@ repository had the same chance of being drawn, so no figure is weighted.
 **The window.** Months from January 2020 to the pins. History before 2020 is read only to know
 the state at the window's start.
 
+- `measure` reads every commit, as in run 1.
+- The rule scan (`sim_miner.benchmark.hits --since 2020-01-01`) reads only the file versions the
+  window needs: every version committed from 2020 on, and each path's last version before 2020,
+  which is the state the window opens with.
+- A version stands until the path's next one, so earlier versions cannot change any figure.
+- Tables that span a whole history, such as "ever had an idiom", count only from 2020, and are
+  not used here.
+
 **PEPs.** The 53 idioms of the catalogue (`dataset/python/idioms`), from Python 3.5 to 3.15. A
 PEP is *available* from its release date (`dataset/python/python_releases.json`).
 
