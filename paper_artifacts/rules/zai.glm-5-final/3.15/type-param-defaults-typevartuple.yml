@@ -1,0 +1,11 @@
+id: type-param-defaults-typevartuple
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVarTuple with default parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  pattern: TypeVarTuple($NAME, default=$DEFAULT)

@@ -1,0 +1,370 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: ast_grep
+
+Tool #80: python_tool
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+
+Tool #91: python_tool
+
+Tool #92: python_tool
+
+Tool #93: python_tool
+
+Tool #94: python_tool
+Good, confirmed these are genuine 3.11 syntax errors, now valid in 3.12. Let's verify the 3.12 side works properly with cleaner test code.
+Tool #95: python_tool
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: python_tool
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+Good, no false positives in the `fstring/` idiom, and the comment rule correctly matches modern_02 only. Now let's check backslash rule and multiline rule.
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+All four fstring-grammar rules work well. Now let's examine the type-param-syntax parse trees before writing those rules.
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: evaluate_rules
+
+Tool #113: evaluate_rules
+
+Tool #114: python_tool
+
+Tool #115: ast_grep
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+Both rules work well, matching essentially all generic class/function examples. Now let's write the legacy rules and test them.
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+Matches both legacy_01 and legacy_04 correctly, without matching modern_05/06 (which have type_parameters so excluded). Now let's verify the explicit TypeAlias legacy rule for legacy_03.
+Tool #123: ast_grep
+Good. Now let's finalize all the rules. First, let's write the type-param-syntax rule set.
+Tool #124: add_rule
+
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+
+Tool #128: add_rule
+Now let's add the other new idiom rules: override-decorator, buffer-protocol, typed-kwargs, tarfile-filter, and fstring-grammar. Let's check parse trees for the decorator and Unpack forms first.
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+
+Tool #133: ast_grep
+Both work well. Now let's test the buffer-protocol and tarfile-filter rules.
+Tool #134: ast_grep
+
+Tool #135: ast_grep
+Both work great, covering all three buffer-protocol modern examples. Now let's test tarfile-filter rules.
+Tool #136: ast_grep
+
+Tool #137: ast_grep
+All designed rules work well. Now let's add them.
+Tool #138: add_rule
+
+Tool #139: add_rule
+
+Tool #140: add_rule
+
+Tool #141: add_rule
+
+Tool #142: add_rule
+
+Tool #143: add_rule
+
+Tool #144: add_rule
+
+Tool #145: add_rule
+
+Tool #146: add_rule
+
+Tool #147: add_rule
+Now let's run compile_rules and evaluate_rules for the new idioms to check correctness.
+Tool #148: compile_rules
+
+Tool #149: evaluate_rules
+
+Tool #150: evaluate_rules
+
+Tool #151: evaluate_rules
+
+Tool #152: evaluate_rules
+
+Tool #153: evaluate_rules
+
+Tool #154: evaluate_rules
+
+Tool #155: python_tool
+
+Tool #156: evaluate_rules
+
+Tool #157: evaluate_rules
+
+Tool #158: evaluate_rules
+
+Tool #159: evaluate_rules
+
+Tool #160: file_read
+
+Tool #161: compile_rules
+All 81 rules compile cleanly. Let's do one final comprehensive check with run_rules to confirm there's nothing unexpected breaking across the whole corpus.
+Tool #162: run_rules
+Everything looks healthy across the whole corpus. Here's a summary of the work done.
+Tool #163: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.12 by adding rules for every new idiom introduced this release (all previously had zero rules), and verified via `/pydocs/docs/whatsnew/3.12.rst` that no other existing idiom's grammar/semantics changed, so no `repair`/`supersede`/`delete` actions were needed on the other 71 pre-existing rules.
+
+**New rules added:**
+
+- **type-param-syntax (PEP 695)** – 5 rules:
+  - Modern: `class Foo[T]:`, `def foo[T](...):`, and the `type X = ...` / `type X[T] = ...` statement.
+  - Legacy (3.12): the old `class Foo(Generic[T])` pattern, and the old `X: TypeAlias = ...` pattern (added as a parallel rule rather than moving `type-alias-explicit`, so PEP 613's own idiom still has a matching modern rule for its own example set). The bare-`TypeVar`-used-in-a-plain-function legacy form has no distinct AST shape, so it's intentionally left unmatched (consistent with similar pre-existing gaps, e.g. `type-hints` legacy comments).
+
+- **override-decorator (PEP 698)** – 1 modern-only rule for `@override`/`@typing.override`; no legacy form (nothing in the stdlib did this before).
+
+- **typed-kwargs (PEP 692)** – 1 modern-only rule for `**kwargs: Unpack[SomeTypedDict]`.
+
+- **buffer-protocol (PEP 688)** – 2 modern-only rules: `__buffer__`/`__release_buffer__` method definitions, and `collections.abc.Buffer` used in annotations/`isinstance`/`issubclass`.
+
+- **tarfile-filter (PEP 706)** – 2 modern-only rules: `extract(all)(filter=...)` keyword argument, and `TarFile.extraction_filter` assignment.
+
+- **fstring-grammar (PEP 701)** – 4 modern-only rules for the grammar relaxations (quote reuse, backslashes, comments, multi-line expressions inside `{...}`). Each was confirmed to be a `SyntaxError` under 3.11 and clean (no `ERROR` nodes) under 3.12 before writing the rule.
+
+All rules were validated with `ast_grep`/`run_rules`/`evaluate_rules` against the idiom's own examples (and checked for false positives against other idioms), and `compile_rules` reports all 81 rules as `ok`.## Summary
+
+I brought the rule set up to date for Python 3.12 by adding rules for every new idiom introduced this release (all previously had zero rules), and verified via `/pydocs/docs/whatsnew/3.12.rst` that no other existing idiom's grammar/semantics changed, so no `repair`/`supersede`/`delete` actions were needed on the other 71 pre-existing rules.
+
+**New rules added:**
+
+- **type-param-syntax (PEP 695)** – 5 rules:
+  - Modern: `class Foo[T]:`, `def foo[T](...):`, and the `type X = ...` / `type X[T] = ...` statement.
+  - Legacy (3.12): the old `class Foo(Generic[T])` pattern, and the old `X: TypeAlias = ...` pattern (added as a parallel rule rather than moving `type-alias-explicit`, so PEP 613's own idiom still has a matching modern rule for its own example set). The bare-`TypeVar`-used-in-a-plain-function legacy form has no distinct AST shape, so it's intentionally left unmatched (consistent with similar pre-existing gaps, e.g. `type-hints` legacy comments).
+
+- **override-decorator (PEP 698)** – 1 modern-only rule for `@override`/`@typing.override`; no legacy form (nothing in the stdlib did this before).
+
+- **typed-kwargs (PEP 692)** – 1 modern-only rule for `**kwargs: Unpack[SomeTypedDict]`.
+
+- **buffer-protocol (PEP 688)** – 2 modern-only rules: `__buffer__`/`__release_buffer__` method definitions, and `collections.abc.Buffer` used in annotations/`isinstance`/`issubclass`.
+
+- **tarfile-filter (PEP 706)** – 2 modern-only rules: `extract(all)(filter=...)` keyword argument, and `TarFile.extraction_filter` assignment.
+
+- **fstring-grammar (PEP 701)** – 4 modern-only rules for the grammar relaxations (quote reuse, backslashes, comments, multi-line expressions inside `{...}`). Each was confirmed to be a `SyntaxError` under 3.11 and clean (no `ERROR` nodes) under 3.12 before writing the rule.
+
+All rules were validated with `ast_grep`/`run_rules`/`evaluate_rules` against the idiom's own examples (and checked for false positives against other idioms), and `compile_rules` reports all 81 rules as `ok`.
+
+usage {"inputTokens": 7231945, "outputTokens": 59976, "totalTokens": 7291921}

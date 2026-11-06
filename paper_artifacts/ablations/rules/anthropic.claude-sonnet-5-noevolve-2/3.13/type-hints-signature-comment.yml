@@ -1,0 +1,16 @@
+id: type-hints-signature-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "type comment on a function signature (# type: (int, int) -> int) or per-parameter type comment, replaced by real annotations"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  inside:
+    any:
+      - kind: parameters
+      - kind: function_definition

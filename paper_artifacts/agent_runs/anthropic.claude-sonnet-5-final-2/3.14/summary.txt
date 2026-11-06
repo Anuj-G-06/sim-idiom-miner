@@ -1,0 +1,216 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: python_tool
+
+Tool #21: ast_grep
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: add_rule
+
+Tool #53: add_rule
+
+Tool #54: run_rules
+
+Tool #55: run_rules
+Good, exactly 31 matches (all modern examples, nothing extraneous). Now let's finalize the except-without-parens rules and deferred-annotations rules.
+Tool #56: add_rule
+
+Tool #57: add_rule
+
+Tool #58: run_rules
+
+Tool #59: run_rules
+
+Tool #60: run_rules
+
+Tool #61: run_rules
+
+Tool #62: ast_grep
+Good — that's a legitimate match of the same parenthesized shape (unrelated to exception-groups semantics, just a correct example of the general "except with a parenthesized tuple of types" form). Now let's verify no overreach for the unparenthesized rule across the whole corpus too.
+Tool #63: run_rules
+Good, exactly the 5 in the idiom's own folder. Now let's tackle deferred-annotations.
+Tool #64: ast_grep
+
+Tool #65: ast_grep
+
+Tool #66: ast_grep
+
+Tool #67: add_rule
+
+Tool #68: add_rule
+
+Tool #69: evaluate_rules
+
+Tool #70: evaluate_rules
+
+Tool #71: evaluate_rules
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+Fine, unaffected. Now let's run compile_rules and a broad evaluate_rules to check nothing else broke across the whole set due to grammar updates in 3.14.
+Tool #84: compile_rules
+
+Tool #85: evaluate_rules
+
+Tool #86: file_read
+96 rules now (90 original + 6 new). All saved correctly. Let's do a final compile check.
+Tool #87: compile_rules
+All 96 rules compile cleanly.
+
+## Summary
+
+Python 3.14 introduces exactly three idioms that had no rules yet, because their PEPs are new at this release. I added rules for each, and otherwise left the existing 90 rules untouched since nothing else in the grammar or idiom set changed in a way that affected them.
+
+**Added (new idioms this release):**
+
+- **deferred-annotations (PEP 649/749)**
+  - `deferred-annotations-future-import`: `from __future__ import annotations` — the PEP 563 stringizing opt-in. `modern_from: "3.7"`, `legacy_from: "3.14"` since PEP 649 now makes deferred evaluation the default and supersedes it.
+  - `deferred-annotations-annotate-dunder`: a user-defined `__annotate__(format)` method/function — the new lazy-annotation hook the PEP introduces. `modern_from: "3.14"`, no legacy (brand-new protocol). Two of the four modern examples (plain annotations that merely benefit from deferred evaluation without any distinguishing syntax) are not matched by any rule, since they are syntactically identical to ordinary annotations already covered by type-hints — there is no distinct shape to key on.
+
+- **except-without-parens (PEP 758)**
+  - `except-without-parens-unparenthesized`: `except`/`except*` with two or more comma-separated exception types directly inside the clause (no enclosing tuple) — detected via a direct `,` child of `except_clause`. `modern_from: "3.14"`.
+  - `except-without-parens-parenthesized`: the previously-required `except (A, B, C):` form, matched only when the whole list is one parenthesized tuple (excludes the `as`-clause form, which still mandates parentheses and isn't being replaced). `modern_from: "3.0"`, `legacy_from: "3.14"`.
+
+- **template-strings (PEP 750)**
+  - `template-strings-literal`: a `t`/`T`-prefixed (optionally raw, `rt`/`tr`) string literal, matched on the `string_start` token. `modern_from: "3.14"`; no legacy form, since t-strings are new functionality, not a replacement for anything.
+
+**Verified unaffected:** confirmed via `evaluate_rules`/`run_rules` that tree-sitter's grammar change for `except_clause` didn't break `exception-groups-except-star`, that the new rules don't spuriously match other idioms' examples beyond legitimate shared shapes (e.g. a parenthesized `except*` tuple also showing up under exception-groups), and that `compile_rules` passes for the full set of 96 rules.All 96 rules compile cleanly.
+
+## Summary
+
+Python 3.14 introduces exactly three idioms that had no rules yet, because their PEPs are new at this release. I added rules for each, and otherwise left the existing 90 rules untouched since nothing else in the grammar or idiom set changed in a way that affected them.
+
+**Added (new idioms this release):**
+
+- **deferred-annotations (PEP 649/749)**
+  - `deferred-annotations-future-import`: `from __future__ import annotations` — the PEP 563 stringizing opt-in. `modern_from: "3.7"`, `legacy_from: "3.14"` since PEP 649 now makes deferred evaluation the default and supersedes it.
+  - `deferred-annotations-annotate-dunder`: a user-defined `__annotate__(format)` method/function — the new lazy-annotation hook the PEP introduces. `modern_from: "3.14"`, no legacy (brand-new protocol). Two of the four modern examples (plain annotations that merely benefit from deferred evaluation without any distinguishing syntax) are not matched by any rule, since they are syntactically identical to ordinary annotations already covered by type-hints — there is no distinct shape to key on.
+
+- **except-without-parens (PEP 758)**
+  - `except-without-parens-unparenthesized`: `except`/`except*` with two or more comma-separated exception types directly inside the clause (no enclosing tuple) — detected via a direct `,` child of `except_clause`. `modern_from: "3.14"`.
+  - `except-without-parens-parenthesized`: the previously-required `except (A, B, C):` form, matched only when the whole list is one parenthesized tuple (excludes the `as`-clause form, which still mandates parentheses and isn't being replaced). `modern_from: "3.0"`, `legacy_from: "3.14"`.
+
+- **template-strings (PEP 750)**
+  - `template-strings-literal`: a `t`/`T`-prefixed (optionally raw, `rt`/`tr`) string literal, matched on the `string_start` token. `modern_from: "3.14"`; no legacy form, since t-strings are new functionality, not a replacement for anything.
+
+**Verified unaffected:** confirmed via `evaluate_rules`/`run_rules` that tree-sitter's grammar change for `except_clause` didn't break `exception-groups-except-star`, that the new rules don't spuriously match other idioms' examples beyond legitimate shared shapes (e.g. a parenthesized `except*` tuple also showing up under exception-groups), and that `compile_rules` passes for the full set of 96 rules.
+
+usage {"inputTokens": 5870106, "outputTokens": 36718, "totalTokens": 5906824}

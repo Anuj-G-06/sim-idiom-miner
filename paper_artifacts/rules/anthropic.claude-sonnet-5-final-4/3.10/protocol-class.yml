@@ -1,0 +1,14 @@
+id: protocol-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "class with typing.Protocol (optionally Protocol[T]) as a base class, defining a structural type"
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    regex: \bProtocol\b

@@ -1,0 +1,18 @@
+id: type-param-syntax-brackets
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "type parameter list in square brackets on a class/def (class Foo[T]: / def foo[T](...):) instead of TypeVar+Generic"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: type_parameters
+        pattern: $A
+    - kind: function_definition
+      has:
+        field: type_parameters
+        pattern: $A

@@ -1,0 +1,11 @@
+id: typeguard-generic
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "bare TypeGuard[X] used as a function's return type annotation, marking it as a user-defined type guard"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: generic_type
+  regex: ^TypeGuard\[

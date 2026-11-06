@@ -1,0 +1,22 @@
+id: self-type-legacy
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Legacy TypeVar bound pattern for self types that was replaced by typing.Self
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: identifier
+        pattern: TypeVar
+    - has:
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            kind: identifier
+            pattern: bound

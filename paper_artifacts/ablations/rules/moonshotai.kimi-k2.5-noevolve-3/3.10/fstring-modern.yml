@@ -1,0 +1,11 @@
+id: fstring-modern
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: F-string literal interpolation
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: string
+  regex: ^[frRF]{1,2}['\"]

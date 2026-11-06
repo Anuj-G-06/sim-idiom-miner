@@ -1,0 +1,25 @@
+id: walrus-loop-and-a-half
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: '"while True:" loop whose body immediately breaks based on a value it just assigned ("loop-and-a-half" idiom), replaced by embedding the assignment in the while condition'
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  all:
+    - has:
+        field: condition
+        regex: ^True$
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: if_statement
+          has:
+            field: consequence
+            kind: block
+            has:
+              kind: break_statement

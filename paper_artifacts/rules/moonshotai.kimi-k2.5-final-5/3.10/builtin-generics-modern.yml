@@ -1,0 +1,20 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collection generics in type hints using list[int], dict[str, int], etc.
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        field: function
+        regex: "^(list|dict|set|frozenset|tuple|type|deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$"
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        regex: "^(list|dict|set|frozenset|tuple|type|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match|deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$"

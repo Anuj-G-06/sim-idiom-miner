@@ -1,0 +1,23 @@
+id: param-spec-modern
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Parameter specification variables with ParamSpec and Concatenate
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - pattern: ParamSpec($X)
+    - pattern: $P.args
+    - pattern: $P.kwargs
+    - pattern: Concatenate[$X, $Y]
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^Concatenate$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^Concatenate$"

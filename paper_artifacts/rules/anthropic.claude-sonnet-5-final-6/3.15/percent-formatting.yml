@@ -1,0 +1,18 @@
+id: percent-formatting
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "'%s'-style string formatting via the % operator, replaced by f-strings for literal interpolation"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: binary_operator
+  all:
+    - has:
+        field: left
+        kind: string
+    - has:
+        field: operator
+        regex: "^%$"

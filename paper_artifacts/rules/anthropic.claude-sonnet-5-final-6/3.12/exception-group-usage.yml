@@ -1,0 +1,29 @@
+id: exception-group-usage
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "instantiating, subclassing, or referencing the builtin ExceptionGroup / BaseExceptionGroup to bundle (or check for) multiple unrelated exceptions together"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: "(^|\\.)(ExceptionGroup|BaseExceptionGroup)$"
+    - kind: class_definition
+      has:
+        field: superclasses
+        stopBy: end
+        kind: identifier
+        regex: "^(ExceptionGroup|BaseExceptionGroup)$"
+    - kind: call
+      all:
+        - has:
+            field: function
+            regex: "^isinstance$"
+        - has:
+            kind: identifier
+            stopBy: end
+            regex: "^(ExceptionGroup|BaseExceptionGroup)$"

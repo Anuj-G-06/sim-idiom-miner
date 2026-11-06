@@ -1,0 +1,11 @@
+id: variable-annotations-syntax
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable annotation syntax, e.g. x: int = 5 or x: int"
+  modern_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  pattern: "$VAR: $TYPE"
+  kind: assignment

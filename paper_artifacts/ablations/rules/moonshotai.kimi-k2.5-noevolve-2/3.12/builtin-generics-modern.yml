@@ -1,0 +1,30 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in generic types like list[int]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        any:
+          - regex: "^list$"
+          - regex: "^dict$"
+          - regex: "^set$"
+          - regex: "^frozenset$"
+          - regex: "^tuple$"
+          - regex: "^type$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        any:
+          - regex: "^list$"
+          - regex: "^dict$"
+          - regex: "^set$"
+          - regex: "^frozenset$"
+          - regex: "^tuple$"
+          - regex: "^type$"

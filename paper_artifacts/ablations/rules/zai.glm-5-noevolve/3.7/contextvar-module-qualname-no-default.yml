@@ -1,0 +1,11 @@
+id: contextvar-module-qualname-no-default
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar creation with module qualified name, no default
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: contextvars.ContextVar($NAME)

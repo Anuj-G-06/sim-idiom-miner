@@ -1,0 +1,12 @@
+id: union-syntax-legacy-Union
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: typing.Union[X, Y] union type
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  regex: "Union"

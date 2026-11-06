@@ -1,0 +1,26 @@
+id: required-notrequired
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required and NotRequired type qualifiers
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - kind: subscript
+      any:
+        - has:
+            kind: identifier
+            regex: "^Required$"
+        - has:
+            kind: identifier
+            regex: "^NotRequired$"
+    - kind: subscript
+      has:
+        kind: generic_type
+        has:
+          kind: identifier
+          any:
+            - regex: "^Required$"
+            - regex: "^NotRequired$"

@@ -1,0 +1,180 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: python_tool
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: python_tool
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+Now let's write and test the rule.
+Tool #52: add_rule
+
+Tool #53: run_rules
+Good, this correctly matches all the call-form examples (modern_18 the Self meth example and modern_05/syntax-error example aren't matched, which is correct since they use the bracket syntax that tree-sitter can't parse). Let's check evaluate_rules for this idiom.
+Tool #54: evaluate_rules
+Good — those two unmatched examples are exactly the bracket-syntax forms tree-sitter cannot parse (confirmed ERROR nodes above), so that's expected per instructions. Now let's handle deprecated-decorator (PEP 702), readonly-items (PEP 705), type-is (PEP 742).
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: ast_grep
+
+Tool #62: add_rule
+
+Tool #63: add_rule
+
+Tool #64: add_rule
+
+Tool #65: evaluate_rules
+
+Tool #66: evaluate_rules
+
+Tool #67: evaluate_rules
+All three new rules fully match. Now let's check cross-idiom overbreadth with evaluate_rules full run, and also verify whether other existing rules need updates for 3.13 (e.g., anything superseded this release). Let's run full evaluate_rules.
+Tool #68: evaluate_rules
+
+Tool #69: run_rules
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: compile_rules
+All 88 rules compile cleanly. Let me verify the new rules don't spuriously match unrelated idiom directories broadly (sanity check across all examples), and do a final check of run_rules summary counts.
+Tool #74: run_rules
+These counts match exactly the modern example counts for each new idiom (1, 20, 9, 18 respectively, with the 2 unmatched type-param-defaults examples being unparseable PEP 696 bracket-default syntax). Everything checks out.
+Tool #75: notebook
+## Summary
+
+Python 3.13 introduced four brand-new typing PEPs among the idioms listed, none of which had rules yet (the other 37 idioms were already covered by the existing 84 rules and are unaffected by 3.13's changes). I added one rule for each:
+
+1. **`typevar-default-argument`** (idiom `type-param-defaults`, PEP 696, `modern_from: "3.13"`) — matches `TypeVar`/`ParamSpec`/`TypeVarTuple(..., default=...)` calls. This PEP also adds a `class Foo[T = int]:` bracket-syntax extension to PEP 695's type-parameter syntax; I verified with `--debug-query=cst` that tree-sitter-python still parses that form as an `ERROR` node (even though CPython 3.13 itself executes it fine), so per instructions I did not write a rule matching it — it's noted here instead. The new rule matches 18 of the 20 modern examples (the other 2 use that unparseable bracket form).
+2. **`deprecated-decorator-usage`** (idiom `deprecated-decorator`, PEP 702, `modern_from: "3.13"`) — matches `@deprecated(...)` decorator calls (from `warnings.deprecated`).
+3. **`readonly-item-qualifier`** (idiom `readonly-items`, PEP 705, `modern_from: "3.13"`) — matches `ReadOnly[X]` used as a TypedDict item qualifier.
+4. **`type-is-return`** (idiom `type-is`, PEP 742, `modern_from: "3.13"`) — matches `TypeIs[T]` used as a function's return annotation.
+
+None of these four idioms got a legacy rule: all are purely additive constructs with no equivalent older code shape they replace (confirmed by reading each PEP's own text — e.g. PEP 742 explicitly keeps `TypeGuard` as a distinct, still-idiomatic construct rather than deprecating it in favor of `TypeIs`).
+
+I reviewed the remaining 37 idioms and the existing 84 rules against the 3.13 "What's New" and found no grammar changes, deprecations, or newly-superseding idioms affecting them this release, so no `extend`/`repair`/`supersede`/`delete` actions were needed there.
+
+`compile_rules` passes cleanly on all 88 rules, and `evaluate_rules` confirms the four new rules match all applicable modern examples (minus the two that use syntax tree-sitter can't yet parse) with no unexpected gaps.## Summary
+
+Python 3.13 introduced four brand-new typing PEPs among the idioms listed, none of which had rules yet (the other 37 idioms were already covered by the existing 84 rules and are unaffected by 3.13's changes). I added one rule for each:
+
+1. **`typevar-default-argument`** (idiom `type-param-defaults`, PEP 696, `modern_from: "3.13"`) — matches `TypeVar`/`ParamSpec`/`TypeVarTuple(..., default=...)` calls. This PEP also adds a `class Foo[T = int]:` bracket-syntax extension to PEP 695's type-parameter syntax; I verified with `--debug-query=cst` that tree-sitter-python still parses that form as an `ERROR` node (even though CPython 3.13 itself executes it fine), so per instructions I did not write a rule matching it — it's noted here instead. The new rule matches 18 of the 20 modern examples (the other 2 use that unparseable bracket form).
+2. **`deprecated-decorator-usage`** (idiom `deprecated-decorator`, PEP 702, `modern_from: "3.13"`) — matches `@deprecated(...)` decorator calls (from `warnings.deprecated`).
+3. **`readonly-item-qualifier`** (idiom `readonly-items`, PEP 705, `modern_from: "3.13"`) — matches `ReadOnly[X]` used as a TypedDict item qualifier.
+4. **`type-is-return`** (idiom `type-is`, PEP 742, `modern_from: "3.13"`) — matches `TypeIs[T]` used as a function's return annotation.
+
+None of these four idioms got a legacy rule: all are purely additive constructs with no equivalent older code shape they replace (confirmed by reading each PEP's own text — e.g. PEP 742 explicitly keeps `TypeGuard` as a distinct, still-idiomatic construct rather than deprecating it in favor of `TypeIs`).
+
+I reviewed the remaining 37 idioms and the existing 84 rules against the 3.13 "What's New" and found no grammar changes, deprecations, or newly-superseding idioms affecting them this release, so no `extend`/`repair`/`supersede`/`delete` actions were needed there.
+
+`compile_rules` passes cleanly on all 88 rules, and `evaluate_rules` confirms the four new rules match all applicable modern examples (minus the two that use syntax tree-sitter can't yet parse) with no unexpected gaps.
+
+usage {"inputTokens": 2806010, "outputTokens": 15814, "totalTokens": 2821824}

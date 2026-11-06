@@ -1,0 +1,42 @@
+id: literal-type
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal type annotation
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^Literal$"
+    - kind: expression_statement
+      has:
+        kind: subscript
+        has:
+          kind: identifier
+          regex: "^Literal$"
+    - kind: assignment
+      has:
+        kind: subscript
+        has:
+          kind: identifier
+          regex: "^Literal$"
+    - kind: expression_statement
+      has:
+        kind: subscript
+        has:
+          kind: subscript
+          has:
+            kind: identifier
+            regex: "^Literal$"
+    - kind: call
+      has:
+        kind: argument_list
+        has:
+          kind: subscript
+          has:
+            kind: identifier
+            regex: "^Literal$"

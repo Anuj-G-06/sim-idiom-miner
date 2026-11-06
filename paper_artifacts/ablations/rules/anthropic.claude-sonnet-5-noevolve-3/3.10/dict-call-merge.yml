@@ -1,0 +1,14 @@
+id: dict-call-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) call used to merge mappings instead of d1 | d2"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: "dict($D1, $$$REST)"
+  has:
+    kind: dictionary_splat
+    stopBy: end

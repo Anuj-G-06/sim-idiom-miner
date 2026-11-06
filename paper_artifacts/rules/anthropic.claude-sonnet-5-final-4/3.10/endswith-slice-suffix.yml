@@ -1,0 +1,37 @@
+id: endswith-slice-suffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "'if X.endswith(suffix): ... X[:-N] ...' manually slicing off a suffix after checking for it, superseded by X.removesuffix(suffix)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          all:
+            - has:
+                field: object
+                pattern: $OBJ
+            - has:
+                field: attribute
+                regex: ^endswith$
+    - has:
+        field: consequence
+        kind: block
+        has:
+          kind: subscript
+          stopBy: end
+          all:
+            - has:
+                field: value
+                pattern: $OBJ
+            - has:
+                kind: slice

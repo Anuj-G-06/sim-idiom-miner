@@ -1,0 +1,17 @@
+id: pdb-settrace
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: "import pdb; pdb.set_trace() idiom"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^set_trace$'

@@ -1,0 +1,18 @@
+id: fstring-percent-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "printf-style string formatting with the % operator, e.g. 'error: %s' % msg"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: binary_operator
+  all:
+    - has:
+        field: left
+        kind: string
+    - has:
+        field: operator
+        regex: '^%$'

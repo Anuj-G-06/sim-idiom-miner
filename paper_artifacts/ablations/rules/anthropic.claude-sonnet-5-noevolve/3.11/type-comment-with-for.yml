@@ -1,0 +1,19 @@
+id: type-comment-with-for
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "type comment on a with/for statement, e.g. with x() as f:  # type: int"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  any:
+    - all:
+        - kind: comment
+        - regex: "^#\\s*type:"
+        - inside: {kind: with_statement}
+    - all:
+        - kind: comment
+        - regex: "^#\\s*type:"
+        - inside: {kind: for_statement}

@@ -1,0 +1,14 @@
+id: percent-formatting
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "Percent-style string formatting (legacy)"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: binary_operator
+  pattern: $STR % $VAL
+  has:
+    kind: string

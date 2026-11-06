@@ -1,0 +1,23 @@
+id: type-guard-annotation
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard[...] return annotation narrowing a type"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^TypeGuard$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: identifier
+      regex: "^TypeGuard$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor
+    - kind: string
+      regex: "TypeGuard\\["

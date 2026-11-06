@@ -1,0 +1,12 @@
+id: union-syntax-modern-annotation
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type in type annotation context
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  inside:
+    kind: type

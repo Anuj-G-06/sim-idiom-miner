@@ -1,0 +1,234 @@
+model zai.glm-5, max_tokens None
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: evaluate_rules
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: ast_grep
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: file_read
+
+Tool #30: ast_grep
+
+Tool #31: file_read
+
+Tool #32: ast_grep
+
+Tool #33: file_read
+
+Tool #34: notebook
+
+Tool #35: add_rule
+
+Tool #36: add_rule
+
+Tool #37: run_rules
+
+Tool #38: add_rule
+
+Tool #39: add_rule
+
+Tool #40: add_rule
+
+Tool #41: add_rule
+
+Tool #42: run_rules
+
+Tool #43: add_rule
+
+Tool #44: add_rule
+
+Tool #45: ast_grep
+
+Tool #46: file_read
+
+Tool #47: ast_grep
+
+Tool #48: add_rule
+
+Tool #49: run_rules
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: add_rule
+
+Tool #53: run_rules
+
+Tool #54: ast_grep
+
+Tool #55: modify_rule
+
+Tool #56: delete_rule
+
+Tool #57: add_rule
+
+Tool #58: add_rule
+
+Tool #59: run_rules
+
+Tool #60: add_rule
+
+Tool #61: run_rules
+
+Tool #62: file_read
+
+Tool #63: modify_rule
+
+Tool #64: compile_rules
+
+Tool #65: evaluate_rules
+
+Tool #66: evaluate_rules
+
+Tool #67: evaluate_rules
+
+Tool #68: evaluate_rules
+
+Tool #69: evaluate_rules
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: add_rule
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: add_rule
+
+Tool #76: run_rules
+
+Tool #77: file_read
+
+Tool #78: run_rules
+
+Tool #79: run_rules
+
+Tool #80: run_rules
+
+Tool #81: run_rules
+
+Tool #82: modify_rule
+
+Tool #83: compile_rules
+
+Tool #84: evaluate_rules
+
+Tool #85: notebook
+
+Tool #86: compile_rules
+## Summary
+
+I've updated the rule set for Python 3.10 with the following changes:
+
+### New Rules Added (10 rules):
+
+1. **union-syntax-modern** - Detects the new `X | Y` union type syntax (PEP 604)
+2. **union-syntax-legacy-optional** - Detects `Optional[X]` (legacy form, replaced by `X | None` in 3.10)
+3. **union-syntax-legacy-union** - Detects `Union[X, Y]` (legacy form, replaced by `X | Y` in 3.10)
+4. **param-spec-var** - Detects `P = ParamSpec("P")` declarations (PEP 612)
+5. **param-spec-attr-usage** - Detects `P.args` and `P.kwargs` usage (PEP 612)
+6. **concatenate-type** - Detects `Concatenate[...]` type hints (PEP 612)
+7. **type-alias-declaration** - Detects `X: TypeAlias = ...` explicit type alias (PEP 613)
+8. **type-alias-call** - Detects `X = TypeAlias[...]` call form (PEP 613)
+9. **type-guard-annotation** - Detects `TypeGuard[X]` return annotations (PEP 647)
+10. **pattern-matching-statement** - Detects `match` statements (PEP 634)
+
+### Key Design Decisions:
+
+- **Optional and Union kept separate**: Rather than modifying `typing-generic-type.yml` to include `Optional` and `Union`, I created dedicated legacy rules in the `union-syntax` idiom. This is cleaner because these types are specifically about union types, and PEP 604 is the relevant PEP for their legacy status.
+
+- **Pattern matching**: The `match` statement is detected via the `match_statement` node kind in tree-sitter, which was added for Python 3.10.
+
+- **ParamSpec coverage**: Three rules cover different aspects: declaration (`P = ParamSpec("P")`), usage in `Concatenate`, and attribute access (`P.args`, `P.kwargs`).
+
+- **explicit-encoding (PEP 597)**: No rule added - this PEP adds a `FutureWarning` for `encoding=None`, not new syntax.
+
+- **TypeGuard** example 2: Not matched because it's a `TypedDict` class definition, not a `TypeGuard` annotation. The rule correctly matches the 4 examples that use `TypeGuard`.
+
+The rule set now has 49 rules (up from 39), covering all 26 Python 3.10 idioms.## Summary
+
+I've updated the rule set for Python 3.10 with the following changes:
+
+### New Rules Added (10 rules):
+
+1. **union-syntax-modern** - Detects the new `X | Y` union type syntax (PEP 604)
+2. **union-syntax-legacy-optional** - Detects `Optional[X]` (legacy form, replaced by `X | None` in 3.10)
+3. **union-syntax-legacy-union** - Detects `Union[X, Y]` (legacy form, replaced by `X | Y` in 3.10)
+4. **param-spec-var** - Detects `P = ParamSpec("P")` declarations (PEP 612)
+5. **param-spec-attr-usage** - Detects `P.args` and `P.kwargs` usage (PEP 612)
+6. **concatenate-type** - Detects `Concatenate[...]` type hints (PEP 612)
+7. **type-alias-declaration** - Detects `X: TypeAlias = ...` explicit type alias (PEP 613)
+8. **type-alias-call** - Detects `X = TypeAlias[...]` call form (PEP 613)
+9. **type-guard-annotation** - Detects `TypeGuard[X]` return annotations (PEP 647)
+10. **pattern-matching-statement** - Detects `match` statements (PEP 634)
+
+### Key Design Decisions:
+
+- **Optional and Union kept separate**: Rather than modifying `typing-generic-type.yml` to include `Optional` and `Union`, I created dedicated legacy rules in the `union-syntax` idiom. This is cleaner because these types are specifically about union types, and PEP 604 is the relevant PEP for their legacy status.
+
+- **Pattern matching**: The `match` statement is detected via the `match_statement` node kind in tree-sitter, which was added for Python 3.10.
+
+- **ParamSpec coverage**: Three rules cover different aspects: declaration (`P = ParamSpec("P")`), usage in `Concatenate`, and attribute access (`P.args`, `P.kwargs`).
+
+- **explicit-encoding (PEP 597)**: No rule added - this PEP adds a `FutureWarning` for `encoding=None`, not new syntax.
+
+- **TypeGuard** example 2: Not matched because it's a `TypedDict` class definition, not a `TypeGuard` annotation. The rule correctly matches the 4 examples that use `TypeGuard`.
+
+The rule set now has 49 rules (up from 39), covering all 26 Python 3.10 idioms.
+
+usage {"inputTokens": 1865693, "outputTokens": 5929, "totalTokens": 1871622}

@@ -1,0 +1,20 @@
+id: dataclass-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass decorator, or make_dataclass(), generating __init__/__repr__/__eq__ etc."
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^dataclass$"
+      inside:
+        kind: decorator
+        stopBy: end
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^make_dataclass$"

@@ -1,0 +1,19 @@
+id: typed-dict-definition
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: "Defining a TypedDict, either with the class-based syntax (class X(TypedDict)) or the functional syntax (X = TypedDict('X', {...}))"
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          regex: '^TypedDict$'
+    - kind: call
+      has:
+        field: function
+        regex: '^TypedDict$'

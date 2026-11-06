@@ -1,0 +1,33 @@
+id: dict-union-merge-idioms
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "pre-3.9 ways to merge dicts: {**d, **e}, dict(d, **e), d.update(e), or ChainMap(...), replaced by the | operator"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: dictionary
+      has:
+        kind: dictionary_splat
+    - kind: call
+      all:
+        - has:
+            field: function
+            regex: '^dict$'
+        - has:
+            kind: dictionary_splat
+            stopBy: end
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: '^update$'
+    - kind: call
+      has:
+        field: function
+        regex: '^ChainMap$'

@@ -1,0 +1,24 @@
+id: exception-groups-except-star
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "except* clause for handling ExceptionGroups, or use of (Base)ExceptionGroup"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: except_clause
+      regex: "^except\\*"
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^(ExceptionGroup|BaseExceptionGroup)$"
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: "^(ExceptionGroup|BaseExceptionGroup)$"

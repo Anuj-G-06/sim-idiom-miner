@@ -1,0 +1,27 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo(...) construction or one of its alternate constructors/cache-management classmethods (no_cache, from_file, clear_cache)"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  any:
+    - has:
+        field: function
+        kind: identifier
+        regex: '^ZoneInfo$'
+    - has:
+        field: function
+        kind: attribute
+        has:
+          field: object
+          regex: 'ZoneInfo$'
+    - has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: '^ZoneInfo$'

@@ -1,0 +1,10 @@
+id: explicit-encoding-modern
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Explicit encoding specification with io.text_encoding and encoding=locale
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  pattern: io.text_encoding($X)

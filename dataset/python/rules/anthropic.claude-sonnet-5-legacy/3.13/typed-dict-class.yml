@@ -1,0 +1,14 @@
+id: typed-dict-class
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: "a class statement deriving from TypedDict, defining a dict's keys and value types"
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      regex: '(^|\.)TypedDict$'

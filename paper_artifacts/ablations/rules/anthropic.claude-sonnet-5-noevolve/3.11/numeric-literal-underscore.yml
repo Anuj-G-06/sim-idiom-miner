@@ -1,0 +1,14 @@
+id: numeric-literal-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "underscores used as visual separators in a numeric literal"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  any:
+    - kind: integer
+      regex: "_"
+    - kind: float
+      regex: "_"

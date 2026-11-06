@@ -1,0 +1,16 @@
+id: dataclasses-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass decorator, or make_dataclass() functional form (PEP 557)"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: decorator
+      regex: 'dataclass'
+    - kind: call
+      has:
+        field: function
+        regex: 'make_dataclass$'

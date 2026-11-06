@@ -1,0 +1,19 @@
+id: fstring-grammar-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string expression part reuses the same quote character as the enclosing f-string, disallowed before PEP 701"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  any:
+    - regex: "^f'"
+    - regex: '^f"'
+  has:
+    kind: string
+    stopBy: end
+    any:
+      - regex: "^f?'"
+      - regex: '^f?"'

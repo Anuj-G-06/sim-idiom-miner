@@ -1,0 +1,14 @@
+id: class-getitem-method
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: '__class_getitem__ method definition'
+  modern_from: "3.7"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    kind: identifier
+    regex: "^__class_getitem__$"

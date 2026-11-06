@@ -1,0 +1,22 @@
+id: dict-constructor-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "merging a mapping into a new dict via dict(d1, **d2), superseded by d1 | d2"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        stopBy: neighbor
+        kind: identifier
+        regex: '^dict$'
+    - has:
+        field: arguments
+        has:
+          kind: dictionary_splat
+          stopBy: neighbor

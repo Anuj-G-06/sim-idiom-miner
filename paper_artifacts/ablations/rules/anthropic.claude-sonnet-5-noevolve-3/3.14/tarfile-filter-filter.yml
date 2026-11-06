@@ -1,0 +1,22 @@
+id: tarfile-filter-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "filter= argument to TarFile.extract/extractall, or the data_filter/tar_filter/fully_trusted_filter helpers"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - kind: keyword_argument
+      has:
+        field: name
+        kind: identifier
+        regex: "^filter$"
+    - kind: identifier
+      regex: "^(data_filter|tar_filter|fully_trusted_filter)$"
+    - kind: attribute
+      has:
+        field: attribute
+        kind: identifier
+        regex: "^(data_filter|tar_filter|fully_trusted_filter|extraction_filter)$"

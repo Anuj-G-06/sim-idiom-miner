@@ -1,0 +1,334 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: python_tool
+
+Tool #4: python_tool
+Let me read each rule file's content via file_read in batches.
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+
+Tool #133: ast_grep
+Now let me check a few more things: the `generic_type`/`type` parsing for `TypeIs` nested in `Callable`, and verify `ReadOnly` subscript shapes in functional TypedDict syntax, before adding rules.
+Tool #134: ast_grep
+
+Tool #135: ast_grep
+
+Tool #136: ast_grep
+Good, these all parse fine. Now let's add the four new rules.
+Tool #137: add_rule
+
+Tool #138: add_rule
+
+Tool #139: add_rule
+
+Tool #140: add_rule
+Now let's compile and evaluate these new rules, plus run a full evaluation to check nothing else needs attention.
+Tool #141: compile_rules
+
+Tool #142: evaluate_rules
+
+Tool #143: evaluate_rules
+
+Tool #144: evaluate_rules
+
+Tool #145: evaluate_rules
+
+Tool #146: evaluate_rules
+
+Tool #147: python_tool
+
+Tool #148: file_read
+
+Tool #149: file_read
+Good — the pattern mirrors `override-decorator`, which is confirmed to match on its example (a bare `@override` decorator used in an actual call-like context isn't tested there, but the same `has: stopBy:end` idiom is already proven by `dataclass-transform-decorator` matching call-decorator forms in its examples). My new rule already matched the one `deprecated-decorator` example. Let's do a final full compile check.
+Tool #150: compile_rules
+All 83 rules compile cleanly.
+
+## Summary
+
+Reviewed the 79 existing rules against the full 3.13 idiom list and found that all idioms already present in earlier releases were correctly covered (modern/legacy split, correct `idiom_id` attribution for forms that migrated to a newer superseding idiom, e.g. `Optional[X]` → `union-syntax`, explicit `TypeAlias` → `type-param-syntax`). The only gaps were the four idioms new in 3.13 itself, which had no rules at all:
+
+**Added (new in 3.13, each `modern_from: "3.13"`, no legacy form since each introduces a capability with no prior code shape of its own):**
+
+- `type-is-annotation` (idiom `type-is`, PEP 742) — `TypeIs[...]` used as a return annotation, directly or nested (e.g. inside `Callable`), or as a quoted forward reference. Matches all 9 examples; doesn't replace `TypeGuard`, which keeps its own unchanged rule.
+- `type-param-default-call` (idiom `type-param-defaults`, PEP 696) — `TypeVar`/`ParamSpec`/`TypeVarTuple` called with a `default=` keyword argument. Matches 18/20 examples.
+- `deprecated-decorator` (idiom `deprecated-decorator`, PEP 702) — `@deprecated(...)`/`@warnings.deprecated(...)` decorating a class, function, method or overload. Matches its 1 example.
+- `readonly-typed-dict-item` (idiom `readonly-items`, PEP 705) — `ReadOnly[...]` on a `TypedDict` item (class or functional syntax), alone or nested with `Required`/`NotRequired`/`Annotated`. Matches all 20 examples.
+
+**Not added:** the PEP 696 inline default syntax (`class Foo[T = int]`, `def f[T = int]`, `type Alias[T = int] = ...`) is not yet parseable by this environment's tree-sitter grammar — it produces `ERROR` nodes around the `= int` part — so per instructions I did not write a rule matching that shape (2 of the 20 `type-param-defaults` examples using this syntax are correctly left unmatched).
+
+Verified with `compile_rules` (all 83 rules valid) and `evaluate_rules` that the four new rules match exactly their own idiom's modern examples (apart from the two unparseable ones noted above) and only cross-match other idioms' examples where those examples genuinely also contain the other construct (true positives, e.g. `ReadOnly[NotRequired[...]]` also triggering `required-notrequired-qualifier`). No existing rule needed repair, extension, or supersession for this release.All 83 rules compile cleanly.
+
+## Summary
+
+Reviewed the 79 existing rules against the full 3.13 idiom list and found that all idioms already present in earlier releases were correctly covered (modern/legacy split, correct `idiom_id` attribution for forms that migrated to a newer superseding idiom, e.g. `Optional[X]` → `union-syntax`, explicit `TypeAlias` → `type-param-syntax`). The only gaps were the four idioms new in 3.13 itself, which had no rules at all:
+
+**Added (new in 3.13, each `modern_from: "3.13"`, no legacy form since each introduces a capability with no prior code shape of its own):**
+
+- `type-is-annotation` (idiom `type-is`, PEP 742) — `TypeIs[...]` used as a return annotation, directly or nested (e.g. inside `Callable`), or as a quoted forward reference. Matches all 9 examples; doesn't replace `TypeGuard`, which keeps its own unchanged rule.
+- `type-param-default-call` (idiom `type-param-defaults`, PEP 696) — `TypeVar`/`ParamSpec`/`TypeVarTuple` called with a `default=` keyword argument. Matches 18/20 examples.
+- `deprecated-decorator` (idiom `deprecated-decorator`, PEP 702) — `@deprecated(...)`/`@warnings.deprecated(...)` decorating a class, function, method or overload. Matches its 1 example.
+- `readonly-typed-dict-item` (idiom `readonly-items`, PEP 705) — `ReadOnly[...]` on a `TypedDict` item (class or functional syntax), alone or nested with `Required`/`NotRequired`/`Annotated`. Matches all 20 examples.
+
+**Not added:** the PEP 696 inline default syntax (`class Foo[T = int]`, `def f[T = int]`, `type Alias[T = int] = ...`) is not yet parseable by this environment's tree-sitter grammar — it produces `ERROR` nodes around the `= int` part — so per instructions I did not write a rule matching that shape (2 of the 20 `type-param-defaults` examples using this syntax are correctly left unmatched).
+
+Verified with `compile_rules` (all 83 rules valid) and `evaluate_rules` that the four new rules match exactly their own idiom's modern examples (apart from the two unparseable ones noted above) and only cross-match other idioms' examples where those examples genuinely also contain the other construct (true positives, e.g. `ReadOnly[NotRequired[...]]` also triggering `required-notrequired-qualifier`). No existing rule needed repair, extension, or supersession for this release.
+
+usage {"inputTokens": 2141341, "outputTokens": 31111, "totalTokens": 2172452}

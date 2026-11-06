@@ -1,0 +1,24 @@
+id: param-spec-modern
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec features - ParamSpec, Concatenate, P.args/P.kwargs, and Callable[P, R] using P notation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^(ParamSpec|Concatenate)\[
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^ParamSpec$
+    - kind: attribute
+      has:
+        field: attribute
+        kind: identifier
+        regex: ^(args|kwargs)$
+    - kind: generic_type
+      regex: ^Callable\[[a-zA-Z_][a-zA-Z0-9_]*,

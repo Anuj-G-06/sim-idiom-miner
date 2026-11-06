@@ -1,0 +1,18 @@
+id: removeprefix-removesuffix-call
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "str.removeprefix()/str.removesuffix() to strip a known prefix/suffix"
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    stopBy: neighbor
+    kind: attribute
+    has:
+      field: attribute
+      stopBy: neighbor
+      regex: '^remove(prefix|suffix)$'

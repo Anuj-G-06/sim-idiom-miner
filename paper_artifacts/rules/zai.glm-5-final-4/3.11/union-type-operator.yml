@@ -1,0 +1,13 @@
+id: union-type-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using bitwise or operator (X | Y)
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: '^\|$'

@@ -1,0 +1,410 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: python_tool
+
+Tool #76: file_read
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: evaluate_rules
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: run_rules
+
+Tool #131: file_read
+
+Tool #132: file_read
+
+Tool #133: file_read
+
+Tool #134: file_read
+
+Tool #135: file_read
+
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: file_read
+
+Tool #139: file_read
+
+Tool #140: file_read
+
+Tool #141: file_read
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: file_read
+
+Tool #145: file_read
+
+Tool #146: file_read
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+
+Tool #151: file_read
+
+Tool #152: python_tool
+
+Tool #153: ast_grep
+
+Tool #154: ast_grep
+
+Tool #155: ast_grep
+
+Tool #156: ast_grep
+
+Tool #157: ast_grep
+
+Tool #158: ast_grep
+
+Tool #159: ast_grep
+
+Tool #160: ast_grep
+
+Tool #161: ast_grep
+
+Tool #162: ast_grep
+
+Tool #163: ast_grep
+
+Tool #164: ast_grep
+Excellent, this matches across nearly all literal-types examples. Now let's finalize and add all the rules.
+Tool #165: add_rule
+
+Tool #166: add_rule
+
+Tool #167: add_rule
+
+Tool #168: add_rule
+
+Tool #169: add_rule
+
+Tool #170: add_rule
+
+Tool #171: add_rule
+
+Tool #172: add_rule
+Now the walrus legacy "assign-then-test" rule, and the protocol legacy rules.
+Tool #173: add_rule
+
+Tool #174: add_rule
+
+Tool #175: add_rule
+
+Tool #176: add_rule
+Now let's compile and evaluate all rules.
+Tool #177: compile_rules
+All rules compile. Now let's run evaluate_rules to check correctness and overlaps.
+Tool #178: evaluate_rules
+
+Tool #179: run_rules
+
+Tool #180: file_read
+
+Tool #181: modify_rule
+
+Tool #182: run_rules
+Much better. Now let's check it doesn't match modern walrus examples or other idioms' examples broadly, and verify legacy_15 and legacy_10, legacy_02, legacy_03, legacy_11 remain understandably unmatched. Let's re-run evaluate_rules.
+Tool #183: evaluate_rules
+
+Tool #184: file_read
+
+Tool #185: file_read
+
+Tool #186: evaluate_rules
+All new idioms now have full coverage with no unexpected cross-idiom contamination from the new rules themselves. Let's do a final sanity check with `run_rules` across all of `/pydocs` to make sure nothing errors, then finish.
+Tool #187: run_rules
+Everything runs cleanly. Final compile check:
+Tool #188: compile_rules
+## Summary
+
+Python 3.8 adds six new idioms to the set, none of which had any rules yet. I reviewed each PEP and its examples, checked how tree-sitter parses the relevant constructs, and added rules for every modern form plus every legacy form that has a distinct code shape (per-idiom, `legacy_from: "3.8"` where applicable). I left the five pre-existing idioms (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, context-vars, breakpoint, class-creation-hooks, dataclasses) untouched, since 3.8 doesn't change their syntax and their existing rules already cover the relevant forms (gaps there, e.g. a few `# type:` comment edge cases, are pre-existing and already handled cross-idiom by `variable-annotations-type-comment`).
+
+New rules added:
+
+- **walrus** (PEP 572): `walrus-named-expression` (modern, `NAME := expr`, kind `named_expression`); `walrus-assign-then-test` (legacy, `legacy_from: "3.8"` — an assignment statement immediately followed by an `if`/conditional-expression testing that same name, the classic "assign then check" pattern the walrus operator collapses).
+- **positional-only-params** (PEP 570): `positional-only-separator` (modern only — matches the `/` `positional_separator` node in a parameter list; no legacy rule, since there was no prior Python syntax for this).
+- **literal-types** (PEP 586): `literal-type-subscript` (modern only — `Literal[...]`, matched both as a `generic_type` in annotations and as a `subscript` in plain assignments/aliases).
+- **typed-dict** (PEP 589): `typed-dict-class-syntax` and `typed-dict-functional-syntax` (both modern — the PEP introduces two syntaxes simultaneously, neither replacing prior code, so no legacy rule).
+- **final-qualifier** (PEP 591): `final-qualifier-annotation` (`Final`/`Final[...]`) and `final-qualifier-decorator` (`@final`), both modern only.
+- **protocol** (PEP 544): `protocol-class` (modern — a class with `Protocol`/`Protocol[...]` in its bases), plus three legacy rules (`legacy_from: "3.8"`) matching the distinct pre-existing approaches the PEP itself discusses: `protocol-abc-subclass` (explicit nominal subclassing of structural ABCs like `Sized`/`Iterable` without `Protocol`), `protocol-zope-interface` (`zope.interface`'s `Interface`/`@implementer`), and `protocol-abc-register` (`.register()`-based virtual subclassing).
+
+I fixed one authoring mistake during development: `walrus-assign-then-test` initially anchored on the wrong node (the assignment instead of the following test), which I corrected via `repair` so it matches 10 of the 15 legacy examples (the rest are either a bare repeated-call pattern or multi-variable patterns that aren't this specific shape, which is expected).
+
+`compile_rules` and `evaluate_rules`/`run_rules` confirm all 35 rules are valid, each new idiom's modern/legacy examples are matched by its own rules, and no new rule spuriously over-matches other idioms beyond genuine occurrences of the same code shape.## Summary
+
+Python 3.8 adds six new idioms to the set, none of which had any rules yet. I reviewed each PEP and its examples, checked how tree-sitter parses the relevant constructs, and added rules for every modern form plus every legacy form that has a distinct code shape (per-idiom, `legacy_from: "3.8"` where applicable). I left the five pre-existing idioms (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, context-vars, breakpoint, class-creation-hooks, dataclasses) untouched, since 3.8 doesn't change their syntax and their existing rules already cover the relevant forms (gaps there, e.g. a few `# type:` comment edge cases, are pre-existing and already handled cross-idiom by `variable-annotations-type-comment`).
+
+New rules added:
+
+- **walrus** (PEP 572): `walrus-named-expression` (modern, `NAME := expr`, kind `named_expression`); `walrus-assign-then-test` (legacy, `legacy_from: "3.8"` — an assignment statement immediately followed by an `if`/conditional-expression testing that same name, the classic "assign then check" pattern the walrus operator collapses).
+- **positional-only-params** (PEP 570): `positional-only-separator` (modern only — matches the `/` `positional_separator` node in a parameter list; no legacy rule, since there was no prior Python syntax for this).
+- **literal-types** (PEP 586): `literal-type-subscript` (modern only — `Literal[...]`, matched both as a `generic_type` in annotations and as a `subscript` in plain assignments/aliases).
+- **typed-dict** (PEP 589): `typed-dict-class-syntax` and `typed-dict-functional-syntax` (both modern — the PEP introduces two syntaxes simultaneously, neither replacing prior code, so no legacy rule).
+- **final-qualifier** (PEP 591): `final-qualifier-annotation` (`Final`/`Final[...]`) and `final-qualifier-decorator` (`@final`), both modern only.
+- **protocol** (PEP 544): `protocol-class` (modern — a class with `Protocol`/`Protocol[...]` in its bases), plus three legacy rules (`legacy_from: "3.8"`) matching the distinct pre-existing approaches the PEP itself discusses: `protocol-abc-subclass` (explicit nominal subclassing of structural ABCs like `Sized`/`Iterable` without `Protocol`), `protocol-zope-interface` (`zope.interface`'s `Interface`/`@implementer`), and `protocol-abc-register` (`.register()`-based virtual subclassing).
+
+I fixed one authoring mistake during development: `walrus-assign-then-test` initially anchored on the wrong node (the assignment instead of the following test), which I corrected via `repair` so it matches 10 of the 15 legacy examples (the rest are either a bare repeated-call pattern or multi-variable patterns that aren't this specific shape, which is expected).
+
+`compile_rules` and `evaluate_rules`/`run_rules` confirm all 35 rules are valid, each new idiom's modern/legacy examples are matched by its own rules, and no new rule spuriously over-matches other idioms beyond genuine occurrences of the same code shape.
+
+usage {"inputTokens": 7353756, "outputTokens": 46011, "totalTokens": 7399767}

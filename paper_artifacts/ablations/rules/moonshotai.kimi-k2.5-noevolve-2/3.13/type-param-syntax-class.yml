@@ -1,0 +1,11 @@
+id: type-param-syntax-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameter syntax for classes and functions
+  modern_from: "3.12"
+  derived_from:
+    - type-param-syntax/pep-0695.rst
+rule:
+  kind: type_parameter

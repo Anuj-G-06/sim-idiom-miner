@@ -1,0 +1,13 @@
+id: optional-annotation
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional type annotation (replaced by X | None in 3.10)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst, type-hints/pep-0484.txt]
+  note: Matches Optional[X] as generic_type (used in annotations)
+rule:
+  kind: generic_type
+  regex: ^Optional\[

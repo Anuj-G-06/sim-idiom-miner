@@ -1,0 +1,14 @@
+id: namedtuple-record
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "collections.namedtuple() used to declare a record-like class, replaced by @dataclass for mutable, inheritable, defaults-supporting records"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "(^|\\.)namedtuple$"

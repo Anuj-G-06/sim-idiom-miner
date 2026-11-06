@@ -1,0 +1,22 @@
+id: dataclasses-manual-dunders
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "manually writing __init__ together with __repr__/__eq__/__lt__/etc. instead of using @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        field: body
+        has:
+          kind: function_definition
+          has: {field: name, kind: identifier, regex: "^__init__$"}
+    - has:
+        field: body
+        has:
+          kind: function_definition
+          has: {field: name, kind: identifier, regex: "^(__repr__|__eq__|__lt__|__le__|__gt__|__ge__|__ne__)$"}

@@ -1,0 +1,19 @@
+id: type-hints-modern
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function and variable type annotations
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: function_definition
+      all:
+        - has:
+            kind: type
+            follows:
+              kind: identifier
+        - has:
+            kind: block
+    - kind: typed_parameter

@@ -1,0 +1,12 @@
+id: variadic-unpack-in-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpacking TypeVarTuple in type annotations (*Ts)
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: list_splat
+  inside:
+    kind: subscript

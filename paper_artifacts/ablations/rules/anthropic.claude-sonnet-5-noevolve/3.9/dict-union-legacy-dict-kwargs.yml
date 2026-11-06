@@ -1,0 +1,21 @@
+id: dict-union-legacy-dict-kwargs
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Merging mappings with dict(d1, **d2), replaced by the | / |= operators"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '^dict$'
+  all:
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: dictionary_splat
+          stopBy: end

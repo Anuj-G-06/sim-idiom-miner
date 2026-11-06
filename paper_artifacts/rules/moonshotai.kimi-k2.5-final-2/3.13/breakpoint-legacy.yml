@@ -1,0 +1,20 @@
+id: breakpoint-legacy
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: "pdb.set_trace() legacy debugging call (replaced by breakpoint())"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  has:
+    kind: attribute
+    all:
+      - has:
+          kind: identifier
+          regex: "^set_trace$"
+      - has:
+          kind: identifier
+          regex: "^pdb$"

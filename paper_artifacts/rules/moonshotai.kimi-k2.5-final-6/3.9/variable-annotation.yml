@@ -1,0 +1,15 @@
+id: variable-annotation
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "Variable annotations like x: int or x: int = 5"
+  modern_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: expression_statement
+  pattern: $X
+  has:
+    kind: assignment
+    has:
+      kind: type

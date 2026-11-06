@@ -1,0 +1,23 @@
+id: type-alias-annotation
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "an explicit TypeAlias annotation (x: TypeAlias = ...) marking an assignment as a type alias"
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        kind: identifier
+        regex: '^TypeAlias$'
+        stopBy: end
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^TypeAlias$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '(^|\.)TypeAlias$'

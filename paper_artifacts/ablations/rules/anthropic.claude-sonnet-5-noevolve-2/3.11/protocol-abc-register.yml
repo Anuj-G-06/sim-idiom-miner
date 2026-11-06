@@ -1,0 +1,12 @@
+id: protocol-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "Explicit registration of a concrete type as implementing an ABC (abc.ABC.register), used for structural-typing before Protocol existed"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: call
+  pattern: $X.register($Y)

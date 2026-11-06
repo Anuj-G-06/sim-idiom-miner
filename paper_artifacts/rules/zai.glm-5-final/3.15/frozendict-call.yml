@@ -1,0 +1,13 @@
+id: frozendict-call
+language: python
+metadata:
+  idiom_id: frozendict
+  pep: "814"
+  description: Frozen dictionary creation
+  modern_from: "3.15"
+  derived_from: [frozendict/pep-0814.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: "^frozendict$"

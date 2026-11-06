@@ -1,0 +1,13 @@
+id: variable-annotations-annotated-assignment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable, class or instance attribute annotation: 'name: type' or 'name: type = value'"
+  modern_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    kind: type

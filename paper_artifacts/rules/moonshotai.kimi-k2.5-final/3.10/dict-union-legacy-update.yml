@@ -1,0 +1,18 @@
+id: dict-union-legacy-update
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Legacy dict update/copy pattern for merging dicts
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      kind: identifier
+      regex: ^update$

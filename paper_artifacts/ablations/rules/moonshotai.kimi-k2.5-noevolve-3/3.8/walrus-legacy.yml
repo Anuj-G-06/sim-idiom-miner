@@ -1,0 +1,22 @@
+id: walrus-legacy
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Separate assignment statements (legacy alternative to walrus)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from:
+    - walrus/pep-0572.rst
+rule:
+  kind: expression_statement
+  pattern: $VAR = $VALUE
+  inside:
+    kind: module
+    has:
+      kind: expression_statement
+      pattern: $VAR2 = $VALUE2
+      test:
+        not:
+          kind: expression_statement
+          pattern: $X := $Y

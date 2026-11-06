@@ -1,0 +1,12 @@
+id: type-hints-modern
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function type hints using PEP 3107 annotation syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  any:
+    - pattern: "def $NAME($$$PARAMS) -> $TYPE:"
+    - kind: typed_parameter

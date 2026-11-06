@@ -1,0 +1,20 @@
+id: self-typevar-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "an explicit self: T / cls: type[T] annotation using a TypeVar bound to the class, the self-typing workaround Self replaces"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  regex: '^(self|cls)\s*:'
+  inside:
+    kind: class_definition
+    stopBy: end
+  not:
+    has:
+      kind: identifier
+      regex: '^Self$'
+      stopBy: end

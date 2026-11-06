@@ -1,0 +1,26 @@
+id: replace-empty-affix-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "str.replace(affix, '') used to strip a known prefix/suffix, superseded by removeprefix()/removesuffix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        stopBy: neighbor
+        kind: attribute
+        has:
+          field: attribute
+          stopBy: neighbor
+          regex: '^replace$'
+    - has:
+        field: arguments
+        has:
+          kind: string
+          stopBy: end
+          regex: "^('')|(\"\")$"

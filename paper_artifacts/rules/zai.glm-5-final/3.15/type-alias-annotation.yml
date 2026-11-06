@@ -1,0 +1,14 @@
+id: type-alias-annotation
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: TypeAlias annotation for explicit type aliases
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  has:
+    kind: type
+    regex: "^TypeAlias$"

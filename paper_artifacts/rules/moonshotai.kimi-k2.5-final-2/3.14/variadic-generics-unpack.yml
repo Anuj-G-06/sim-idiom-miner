@@ -1,0 +1,23 @@
+id: variadic-generics-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpack operator for variadic generics (*Ts or Unpack[Ts])
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: list_splat
+    - kind: subscript
+      has:
+        kind: identifier
+        pattern: Unpack
+    - kind: subscript
+      has:
+        kind: list_splat
+    - kind: parameter
+      has:
+        kind: type
+        has:
+          kind: list_splat

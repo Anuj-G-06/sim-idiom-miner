@@ -1,0 +1,14 @@
+id: variable-annotations-legacy
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: Type comment on variable (legacy form)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: comment
+  regex: "#\\s*type:"
+  not:
+    regex: "#\\s*type:.*->"

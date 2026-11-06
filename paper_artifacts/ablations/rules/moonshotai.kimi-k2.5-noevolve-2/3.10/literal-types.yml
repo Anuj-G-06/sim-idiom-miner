@@ -1,0 +1,14 @@
+id: literal-types
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal type hints
+  modern_from: "3.8"
+  derived_from:
+    - literal-types/pep-0586.rst
+rule:
+  kind: subscript
+  has:
+    field: value
+    regex: ^Literal$

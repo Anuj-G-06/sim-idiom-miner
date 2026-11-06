@@ -1,0 +1,26 @@
+id: percent-and-format-string
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "%-formatting (fmt % args) or str.format()/format_map() used to interpolate values into a string"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  any:
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^%$'
+        - has:
+            field: left
+            kind: string
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: '^(format|format_map)$'

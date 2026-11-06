@@ -1,0 +1,30 @@
+id: union-syntax
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "X | Y union type syntax between type-like operands (identifiers, None, subscripted generics, attributes)"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  all:
+    - has:
+        field: operator
+        regex: '^\|$'
+    - has:
+        field: left
+        any:
+          - kind: identifier
+          - kind: none
+          - kind: subscript
+          - kind: attribute
+          - kind: binary_operator
+    - has:
+        field: right
+        any:
+          - kind: identifier
+          - kind: none
+          - kind: subscript
+          - kind: attribute
+          - kind: binary_operator

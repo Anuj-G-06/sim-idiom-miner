@@ -1,0 +1,216 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: ast_grep
+
+Tool #34: file_read
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: file_read
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: file_read
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+
+Tool #61: ast_grep
+
+Tool #62: file_read
+
+Tool #63: evaluate_rules
+
+Tool #64: file_read
+
+Tool #65: add_rule
+
+Tool #66: add_rule
+
+Tool #67: add_rule
+
+Tool #68: add_rule
+
+Tool #69: add_rule
+
+Tool #70: add_rule
+
+Tool #71: add_rule
+
+Tool #72: add_rule
+
+Tool #73: add_rule
+
+Tool #74: add_rule
+
+Tool #75: add_rule
+Now let's compile and evaluate.
+Tool #76: compile_rules
+
+Tool #77: evaluate_rules
+
+Tool #78: run_rules
+
+Tool #79: run_rules
+
+Tool #80: run_rules
+
+Tool #81: run_rules
+
+Tool #82: run_rules
+
+Tool #83: run_rules
+
+Tool #84: run_rules
+All counts match exactly the known totals for their own idiom (no cross-idiom leakage). Let's do a final full compile check.
+Tool #85: compile_rules
+All rules compile cleanly, and `evaluate_rules` shows full coverage with no unexpected cross-idiom leakage from the new rules.
+
+## Summary of changes for Python 3.7
+
+Python 3.7 adds three brand-new idioms, each needing fresh rules; the other six (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks) are unaffected this release, so their 12 existing rules were left as-is (verified still correct via `evaluate_rules`).
+
+**context-vars (PEP 567) — added 3 rules**
+- `context-var-declaration` (modern, 3.7): `ContextVar(...)` / `contextvars.ContextVar(...)` construction.
+- `context-copy-context-call` (modern, 3.7): `copy_context()` / `contextvars.copy_context()` calls — needed as a separate rule since many PEP examples snapshot/run contexts without ever constructing a `ContextVar` in the same snippet.
+- `threading-local-subclass` (legacy, modern_from 3.0, legacy_from 3.7): subclassing `threading.local`, the pre-contextvars idiom the PEP explicitly shows being replaced.
+
+**breakpoint (PEP 553) — added 2 rules**
+- `breakpoint-call` (modern, 3.7): call to the new built-in `breakpoint()`.
+- `pdb-set-trace-call` (legacy, modern_from 3.0, legacy_from 3.7): `pdb.set_trace()` calls, the idiom `breakpoint()` replaces.
+
+**dataclasses (PEP 557) — added 4 rules**
+- `dataclass-decorator` (modern, 3.7): a class wrapped in `@dataclass`/`@dataclass(...)`.
+- `make-dataclass-call` (modern, 3.7): dynamic creation via `make_dataclass(...)`, a distinct shape from the decorator form.
+- `manual-init-attrs` (legacy, modern_from 3.0, legacy_from 3.7): hand-written `__init__` that copies a parameter onto a same-named `self` attribute (`self.$A = $A`), excluded when the class already carries a `@dataclass` decorator so it can't also flag modern code (e.g. `ArgHolder` in modern_15).
+- `namedtuple-record` (legacy, modern_from 3.0, legacy_from 3.7): `namedtuple(...)`/`collections.namedtuple(...)` calls and `NamedTuple` subclasses, the other pre-dataclass record idiom shown in the PEP.
+
+All eight new rules were checked with `run_rules`/`evaluate_rules` to confirm they cover every modern/legacy example of their idiom and don't spuriously match other idioms' examples; `compile_rules` reports every rule (old and new) as valid.All rules compile cleanly, and `evaluate_rules` shows full coverage with no unexpected cross-idiom leakage from the new rules.
+
+## Summary of changes for Python 3.7
+
+Python 3.7 adds three brand-new idioms, each needing fresh rules; the other six (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks) are unaffected this release, so their 12 existing rules were left as-is (verified still correct via `evaluate_rules`).
+
+**context-vars (PEP 567) — added 3 rules**
+- `context-var-declaration` (modern, 3.7): `ContextVar(...)` / `contextvars.ContextVar(...)` construction.
+- `context-copy-context-call` (modern, 3.7): `copy_context()` / `contextvars.copy_context()` calls — needed as a separate rule since many PEP examples snapshot/run contexts without ever constructing a `ContextVar` in the same snippet.
+- `threading-local-subclass` (legacy, modern_from 3.0, legacy_from 3.7): subclassing `threading.local`, the pre-contextvars idiom the PEP explicitly shows being replaced.
+
+**breakpoint (PEP 553) — added 2 rules**
+- `breakpoint-call` (modern, 3.7): call to the new built-in `breakpoint()`.
+- `pdb-set-trace-call` (legacy, modern_from 3.0, legacy_from 3.7): `pdb.set_trace()` calls, the idiom `breakpoint()` replaces.
+
+**dataclasses (PEP 557) — added 4 rules**
+- `dataclass-decorator` (modern, 3.7): a class wrapped in `@dataclass`/`@dataclass(...)`.
+- `make-dataclass-call` (modern, 3.7): dynamic creation via `make_dataclass(...)`, a distinct shape from the decorator form.
+- `manual-init-attrs` (legacy, modern_from 3.0, legacy_from 3.7): hand-written `__init__` that copies a parameter onto a same-named `self` attribute (`self.$A = $A`), excluded when the class already carries a `@dataclass` decorator so it can't also flag modern code (e.g. `ArgHolder` in modern_15).
+- `namedtuple-record` (legacy, modern_from 3.0, legacy_from 3.7): `namedtuple(...)`/`collections.namedtuple(...)` calls and `NamedTuple` subclasses, the other pre-dataclass record idiom shown in the PEP.
+
+All eight new rules were checked with `run_rules`/`evaluate_rules` to confirm they cover every modern/legacy example of their idiom and don't spuriously match other idioms' examples; `compile_rules` reports every rule (old and new) as valid.
+
+usage {"inputTokens": 1913784, "outputTokens": 33788, "totalTokens": 1947572}

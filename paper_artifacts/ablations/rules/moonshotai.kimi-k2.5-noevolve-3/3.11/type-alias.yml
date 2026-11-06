@@ -1,0 +1,11 @@
+id: type-alias
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: TypeAlias for explicit type alias declarations
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: generic_type
+  regex: '^TypeAlias'

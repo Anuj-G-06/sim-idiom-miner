@@ -1,0 +1,17 @@
+id: dict-union-update-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d.update(other) in-place merge call, replaced by d |= other"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: ^update$

@@ -1,0 +1,15 @@
+id: union-syntax-union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "typing.Union[X, Y], superseded by the X | Y union-type syntax"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  all:
+    - any:
+        - kind: generic_type
+        - kind: subscript
+    - regex: "^(typing\\.)?Union\\["

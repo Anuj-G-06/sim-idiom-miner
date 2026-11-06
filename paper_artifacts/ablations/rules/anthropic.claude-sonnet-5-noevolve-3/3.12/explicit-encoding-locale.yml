@@ -1,0 +1,16 @@
+id: explicit-encoding-locale
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "io.text_encoding() helper or encoding=\"locale\" to make the use of locale encoding explicit"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^(io\.)?text_encoding$'
+    - kind: keyword_argument
+      regex: 'encoding\s*=\s*["'']locale["'']'

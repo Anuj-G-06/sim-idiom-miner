@@ -1,0 +1,16 @@
+id: exception-add-note-call
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: "BaseException.add_note(...) call attaching a contextual note to an exception, displayed as part of its formatted traceback"
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^add_note$'

@@ -1,0 +1,10 @@
+id: typed-dict-modern
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict class
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  pattern: "TypedDict"

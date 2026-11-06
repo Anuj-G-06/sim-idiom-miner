@@ -1,0 +1,28 @@
+id: self-type-legacy
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "TypeVar bound to class instead of Self"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    all:
+      - has:
+          field: function
+          kind: identifier
+          regex: '^TypeVar$'
+      - has:
+          field: arguments
+          kind: argument_list
+          has:
+            kind: keyword_argument
+            has:
+              field: name
+              kind: identifier
+              regex: '^bound$'

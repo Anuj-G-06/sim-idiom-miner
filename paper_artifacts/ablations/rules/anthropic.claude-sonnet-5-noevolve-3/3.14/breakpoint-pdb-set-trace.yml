@@ -1,0 +1,20 @@
+id: breakpoint-pdb-set-trace
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: "import pdb; pdb.set_trace() used to drop into the debugger"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        kind: attribute
+        has: {field: object, kind: identifier, regex: "^pdb$"}
+    - has:
+        field: function
+        kind: attribute
+        has: {field: attribute, kind: identifier, regex: "^set_trace$"}

@@ -35,6 +35,17 @@ for v in "${versions[@]}"; do
   ctx=$(mktemp -d)
   trap 'rm -rf "$ctx"' EXIT
   cp -r "dataset/python/pydocs/$v" "$ctx/pydocs"
+  # the agent's manifest lists only the idioms, their PEPs and example files; the full
+  # one, with each block's provenance and the dropped blocks, stays in the dataset
+  python3 - "$ctx/pydocs/manifest.json" <<'EOF'
+import json, sys
+m = json.load(open(sys.argv[1]))
+m["idioms"] = {
+    i: {"pep": e["pep"], "docs": e["docs"], "examples": [x["file"] for x in e["examples"]]}
+    for i, e in m["idioms"].items()
+}
+json.dump(m, open(sys.argv[1], "w"), indent=2)
+EOF
   # the project's code, installed as a package: tracked or new files, never ignored ones
   mkdir "$ctx/src"
   git ls-files -z --cached --others --exclude-standard -- pyproject.toml README.md LICENSE sim_miner |

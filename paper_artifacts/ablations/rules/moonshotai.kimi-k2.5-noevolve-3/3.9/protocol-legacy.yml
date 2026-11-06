@@ -1,0 +1,17 @@
+id: protocol-legacy
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Abstract base class with explicit inheritance or register
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from:
+    - protocol/pep-0544.txt
+rule:
+  any:
+    - kind: class_definition
+      pattern: "class $NAME($ABC): ..."
+      regex: "(Sized|Iterable|Iterator|Collection|Callable|Hashable|Awaitable|Coroutine|AsyncIterable|AsyncIterator|Reversible|Container)"
+    - kind: call
+      pattern: "$ABC.register($CLS)"

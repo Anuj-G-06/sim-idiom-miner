@@ -1,0 +1,23 @@
+id: param-spec-usage
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec usage in Callable types (P.args, P.kwargs, or standalone P)
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    # P.args or P.kwargs 
+    - kind: attribute
+      regex: "^P\\.(args|kwargs)$"
+    # P inside a type parameter (like Callable[P, R])
+    - kind: type_parameter
+      has:
+        kind: identifier
+        regex: "^P$"
+    # Bare P in type annotation
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^P$"

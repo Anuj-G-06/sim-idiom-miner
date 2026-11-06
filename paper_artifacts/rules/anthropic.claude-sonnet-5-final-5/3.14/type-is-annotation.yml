@@ -1,0 +1,27 @@
+id: type-is-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "TypeIs[...] used as a function's return annotation (directly, or nested inside another type such as Callable), or as a quoted forward reference, marking it as a user-defined type-narrowing function"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        stopBy: end
+        any:
+          - kind: identifier
+            regex: '^TypeIs$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^TypeIs$'
+    - kind: string
+      inside:
+        kind: type
+        stopBy: end
+      has:
+        kind: string_content
+        regex: '^TypeIs\['

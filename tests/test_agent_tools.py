@@ -175,6 +175,11 @@ def test_run_rules_reports_what_the_saved_rules_match():
     assert "modern_02.py" not in out
 
 
+def test_run_rules_over_all_of_pydocs_counts_the_matches_per_rule():
+    add_rule(WALRUS)
+    assert run_rules() == "walrus matches 1 examples"
+
+
 def test_code_cannot_see_the_agents_environment(monkeypatch):
     monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "do-not-leak")
     out = python_tool("import os; print(sorted(os.environ))")
@@ -226,4 +231,20 @@ def test_evaluate_rules_scores_legacy_rules_on_legacy_examples(env):
         "walrus: 1 of 2 legacy examples matched by its 1 legacy rules\n"
         "  assign-then-test matches 1\n"
         "  no legacy rule matches walrus/legacy_02.py: while True:"
+    )
+
+
+def test_a_legacy_rule_must_become_legacy_after_it_became_idiomatic():
+    same = ASSIGN_THEN_TEST.replace('modern_from: "3.0"', 'modern_from: "3.8"')
+    assert "must be later than modern_from" in add_rule(same)
+    assert add_rule(ASSIGN_THEN_TEST) == "add: assign-then-test"
+
+
+def test_evaluate_rules_shows_rules_that_match_other_idioms_examples(env):
+    (env / "pydocs" / "manifest.json").write_text('{"idioms": {"walrus": {"pep": 572}}}')
+    (env / "pydocs" / "dict-union").mkdir()
+    (env / "pydocs" / "dict-union" / "legacy_01.py").write_text("d = dict(a)\nd.update(b)\n")
+    add_rule(ASSIGN_THEN_TEST)
+    assert evaluate_rules("walrus").endswith(
+        "  assign-then-test also matches 1 examples of other idioms, e.g. dict-union/legacy_01.py"
     )

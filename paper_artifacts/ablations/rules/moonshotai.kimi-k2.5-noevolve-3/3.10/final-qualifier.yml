@@ -1,0 +1,15 @@
+id: final-qualifier
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final type qualifier and @final decorator
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+  note: No legacy form
+rule:
+  any:
+    - kind: generic_type
+      regex: ^Final\b
+    - kind: decorator
+      regex: ^@final

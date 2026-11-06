@@ -1,0 +1,16 @@
+id: async-generators-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Custom async iterator class instead of async generator
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: function_definition
+    has:
+      kind: identifier
+      regex: "^__aiter__$|^__anext__$"

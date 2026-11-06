@@ -1,0 +1,18 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a builtin or collections.abc/collections/contextlib/re class directly, e.g. list[int], dict[str, int], collections.abc.Mapping[str, int]"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has: {kind: identifier, regex: "^(list|dict|set|frozenset|tuple|type)$"}
+    - kind: subscript
+      has: {field: value, kind: identifier, regex: "^(list|dict|set|frozenset|tuple|type)$"}
+    - kind: generic_type
+      has: {kind: attribute}
+    - kind: subscript
+      has: {field: value, kind: attribute}

@@ -1,0 +1,22 @@
+id: abc-register-call
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "explicit '<ABC>.register(<cls>)' virtual-subclass registration, replaced by implicit structural subtyping via typing.Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    all:
+      - has:
+          field: attribute
+          regex: "^register$"
+      - has:
+          field: object
+          kind: identifier
+          regex: "^[A-Z]"

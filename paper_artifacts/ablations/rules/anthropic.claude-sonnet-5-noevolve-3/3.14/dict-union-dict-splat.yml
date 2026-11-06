@@ -1,0 +1,14 @@
+id: dict-union-dict-splat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "{**d, **e} dict literal unpacking to merge mappings"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  has:
+    stopBy: end
+    kind: dictionary_splat

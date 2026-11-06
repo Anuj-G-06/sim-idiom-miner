@@ -1,0 +1,13 @@
+id: self-type-subscript
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Self in subscripted types
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: "^Self$"

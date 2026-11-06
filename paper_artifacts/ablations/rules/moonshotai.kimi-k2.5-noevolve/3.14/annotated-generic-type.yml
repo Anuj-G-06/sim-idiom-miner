@@ -1,0 +1,11 @@
+id: annotated-generic-type
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated type wrapper
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: generic_type
+  regex: ^Annotated

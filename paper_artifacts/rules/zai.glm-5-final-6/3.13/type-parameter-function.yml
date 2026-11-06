@@ -1,0 +1,12 @@
+id: type-parameter-function
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type parameter syntax for generic functions (def func[T]():)
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: type_parameter

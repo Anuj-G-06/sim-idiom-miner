@@ -1,0 +1,28 @@
+id: callable-ellipsis-params
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R]: using an ellipsis for a callable's parameters because there was no way to forward/relate them to another callable's parameters"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      all:
+        - has:
+            kind: identifier
+            regex: '^Callable$'
+        - has:
+            kind: type_parameter
+            has:
+              kind: type
+              nthChild: 1
+              has:
+                kind: ellipsis
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^Callable$'

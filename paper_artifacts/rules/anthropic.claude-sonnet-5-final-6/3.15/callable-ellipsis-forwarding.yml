@@ -1,0 +1,39 @@
+id: callable-ellipsis-forwarding
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "decorator-like function taking 'f: Callable[..., R]' and forwarding to it via an inner '*args: object, **kwargs: object' wrapper, the untyped placeholder replaced by ParamSpec for precise parameter forwarding"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        field: parameters
+        has:
+          kind: typed_parameter
+          has:
+            field: type
+            kind: type
+            has:
+              kind: generic_type
+              all:
+                - has:
+                    kind: identifier
+                    regex: "^Callable$"
+                - has:
+                    kind: type_parameter
+                    has:
+                      kind: type
+                      has:
+                        kind: ellipsis
+    - has:
+        kind: function_definition
+        stopBy: end
+        has:
+          kind: typed_parameter
+          stopBy: end
+          has:
+            kind: list_splat_pattern

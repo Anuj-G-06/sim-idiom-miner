@@ -1,0 +1,24 @@
+id: manual-boilerplate-data-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "class manually defining __init__ and __repr__ boilerplate, replaced by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        stopBy: end
+        kind: function_definition
+        has:
+          field: name
+          regex: "^__init__$"
+    - has:
+        stopBy: end
+        kind: function_definition
+        has:
+          field: name
+          regex: "^__repr__$"

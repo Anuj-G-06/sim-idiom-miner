@@ -1,0 +1,24 @@
+id: type-hints-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "type: comment used instead of a real annotation (function signature, with/for, tuple-unpacking, forward-ref)"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  all:
+    - kind: comment
+    - regex: "^#\\s*type:"
+    - not:
+        regex: "^#\\s*type:\\s*ignore\\b"
+    - not:
+        follows:
+          kind: expression_statement
+          has:
+            kind: assignment
+            not:
+              has:
+                field: left
+                kind: pattern_list

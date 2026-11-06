@@ -1,0 +1,13 @@
+id: fstring-grammar-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string whose expression part reuses the same quote character as the f-string itself, e.g. f\"{d[\"key\"]}\""
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  any:
+    - regex: '^[fF][rRbB]?"[^"]*\{[^}]*"[^}]*\}'
+    - regex: "^[fF][rRbB]?'[^']*\\{[^}]*'[^}]*\\}"

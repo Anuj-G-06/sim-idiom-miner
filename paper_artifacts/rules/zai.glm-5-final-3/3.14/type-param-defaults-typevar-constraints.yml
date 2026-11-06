@@ -1,0 +1,12 @@
+id: type-param-defaults-typevar-constraints
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with constraints and default parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    - pattern: '$VAR = TypeVar($NAME, $A, $B, default=$DEFAULT)'
+    - pattern: 'TypeVar($NAME, $A, $B, default=$DEFAULT)'

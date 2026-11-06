@@ -1,0 +1,324 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: ast_grep
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: file_read
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: file_read
+
+Tool #131: file_read
+
+Tool #132: file_read
+
+Tool #133: file_read
+
+Tool #134: file_read
+
+Tool #135: file_read
+Good, confirms shapes. Now let's add the four rules.
+Tool #136: add_rule
+
+Tool #137: add_rule
+
+Tool #138: add_rule
+
+Tool #139: add_rule
+Now let's verify these compile and check evaluation against the examples.
+Tool #140: compile_rules
+
+Tool #141: evaluate_rules
+
+Tool #142: evaluate_rules
+
+Tool #143: evaluate_rules
+
+Tool #144: evaluate_rules
+All compile, and all pass except the two type-param-defaults examples that use the inline `[T = int]` syntax, which produces ERROR nodes in the current tree-sitter grammar (confirmed earlier) — correctly left unmatched per instructions.
+
+Let's also run the full evaluate_rules to check nothing else broke and no over-broad matches elsewhere.
+Tool #145: evaluate_rules
+
+Tool #146: compile_rules
+All 89 rules compile cleanly.
+
+## Summary
+
+Python 3.13 introduces four new typing PEPs that had no corresponding idioms in the existing 85 rules: **type-param-defaults** (PEP 696), **deprecated-decorator** (PEP 702), **readonly-items** (PEP 705), and **type-is** (PEP 742). None of these replace an older spelling (they're pure additions — type parameters simply had no defaults before, there was no stdlib deprecation-marking decorator, `TypedDict` items had no read-only qualifier, and `TypeIs` is a new sibling to `TypeGuard` rather than its replacement), so each got a **modern-only** rule with no `legacy_from`:
+
+- **`typevarlike-default-kwarg`** (type-param-defaults, PEP 696): matches `TypeVar(...)`, `ParamSpec(...)`, `TypeVarTuple(...)` calls carrying a `default=` keyword argument.
+- **`deprecated-decorator`** (deprecated-decorator, PEP 702): matches a `@deprecated(...)` decorator call, whether imported bare or via `warnings.deprecated`/`typing_extensions.deprecated`.
+- **`readonly-type-qualifier`** (readonly-items, PEP 705): matches `ReadOnly[...]` as a generic_type or subscript, however nested with `Required`/`NotRequired`/`Annotated`.
+- **`type-is-return-annotation`** (type-is, PEP 742): matches `TypeIs[...]` as a return annotation, inside `Callable[..., TypeIs[...]]`, or in a string forward-reference, mirroring the existing `type-guard-return-annotation` rule.
+
+One PEP 696 form could **not** get a rule: the new inline type-parameter-default syntax (`class Foo[T = int]:`, `def f[T = int](...)`, `type Alias[T = int] = ...`). I checked with `--debug-query=ast` and the `=`-default part of the type parameter parses as an `ERROR` node in the current tree-sitter-python grammar used here, so per the stated rule it's left unmatched rather than writing a rule over an ERROR shape — `evaluate_rules` confirms exactly those two examples (`modern_05.py`, `modern_18.py`) are the only ones missed, everything else (18/20 modern examples, all of deprecated-decorator/readonly-items/type-is) is matched correctly and `compile_rules` reports all 89 rules valid.
+
+I left the other 38 idioms' rules untouched since 3.13's "What's New" and the PEP list show no grammar or semantic changes affecting them this release (the pre-existing minor gaps noted by `evaluate_rules`, e.g. some `# type:` comment variants or `Union`/`Optional`-in-union-context cases, predate 3.13 and aren't caused by this release, so they're out of scope for this update).All 89 rules compile cleanly.
+
+## Summary
+
+Python 3.13 introduces four new typing PEPs that had no corresponding idioms in the existing 85 rules: **type-param-defaults** (PEP 696), **deprecated-decorator** (PEP 702), **readonly-items** (PEP 705), and **type-is** (PEP 742). None of these replace an older spelling (they're pure additions — type parameters simply had no defaults before, there was no stdlib deprecation-marking decorator, `TypedDict` items had no read-only qualifier, and `TypeIs` is a new sibling to `TypeGuard` rather than its replacement), so each got a **modern-only** rule with no `legacy_from`:
+
+- **`typevarlike-default-kwarg`** (type-param-defaults, PEP 696): matches `TypeVar(...)`, `ParamSpec(...)`, `TypeVarTuple(...)` calls carrying a `default=` keyword argument.
+- **`deprecated-decorator`** (deprecated-decorator, PEP 702): matches a `@deprecated(...)` decorator call, whether imported bare or via `warnings.deprecated`/`typing_extensions.deprecated`.
+- **`readonly-type-qualifier`** (readonly-items, PEP 705): matches `ReadOnly[...]` as a generic_type or subscript, however nested with `Required`/`NotRequired`/`Annotated`.
+- **`type-is-return-annotation`** (type-is, PEP 742): matches `TypeIs[...]` as a return annotation, inside `Callable[..., TypeIs[...]]`, or in a string forward-reference, mirroring the existing `type-guard-return-annotation` rule.
+
+One PEP 696 form could **not** get a rule: the new inline type-parameter-default syntax (`class Foo[T = int]:`, `def f[T = int](...)`, `type Alias[T = int] = ...`). I checked with `--debug-query=ast` and the `=`-default part of the type parameter parses as an `ERROR` node in the current tree-sitter-python grammar used here, so per the stated rule it's left unmatched rather than writing a rule over an ERROR shape — `evaluate_rules` confirms exactly those two examples (`modern_05.py`, `modern_18.py`) are the only ones missed, everything else (18/20 modern examples, all of deprecated-decorator/readonly-items/type-is) is matched correctly and `compile_rules` reports all 89 rules valid.
+
+I left the other 38 idioms' rules untouched since 3.13's "What's New" and the PEP list show no grammar or semantic changes affecting them this release (the pre-existing minor gaps noted by `evaluate_rules`, e.g. some `# type:` comment variants or `Union`/`Optional`-in-union-context cases, predate 3.13 and aren't caused by this release, so they're out of scope for this update).
+
+usage {"inputTokens": 1419557, "outputTokens": 19575, "totalTokens": 1439132}

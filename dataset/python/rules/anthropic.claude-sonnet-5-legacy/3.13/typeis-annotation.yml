@@ -1,0 +1,13 @@
+id: typeis-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: "a TypeIs[...] annotation (return type, or nested in a Callable) marking a user-defined type-narrowing function with two-way narrowing"
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: '^TypeIs$'

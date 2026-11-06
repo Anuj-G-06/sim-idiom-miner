@@ -1,0 +1,15 @@
+id: union-syntax-legacy-union
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using Union[X, Y] from typing module
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: "^Union$"

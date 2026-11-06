@@ -1,0 +1,12 @@
+id: async-iterable-class
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Legacy async iterable class using __aiter__ and __anext__
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: class_definition
+  regex: "__aiter__|__anext__"

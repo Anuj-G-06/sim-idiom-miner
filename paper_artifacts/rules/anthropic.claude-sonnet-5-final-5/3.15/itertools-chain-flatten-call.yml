@@ -1,0 +1,28 @@
+id: itertools-chain-flatten-call
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "itertools.chain(...)/chain.from_iterable(...) call used to flatten or concatenate an arbitrary number of iterables, the pre-PEP-798 way"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: '^from_iterable$'
+    - kind: call
+      has:
+        field: function
+        any:
+          - kind: identifier
+            regex: '^chain$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^chain$'

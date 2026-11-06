@@ -1,0 +1,10 @@
+id: variadic-generics-splat-type
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Star unpacking in type annotation context
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: splat_type

@@ -1,0 +1,12 @@
+id: generator-unpack
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Generator expression with unpacking
+  modern_from: "3.13"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: generator_expression
+  has:
+    kind: list_splat

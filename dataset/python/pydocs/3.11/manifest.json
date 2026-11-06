@@ -4,7 +4,7 @@
   "release_state": "actual",
   "peps": "1a931bf317c851a907067308cb1175deeb9415c6",
   "python": "3.11.17",
-  "exported_at": "2026-10-25T19:49:51+00:00",
+  "exported_at": "2026-10-30T20:16:52+00:00",
   "idioms": {
     "type-hints": {
       "pep": 484,
@@ -3038,14 +3038,6 @@
       ],
       "examples": [
         {
-          "file": "type-guard/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0647.rst:78",
-          "runs": false,
-          "repaired": false,
-          "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces"
-        },
-        {
           "file": "type-guard/modern_01.py",
           "kind": "modern",
           "source": "pep-0647.rst:104",
@@ -3093,6 +3085,10 @@
           "reason": "reviewed: the built-in narrowing forms (is None, truthiness, isinstance); no user-defined guard"
         },
         {
+          "source": "pep-0647.rst:78",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a bool-returning check function, the pre-PEP way TypeGuard replaces)"
+        },
+        {
           "source": "pep-0647.rst:220",
           "reason": "reviewed: call sites of a TypeGuard function defined elsewhere; no TypeGuard in the file"
         },
@@ -3108,14 +3104,6 @@
         "required-notrequired/pep-0655.rst"
       ],
       "examples": [
-        {
-          "file": "required-notrequired/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0655.rst:46",
-          "runs": false,
-          "repaired": false,
-          "note": "base TypedDict plus subclass with total=False; the legacy form"
-        },
         {
           "file": "required-notrequired/modern_01.py",
           "kind": "modern",
@@ -3263,6 +3251,10 @@
       ],
       "unreviewed": [],
       "dropped": [
+        {
+          "source": "pep-0655.rst:46",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: base TypedDict plus subclass with total=False; the legacy form)"
+        },
         {
           "source": "pep-0655.rst:89",
           "reason": "SyntaxError: invalid syntax"
@@ -5700,14 +5692,6 @@
           "runs": false,
           "repaired": false,
           "note": "except* ValueError around a trio nursery"
-        },
-        {
-          "file": "exception-groups/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0654.rst:1405",
-          "runs": false,
-          "repaired": false,
-          "note": "trio MultiError.catch handler; the pre-PEP way the PEP replaces"
         }
       ],
       "unreviewed": [],
@@ -5751,6 +5735,10 @@
         {
           "source": "pep-0654.rst:1379",
           "reason": "reviewed: the rejected 'except group' spelling; it parses only as a call to a function named group"
+        },
+        {
+          "source": "pep-0654.rst:1405",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: trio MultiError.catch handler; the pre-PEP way the PEP replaces)"
         }
       ]
     },
@@ -6205,14 +6193,6 @@
           "note": "e.add_note() before re-raising"
         },
         {
-          "file": "exception-notes/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0678.rst:248",
-          "runs": false,
-          "repaired": false,
-          "note": "wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces"
-        },
-        {
           "file": "exception-notes/modern_02.py",
           "kind": "modern",
           "source": "pep-0678.rst:323",
@@ -6226,6 +6206,10 @@
         {
           "source": "pep-0678.rst:83",
           "reason": "SyntaxError: invalid syntax"
+        },
+        {
+          "source": "pep-0678.rst:248",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: wraps the error in a new exception with raise ... from e to attach an explanation; the workaround add_note replaces)"
         },
         {
           "source": "pep-0678.rst:259",

@@ -1,0 +1,16 @@
+id: typing-generic-types
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "484"
+  description: Generic types from typing module (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from:
+    - builtin-generics/pep-0585.rst
+    - type-hints/pep-0484.rst
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: ^(List|Dict|Set|FrozenSet|Tuple|OrderedDict|Counter|ChainMap|DefaultDict|Deque|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Pattern|Match|AbstractContextManager|AbstractAsyncContextManager)$

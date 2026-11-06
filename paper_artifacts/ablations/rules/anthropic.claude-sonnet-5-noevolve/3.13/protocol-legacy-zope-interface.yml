@@ -1,0 +1,27 @@
+id: protocol-legacy-zope-interface
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "zope.interface-style interface declaration (Interface subclass, Attribute(), @implementer) used for structural duck typing before Protocol existed"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          kind: identifier
+          regex: '^Interface$'
+    - kind: decorator
+      has:
+        kind: call
+        has:
+          field: function
+          regex: '^implementer$'
+    - kind: call
+      has:
+        field: function
+        regex: '^Attribute$'

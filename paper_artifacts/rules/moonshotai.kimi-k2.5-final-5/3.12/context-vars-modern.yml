@@ -1,0 +1,14 @@
+id: context-vars-modern
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context variables using ContextVar class from contextvars module
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: ContextVar($$$ARGS)
+    - pattern: contextvars.ContextVar($$$ARGS)
+    - pattern: contextvars.copy_context()
+    - pattern: copy_context()

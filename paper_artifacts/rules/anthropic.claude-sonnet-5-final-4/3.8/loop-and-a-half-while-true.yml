@@ -1,0 +1,28 @@
+id: loop-and-a-half-while-true
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "'while True: ...' loop whose body reassigns a name and then breaks/returns based on it (loop-and-a-half), replaced by 'while name := expr:'"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  all:
+    - has:
+        field: condition
+        kind: 'true'
+    - has:
+        field: body
+        kind: block
+        has:
+          kind: if_statement
+          stopBy: end
+          has:
+            field: consequence
+            has:
+              any:
+                - kind: break_statement
+                - kind: return_statement
+              stopBy: end

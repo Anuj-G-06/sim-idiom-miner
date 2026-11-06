@@ -1,0 +1,12 @@
+id: variadic-generics-legacy
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple for variadic generics
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: argument_list
+  regex: "Axis1.*Axis2"

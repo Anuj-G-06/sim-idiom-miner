@@ -1,0 +1,15 @@
+id: chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Legacy dict merge/view via collections.ChainMap(...)"
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: "^ChainMap$"

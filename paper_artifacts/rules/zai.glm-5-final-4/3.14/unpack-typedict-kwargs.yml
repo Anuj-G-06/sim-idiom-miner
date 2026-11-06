@@ -1,0 +1,11 @@
+id: unpack-typedict-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "Unpack[TypedDict] in kwargs annotation for typed keyword arguments"
+  modern_from: "3.11"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: generic_type
+  regex: "Unpack"

@@ -1,0 +1,20 @@
+id: builtin-generic-type
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in generic type (list[int], dict[str, int], etc.)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        field: name
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type|ChainMap|OrderedDict|defaultdict|deque|Counter|Awaitable|AsyncGenerator|AsyncIterator|AsyncIterable|Coroutine|AsyncContextManager|ContextManager|Generator|Iterator|Iterable|Reversible|Sequence|MutableSequence|ByteString|Collection|MutableSet|Mapping|MutableMapping|MappingView|ItemsView|KeysView|ValuesView)$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^(list|dict|set|frozenset|tuple|type|ChainMap|OrderedDict|defaultdict|deque|Counter|Awaitable|AsyncGenerator|AsyncIterator|AsyncIterable|Coroutine|AsyncContextManager|ContextManager|Generator|Iterator|Iterable|Reversible|Sequence|MutableSequence|ByteString|Collection|MutableSet|Mapping|MutableMapping|MappingView|ItemsView|KeysView|ValuesView)$"

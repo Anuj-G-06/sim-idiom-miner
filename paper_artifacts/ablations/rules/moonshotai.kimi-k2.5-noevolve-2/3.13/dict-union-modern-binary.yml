@@ -1,0 +1,20 @@
+id: dict-union-modern-binary
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict union binary operator |
+  modern_from: "3.9"
+  derived_from:
+    - dict-union/pep-0584.rst
+rule:
+  kind: binary_operator
+  not:
+    # Exclude cases where left operand is a set/frozenset or numeric type
+    inside:
+      kind: call
+      has:
+        field: function
+        regex: ^(set|frozenset|int|bool)$
+  pattern: $A | $B
+  regex: "[^|]*"

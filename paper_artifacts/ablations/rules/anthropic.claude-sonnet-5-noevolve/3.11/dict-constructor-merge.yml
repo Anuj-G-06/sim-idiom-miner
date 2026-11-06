@@ -1,0 +1,27 @@
+id: dict-constructor-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) or ChainMap(d1, d2) to merge dicts, replaced by d | e"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - all:
+        - kind: call
+        - has:
+            field: function
+            kind: identifier
+            regex: "^dict$"
+        - has:
+            field: arguments
+            has:
+              kind: dictionary_splat
+    - all:
+        - kind: call
+        - has:
+            field: function
+            kind: identifier
+            regex: "^ChainMap$"

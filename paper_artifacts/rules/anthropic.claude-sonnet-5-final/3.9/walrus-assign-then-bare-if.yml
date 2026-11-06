@@ -1,0 +1,23 @@
+id: walrus-assign-then-bare-if
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "Assignment statement immediately followed by an if/elif testing the same bare name, a pattern later replaced by `if NAME := EXPR:`"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    kind: identifier
+    pattern: $NAME
+  follows:
+    kind: expression_statement
+    stopBy: neighbor
+    has:
+      kind: assignment
+      has:
+        field: left
+        pattern: $NAME

@@ -1,0 +1,26 @@
+id: fstring-grammar-relaxed
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string using grammar only legal since PEP 701 (reused quote char, nested f-string, backslash, or comment/newline inside a single-quoted expression part)"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: comment
+      inside:
+        kind: interpolation
+        stopBy: end
+    - kind: escape_sequence
+      inside:
+        kind: interpolation
+        stopBy: end
+    - kind: string
+      regex: "^f\"(?:[^\"]*\"){3,}"
+    - kind: string
+      regex: "^f'(?:[^']*'){3,}"
+    - kind: string
+      regex: "^f\"[^\"][\\s\\S]*\\n"
+    - kind: string
+      regex: "^f'[^'][\\s\\S]*\\n"

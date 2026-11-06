@@ -1,0 +1,18 @@
+id: callable-ellipsis-wrapper
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R] losing parameter types in a decorator signature, replaced by Callable[P, R] with ParamSpec"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  all:
+    - kind: generic_type
+    - has:
+        kind: identifier
+        regex: "^Callable$"
+    - has:
+        stopBy: end
+        kind: ellipsis

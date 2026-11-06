@@ -1,0 +1,23 @@
+id: annotationlib-format-call
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "a call to get_annotations()/get_type_hints() passing a format (e.g. annotationlib.Format.FORWARDREF), the new keyword-only parameter PEP 649 adds"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: '(^|\.)(get_annotations|get_type_hints)$'
+    - has:
+        kind: argument_list
+        has:
+          stopBy: end
+          any:
+            - kind: keyword_argument
+              has: {field: name, regex: '^format$'}
+            - kind: identifier
+              regex: '^format$'

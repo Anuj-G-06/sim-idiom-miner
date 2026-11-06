@@ -1,0 +1,13 @@
+id: exception-notes-modern
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: Exception notes via add_note method and __notes__ attribute
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  any:
+    - pattern: $E.add_note($$$ARGS)
+    - kind: attribute
+      regex: "^__notes__$"

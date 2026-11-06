@@ -1,0 +1,33 @@
+id: namedtuple-record
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Defining a record type via collections.namedtuple(...) or a typing.NamedTuple subclass, instead of an annotated @dataclass
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        any:
+          - kind: identifier
+            regex: '^namedtuple$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^namedtuple$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          any:
+            - kind: identifier
+              regex: '^NamedTuple$'
+            - kind: attribute
+              has:
+                field: attribute
+                regex: '^NamedTuple$'

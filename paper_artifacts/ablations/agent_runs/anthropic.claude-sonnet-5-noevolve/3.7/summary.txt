@@ -1,0 +1,290 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: python_tool
+
+Tool #14: python_tool
+
+Tool #15: file_read
+
+Tool #16: python_tool
+
+Tool #17: ast_grep
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: ast_grep
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: python_tool
+
+Tool #29: python_tool
+
+Tool #30: ast_grep
+
+Tool #31: ast_grep
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+
+Tool #35: file_read
+
+Tool #36: python_tool
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+Now let's look at context-vars, breakpoint, class-creation-hooks, dataclasses.
+Tool #41: file_read
+
+Tool #42: python_tool
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: python_tool
+
+Tool #51: file_read
+
+Tool #52: python_tool
+
+Tool #53: ast_grep
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+
+Tool #61: ast_grep
+
+Tool #62: ast_grep
+
+Tool #63: ast_grep
+
+Tool #64: ast_grep
+
+Tool #65: ast_grep
+Excellent, that matches all 16 modern dataclass examples correctly, and excludes legacy ones. Now let's check namedtuple call rule and type-hints/variable-annotation rules, plus async-generator rule previously confirmed, and the string f-string / percent / format legacy rules.
+Tool #66: ast_grep
+
+Tool #67: ast_grep
+
+Tool #68: ast_grep
+
+Tool #69: ast_grep
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+Good, that correctly excludes string+string concatenation and matches only the `%` operator cases. Now let's check the typed_parameter/return_type rule doesn't falsely trigger on other idioms (e.g. dataclasses, variable-annotations which use assignment "type" field, not function). Also check numeric-underscores literal rule, class-creation-hooks rule, and breakpoint/pdb rules.
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+
+Tool #87: ast_grep
+Both work correctly. Now let's add all 19 rules.
+Tool #88: add_rule
+
+Tool #89: add_rule
+
+Tool #90: add_rule
+
+Tool #91: add_rule
+
+Tool #92: add_rule
+
+Tool #93: add_rule
+
+Tool #94: add_rule
+
+Tool #95: add_rule
+
+Tool #96: add_rule
+
+Tool #97: add_rule
+
+Tool #98: add_rule
+
+Tool #99: add_rule
+
+Tool #100: add_rule
+
+Tool #101: add_rule
+
+Tool #102: add_rule
+
+Tool #103: add_rule
+
+Tool #104: add_rule
+
+Tool #105: add_rule
+
+Tool #106: add_rule
+
+Tool #107: add_rule
+
+Tool #108: add_rule
+
+Tool #109: add_rule
+
+Tool #110: add_rule
+All 19 rules added. Let's compile and evaluate.
+Tool #111: compile_rules
+All rules compile. Now let's run the full evaluation.
+Tool #112: evaluate_rules
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+This covers modern_12 too (the ThreadPoolExecutor example uses `contextvars.copy_context()`). That leaves only context-vars/modern_12.py — wait it matched. Let's check which one is still missing (should now be all 12). And add the make_dataclass rule.
+Tool #115: modify_rule
+
+Tool #116: add_rule
+
+Tool #117: compile_rules
+
+Tool #118: evaluate_rules
+This is a solid state. All remaining gaps are intentional (non-shape snippets like `legacy_01.py`/`legacy_03.py`/`legacy_04.py` under type-hints, and dataclasses/legacy_01.py, which are illustrative fragments rather than a distinct replaced code shape). Let's do a final sanity check with `run_rules` summary.
+Tool #119: run_rules
+Everything looks consistent and sane. Here's a summary of the work.
+
+## Summary
+
+Starting from an empty rule set, I built the full 3.7 rule set, reading each idiom's PEP and examples, checking tree-sitter shapes with `ast-grep --debug-query`, and iterating with inline-rule scans before committing rules.
+
+**type-hints (PEP 484)** — modern: `type-hints-annotation` (parameter/return annotations: `typed_parameter`/`typed_default_parameter`/`return_type`), `modern_from "3.5"`. Legacy: `type-hints-signature-comment` for the whole-signature `# type: (...) -> ...` comment, `legacy_from "3.5"`. The variable/`for`/`with` type-comment forms that also appear in this PEP's examples were *not* given a type-hints legacy rule, since they are replaced by variable annotations, not by PEP 484's own annotation syntax — see below.
+
+**variable-annotations (PEP 526)** — modern: `variable-annotation` (any `assignment` with a `type` field, covering bare, valued, attribute/subscript and parenthesized targets). Legacy: `variable-type-comment` (a `# type: ...` comment that isn't the function-signature form), `modern_from "3.5"`, `legacy_from "3.6"`.
+
+**fstring (PEP 498)** — modern: `fstring-literal` (string with an f/F-prefixed `string_start`). Legacy: `fstring-percent-format` (`"..." % x`) and `fstring-format-call` (`.format()`/`.format_map()`), both `legacy_from "3.6"`.
+
+**async-generators (PEP 525)** — modern: `async-generator-function` (`async def` containing a `yield`). Legacy: `async-iterator-protocol` (manual `async def __anext__`), `legacy_from "3.6"`.
+
+**context-vars (PEP 567)** — modern: `context-var-declaration` (`ContextVar(...)` / `copy_context()`, bare or `contextvars.`-qualified), `modern_from "3.7"`. Legacy: `threading-local-subclass` (subclassing `threading.local`), `legacy_from "3.7"`.
+
+**breakpoint (PEP 553)** — modern: `breakpoint-call`. Legacy: `pdb-set-trace` (`pdb.set_trace()`), `legacy_from "3.7"`.
+
+**class-creation-hooks (PEP 487)** — modern only: `class-creation-hook` (`__init_subclass__`/`__set_name__` methods); no legacy rule, since the PEP's examples include no replaced form.
+
+**dataclasses (PEP 557)** — modern: `dataclass-decorator` (`@dataclass`-decorated class) and `dataclass-make-call` (`make_dataclass(...)`). Legacy: `namedtuple-call` and `boilerplate-value-class` (hand-written class defining both `__init__` and `__repr__`), both `legacy_from "3.7"`.
+
+**numeric-underscores (PEP 515)** — modern only: `numeric-underscore-literal` (int/float literal containing `_`) and `numeric-underscore-conversion` (`int()`/`float()`/`complex()`/`Decimal()` given an underscore-grouped numeric string); no legacy rule, as there's no distinct shape being replaced.
+
+Verified with `evaluate_rules`: every modern form matches across all idiom examples, every legacy rule matches its idiom's legacy examples, and the few unmatched examples are intentionally left alone because they're not a distinct replaced code shape (e.g. plain unannotated code, or a dangling function fragment) rather than a form of the idiom — matching them would violate the "not a linter" rule. `compile_rules` shows all 20 rules valid.Everything looks consistent and sane. Here's a summary of the work.
+
+## Summary
+
+Starting from an empty rule set, I built the full 3.7 rule set, reading each idiom's PEP and examples, checking tree-sitter shapes with `ast-grep --debug-query`, and iterating with inline-rule scans before committing rules.
+
+**type-hints (PEP 484)** — modern: `type-hints-annotation` (parameter/return annotations: `typed_parameter`/`typed_default_parameter`/`return_type`), `modern_from "3.5"`. Legacy: `type-hints-signature-comment` for the whole-signature `# type: (...) -> ...` comment, `legacy_from "3.5"`. The variable/`for`/`with` type-comment forms that also appear in this PEP's examples were *not* given a type-hints legacy rule, since they are replaced by variable annotations, not by PEP 484's own annotation syntax — see below.
+
+**variable-annotations (PEP 526)** — modern: `variable-annotation` (any `assignment` with a `type` field, covering bare, valued, attribute/subscript and parenthesized targets). Legacy: `variable-type-comment` (a `# type: ...` comment that isn't the function-signature form), `modern_from "3.5"`, `legacy_from "3.6"`.
+
+**fstring (PEP 498)** — modern: `fstring-literal` (string with an f/F-prefixed `string_start`). Legacy: `fstring-percent-format` (`"..." % x`) and `fstring-format-call` (`.format()`/`.format_map()`), both `legacy_from "3.6"`.
+
+**async-generators (PEP 525)** — modern: `async-generator-function` (`async def` containing a `yield`). Legacy: `async-iterator-protocol` (manual `async def __anext__`), `legacy_from "3.6"`.
+
+**context-vars (PEP 567)** — modern: `context-var-declaration` (`ContextVar(...)` / `copy_context()`, bare or `contextvars.`-qualified), `modern_from "3.7"`. Legacy: `threading-local-subclass` (subclassing `threading.local`), `legacy_from "3.7"`.
+
+**breakpoint (PEP 553)** — modern: `breakpoint-call`. Legacy: `pdb-set-trace` (`pdb.set_trace()`), `legacy_from "3.7"`.
+
+**class-creation-hooks (PEP 487)** — modern only: `class-creation-hook` (`__init_subclass__`/`__set_name__` methods); no legacy rule, since the PEP's examples include no replaced form.
+
+**dataclasses (PEP 557)** — modern: `dataclass-decorator` (`@dataclass`-decorated class) and `dataclass-make-call` (`make_dataclass(...)`). Legacy: `namedtuple-call` and `boilerplate-value-class` (hand-written class defining both `__init__` and `__repr__`), both `legacy_from "3.7"`.
+
+**numeric-underscores (PEP 515)** — modern only: `numeric-underscore-literal` (int/float literal containing `_`) and `numeric-underscore-conversion` (`int()`/`float()`/`complex()`/`Decimal()` given an underscore-grouped numeric string); no legacy rule, as there's no distinct shape being replaced.
+
+Verified with `evaluate_rules`: every modern form matches across all idiom examples, every legacy rule matches its idiom's legacy examples, and the few unmatched examples are intentionally left alone because they're not a distinct replaced code shape (e.g. plain unannotated code, or a dangling function fragment) rather than a form of the idiom — matching them would violate the "not a linter" rule. `compile_rules` shows all 20 rules valid.
+
+usage {"inputTokens": 5876703, "outputTokens": 63278, "totalTokens": 5939981}

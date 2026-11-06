@@ -1,0 +1,23 @@
+id: typeddict-extra-items-param
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: "TypedDict class with closed=... or extra_items=... class parameter"
+  modern_from: "3.15"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  kind: keyword_argument
+  has:
+    field: name
+    regex: "^(closed|extra_items)$"
+  inside:
+    kind: argument_list
+    stopBy: end
+    inside:
+      any:
+        - kind: class_definition
+        - kind: call
+          has:
+            field: function
+            regex: "TypedDict$"

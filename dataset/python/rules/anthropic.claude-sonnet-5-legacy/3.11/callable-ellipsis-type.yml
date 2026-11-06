@@ -1,0 +1,19 @@
+id: callable-ellipsis-type
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R] used to type a decorator's parameter/return, discarding the wrapped callable's actual parameter types; the legacy form ParamSpec/Concatenate replace for signature-preserving decorators"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+      all:
+        - has: {kind: identifier, regex: '^Callable$'}
+        - has: {kind: type_parameter, has: {kind: type, has: {kind: ellipsis}}}
+    - kind: subscript
+      all:
+        - has: {field: value, regex: '(^|\.)Callable$'}
+        - has: {field: subscript, kind: ellipsis}

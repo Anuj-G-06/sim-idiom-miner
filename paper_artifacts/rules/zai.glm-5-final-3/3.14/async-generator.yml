@@ -1,0 +1,48 @@
+id: async-generator
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Async generator function with yield
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  any:
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$STMTS
+            yield $VAL
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$STMTS
+            yield
+    - pattern: |
+        async def $NAME():
+            $$$STMTS
+            yield $VAL
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$A
+            for $VAR in $ITER:
+                $$$B
+                yield $VAL
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$A
+            try:
+                $$$B
+                yield
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$A
+            await $EXPR
+            $$$B
+            yield $VAL
+    - pattern: |
+        async def $NAME($$$PARAMS):
+            $$$A
+            async with $CTX:
+                $$$B
+                async for $VAR in $ITER:
+                    $$$C
+                    yield $VAL

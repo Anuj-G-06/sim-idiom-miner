@@ -1,0 +1,20 @@
+id: dataclasses-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual __init__/__repr__/__eq__ implementations or namedtuple
+  modern_from: "3.5"
+  legacy_from: "3.7"
+  derived_from:
+    - dataclasses/pep-0557.rst
+rule:
+  any:
+    - kind: call
+      pattern: "namedtuple($ARGS)"
+    - kind: function_definition
+      pattern: "def __init__(self, ...): ..."
+    - kind: function_definition
+      pattern: "def __repr__(self): ..."
+    - kind: function_definition
+      pattern: "def __eq__(self, other): ..."

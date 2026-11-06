@@ -1,0 +1,19 @@
+id: builtin-generics-typing-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting the typing module's parallel generic alias (typing.List, typing.Dict, ...) instead of the builtin/stdlib type itself"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        nthChild: 1
+        regex: '^(List|Tuple|Dict|Set|FrozenSet|Type|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^(List|Tuple|Dict|Set|FrozenSet|Type|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$'

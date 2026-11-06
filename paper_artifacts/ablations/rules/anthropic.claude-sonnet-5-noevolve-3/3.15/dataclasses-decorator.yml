@@ -1,0 +1,17 @@
+id: dataclasses-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass decorator, or make_dataclass(...) call, generating boilerplate special methods"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: decorator
+      regex: '@dataclass\b'
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^make_dataclass$'

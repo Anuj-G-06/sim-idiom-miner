@@ -1,0 +1,10 @@
+id: type-hints-param
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter with type annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: typed_parameter

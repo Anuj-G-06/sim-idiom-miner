@@ -1,0 +1,23 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "parameterized generic alias imported from typing (e.g. typing.List[int], Dict[str, int]) standing in for a standard-library collection, replaced by subscripting the collection type directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^(List|Dict|FrozenSet|Tuple|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+    - kind: subscript
+      has:
+        field: value
+        any:
+          - kind: identifier
+            regex: "^(List|Dict|FrozenSet|Tuple|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+          - kind: attribute
+            regex: "^typing\\.(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$"

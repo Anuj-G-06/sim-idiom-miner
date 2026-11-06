@@ -1,0 +1,14 @@
+id: async-generators-async-def-yield
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "async def function containing a yield (an asynchronous generator) (PEP 525)"
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  regex: '^async def'
+  has:
+    kind: yield
+    stopBy: end

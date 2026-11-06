@@ -1,0 +1,22 @@
+id: typing-module-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "typing module generic alias for a standard collection, e.g. typing.List[int], replaced by subscripting the class itself"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - all:
+        - kind: generic_type
+        - has:
+            kind: identifier
+            regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$"
+    - all:
+        - kind: subscript
+        - has:
+            field: value
+            kind: identifier
+            regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$"

@@ -1,0 +1,24 @@
+id: type-guard-modern
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: TypeGuard for user-defined type narrowing
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^TypeGuard$"
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        regex: "^TypeGuard$"
+    - kind: generic_type
+      has:
+        kind: identifier
+        field: function
+        regex: "^TypeGuard$"
+    - kind: string
+      regex: "TypeGuard"

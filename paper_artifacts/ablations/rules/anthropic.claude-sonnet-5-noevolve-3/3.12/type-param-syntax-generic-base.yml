@@ -1,0 +1,18 @@
+id: type-param-syntax-generic-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "class X(Generic[T1, ...]) explicit Generic base with module-level TypeVars, before the [T] syntax"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      any:
+        - {kind: subscript, has: {field: value, kind: identifier, regex: '^Generic$'}}
+        - {kind: generic_type, has: {field: value, kind: identifier, regex: '^Generic$'}}
+      stopBy: neighbor

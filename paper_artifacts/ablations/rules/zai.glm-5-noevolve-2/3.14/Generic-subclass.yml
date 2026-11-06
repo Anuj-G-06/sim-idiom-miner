@@ -1,0 +1,15 @@
+id: Generic-subclass
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Generic subclass for type parameterization"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: ^Generic$

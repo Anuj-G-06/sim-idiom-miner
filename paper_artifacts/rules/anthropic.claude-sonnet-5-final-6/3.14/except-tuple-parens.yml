@@ -1,0 +1,19 @@
+id: except-tuple-parens
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except / except* clause with its exception types wrapped in a single parenthesized tuple, replaced by an unparenthesized comma list"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  all:
+    - kind: except_clause
+    - has:
+        field: value
+        kind: tuple
+    - not:
+        has:
+          pattern: ","
+          stopBy: neighbor

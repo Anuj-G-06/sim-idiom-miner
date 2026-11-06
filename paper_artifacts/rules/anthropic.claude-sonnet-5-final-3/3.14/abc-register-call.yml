@@ -1,0 +1,17 @@
+id: abc-register-call
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "ABC.register(...) call used to declare implicit implementation of an abstract base class, an older approach to structural typing, replaced by typing.Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^register$'

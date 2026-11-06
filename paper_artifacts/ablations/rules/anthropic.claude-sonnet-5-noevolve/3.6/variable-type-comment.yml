@@ -1,0 +1,17 @@
+id: variable-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "a variable's type given as a trailing `# type: ...` comment on its assignment, instead of annotation syntax"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  follows:
+    kind: expression_statement
+    has:
+      kind: assignment
+    stopBy: neighbor

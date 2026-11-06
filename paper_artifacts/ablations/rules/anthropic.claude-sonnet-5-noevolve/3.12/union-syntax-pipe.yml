@@ -1,0 +1,13 @@
+id: union-syntax-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "X | Y union-type expression, replacing typing.Union[X, Y] / typing.Optional[X]"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: "^\\|$"

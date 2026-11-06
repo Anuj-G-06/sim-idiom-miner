@@ -1,0 +1,22 @@
+id: param-spec-object-args-legacy
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object used together to type a signature-forwarding decorator, the pre-ParamSpec workaround"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: parameters
+  all:
+    - has:
+        kind: typed_parameter
+        all:
+          - has: {kind: list_splat_pattern}
+          - has: {field: type, regex: '^object$'}
+    - has:
+        kind: typed_parameter
+        all:
+          - has: {kind: dictionary_splat_pattern}
+          - has: {field: type, regex: '^object$'}

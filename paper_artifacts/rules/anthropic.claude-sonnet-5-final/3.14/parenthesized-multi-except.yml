@@ -1,0 +1,19 @@
+id: parenthesized-multi-except
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "`except (A, B):` tuple of exception types in parentheses, required to catch multiple exceptions before PEP 758 when no `as` clause is used"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  all:
+    - kind: except_clause
+    - has:
+        field: value
+        kind: tuple
+    - not:
+        has:
+          field: alias
+          pattern: $X

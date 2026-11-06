@@ -1,0 +1,13 @@
+id: typed-dict-call-form
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict created by function call form
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: '^TypedDict$'

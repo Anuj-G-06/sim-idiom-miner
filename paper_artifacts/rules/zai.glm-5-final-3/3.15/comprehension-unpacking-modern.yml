@@ -1,0 +1,12 @@
+id: comprehension-unpacking-modern
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Unpacking with * or ** in comprehensions
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: list_comprehension
+  has:
+    kind: list_splat

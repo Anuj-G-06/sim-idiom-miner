@@ -1,0 +1,29 @@
+id: boilerplate-value-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written data-holder class defining its own __init__ and __repr__
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - not:
+        inside:
+          kind: decorated_definition
+    - has:
+        field: body
+        has:
+          kind: function_definition
+          has:
+            field: name
+            regex: '^__init__$'
+    - has:
+        field: body
+        has:
+          kind: function_definition
+          has:
+            field: name
+            regex: '^__repr__$'

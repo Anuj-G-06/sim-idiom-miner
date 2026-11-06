@@ -1,0 +1,14 @@
+id: optional-union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "typing.Optional[X]/typing.Union[X, Y] subscript, replaced by the 'X | Y' union syntax"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: generic_type
+    - kind: subscript
+  regex: "^(typing\\.)?(Optional|Union)\\["

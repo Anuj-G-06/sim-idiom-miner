@@ -1,0 +1,18 @@
+id: dataclasses-namedtuple
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "collections.namedtuple(...) as a lightweight data container, superseded by @dataclass (PEP 557)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: identifier
+        regex: '^namedtuple$'
+      - kind: attribute
+        regex: '\.namedtuple$'

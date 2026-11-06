@@ -1,0 +1,23 @@
+
+id: context-vars-contextvar
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "contextvars.ContextVar(...) declaration, ContextVar[...] annotation, or copy_context()"
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: $NAME = ContextVar($$$ARGS)
+    - kind: call
+      has:
+        field: function
+        regex: '(^|\.)(ContextVar|copy_context)$'
+    - kind: generic_type
+      regex: '^ContextVar\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^ContextVar$'

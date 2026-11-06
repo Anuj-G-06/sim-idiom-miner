@@ -1,0 +1,14 @@
+id: type-guard
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard[...] used as a function's return annotation to narrow a parameter's type, including as a quoted forward reference"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^(typing\\.)?TypeGuard\\["
+    - kind: string
+      regex: "TypeGuard\\["

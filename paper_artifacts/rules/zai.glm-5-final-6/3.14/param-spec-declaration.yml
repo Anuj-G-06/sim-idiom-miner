@@ -1,0 +1,23 @@
+id: param-spec-declaration
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec declaration for parameter specification
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [param-spec/pep-0612.rst, type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        regex: "^ParamSpec$"
+    - kind: assignment
+      has:
+        kind: type
+        has:
+          kind: identifier
+          regex: "^P$"
+          inside:
+            kind: argument_list

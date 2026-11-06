@@ -1,0 +1,25 @@
+id: abc-interface-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "Class explicitly subclassing typing/collections.abc interface ABCs (e.g. Sized, Iterable[int]) to declare conformance, before structural typing.Protocol existed"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: superclasses
+        has:
+          any:
+            - kind: identifier
+              regex: '^(Sized|Hashable|Iterable|Iterator|Container|Collection|Reversible|Callable|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Mapping|MutableMapping|Sequence|MutableSequence|Set|MutableSet|ContextManager|AsyncContextManager)$'
+            - kind: generic_type
+              regex: '^(Sized|Hashable|Iterable|Iterator|Container|Collection|Reversible|Callable|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Mapping|MutableMapping|Sequence|MutableSequence|Set|MutableSet|ContextManager|AsyncContextManager)\['
+    - not:
+        has:
+          field: superclasses
+          has:
+            regex: 'Protocol'

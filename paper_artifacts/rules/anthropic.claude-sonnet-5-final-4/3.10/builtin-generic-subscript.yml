@@ -1,0 +1,11 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "builtin or standard-library collection class (list/dict/tuple/set/frozenset/type, or collections/collections.abc/contextlib/re classes) subscripted directly as a generic, as an expression"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: '^((list|dict|tuple|set|frozenset|type)\[|(collections\.(deque|defaultdict|OrderedDict|Counter|ChainMap)|collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match))\[)'

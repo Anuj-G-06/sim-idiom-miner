@@ -1,0 +1,15 @@
+id: str-format-legacy
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "str.format() and format_map() method calls"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  any:
+    - kind: call
+      pattern: $STR.format($$$ARGS)
+    - kind: call
+      pattern: $STR.format_map($$$ARGS)

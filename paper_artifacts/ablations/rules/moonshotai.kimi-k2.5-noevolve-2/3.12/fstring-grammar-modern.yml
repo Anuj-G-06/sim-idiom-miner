@@ -1,0 +1,17 @@
+id: fstring-grammar-modern
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-strings with arbitrary expressions including quoted strings
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  has:
+    kind: interpolation
+    has:
+      inside:
+        kind: subscript
+        has:
+          kind: string

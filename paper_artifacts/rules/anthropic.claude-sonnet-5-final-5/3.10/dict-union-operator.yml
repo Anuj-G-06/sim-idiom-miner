@@ -1,0 +1,36 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict merge/update via the | and |= operators"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: '^\|$'
+        - not:
+            any:
+              - inside:
+                  kind: type
+                  stopBy: end
+              - inside:
+                  kind: call
+                  stopBy: end
+                  has:
+                    field: function
+                    any:
+                      - kind: identifier
+                        regex: '^(isinstance|issubclass)$'
+                      - kind: attribute
+                        has:
+                          field: attribute
+                          regex: '^(isinstance|issubclass)$'
+    - kind: augmented_assignment
+      has:
+        field: operator
+        regex: '^\|=$'

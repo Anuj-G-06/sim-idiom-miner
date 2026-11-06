@@ -1,0 +1,11 @@
+id: walrus-legacy-match-assign
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Assignment from re.match before check (legacy pattern)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $VAR = $EXPR.match($$$)

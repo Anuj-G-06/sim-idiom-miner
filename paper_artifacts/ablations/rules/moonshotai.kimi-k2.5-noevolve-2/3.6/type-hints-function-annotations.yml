@@ -1,0 +1,12 @@
+id: type-hints-function-annotations
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function type annotations using PEP 3107 syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt, type-hints/modern_01.py]
+rule:
+  kind: function_definition
+  has:
+    kind: type

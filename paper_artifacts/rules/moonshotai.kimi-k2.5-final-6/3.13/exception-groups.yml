@@ -1,0 +1,25 @@
+id: exception-groups
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "Using ExceptionGroup and except* for exception handling"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^ExceptionGroup$|BaseExceptionGroup$"
+      inside:
+        kind: type  # ExceptionGroup as type annotation
+    - kind: call
+      has:
+        kind: identifier
+        field: function
+        regex: "^ExceptionGroup$|^BaseExceptionGroup$"
+    - kind: raise_statement
+      has:
+        kind: call
+        has:
+          kind: identifier
+          regex: "^ExceptionGroup$|^BaseExceptionGroup$"

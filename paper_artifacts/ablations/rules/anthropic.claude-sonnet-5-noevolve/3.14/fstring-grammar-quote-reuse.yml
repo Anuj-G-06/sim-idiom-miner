@@ -1,0 +1,37 @@
+id: fstring-grammar-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string expression part reuses the same quote character as the f-string's own delimiter, allowed since the grammar formalization"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  any:
+    - all:
+        - has:
+            kind: string_start
+            regex: "^[fF][rR]?'$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: "^'$"
+    - all:
+        - has:
+            kind: string_start
+            regex: '^[fF][rR]?"$'
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: '^"$'

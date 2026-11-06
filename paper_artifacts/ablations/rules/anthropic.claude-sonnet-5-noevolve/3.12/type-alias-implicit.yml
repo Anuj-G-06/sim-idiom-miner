@@ -1,0 +1,27 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "Implicit type alias: an unannotated assignment whose value is a type expression (identifier, forward-reference string, or parameterized generic), superseded by explicit ': TypeAlias ='"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  not:
+    has:
+      field: type
+      kind: type
+  has:
+    field: right
+    any:
+      - kind: string
+      - all:
+          - any:
+              - kind: subscript
+              - kind: generic_type
+          - not:
+              regex: "^(typing\\.)?TypeAlias\\["
+      - kind: identifier
+        regex: "^[A-Z]"

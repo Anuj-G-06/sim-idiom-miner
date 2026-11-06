@@ -1,0 +1,19 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "Use of zoneinfo.ZoneInfo (construction or its class methods)"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: identifier
+        regex: "^ZoneInfo$"
+      - kind: attribute
+        has:
+          field: object
+          regex: "^ZoneInfo$"

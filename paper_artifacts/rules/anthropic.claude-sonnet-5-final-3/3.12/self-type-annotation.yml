@@ -1,0 +1,21 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "the special form 'Self' used as a method/attribute annotation to denote the enclosing class, without needing a manually bound TypeVar"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: '^Self$'
+  inside:
+    kind: type
+    stopBy: end
+  not:
+    inside:
+      kind: module
+      stopBy: end
+      has:
+        stopBy: end
+        pattern: 'Self = TypeVar($$$ARGS)'

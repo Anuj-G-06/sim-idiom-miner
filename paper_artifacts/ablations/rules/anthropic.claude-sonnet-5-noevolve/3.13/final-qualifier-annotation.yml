@@ -1,0 +1,18 @@
+id: final-qualifier-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final or Final[T] annotation marking a variable/attribute as not reassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        field: type
+        regex: '^Final$'
+    - kind: generic_type
+      has:
+        nthChild: 1
+        regex: '^Final$'

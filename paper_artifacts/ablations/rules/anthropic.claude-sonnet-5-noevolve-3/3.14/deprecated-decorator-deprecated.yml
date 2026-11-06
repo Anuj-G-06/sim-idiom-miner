@@ -1,0 +1,14 @@
+id: deprecated-decorator-deprecated
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: "@deprecated(...) decorator on a function, class or method"
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  kind: decorator
+  has:
+    stopBy: end
+    kind: identifier
+    regex: "^deprecated$"

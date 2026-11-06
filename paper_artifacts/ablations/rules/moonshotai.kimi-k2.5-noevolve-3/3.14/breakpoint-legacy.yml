@@ -1,0 +1,12 @@
+id: breakpoint-legacy
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: Legacy import pdb; pdb.set_trace() (replaced by breakpoint())
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from:
+    - breakpoint/pep-0553.rst
+rule:
+  pattern: pdb.set_trace()

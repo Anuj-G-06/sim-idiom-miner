@@ -1,0 +1,15 @@
+id: manual-async-iterator
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "a class implementing __aiter__/__anext__ by hand, replaced by an 'async def' generator function"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    kind: identifier
+    regex: "^__anext__$"

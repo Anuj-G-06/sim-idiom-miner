@@ -1,0 +1,23 @@
+id: type-alias-explicit
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "x: TypeAlias = value explicit type alias declaration (PEP 613), superseded by the 'type X = value' statement"
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-alias/pep-0613.rst, type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    kind: type
+    any:
+      - has:
+          kind: identifier
+          regex: ^TypeAlias$
+      - has:
+          kind: attribute
+          has:
+            field: attribute
+            regex: ^TypeAlias$

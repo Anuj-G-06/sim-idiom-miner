@@ -1,0 +1,20 @@
+id: comprehension-flatten-loop-accumulate
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "for-loop accumulating per-item iterables/mappings into a pre-initialized list/set/dict via .extend()/.update(), replaced by a comprehension using '*'/'**' unpacking"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - pattern:
+        context: "$ACC = []\nfor $X in $IT:\n    $ACC.extend($EXPR)"
+        selector: for_statement
+    - pattern:
+        context: "$ACC = set()\nfor $X in $IT:\n    $ACC.update($EXPR)"
+        selector: for_statement
+    - pattern:
+        context: "$ACC = {}\nfor $X in $IT:\n    $ACC.update($EXPR)"
+        selector: for_statement

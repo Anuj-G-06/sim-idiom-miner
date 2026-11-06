@@ -1,0 +1,16 @@
+id: final-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "variable/attribute annotated with Final or Final[...], marking it as not to be reassigned"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    has:
+      kind: identifier
+      regex: '^Final$'
+      stopBy: end

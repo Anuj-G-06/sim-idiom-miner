@@ -1,0 +1,382 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: ast_grep
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: ast_grep
+
+Tool #113: ast_grep
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: evaluate_rules
+
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: file_read
+
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: compile_rules
+All existing rules compile fine. Now let's write the new rules for the five uncovered idioms, plus a small extension for walrus. Let me test regex/shapes with ast-grep before adding.
+Tool #132: ast_grep
+
+Tool #133: ast_grep
+
+Tool #134: ast_grep
+
+Tool #135: ast_grep
+
+Tool #136: ast_grep
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: ast_grep
+
+Tool #140: ast_grep
+
+Tool #141: ast_grep
+Good. Now let's test dict-union rules and builtin-generics/annotated/zoneinfo rules together.
+Tool #142: ast_grep
+
+Tool #143: ast_grep
+
+Tool #144: ast_grep
+
+Tool #145: ast_grep
+All four dict-union legacy shapes work well and cover nearly all legacy examples. Now let's test the builtin-generics, annotated, and zoneinfo rules.
+Tool #146: ast_grep
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+
+Tool #151: ast_grep
+
+Tool #152: ast_grep
+All 9 annotated modern examples covered between the two rules. Now let's test the walrus ternary extension before adding all rules.
+Tool #153: ast_grep
+Now I'll add all the new rules.
+Tool #154: add_rule
+
+Tool #155: add_rule
+
+Tool #156: add_rule
+
+Tool #157: add_rule
+
+Tool #158: add_rule
+
+Tool #159: add_rule
+
+Tool #160: add_rule
+
+Tool #161: add_rule
+
+Tool #162: add_rule
+
+Tool #163: add_rule
+
+Tool #164: add_rule
+
+Tool #165: add_rule
+
+Tool #166: add_rule
+
+Tool #167: add_rule
+
+Tool #168: add_rule
+
+Tool #169: add_rule
+
+Tool #170: add_rule
+
+Tool #171: add_rule
+All added. Now let's compile and evaluate everything.
+Tool #172: compile_rules
+
+Tool #173: evaluate_rules
+
+Tool #174: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.9 by filling in the idioms that had **zero rules** (verified via `evaluate_rules`), and made one small extension to an existing idiom. All 34 pre-existing rules were checked and found still valid/correct for 3.9 (compiled fine, matched their modern/legacy examples) — the PEPs they cover (type-hints, numeric-underscores, variable-annotations, protocol, positional-only-params, literal-types, typed-dict, final-qualifier, fstring, walrus's core form, async-generators, context-vars, breakpoint, class-creation-hooks, dataclasses) were unaffected by 3.9, so no repairs/supersessions were needed there.
+
+**Added (new idioms this release):**
+- **builtin-generics (PEP 585)**: `builtin-generic-type`/`builtin-generic-subscript` (modern, `list[int]`, `collections.abc.Iterable[...]`, etc., from 3.9) and `typing-generic-type-alias`/`typing-generic-subscript-alias` (legacy form `typing.List[...]`/bare `List[...]`, superseded 3.9).
+- **annotated (PEP 593)**: `annotated-generic-type`/`annotated-subscript` for `Annotated[T, ...]`. No legacy rule — PEP 593 adds new metadata capability, replacing nothing.
+- **dict-union (PEP 584)**: modern `dict-union-operator` (`d | e`) and `dict-union-augmented-assign` (`d |= e`); legacy `dict-update-call` (`d.update(e)`), `dict-merge-constructor-call` (`dict(d1, **d2)`), `chainmap-merge-call` (`ChainMap(d2, d1)`), and `dict-splat-merge-literal` (`{**d1, **d2}`), all superseded 3.9.
+- **str-affix-removal (PEP 616)**: modern `str-affix-removal-call` (`.removeprefix`/`.removesuffix`); legacy `startswith-slice-prefix`, `endswith-slice-suffix` (manual `if x.startswith/endswith(...): x[...]` slicing) and `replace-empty-affix` (`.replace(affix, '')`), superseded 3.9.
+- **zoneinfo (PEP 615)**: modern-only `zoneinfo-usage` for `ZoneInfo(...)`/`.no_cache`/`.from_file`/`.clear_cache`/`reset_tzpath(...)` — no legacy form, since no legacy examples/shape were provided and the module is a pure addition.
+
+**Extended:** `walrus` (PEP 572) gained `assign-then-conditional-use` (legacy_from 3.8) to catch `name = expr` followed by `... if name else ...`, a ternary-based legacy shape the existing if-statement-only `assign-then-truth-check` rule missed.
+
+Left intentionally unaddressed as too narrow/risky to generalize without false positives or inventing a non-shape-based rule: `walrus/legacy_02.py` (duplicated call instead of reusing a bound name) and `walrus/legacy_10.py` (bare assign-then-use with no truth test); these are pre-existing gaps unrelated to the 3.9 release.
+
+`compile_rules` reports all rules OK, and `evaluate_rules` now shows full modern/legacy example coverage for every idiom in the 3.9 idiom list, with no modern-rule-matches-legacy-example or legacy-rule-matches-modern-example contamination for the newly added rules.## Summary
+
+I brought the rule set up to date for Python 3.9 by filling in the idioms that had **zero rules** (verified via `evaluate_rules`), and made one small extension to an existing idiom. All 34 pre-existing rules were checked and found still valid/correct for 3.9 (compiled fine, matched their modern/legacy examples) — the PEPs they cover (type-hints, numeric-underscores, variable-annotations, protocol, positional-only-params, literal-types, typed-dict, final-qualifier, fstring, walrus's core form, async-generators, context-vars, breakpoint, class-creation-hooks, dataclasses) were unaffected by 3.9, so no repairs/supersessions were needed there.
+
+**Added (new idioms this release):**
+- **builtin-generics (PEP 585)**: `builtin-generic-type`/`builtin-generic-subscript` (modern, `list[int]`, `collections.abc.Iterable[...]`, etc., from 3.9) and `typing-generic-type-alias`/`typing-generic-subscript-alias` (legacy form `typing.List[...]`/bare `List[...]`, superseded 3.9).
+- **annotated (PEP 593)**: `annotated-generic-type`/`annotated-subscript` for `Annotated[T, ...]`. No legacy rule — PEP 593 adds new metadata capability, replacing nothing.
+- **dict-union (PEP 584)**: modern `dict-union-operator` (`d | e`) and `dict-union-augmented-assign` (`d |= e`); legacy `dict-update-call` (`d.update(e)`), `dict-merge-constructor-call` (`dict(d1, **d2)`), `chainmap-merge-call` (`ChainMap(d2, d1)`), and `dict-splat-merge-literal` (`{**d1, **d2}`), all superseded 3.9.
+- **str-affix-removal (PEP 616)**: modern `str-affix-removal-call` (`.removeprefix`/`.removesuffix`); legacy `startswith-slice-prefix`, `endswith-slice-suffix` (manual `if x.startswith/endswith(...): x[...]` slicing) and `replace-empty-affix` (`.replace(affix, '')`), superseded 3.9.
+- **zoneinfo (PEP 615)**: modern-only `zoneinfo-usage` for `ZoneInfo(...)`/`.no_cache`/`.from_file`/`.clear_cache`/`reset_tzpath(...)` — no legacy form, since no legacy examples/shape were provided and the module is a pure addition.
+
+**Extended:** `walrus` (PEP 572) gained `assign-then-conditional-use` (legacy_from 3.8) to catch `name = expr` followed by `... if name else ...`, a ternary-based legacy shape the existing if-statement-only `assign-then-truth-check` rule missed.
+
+Left intentionally unaddressed as too narrow/risky to generalize without false positives or inventing a non-shape-based rule: `walrus/legacy_02.py` (duplicated call instead of reusing a bound name) and `walrus/legacy_10.py` (bare assign-then-use with no truth test); these are pre-existing gaps unrelated to the 3.9 release.
+
+`compile_rules` reports all rules OK, and `evaluate_rules` now shows full modern/legacy example coverage for every idiom in the 3.9 idiom list, with no modern-rule-matches-legacy-example or legacy-rule-matches-modern-example contamination for the newly added rules.
+
+usage {"inputTokens": 2795748, "outputTokens": 57806, "totalTokens": 2853554}

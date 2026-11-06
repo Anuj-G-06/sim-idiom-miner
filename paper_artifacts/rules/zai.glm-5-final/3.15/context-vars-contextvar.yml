@@ -1,0 +1,20 @@
+id: context-vars-contextvar
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar declaration for context-local state
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        regex: "^ContextVar$"
+    - kind: call
+      has:
+        kind: attribute
+        has:
+          kind: identifier
+          regex: "^ContextVar$"

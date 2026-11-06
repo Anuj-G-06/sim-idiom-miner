@@ -1,0 +1,14 @@
+id: annotated-generic
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: "Annotated[Type, metadata, ...] used to attach metadata to a type"
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  any:
+    - kind: generic_type
+      has: {kind: identifier, regex: "^Annotated$"}
+    - kind: subscript
+      has: {field: value, kind: identifier, regex: "^Annotated$"}

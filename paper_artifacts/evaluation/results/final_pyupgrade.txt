@@ -1,0 +1,22 @@
+idiom                    #leg/#neg | moonshotai.kimi- | moonshotai.kimi- | moonshotai.kimi- |  zai.glm-5-final | zai.glm-5-final- | zai.glm-5-final- | anthropic.claude |             ruff |        pyupgrade   (recall / precision, file level)
+builtin-generics            6/9    |      R 17% P 50% |      R 17% P 50% |      R 17% P 50% |      R 17% P 50% |      R 83% P 83% |      R 83% P 83% |      R100% P 86% |      R100% P 50% |      R100% P 55%
+comprehension-unpacking    18/28   |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R 22% P100% |      R 44% P 73% |      R 50% P 82% |      R  0% P   - |      R100% P100%
+deferred-annotations       27/44   |      R 96% P 38% |      R 96% P 38% |      R 96% P 38% |      R  0% P   - |      R 96% P 38% |      R 96% P 38% |      R 96% P 38% |      R 67% P 86% |      R100% P 39%
+explicit-encoding           3/8    |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P  0% |      R100% P 75%
+fstring                    18/39   |      R100% P 46% |      R100% P 46% |      R 89% P 43% |      R 67% P 40% |      R100% P 46% |      R100% P 46% |      R 89% P 43% |      R 83% P 68% |      R100% P 86%
+lazy-imports                4/7    |      R 75% P 50% |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R 75% P 50% |      R 75% P 50% |      R  0% P   - |      R100% P100%
+sentinel                    1/4    |      R  0% P   - |      R  0% P   - |      R100% P 33% |      R100% P 25% |      R  0% P   - |      R100% P 33% |      R100% P 25% |      R  0% P   - |      R100% P100%
+str-affix-removal           8/13   |      R 75% P 67% |      R 88% P 64% |      R100% P 62% |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R 88% P 70% |      R 75% P100% |      R100% P100%
+type-param-defaults         6/8    |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R100% P 86% |      R100% P 50%
+typed-dict                 12/24   |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R100% P 75% |      R100% P 86%
+union-syntax               19/24   |      R 58% P 73% |      R 58% P 73% |      R 58% P 69% |      R 58% P 73% |      R 58% P 69% |      R 58% P 73% |      R100% P 79% |      R100% P 79% |      R100% P 73%
+variadic-generics           3/6    |      R  0% P   - |      R 67% P 40% |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R  0% P   - |      R100% P100% |      R100% P100%
+  moonshotai.kimi-k2.5-final         micro R  52%  P  47%  | macro R  35%
+  moonshotai.kimi-k2.5-final-2       micro R  52%  P  46%  | macro R  35%
+  moonshotai.kimi-k2.5-final-3       micro R  50%  P  45%  | macro R  38%
+  zai.glm-5-final                    micro R  20%  P  49%  | macro R  20%
+  zai.glm-5-final-2                  micro R  51%  P  48%  | macro R  30%
+  zai.glm-5-final-3                  micro R  58%  P  49%  | macro R  46%
+  anthropic.claude-sonnet-5-final-3  micro R  70%  P  52%  | macro R  58%
+  ruff                               micro R  68%  P  74%  | macro R  60%
+  pyupgrade                          micro R 100%  P  65%  | macro R 100%

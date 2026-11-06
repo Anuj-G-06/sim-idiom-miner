@@ -1,0 +1,37 @@
+id: union-type-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using the | operator (X | Y) in type annotations
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    # In type annotations (annotations use 'type' kind)
+    - kind: binary_operator
+      regex: "\\|"
+      inside:
+        any:
+          - kind: type
+          - kind: type_parameter
+    # In isinstance/issubclass calls (second argument)
+    - kind: binary_operator
+      regex: "\\|"
+      inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            kind: identifier
+            regex: "^(isinstance|issubclass)$"
+    # In return type annotations
+    - kind: binary_operator
+      regex: "\\|"
+      inside:
+        kind: function_definition
+    # In standalone expressions (for testing)
+    - kind: binary_operator
+      regex: "\\|"
+      inside:
+        kind: parenthesized_expression

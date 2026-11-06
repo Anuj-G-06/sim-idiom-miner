@@ -1,0 +1,14 @@
+id: typeddict-extra-items-modern
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: "TypedDict extra_items and closed parameters"
+  modern_from: "3.14"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: ^extra_items$
+    - kind: identifier
+      regex: ^closed$

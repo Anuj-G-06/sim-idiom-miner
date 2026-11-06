@@ -1,0 +1,18 @@
+id: notrequired-annotation
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired annotation for TypedDict fields
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^NotRequired$"
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^NotRequired$"

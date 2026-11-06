@@ -1,0 +1,14 @@
+id: builtin-generic-call
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in generic type in call expression
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        regex: "^(list|dict|tuple|set|frozenset)$"

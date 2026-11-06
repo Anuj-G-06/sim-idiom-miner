@@ -1,0 +1,11 @@
+id: dict-update-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict.update() for merging (common legacy form)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $X.update($Y)

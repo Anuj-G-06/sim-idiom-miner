@@ -1,0 +1,30 @@
+id: union-pipe-type
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "X | Y (or X | None) used in a type annotation, or as the second argument to isinstance()/issubclass(), to express a union of types"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  all:
+    - has:
+        field: operator
+        regex: '^\|$'
+    - any:
+        - inside:
+            kind: type
+            stopBy: end
+        - inside:
+            kind: call
+            stopBy: end
+            has:
+              field: function
+              any:
+                - kind: identifier
+                  regex: '^(isinstance|issubclass)$'
+                - kind: attribute
+                  has:
+                    field: attribute
+                    regex: '^(isinstance|issubclass)$'

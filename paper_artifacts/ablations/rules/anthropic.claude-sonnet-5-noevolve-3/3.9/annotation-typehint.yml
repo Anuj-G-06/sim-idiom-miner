@@ -1,0 +1,16 @@
+id: annotation-typehint
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: PEP 3107-style parameter/return annotations used as type hints
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: typed_default_parameter
+    - kind: function_definition
+      has:
+        field: return_type
+        regex: '.'

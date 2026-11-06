@@ -1,0 +1,18 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Use builtin types as generics (list[int], dict[str, int], etc.)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type)$
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: ^(list|dict|set|frozenset|tuple|type|ChainMap|deque|defaultdict|OrderedDict|Counter|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Pattern|Match)$

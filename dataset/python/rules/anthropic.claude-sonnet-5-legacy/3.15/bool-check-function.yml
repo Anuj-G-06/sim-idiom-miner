@@ -1,0 +1,14 @@
+id: bool-check-function
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "a function named is_*/has_* etc. that returns a plain bool to narrow a type by convention, which a type checker cannot propagate; the legacy form TypeGuard replaces"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  all:
+    - has: {field: name, regex: '^is_'}
+    - has: {field: return_type, kind: type, has: {kind: identifier, regex: '^bool$'}}

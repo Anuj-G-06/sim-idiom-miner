@@ -1,0 +1,15 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "f-string literal (f'...' / f\"...\")"
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: string
+  any:
+    - has:
+        kind: interpolation
+        stopBy: neighbor
+    - regex: "^[A-Za-z]*[fF][A-Za-z]*(\"|')"

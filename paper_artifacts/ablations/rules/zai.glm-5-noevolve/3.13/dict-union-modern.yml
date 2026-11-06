@@ -1,0 +1,16 @@
+id: dict-union-modern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Union operator for dictionaries | and |= (PEP 584)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  regex: "\\|"
+  not:
+    kind: binary_operator
+    has:
+      kind: identifier
+      regex: "^(int|str|float|bool|list|dict|set|tuple|bytes)$"

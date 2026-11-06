@@ -1,0 +1,12 @@
+id: explicit-encoding
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: Explicit encoding in open/file operations
+  modern_from: "3.10"
+  derived_from:
+    - explicit-encoding/pep-0597.rst
+rule:
+  kind: call
+  pattern: open($F, encoding=$E)

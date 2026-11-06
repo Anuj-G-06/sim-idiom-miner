@@ -1,0 +1,424 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: evaluate_rules
+
+Tool #72: evaluate_rules
+
+Tool #73: evaluate_rules
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: ast_grep
+
+Tool #113: python_tool
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+
+Tool #123: python_tool
+
+Tool #124: ast_grep
+
+Tool #125: ast_grep
+
+Tool #126: ast_grep
+
+Tool #127: ast_grep
+
+Tool #128: ast_grep
+
+Tool #129: python_tool
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+
+Tool #133: ast_grep
+
+Tool #134: ast_grep
+No false positives on modern examples. Now let's check the modern Self-type rule shape and test required-notrequired, literal-string, dataclass-transform rules, plus exception-notes `add_note`.
+Tool #135: file_read
+
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: ast_grep
+
+Tool #139: python_tool
+
+Tool #140: python_tool
+
+Tool #141: python_tool
+
+Tool #142: python_tool
+
+Tool #143: ast_grep
+
+Tool #144: ast_grep
+No overlap with legacy. Now let's build remaining rules: required/notrequired, literal-string, dataclass-transform, exception-groups, exception-notes.
+Tool #145: ast_grep
+Good coverage. Now literal-string, required-notrequired, dataclass-transform, exception-notes rules, and variadic-generics legacy rule.
+Tool #146: ast_grep
+Both legacy examples matched, no false positives on modern (already verified modern rule separately doesn't include these since Generic[Axis1] has no star). Now let's finalize the remaining rules.
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+All these rules work well. Now let's check these new rules against other idioms to ensure no cross-matching, then add everything.
+Tool #151: ast_grep
+
+Tool #152: ast_grep
+
+Tool #153: ast_grep
+No cross-matches outside their own idiom directories. Now let's add all the rules.
+Tool #154: add_rule
+
+Tool #155: add_rule
+
+Tool #156: add_rule
+
+Tool #157: add_rule
+
+Tool #158: add_rule
+
+Tool #159: add_rule
+
+Tool #160: add_rule
+
+Tool #161: add_rule
+
+Tool #162: add_rule
+
+Tool #163: compile_rules
+
+Tool #164: evaluate_rules
+
+Tool #165: file_read
+
+Tool #166: file_read
+
+Tool #167: file_read
+
+Tool #168: file_read
+
+Tool #169: file_read
+
+Tool #170: file_read
+
+Tool #171: ast_grep
+
+Tool #172: ast_grep
+
+Tool #173: ast_grep
+
+Tool #174: ast_grep
+
+Tool #175: modify_rule
+Now let's address the other gaps: exception-notes-free `add_note` false matches with other idioms? Already fine. Let's check union-syntax, type-alias, required-notrequired modern_14, self-type modern_14 gaps — these are deliberate rejected/edge examples; let's verify by reading them.
+Tool #176: file_read
+
+Tool #177: file_read
+
+Tool #178: file_read
+
+Tool #179: file_read
+
+Tool #180: file_read
+
+Tool #181: modify_rule
+Now let's check exception-groups remaining gaps more closely (the `try:` blocks that only use `except*`, unparseable) — confirm those are indeed all except* bodies with no other parseable ExceptionGroup usage, so no further rule is possible.
+Tool #182: file_read
+
+Tool #183: file_read
+
+Tool #184: ast_grep
+Good, this adds modern_06 coverage too. Let's update the rule.
+Tool #185: modify_rule
+Now let's note the except* parse limitation and finalize. Let's re-run full evaluate_rules and compile_rules to confirm final state.
+Tool #186: compile_rules
+
+Tool #187: evaluate_rules
+
+Tool #188: file_read
+
+Tool #189: file_read
+
+Tool #190: run_rules
+All good and precise. Let's do a final compile check.
+Tool #191: compile_rules
+All 65 rules compile cleanly.
+
+## Summary
+
+Brought the rule set up to date for Python 3.11 by adding rules for every new PEP introduced this release, and leaving everything else as-is since it already covered its forms correctly:
+
+**New idioms added (no legacy form, since these PEPs introduce new constructs rather than replace older ones, except where noted):**
+- `typevartuple-unpack` (variadic-generics, PEP 646): `TypeVarTuple(...)` declarations and `*`-unpacking of type-variable tuples/tuple types in `Generic[...]`, subscripted generics, `Tuple[...]`, and `*args: *Ts`.
+- `numbered-generic-class-per-arity` (variadic-generics, legacy): the old workaround of one `ClassN(Generic[Axis1, ..., AxisN])` per arity, superseded by `TypeVarTuple` in 3.11.
+- `self-type-usage` (self-type, PEP 673): `typing.Self` used as a type.
+- `bound-typevar-self-annotation` (self-type, legacy): the pre-3.11 `TypeVar(..., bound=...)` + explicit `self`/`cls` annotation trick, now superseded. Matched via a pattern that unifies the TypeVar used for `self`/`cls` with the return type, guarded by requiring a local `TypeVar(...)` assignment (so it doesn't fire on genuine `typing.Self` usage).
+- `required-notrequired-qualifier` (PEP 655): `Required[...]`/`NotRequired[...]`, including quoted forward references.
+- `literal-string-usage` (PEP 675): `typing.LiteralString`.
+- `dataclass-transform-decorator` (PEP 681): `@typing.dataclass_transform(...)`.
+- `exception-group-usage` (PEP 654): constructing/subclassing `ExceptionGroup`/`BaseExceptionGroup`, `isinstance` checks, and `.subgroup()`/`.split()` calls.
+- `exception-add-note-call` (PEP 678): `exc.add_note(...)`.
+
+**Not rule-able:** the `except*` syntax (PEP 654) is parsed as an `ERROR` node by the current grammar, so per instructions no rule was written for it — only the parts of exception-group usage that parse cleanly (construction, subclassing, `subgroup`/`split`, `isinstance`) are covered; this was noted rather than forced into a rule matching ERROR nodes.
+
+**Checked and left unchanged:** all pre-existing idioms (type-hints, union-syntax, builtin-generics, protocol, param-spec, type-alias, dict-union, fstring, walrus, pattern-matching, dataclasses, etc.) still compile and match correctly under 3.11; their remaining small gaps (e.g. implicit type aliases, runtime `|` equality comparisons, PEP-internal "rejected syntax" examples) are pre-existing, inherently ambiguous shapes rather than 3.11 regressions, so no rule changes were made for them, consistent with "don't match every piece of code that could have used the idiom."All 65 rules compile cleanly.
+
+## Summary
+
+Brought the rule set up to date for Python 3.11 by adding rules for every new PEP introduced this release, and leaving everything else as-is since it already covered its forms correctly:
+
+**New idioms added (no legacy form, since these PEPs introduce new constructs rather than replace older ones, except where noted):**
+- `typevartuple-unpack` (variadic-generics, PEP 646): `TypeVarTuple(...)` declarations and `*`-unpacking of type-variable tuples/tuple types in `Generic[...]`, subscripted generics, `Tuple[...]`, and `*args: *Ts`.
+- `numbered-generic-class-per-arity` (variadic-generics, legacy): the old workaround of one `ClassN(Generic[Axis1, ..., AxisN])` per arity, superseded by `TypeVarTuple` in 3.11.
+- `self-type-usage` (self-type, PEP 673): `typing.Self` used as a type.
+- `bound-typevar-self-annotation` (self-type, legacy): the pre-3.11 `TypeVar(..., bound=...)` + explicit `self`/`cls` annotation trick, now superseded. Matched via a pattern that unifies the TypeVar used for `self`/`cls` with the return type, guarded by requiring a local `TypeVar(...)` assignment (so it doesn't fire on genuine `typing.Self` usage).
+- `required-notrequired-qualifier` (PEP 655): `Required[...]`/`NotRequired[...]`, including quoted forward references.
+- `literal-string-usage` (PEP 675): `typing.LiteralString`.
+- `dataclass-transform-decorator` (PEP 681): `@typing.dataclass_transform(...)`.
+- `exception-group-usage` (PEP 654): constructing/subclassing `ExceptionGroup`/`BaseExceptionGroup`, `isinstance` checks, and `.subgroup()`/`.split()` calls.
+- `exception-add-note-call` (PEP 678): `exc.add_note(...)`.
+
+**Not rule-able:** the `except*` syntax (PEP 654) is parsed as an `ERROR` node by the current grammar, so per instructions no rule was written for it — only the parts of exception-group usage that parse cleanly (construction, subclassing, `subgroup`/`split`, `isinstance`) are covered; this was noted rather than forced into a rule matching ERROR nodes.
+
+**Checked and left unchanged:** all pre-existing idioms (type-hints, union-syntax, builtin-generics, protocol, param-spec, type-alias, dict-union, fstring, walrus, pattern-matching, dataclasses, etc.) still compile and match correctly under 3.11; their remaining small gaps (e.g. implicit type aliases, runtime `|` equality comparisons, PEP-internal "rejected syntax" examples) are pre-existing, inherently ambiguous shapes rather than 3.11 regressions, so no rule changes were made for them, consistent with "don't match every piece of code that could have used the idiom."
+
+usage {"inputTokens": 10129408, "outputTokens": 56758, "totalTokens": 10186166}

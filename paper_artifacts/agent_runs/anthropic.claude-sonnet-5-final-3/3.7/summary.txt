@@ -1,0 +1,268 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: compile_rules
+
+Tool #58: evaluate_rules
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: python_tool
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+Exactly the two legacy dataclasses examples match, nothing else. Now let's check overlap across the whole /pydocs for this rule, and also prototype the other new rules (breakpoint, pdb, dataclass decorator, namedtuple call, threading.local, context-vars modern forms).
+Tool #86: ast_grep
+Good, matches exactly. Now the dataclass decorator rule, and check against whole /pydocs for overcollision:
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+
+Tool #91: ast_grep
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+All clean, no unwanted overlaps. Now let's check the `make_dataclass` modern form and verify node structure, then check CST for `@dataclass` decorator import variants and confirm `dataclasses.dataclass` qualified form won't break parsing. Also double check async/await keyword reservation doesn't break existing async rules in 3.7.
+Tool #94: ast_grep
+
+Tool #95: python_tool
+
+Tool #96: run_rules
+
+Tool #97: run_rules
+Good, existing rules still work fine at 3.7. Now let's add make_dataclass rule and finalize all. Let's check attribute-qualified dataclasses.dataclass form doesn't break (already covered generically). Now add all rules.
+Tool #98: add_rule
+
+Tool #99: add_rule
+
+Tool #100: add_rule
+
+Tool #101: add_rule
+
+Tool #102: add_rule
+
+Tool #103: add_rule
+
+Tool #104: add_rule
+
+Tool #105: add_rule
+
+Tool #106: add_rule
+Need to fix the manual-repr-dunder rule (duplicate `has` keys need `all`).
+Tool #107: add_rule
+Now let's compile and evaluate everything.
+Tool #108: compile_rules
+
+Tool #109: evaluate_rules
+All idioms now fully covered (16/16, 12/12, 2/2, 1/1, 3/3, etc.), with no spurious cross-idiom matches from the new rules. The pre-existing type-hints/variable-annotations overlaps are expected (those legacy comment-forms genuinely belong to variable-annotations, not type-hints, per the stated convention). Final compile check:
+Tool #110: compile_rules
+## Summary
+
+Python 3.7 adds three brand-new idioms to the set and leaves the rest unchanged grammatically, so the work was almost entirely **additions**:
+
+**breakpoint (PEP 553) — new idiom, had no rules**
+- `breakpoint-call` (modern, 3.7): a bare call to the `breakpoint` builtin.
+- `pdb-set-trace-call` (legacy, modern_from 3.0 / legacy_from 3.7): a call to `pdb.set_trace()`, the form `breakpoint()` replaces.
+
+**dataclasses (PEP 557) — new idiom, had no rules**
+- `dataclass-decorator` (modern, 3.7): a class decorated with `@dataclass`, `@dataclass(...)`, or the qualified `@dataclasses.dataclass[(...)]` forms.
+- `make-dataclass-call` (modern, 3.7): the `make_dataclass(...)` factory function, the other modern way to create a data class.
+- `namedtuple-call` (legacy, 3.0→3.7): `namedtuple(...)`/`collections.namedtuple(...)`, the plain-data-container shape `@dataclass` replaces.
+- `manual-repr-dunder` (legacy, 3.0→3.7): a hand-written `__repr__` that rebuilds the class from `self.attr!r` interpolations — the boilerplate `@dataclass`'s generated `__repr__` (and friends) eliminates. I deliberately avoided a broader "manual `__init__` that copies params to `self`" rule, since `self.x = x` alone is far too common in ordinary classes to be a distinguishing shape; the `!r`-repr pattern is specific to hand-rolled value/data classes and matched exactly the two legacy examples with no spurious hits elsewhere.
+
+**context-vars (PEP 567) — new idiom, had no rules**
+- `context-var-call` (modern, 3.7): `ContextVar(...)` / `contextvars.ContextVar(...)`.
+- `copy-context-call` (modern, 3.7): `copy_context()` / `contextvars.copy_context()`.
+- `threading-local-subclass` (legacy, 3.0→3.7): a class subclassing `threading.local` (or bare `local`), the pre-existing way to fake per-context state that `ContextVar` correctly extends to async code.
+
+**Unchanged**
+- `type-hints`, `variable-annotations`, `fstring`, `async-generators`, `numeric-underscores`, `class-creation-hooks`: verified against the 3.7 grammar (the `async`/`await` reserved-keyword change doesn't affect how tree-sitter parses these) and against What's New in 3.7 — nothing in this release adds or retires a form for them, so their existing rules (including the apparent "gaps" where PEP‑484 variable-type-comment examples are only matched by the `variable-annotations` idiom's rule, per the stated convention that such forms belong to the idiom that replaces them) were left as is.
+
+`compile_rules` passes for all 22 rules, and `evaluate_rules` now shows full coverage (16/16, 12/12, 2/2, 3/3, 1/1 etc. for the newly handled idioms) with no new rule matching another idiom's examples.## Summary
+
+Python 3.7 adds three brand-new idioms to the set and leaves the rest unchanged grammatically, so the work was almost entirely **additions**:
+
+**breakpoint (PEP 553) — new idiom, had no rules**
+- `breakpoint-call` (modern, 3.7): a bare call to the `breakpoint` builtin.
+- `pdb-set-trace-call` (legacy, modern_from 3.0 / legacy_from 3.7): a call to `pdb.set_trace()`, the form `breakpoint()` replaces.
+
+**dataclasses (PEP 557) — new idiom, had no rules**
+- `dataclass-decorator` (modern, 3.7): a class decorated with `@dataclass`, `@dataclass(...)`, or the qualified `@dataclasses.dataclass[(...)]` forms.
+- `make-dataclass-call` (modern, 3.7): the `make_dataclass(...)` factory function, the other modern way to create a data class.
+- `namedtuple-call` (legacy, 3.0→3.7): `namedtuple(...)`/`collections.namedtuple(...)`, the plain-data-container shape `@dataclass` replaces.
+- `manual-repr-dunder` (legacy, 3.0→3.7): a hand-written `__repr__` that rebuilds the class from `self.attr!r` interpolations — the boilerplate `@dataclass`'s generated `__repr__` (and friends) eliminates. I deliberately avoided a broader "manual `__init__` that copies params to `self`" rule, since `self.x = x` alone is far too common in ordinary classes to be a distinguishing shape; the `!r`-repr pattern is specific to hand-rolled value/data classes and matched exactly the two legacy examples with no spurious hits elsewhere.
+
+**context-vars (PEP 567) — new idiom, had no rules**
+- `context-var-call` (modern, 3.7): `ContextVar(...)` / `contextvars.ContextVar(...)`.
+- `copy-context-call` (modern, 3.7): `copy_context()` / `contextvars.copy_context()`.
+- `threading-local-subclass` (legacy, 3.0→3.7): a class subclassing `threading.local` (or bare `local`), the pre-existing way to fake per-context state that `ContextVar` correctly extends to async code.
+
+**Unchanged**
+- `type-hints`, `variable-annotations`, `fstring`, `async-generators`, `numeric-underscores`, `class-creation-hooks`: verified against the 3.7 grammar (the `async`/`await` reserved-keyword change doesn't affect how tree-sitter parses these) and against What's New in 3.7 — nothing in this release adds or retires a form for them, so their existing rules (including the apparent "gaps" where PEP‑484 variable-type-comment examples are only matched by the `variable-annotations` idiom's rule, per the stated convention that such forms belong to the idiom that replaces them) were left as is.
+
+`compile_rules` passes for all 22 rules, and `evaluate_rules` now shows full coverage (16/16, 12/12, 2/2, 3/3, 1/1 etc. for the newly handled idioms) with no new rule matching another idiom's examples.
+
+usage {"inputTokens": 3100869, "outputTokens": 35142, "totalTokens": 3136011}

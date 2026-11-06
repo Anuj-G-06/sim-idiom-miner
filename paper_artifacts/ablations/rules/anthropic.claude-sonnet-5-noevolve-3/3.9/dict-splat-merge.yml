@@ -1,0 +1,19 @@
+id: dict-splat-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "merging dicts via double-splat in a dict display: {**d1, **d2}"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  all:
+    - has:
+        kind: dictionary_splat
+        stopBy: neighbor
+    - has:
+        kind: dictionary_splat
+        stopBy: neighbor
+        nthChild: 2

@@ -1,0 +1,12 @@
+id: zoneinfo-call
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo(...) IANA time zone support, including its classmethods"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: "ZoneInfo($$$ARGS)"
+    - pattern: "ZoneInfo.$METHOD($$$ARGS)"

@@ -1,0 +1,14 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "the dict union operators | and |=, merging two dicts into a new dict or updating one in place"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      has: {field: operator, regex: '^\|$'}
+    - kind: augmented_assignment
+      has: {field: operator, regex: '^\|=$'}

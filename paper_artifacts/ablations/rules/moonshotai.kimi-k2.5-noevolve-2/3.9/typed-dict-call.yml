@@ -1,0 +1,11 @@
+id: typed-dict-call
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict function call style
+  modern_from: "3.6"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: call
+  pattern: TypedDict($...)

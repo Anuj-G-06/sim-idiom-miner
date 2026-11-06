@@ -1,0 +1,22 @@
+id: dict-union-dict-splat-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) call or {**d1, **d2} literal to merge dicts, superseded by the '|' operator"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      all:
+        - has:
+            field: function
+            regex: "^dict$"
+        - has:
+            kind: dictionary_splat
+            stopBy: end
+    - kind: dictionary
+      has:
+        kind: dictionary_splat

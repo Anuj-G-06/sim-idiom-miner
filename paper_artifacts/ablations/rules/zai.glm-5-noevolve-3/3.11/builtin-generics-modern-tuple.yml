@@ -1,0 +1,11 @@
+id: builtin-generics-modern-tuple
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in tuple type as generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: tuple[$X]

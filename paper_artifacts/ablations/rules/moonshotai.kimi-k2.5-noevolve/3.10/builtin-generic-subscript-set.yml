@@ -1,0 +1,12 @@
+id: builtin-generic-subscript-set
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: set/frozenset used as generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - pattern: set[$X]
+    - pattern: frozenset[$X]

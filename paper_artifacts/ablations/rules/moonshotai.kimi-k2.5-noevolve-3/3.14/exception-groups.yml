@@ -1,0 +1,13 @@
+id: exception-groups
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Exception groups with except* clause and ExceptionGroup class
+  modern_from: "3.11"
+  derived_from:
+    - exception-groups/pep-0654.rst
+rule:
+  any:
+    - pattern: ExceptionGroup
+    - pattern: BaseExceptionGroup

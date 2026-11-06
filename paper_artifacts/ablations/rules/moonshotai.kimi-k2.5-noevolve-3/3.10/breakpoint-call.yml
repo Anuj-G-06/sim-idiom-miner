@@ -1,0 +1,14 @@
+id: breakpoint-call
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: breakpoint() builtin function
+  modern_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+  note: Replaces pdb.set_trace() and similar
+rule:
+  kind: call
+  has:
+    field: function
+    regex: ^breakpoint$

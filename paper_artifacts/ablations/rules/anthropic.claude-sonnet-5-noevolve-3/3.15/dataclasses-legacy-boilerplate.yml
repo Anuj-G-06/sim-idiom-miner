@@ -1,0 +1,30 @@
+id: dataclasses-legacy-boilerplate
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "manually writing __init__ and __repr__ (and friends) instead of using @dataclass, or using namedtuple"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^namedtuple$'
+    - all:
+        - kind: class_definition
+          has:
+            kind: function_definition
+            has:
+              field: name
+              regex: '^__init__$'
+            stopBy: end
+        - has:
+            kind: function_definition
+            has:
+              field: name
+              regex: '^__repr__$'
+            stopBy: end

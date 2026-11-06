@@ -1,0 +1,14 @@
+id: manual-async-iterator
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "manually implementing the asynchronous iterator protocol with __aiter__/__anext__, replaced by an async generator function"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: "^__anext__$"

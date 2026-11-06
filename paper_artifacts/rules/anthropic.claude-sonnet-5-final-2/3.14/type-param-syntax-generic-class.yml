@@ -1,0 +1,11 @@
+id: type-param-syntax-generic-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "a generic class declared with an inline type parameter list, e.g. class Foo[T]:"
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has: {field: type_parameters, kind: type_parameter}

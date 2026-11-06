@@ -1,0 +1,15 @@
+id: typing-generic-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing module generic (List, Dict, etc.) - deprecated in favor of builtin types
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: '^(List|Dict|Set|FrozenSet|Tuple|Type)$'

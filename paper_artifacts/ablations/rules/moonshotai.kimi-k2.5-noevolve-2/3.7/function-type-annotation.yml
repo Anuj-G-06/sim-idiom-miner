@@ -1,0 +1,18 @@
+id: function-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Function with type annotations on parameters or return type"
+  modern_from: "3.5"
+  derived_from:
+    - type-hints/pep-0484.txt
+rule:
+  kind: function_definition
+  any:
+    - has:
+        kind: type
+        stopBy: end
+    - has:
+        kind: typed_parameter
+        stopBy: end

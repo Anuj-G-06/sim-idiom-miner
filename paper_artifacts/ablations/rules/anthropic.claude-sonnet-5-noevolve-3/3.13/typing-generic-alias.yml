@@ -1,0 +1,42 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "typing.X generic alias for a standard-library collection (typing.List, typing.Iterable, typing.Pattern, ...), replaced by subscripting the real class"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    # bare names that are unambiguous: typing's spelling differs from the
+    # replacement (list/deque/AbstractContextManager/collections.abc.Set...)
+    - kind: identifier
+      regex: "^(Tuple|List|Dict|Set|FrozenSet|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: identifier
+      regex: "^(Tuple|List|Dict|Set|FrozenSet|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor
+    # typing.X written out explicitly, for any of the generic aliases PEP 585 deprecates
+    - kind: attribute
+      has:
+        field: object
+        kind: identifier
+        regex: "^typing$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: attribute
+      has:
+        field: object
+        kind: identifier
+        regex: "^typing$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor

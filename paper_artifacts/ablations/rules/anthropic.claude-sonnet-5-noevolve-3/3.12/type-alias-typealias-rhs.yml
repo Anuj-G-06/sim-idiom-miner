@@ -1,0 +1,15 @@
+id: type-alias-typealias-rhs
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "name = TypeAlias[...] alternative spelling of an explicit type alias"
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    any:
+      - {kind: generic_type, regex: '^(typing\.)?TypeAlias\['}
+      - {kind: subscript, regex: '^(typing\.)?TypeAlias\['}

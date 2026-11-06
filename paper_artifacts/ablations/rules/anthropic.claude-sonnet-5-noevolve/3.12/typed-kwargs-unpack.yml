@@ -1,0 +1,17 @@
+id: typed-kwargs-unpack
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[SomeTypedDict] to give precise types to individual keyword arguments"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  all:
+    - any:
+        - kind: generic_type
+        - kind: subscript
+    - regex: "^(typing\\.)?Unpack\\["
+    - inside:
+        kind: typed_parameter
+        stopBy: end

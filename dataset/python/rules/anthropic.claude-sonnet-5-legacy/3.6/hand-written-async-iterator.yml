@@ -1,0 +1,14 @@
+id: hand-written-async-iterator
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "a class implementing __aiter__/__anext__ by hand, in place of an async generator"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__anext__$'

@@ -1,0 +1,15 @@
+id: sentinel-legacy
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "object() as sentinel"
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    pattern: object()

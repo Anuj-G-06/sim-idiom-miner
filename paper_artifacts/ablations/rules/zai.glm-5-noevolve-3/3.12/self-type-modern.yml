@@ -1,0 +1,16 @@
+id: self-type-modern
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Self type annotation
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^Self$"
+    - kind: attribute
+      has:
+        field: attribute
+        regex: "^Self$"

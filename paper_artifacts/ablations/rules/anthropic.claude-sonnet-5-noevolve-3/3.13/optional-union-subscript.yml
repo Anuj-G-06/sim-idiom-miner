@@ -1,0 +1,22 @@
+id: optional-union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "typing.Optional[X] or typing.Union[X, Y] generic alias, replaced by 'X | Y' syntax"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^(Optional|Union)$"
+      inside:
+        kind: subscript
+        field: value
+        stopBy: neighbor
+    - kind: identifier
+      regex: "^(Optional|Union)$"
+      inside:
+        kind: generic_type
+        stopBy: neighbor

@@ -1,0 +1,22 @@
+id: explicit-encoding-modern
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: io.text_encoding() helper function and encoding=locale
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          kind: identifier
+          regex: ^text_encoding$
+    - kind: identifier
+      regex: ^text_encoding$
+    - kind: string
+      regex: ^"locale"$

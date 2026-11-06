@@ -1,0 +1,13 @@
+id: typed-dict-functional
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: "the functional form TypedDict('Name', {...}), defining a dict's keys and value types"
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)TypedDict$'

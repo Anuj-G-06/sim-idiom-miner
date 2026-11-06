@@ -1,0 +1,14 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "typing.Self used to annotate a method's return type, a parameter, or an attribute as an instance of the enclosing class"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: '^Self$'
+  inside:
+    kind: type
+    stopBy: end

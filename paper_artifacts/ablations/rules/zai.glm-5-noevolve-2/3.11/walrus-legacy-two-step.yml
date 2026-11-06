@@ -1,0 +1,15 @@
+id: walrus-legacy-two-step
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Two-step assignment instead of walrus operator
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: expression_statement
+  pattern: $VAR = $FUNC($$$ARGS)
+constraints:
+  VAR:
+    kind: identifier

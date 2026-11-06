@@ -1,0 +1,13 @@
+id: context-vars-contextvar
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "contextvars.ContextVar / copy_context() / Context used to hold or snapshot context-local state"
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "^(contextvars\\.)?(ContextVar|copy_context|Context)$"

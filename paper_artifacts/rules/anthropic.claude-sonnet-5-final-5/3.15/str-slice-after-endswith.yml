@@ -1,0 +1,47 @@
+id: str-slice-after-endswith
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "if x.endswith(suffix): guard whose body slices the known-length suffix off the end of x, the pre-removesuffix idiom"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: if_statement
+      all:
+        - has:
+            field: condition
+            kind: call
+            pattern: $OBJ.endswith($ARG)
+        - has:
+            field: consequence
+            kind: block
+            has:
+              stopBy: end
+              kind: slice
+              regex: '^:[^:]+$'
+              inside:
+                kind: subscript
+                has:
+                  field: value
+                  pattern: $OBJ
+    - kind: elif_clause
+      all:
+        - has:
+            field: condition
+            kind: call
+            pattern: $OBJ.endswith($ARG)
+        - has:
+            field: consequence
+            kind: block
+            has:
+              stopBy: end
+              kind: slice
+              regex: '^:[^:]+$'
+              inside:
+                kind: subscript
+                has:
+                  field: value
+                  pattern: $OBJ

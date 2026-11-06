@@ -1,0 +1,22 @@
+id: union-syntax
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "'X | Y' used as a union type, in an annotation or as the second argument to isinstance()/issubclass()"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  regex: "\\|"
+  any:
+    - inside:
+        kind: type
+        stopBy: end
+    - inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            field: function
+            regex: "^(isinstance|issubclass)$"

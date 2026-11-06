@@ -1,0 +1,43 @@
+id: manual-affix-slice-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "startswith()/endswith() guard combined with manual slicing to strip a known-length prefix/suffix (replaced by removeprefix()/removesuffix())"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: if_statement
+      all:
+        - has:
+            field: condition
+            kind: call
+            has:
+              field: function
+              kind: attribute
+              has:
+                field: attribute
+                regex: '^(startswith|endswith)$'
+        - has:
+            kind: subscript
+            stopBy: end
+            has:
+              kind: slice
+    - kind: elif_clause
+      all:
+        - has:
+            field: condition
+            kind: call
+            has:
+              field: function
+              kind: attribute
+              has:
+                field: attribute
+                regex: '^(startswith|endswith)$'
+        - has:
+            kind: subscript
+            stopBy: end
+            has:
+              kind: slice

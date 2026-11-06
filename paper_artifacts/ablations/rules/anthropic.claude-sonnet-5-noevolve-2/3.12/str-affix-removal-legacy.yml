@@ -1,0 +1,35 @@
+id: str-affix-removal-legacy
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "str.replace(affix, '') to strip a literal affix, or slicing a string using len() of the affix, replaced by removeprefix()/removesuffix()"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: call
+      all:
+        - has:
+            field: function
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^replace$'
+        - has:
+            field: arguments
+            kind: argument_list
+            has:
+              kind: string
+              not:
+                has:
+                  kind: string_content
+    - kind: slice
+      has:
+        stopBy: end
+        kind: call
+        has:
+          field: function
+          kind: identifier
+          regex: '^len$'

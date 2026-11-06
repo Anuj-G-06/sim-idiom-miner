@@ -1,0 +1,19 @@
+id: str-affix-removal-legacy
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Manual prefix/suffix removal with slicing (legacy)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: attribute
+      has:
+        field: attribute
+        regex: ^startswith$
+    - kind: attribute
+      has:
+        field: attribute
+        regex: ^endswith$

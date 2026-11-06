@@ -1,0 +1,24 @@
+id: buffer-protocol-modern
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "Buffer protocol via collections.abc.Buffer ABC and __buffer__/__release_buffer__ methods"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: import_from_statement
+      has:
+        kind: dotted_name
+        has:
+          kind: identifier
+          pattern: Buffer
+    - kind: identifier
+      pattern: __buffer__
+    - kind: identifier
+      pattern: __release_buffer__
+    - kind: type
+      has:
+        kind: identifier
+        pattern: Buffer

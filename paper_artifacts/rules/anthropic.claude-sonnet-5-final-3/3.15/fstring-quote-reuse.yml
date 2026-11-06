@@ -1,0 +1,39 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string expression part (interpolation) reusing the same quote character as the f-string's own delimiter (e.g. f'{bag['k']}'), a SyntaxError before the PEP 701 grammar relaxation"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  any:
+    - all:
+        - has:
+            kind: string_start
+            nthChild: 1
+            regex: '(?i)^[a-z]*f"$'
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: '(?i)^[a-z]*"$'
+    - all:
+        - has:
+            kind: string_start
+            nthChild: 1
+            regex: "(?i)^[a-z]*f'$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: "(?i)^[a-z]*'$"

@@ -1,0 +1,35 @@
+id: abc-register-call
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "Class.register(Other) call registering Other as a virtual subclass of an ABC class defined nearby, used to fake structural compatibility; superseded by typing.Protocol"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.txt]
+rule:
+  kind: expression_statement
+  all:
+    - has:
+        kind: call
+        has:
+          field: function
+          kind: attribute
+          all:
+            - has:
+                field: object
+                pattern: $CLS
+            - has:
+                field: attribute
+                regex: ^register$
+    - follows:
+        kind: class_definition
+        stopBy: end
+        all:
+          - has:
+              field: name
+              pattern: $CLS
+          - has:
+              field: superclasses
+              kind: argument_list
+              regex: \bABC\b

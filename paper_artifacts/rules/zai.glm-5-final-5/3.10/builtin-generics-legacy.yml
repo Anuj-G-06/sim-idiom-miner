@@ -1,0 +1,79 @@
+id: builtin-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Use typing module for generic collections (e.g., typing.List[int], typing.Dict[str, int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    # In annotations: generic_type with typing module identifier
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict)$
+    # In expressions: subscript with typing module identifier
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: ^(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict)$
+    # typing module attribute access (typing.List, typing.Dict, etc.)
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^typing\.(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^typing\.(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict)$
+    # AbstractSet and ByteString from typing
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(AbstractSet|ByteString)$
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^typing\.(AbstractSet|ByteString)$
+    # collections.abc types via typing module
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^typing\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|MappingView|KeysView|ItemsView|ValuesView)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^typing\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|MappingView|KeysView|ItemsView|ValuesView)$
+    # ContextManager and AsyncContextManager from typing
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(ContextManager|AsyncContextManager)$
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^typing\.(ContextManager|AsyncContextManager)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^typing\.(ContextManager|AsyncContextManager)$
+    # Pattern and Match from typing
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: ^(Pattern|Match)$
+    - kind: generic_type
+      has:
+        kind: attribute
+        regex: ^typing\.(Pattern|Match)$
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        regex: ^typing\.(Pattern|Match)$

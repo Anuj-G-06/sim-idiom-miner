@@ -1,0 +1,12 @@
+id: variadic-generics-typevartuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Ts = TypeVarTuple('Ts') declares a variadic type variable"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - pattern: TypeVarTuple($$$A)
+    - pattern: typing.TypeVarTuple($$$A)

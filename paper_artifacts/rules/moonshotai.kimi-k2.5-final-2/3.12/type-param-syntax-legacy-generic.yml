@@ -1,0 +1,25 @@
+id: type-param-syntax-legacy-generic
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Legacy generic class using Generic[T] base class with explicit TypeVar declaration (not new syntax)"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: argument_list
+        has:
+          any:
+            - kind: subscript
+              has:
+                kind: identifier
+                pattern: Generic
+            - kind: identifier
+              pattern: Generic
+    - not:
+        has:
+          kind: type_parameter

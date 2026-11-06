@@ -1,0 +1,20 @@
+id: dict-constructor-splat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Legacy dict merge via dict(d1, **d2)"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: "^dict$"
+    - has:
+        field: arguments
+        has:
+          kind: dictionary_splat

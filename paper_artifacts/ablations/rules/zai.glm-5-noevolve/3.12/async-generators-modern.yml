@@ -1,0 +1,13 @@
+id: async-generators-modern
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Async generator function with yield
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: identifier
+    regex: "^async$"

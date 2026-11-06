@@ -1,0 +1,18 @@
+id: variadic-generics-modern
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Variadic generics with TypeVarTuple and Unpack
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - pattern: TypeVarTuple($$$ARGS)
+    - kind: generic_type
+      has:
+        kind: identifier
+        field: function
+        regex: "^Unpack$"
+    - kind: identifier
+      regex: "^(TypeVarTuple|Unpack)$"

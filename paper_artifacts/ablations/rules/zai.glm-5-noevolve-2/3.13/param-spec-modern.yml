@@ -1,0 +1,20 @@
+id: param-spec-modern
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec for parameter specification
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^ParamSpec$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^(Callable|Concatenate)$"

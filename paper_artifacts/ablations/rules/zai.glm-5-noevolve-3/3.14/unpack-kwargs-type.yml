@@ -1,0 +1,11 @@
+id: unpack-kwargs-type
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Unpack for TypedDict kwargs annotation
+  modern_from: "3.11"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: type
+  regex: Unpack\[

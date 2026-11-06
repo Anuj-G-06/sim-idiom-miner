@@ -1,0 +1,390 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: ast_grep
+
+Tool #108: ast_grep
+
+Tool #109: ast_grep
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+
+Tool #112: ast_grep
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+
+Tool #118: python_tool
+
+Tool #119: ast_grep
+Nested `inside` works with default immediate-parent semantics as expected. Now let's test the `inside: kind: type, stopBy: end` clause and the `none` operand clause together, plus test against other idioms' examples to check breadth.
+Tool #120: ast_grep
+
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+Good, no false positives across all of /pydocs. Now let's add the Optional/Union legacy rule and test it.
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+
+Tool #125: ast_grep
+
+Tool #126: ast_grep
+
+Tool #127: ast_grep
+
+Tool #128: ast_grep
+No false positives elsewhere. Now check the legacy `*args: object, **kwargs: object` forwarding pattern for false positives across all of /pydocs.
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: ast_grep
+Now matches exactly the inner forwarding function in each legacy example, with no over-matching. Let's add all the rules now, starting with notebook planning for completeness, then add_rule calls.
+Tool #133: notebook
+
+Tool #134: file_read
+
+Tool #135: file_read
+
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: file_read
+
+Tool #139: file_read
+
+Tool #140: file_read
+
+Tool #141: file_read
+
+Tool #142: ast_grep
+
+Tool #143: ast_grep
+
+Tool #144: ast_grep
+
+Tool #145: ast_grep
+
+Tool #146: ast_grep
+
+Tool #147: ast_grep
+
+Tool #148: ast_grep
+
+Tool #149: ast_grep
+match_statement rule and type-alias rule work well. Let me fix the YAML quoting for the TypeGuard string regex test.
+Tool #150: python_tool
+
+Tool #151: ast_grep
+All 5 type-guard examples matched. Now let's check explicit-encoding rule candidates.
+Tool #152: ast_grep
+
+Tool #153: python_tool
+
+Tool #154: ast_grep
+
+Tool #155: add_rule
+
+Tool #156: add_rule
+
+Tool #157: add_rule
+
+Tool #158: add_rule
+
+Tool #159: add_rule
+
+Tool #160: add_rule
+
+Tool #161: add_rule
+
+Tool #162: add_rule
+
+Tool #163: add_rule
+
+Tool #164: add_rule
+All 10 added. Now let's run compile_rules and evaluate_rules to check correctness across the whole set.
+Tool #165: compile_rules
+
+Tool #166: evaluate_rules
+
+Tool #167: notebook
+## Summary
+
+Python 3.10 adds six new idioms to the set, none of which had rules yet. I read each PEP, inspected how tree-sitter parses the relevant constructs, and added 10 rules:
+
+**union-syntax (PEP 604)**
+- `union-type-operator` (modern, 3.10): `X | Y` used as a type — inside an annotation, as an `isinstance`/`issubclass` argument, or unioned with `None`. Scoped this way (rather than matching every bare `|`) to avoid colliding with the pre-existing `dict-union-operator` rule and ordinary bitwise-or code.
+- `optional-subscript` (legacy_from 3.10, modern_from 3.5): `Optional[X]` / `Union[X, Y, ...]`, the form this syntax replaces — exactly the example given in the tool description.
+
+**param-spec (PEP 612)**
+- `paramspec-declaration`: `ParamSpec(...)` calls.
+- `concatenate-type`: `Concatenate[...]`.
+- `paramspec-args-kwargs`: `P.args`/`P.kwargs` used as an annotation.
+- `object-splat-forwarding` (legacy_from 3.10): the pre-ParamSpec `*args: object, **kwargs: object` forwarding idiom it replaces (verified it matches only the two legacy examples, not any wrapping function).
+
+**type-alias (PEP 613)**
+- `explicit-type-alias`: `name: TypeAlias = value`. No legacy rule: the implicit alias it supersedes is just a plain, unannotated assignment — indistinguishable in syntax from any other assignment, so it has no code shape of its own to match (per the "not every piece of code that could have used the idiom" rule).
+
+**type-guard (PEP 647)**
+- `type-guard-return`: `TypeGuard[...]` as a return annotation, including the quoted forward-reference form. New capability, no legacy form.
+
+**pattern-matching (PEP 634/636)**
+- `match-statement`: the `match`/`case` statement. New syntax, no legacy form.
+
+**explicit-encoding (PEP 597)**
+- `text-encoding-helper-call`: `io.text_encoding(...)` call or `encoding="locale"` keyword argument. New opt-in capability (doesn't replace any existing syntax), no legacy form.
+
+All existing 46 rules were reviewed; none needed repair/supersede/extend for 3.10 (their idioms' grammars are unaffected by this release). `compile_rules` reports all rules OK, and `evaluate_rules` shows good coverage of the new idioms' modern/legacy examples; remaining cross-idiom matches (e.g. `Optional`/`Union` also appearing in other idioms' typed examples, or `list[...]` inside a union-syntax example) are genuine shared syntax, not rule defects.## Summary
+
+Python 3.10 adds six new idioms to the set, none of which had rules yet. I read each PEP, inspected how tree-sitter parses the relevant constructs, and added 10 rules:
+
+**union-syntax (PEP 604)**
+- `union-type-operator` (modern, 3.10): `X | Y` used as a type — inside an annotation, as an `isinstance`/`issubclass` argument, or unioned with `None`. Scoped this way (rather than matching every bare `|`) to avoid colliding with the pre-existing `dict-union-operator` rule and ordinary bitwise-or code.
+- `optional-subscript` (legacy_from 3.10, modern_from 3.5): `Optional[X]` / `Union[X, Y, ...]`, the form this syntax replaces — exactly the example given in the tool description.
+
+**param-spec (PEP 612)**
+- `paramspec-declaration`: `ParamSpec(...)` calls.
+- `concatenate-type`: `Concatenate[...]`.
+- `paramspec-args-kwargs`: `P.args`/`P.kwargs` used as an annotation.
+- `object-splat-forwarding` (legacy_from 3.10): the pre-ParamSpec `*args: object, **kwargs: object` forwarding idiom it replaces (verified it matches only the two legacy examples, not any wrapping function).
+
+**type-alias (PEP 613)**
+- `explicit-type-alias`: `name: TypeAlias = value`. No legacy rule: the implicit alias it supersedes is just a plain, unannotated assignment — indistinguishable in syntax from any other assignment, so it has no code shape of its own to match (per the "not every piece of code that could have used the idiom" rule).
+
+**type-guard (PEP 647)**
+- `type-guard-return`: `TypeGuard[...]` as a return annotation, including the quoted forward-reference form. New capability, no legacy form.
+
+**pattern-matching (PEP 634/636)**
+- `match-statement`: the `match`/`case` statement. New syntax, no legacy form.
+
+**explicit-encoding (PEP 597)**
+- `text-encoding-helper-call`: `io.text_encoding(...)` call or `encoding="locale"` keyword argument. New opt-in capability (doesn't replace any existing syntax), no legacy form.
+
+All existing 46 rules were reviewed; none needed repair/supersede/extend for 3.10 (their idioms' grammars are unaffected by this release). `compile_rules` reports all rules OK, and `evaluate_rules` shows good coverage of the new idioms' modern/legacy examples; remaining cross-idiom matches (e.g. `Optional`/`Union` also appearing in other idioms' typed examples, or `list[...]` inside a union-syntax example) are genuine shared syntax, not rule defects.
+
+usage {"inputTokens": 3598762, "outputTokens": 50364, "totalTokens": 3649126}

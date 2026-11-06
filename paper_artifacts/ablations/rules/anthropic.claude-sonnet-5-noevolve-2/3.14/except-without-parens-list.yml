@@ -1,0 +1,12 @@
+
+id: except-without-parens-list
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: "except E1, E2: multiple exception types without parentheses"
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  regex: '^except\*?[^(:]*,[^:]*:'

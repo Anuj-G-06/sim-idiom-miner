@@ -1,0 +1,12 @@
+id: variadic-param-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Variadic unpacking in function parameters
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: list_splat
+  inside:
+    kind: typed_parameter

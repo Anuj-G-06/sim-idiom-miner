@@ -1,0 +1,23 @@
+id: type-form-typeform
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: "TypeForm[...] / bare TypeForm annotation, or TypeForm(...) call, for a variable holding a type expression"
+  modern_from: "3.15"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^(typing\\.)?TypeForm\\b"
+    - kind: subscript
+      regex: "^(typing\\.)?TypeForm\\b"
+    - kind: identifier
+      regex: "^(typing\\.)?TypeForm$"
+      inside:
+        kind: type
+        stopBy: end
+    - kind: call
+      has:
+        field: function
+        regex: "^(typing\\.)?TypeForm$"

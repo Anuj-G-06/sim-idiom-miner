@@ -1,0 +1,19 @@
+id: startswith-endswith-slice-strip
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "an if/elif guarded by str.startswith()/str.endswith() whose body slices the string to drop the affix; the legacy form removeprefix()/removesuffix() replace"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - kind: if_statement
+      all:
+        - has: {field: condition, has: {field: function, kind: attribute, has: {field: attribute, regex: '^(startswith|endswith)$'}}}
+        - has: {field: consequence, has: {kind: slice, stopBy: end}}
+    - kind: elif_clause
+      all:
+        - has: {field: condition, has: {field: function, kind: attribute, has: {field: attribute, regex: '^(startswith|endswith)$'}}}
+        - has: {field: consequence, has: {kind: slice, stopBy: end}}

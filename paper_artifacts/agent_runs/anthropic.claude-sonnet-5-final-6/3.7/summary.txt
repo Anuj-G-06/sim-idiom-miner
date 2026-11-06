@@ -1,0 +1,290 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: python_tool
+
+Tool #56: python_tool
+
+Tool #57: evaluate_rules
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+Now let's test the rule YAML syntax for matching both forms with regex on function field.
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+Now let's check the `breakpoint` and `pdb.set_trace` shapes in detail.
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+Both work well. Now let's look at the dataclasses examples further and design rules, testing patterns.
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+Matches legacy_01. Now let's test the init+repr rule for legacy_03, and check cross-idiom overmatching.
+Tool #89: ast_grep
+Only matches legacy_03 across the whole /pydocs tree — good, no overmatching. Now let's design the `make_dataclass` rule and test.
+Tool #90: ast_grep
+
+Tool #91: ast_grep
+No cross-idiom overmatch (only dataclasses examples matched). Now let's check namedtuple rule doesn't overmatch across whole /pydocs.
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: ast_grep
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+All clean, no cross-idiom overmatch. Now let's add all rules.
+Tool #99: add_rule
+
+Tool #100: add_rule
+
+Tool #101: add_rule
+
+Tool #102: add_rule
+
+Tool #103: add_rule
+
+Tool #104: add_rule
+
+Tool #105: add_rule
+
+Tool #106: add_rule
+
+Tool #107: add_rule
+
+Tool #108: add_rule
+Now let's run compile_rules and evaluate_rules to verify everything, including the previously existing rules.
+Tool #109: compile_rules
+
+Tool #110: evaluate_rules
+
+Tool #111: ast_grep
+
+Tool #112: file_read
+
+Tool #113: run_rules
+
+Tool #114: run_rules
+All rules compile and match sensibly. Final summary of changes made for Python 3.7:
+
+## Summary
+
+Added 10 new rules for the three idioms introduced in 3.7 that previously had no rules at all:
+
+**context-vars (PEP 567)**
+- `context-var-declaration` (modern): `ContextVar(...)` instantiation, bare or via `contextvars.`
+- `copy-context-call` (modern): `copy_context()` call, bare or via `contextvars.`
+- `threading-local-subclass` (legacy, `legacy_from: "3.7"`): subclassing `threading.local` to hold per-thread state, the pattern `contextvars.ContextVar` replaces for async-safe context state.
+
+**breakpoint (PEP 553)**
+- `breakpoint-call` (modern): call to the new `breakpoint()` builtin.
+- `pdb-set-trace-call` (legacy, `legacy_from: "3.7"`): call to `pdb.set_trace()`, the idiom it replaces.
+
+**dataclasses (PEP 557)**
+- `dataclass-decorator` (modern): a class decorated with `@dataclass`/`@dataclass(...)`.
+- `make-dataclass-factory` (modern): the `make_dataclass(...)` dynamic-class factory.
+- `namedtuple-record` (legacy, `legacy_from: "3.7"`): `namedtuple(...)` used as a record/value type.
+- `manual-eq-order-dunders` (legacy, `legacy_from: "3.7"`): hand-written `__eq__`/`__ne__`/`__lt__`/`__le__`/`__gt__`/`__ge__` comparing instances as attribute tuples with the `other.__class__ is self.__class__` / `return NotImplemented` pattern — exactly the boilerplate `@dataclass` generates.
+- `manual-init-repr-class` (legacy, `legacy_from: "3.7"`): a plain (non-decorated) class hand-writing both `__init__` and `__repr__` — the general boilerplate value-class pattern `@dataclass` replaces.
+
+Each new rule was checked with `ast-grep`/`evaluate_rules` to confirm it matches only the intended shape (no cross-idiom overmatching), and together they give 100% coverage of the modern/legacy examples for all three new idioms (12/12 + 1/1 for context-vars, 2/2 + 1/1 for breakpoint, 16/16 + 3/3 for dataclasses).
+
+## What I left unchanged
+
+- The other six idioms already present before 3.7 (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks) needed no repair, extension or supersede: nothing in 3.7's grammar or stdlib changes their shapes (e.g. `async`/`await` becoming reserved words doesn't change how `async def ... yield` or `__aiter__`/`__anext__` parse), and no 3.7 PEP in our idiom list replaces any of their existing modern forms.
+- Some `type-hints/legacy_*.py` examples (bare `# type:` comments on assignments/for/with) are matched by the existing `type-comment-assignment`/`type-comment-for-with` rules, which correctly carry `idiom_id: variable-annotations` since PEP 526's annotation syntax, not PEP 484, is what replaces that shape — consistent with "a legacy form belongs to the idiom that replaces it." A few other `type-hints/legacy_*.py` snippets (e.g. sentinel-default or forward-reference narrative examples) don't correspond to one distinct, idiomatic code shape, so per the rules I did not fabricate a rule for "every piece of code that could have used the idiom."
+
+`compile_rules` reports all rules OK.All rules compile and match sensibly. Final summary of changes made for Python 3.7:
+
+## Summary
+
+Added 10 new rules for the three idioms introduced in 3.7 that previously had no rules at all:
+
+**context-vars (PEP 567)**
+- `context-var-declaration` (modern): `ContextVar(...)` instantiation, bare or via `contextvars.`
+- `copy-context-call` (modern): `copy_context()` call, bare or via `contextvars.`
+- `threading-local-subclass` (legacy, `legacy_from: "3.7"`): subclassing `threading.local` to hold per-thread state, the pattern `contextvars.ContextVar` replaces for async-safe context state.
+
+**breakpoint (PEP 553)**
+- `breakpoint-call` (modern): call to the new `breakpoint()` builtin.
+- `pdb-set-trace-call` (legacy, `legacy_from: "3.7"`): call to `pdb.set_trace()`, the idiom it replaces.
+
+**dataclasses (PEP 557)**
+- `dataclass-decorator` (modern): a class decorated with `@dataclass`/`@dataclass(...)`.
+- `make-dataclass-factory` (modern): the `make_dataclass(...)` dynamic-class factory.
+- `namedtuple-record` (legacy, `legacy_from: "3.7"`): `namedtuple(...)` used as a record/value type.
+- `manual-eq-order-dunders` (legacy, `legacy_from: "3.7"`): hand-written `__eq__`/`__ne__`/`__lt__`/`__le__`/`__gt__`/`__ge__` comparing instances as attribute tuples with the `other.__class__ is self.__class__` / `return NotImplemented` pattern — exactly the boilerplate `@dataclass` generates.
+- `manual-init-repr-class` (legacy, `legacy_from: "3.7"`): a plain (non-decorated) class hand-writing both `__init__` and `__repr__` — the general boilerplate value-class pattern `@dataclass` replaces.
+
+Each new rule was checked with `ast-grep`/`evaluate_rules` to confirm it matches only the intended shape (no cross-idiom overmatching), and together they give 100% coverage of the modern/legacy examples for all three new idioms (12/12 + 1/1 for context-vars, 2/2 + 1/1 for breakpoint, 16/16 + 3/3 for dataclasses).
+
+## What I left unchanged
+
+- The other six idioms already present before 3.7 (type-hints, numeric-underscores, variable-annotations, fstring, async-generators, class-creation-hooks) needed no repair, extension or supersede: nothing in 3.7's grammar or stdlib changes their shapes (e.g. `async`/`await` becoming reserved words doesn't change how `async def ... yield` or `__aiter__`/`__anext__` parse), and no 3.7 PEP in our idiom list replaces any of their existing modern forms.
+- Some `type-hints/legacy_*.py` examples (bare `# type:` comments on assignments/for/with) are matched by the existing `type-comment-assignment`/`type-comment-for-with` rules, which correctly carry `idiom_id: variable-annotations` since PEP 526's annotation syntax, not PEP 484, is what replaces that shape — consistent with "a legacy form belongs to the idiom that replaces it." A few other `type-hints/legacy_*.py` snippets (e.g. sentinel-default or forward-reference narrative examples) don't correspond to one distinct, idiomatic code shape, so per the rules I did not fabricate a rule for "every piece of code that could have used the idiom."
+
+`compile_rules` reports all rules OK.
+
+usage {"inputTokens": 3204279, "outputTokens": 36764, "totalTokens": 3241043}

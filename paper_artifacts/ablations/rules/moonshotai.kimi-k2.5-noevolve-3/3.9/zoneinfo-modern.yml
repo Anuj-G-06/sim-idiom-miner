@@ -1,0 +1,15 @@
+id: zoneinfo-modern
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo class usage
+  modern_from: "3.9"
+  derived_from:
+    - zoneinfo/pep-0615.rst
+rule:
+  any:
+    - kind: call
+      pattern: "ZoneInfo($KEY)"
+    - kind: call
+      pattern: "ZoneInfo.from_file($F)"

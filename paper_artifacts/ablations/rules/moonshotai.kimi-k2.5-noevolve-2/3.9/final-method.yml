@@ -1,0 +1,13 @@
+id: final-method
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final method decoration with @final decorator
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: decorator
+  regex: "^@final$"
+  inside:
+    kind: class_definition

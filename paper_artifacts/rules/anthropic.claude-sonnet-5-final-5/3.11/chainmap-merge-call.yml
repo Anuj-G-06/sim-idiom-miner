@@ -1,0 +1,20 @@
+id: chainmap-merge-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "collections.ChainMap(...) used to present several mappings merged together, the pre-PEP-584 way to combine dicts without copying"
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - kind: identifier
+        regex: '^ChainMap$'
+      - kind: attribute
+        has:
+          field: attribute
+          regex: '^ChainMap$'

@@ -1,0 +1,25 @@
+id: context-vars-legacy
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Legacy threading.local() for context storage
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst, context-vars/legacy_01.py]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      kind: attribute
+      all:
+        - has:
+            field: object
+            kind: identifier
+            regex: ^threading$
+        - has:
+            field: attribute
+            kind: identifier
+            regex: ^local$

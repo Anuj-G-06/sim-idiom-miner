@@ -1,0 +1,16 @@
+id: frozendict-annotation
+language: python
+metadata:
+  idiom_id: frozendict
+  pep: "814"
+  description: Frozen dictionary type annotation
+  modern_from: "3.15"
+  derived_from: [frozendict/pep-0814.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^frozendict"
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^frozendict$"

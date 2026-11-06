@@ -1,0 +1,11 @@
+id: str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format() call (legacy form replaced by f-strings)
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  pattern: $X.format($Y)

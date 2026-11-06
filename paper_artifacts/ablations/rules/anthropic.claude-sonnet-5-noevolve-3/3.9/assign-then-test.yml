@@ -1,0 +1,28 @@
+id: assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "a variable is assigned in its own statement and then immediately tested by the following if/while, where the walrus operator could bind and test it in one expression"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    any:
+      - kind: identifier
+        pattern: $NAME
+      - has:
+          stopBy: neighbor
+          kind: identifier
+          pattern: $NAME
+  follows:
+    kind: expression_statement
+    stopBy: neighbor
+    has:
+      kind: assignment
+      has:
+        field: left
+        pattern: $NAME

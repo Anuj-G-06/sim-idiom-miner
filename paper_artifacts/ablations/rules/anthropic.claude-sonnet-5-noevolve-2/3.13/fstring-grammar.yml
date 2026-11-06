@@ -1,0 +1,46 @@
+id: fstring-grammar
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string using a grammar feature that PEP 701 newly permits: reusing the outer quote character inside a (possibly nested f-string) expression, a backslash/escape inside a nested string in the expression, or a comment inside the expression"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: escape_sequence
+      inside:
+        kind: interpolation
+        stopBy: end
+    - kind: comment
+      inside:
+        kind: interpolation
+        stopBy: end
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: '^[fF][rR]?"$'
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: '^[fF]?[rR]?"$'
+    - kind: string
+      all:
+        - has:
+            kind: string_start
+            regex: "^[fF][rR]?'$"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has:
+                kind: string_start
+                regex: "^[fF]?[rR]?'$"

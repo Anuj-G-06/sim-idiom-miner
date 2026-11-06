@@ -1,0 +1,18 @@
+id: union-syntax-modern-isinstance
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type in isinstance/issubclass calls
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  regex: "\\|"
+  inside:
+    kind: argument_list
+    inside:
+      kind: call
+      has:
+        kind: identifier
+        regex: "^(isinstance|issubclass)$"

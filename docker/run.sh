@@ -20,6 +20,8 @@
 #   MODEL_ID                   default moonshot.kimi-k2-thinking
 #   RUN                        output folder name, default MODEL_ID
 #   AWS_REGION                 default us-east-1
+#   MAX_TOKENS                 output cap per reply, default Bedrock's (too small for Claude)
+#   FROM_SCRATCH               set to 1: every release starts with no rules (ablation)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -31,7 +33,7 @@ model=${MODEL_ID:-moonshot.kimi-k2-thinking}
 run=${RUN:-$model}
 proxy_image=harbor-prebuilt:harbor-docker-egress-control-sidecar--c08979aaa1949ff7
 net=idiom-agent-net
-proxy=idiom-egress
+proxy=idiom-egress-${run//./-}  # one per run, so runs can go in parallel
 
 # the network with no way out, and the proxy that is its only exit; the proxy is
 # started fresh every run, since a long-lived one keeps stale DNS when the host's
@@ -58,6 +60,7 @@ for v in "${versions[@]}"; do
   # the release before v, whose rules v starts from (3.6 starts empty)
   prev=""
   for e in "${all[@]}"; do [ "$e" = "$v" ] && break; prev=$e; done
+  [ -n "${FROM_SCRATCH:-}" ] && prev=""
   if [ -n "$prev" ] && [ ! -d "dataset/python/rules/$run/$prev" ]; then
     echo "$v starts from $prev's rules, but $prev has not been run yet" >&2
     exit 1
@@ -67,7 +70,7 @@ for v in "${versions[@]}"; do
   [ -n "$prev" ] && cp "dataset/python/rules/$run/$prev"/*.yml "$rules"/ 2>/dev/null || true
 
   docker run --rm --network "$net" --read-only --tmpfs /tmp \
-    -e AWS_BEARER_TOKEN_BEDROCK -e AWS_REGION="$region" -e MODEL_ID="$model" \
+    -e AWS_BEARER_TOKEN_BEDROCK -e AWS_REGION="$region" -e MODEL_ID="$model" -e MAX_TOKENS \
     -e HTTPS_PROXY="http://$proxy:8080" -e HTTP_PROXY="http://$proxy:8080" -e PYTHONUNBUFFERED=1 \
     --user "$(id -u):$(id -g)" -v "$PWD/$rules:/rules" -v "$PWD/$logs:/logs" \
     "idiom-agent:py$v" /opt/agent/bin/python -m sim_miner.agent.rule_writer |

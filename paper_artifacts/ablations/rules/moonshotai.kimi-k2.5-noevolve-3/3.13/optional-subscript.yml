@@ -1,0 +1,16 @@
+id: optional-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "484"
+  legacy_from: "3.10"
+  description: Optional[X] from typing module (legacy)
+  modern_from: "3.5"
+  derived_from:
+    - union-syntax/pep-0604.rst
+    - type-hints/pep-0484.rst
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: "^Optional$"

@@ -1,0 +1,15 @@
+id: optional-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "Optional[X] / Union[X, Y, ...] used in place of the `X | Y` union syntax"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(Optional|Union)\['
+    - kind: subscript
+      regex: '^(Optional|Union)\['

@@ -1,0 +1,13 @@
+id: typed-kwargs-modern
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Typed kwargs using Unpack
+  modern_from: "3.11"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    regex: "^Unpack$"

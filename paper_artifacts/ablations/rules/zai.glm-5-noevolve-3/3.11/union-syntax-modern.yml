@@ -1,0 +1,13 @@
+id: union-syntax-modern
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type using X | Y syntax (PEP 604)
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  pattern: $T1 | $T2
+  has:
+    kind: identifier

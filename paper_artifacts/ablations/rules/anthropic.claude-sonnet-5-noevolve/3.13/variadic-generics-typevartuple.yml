@@ -1,0 +1,27 @@
+id: variadic-generics-typevartuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple, and star-unpacking (*Ts or Unpack[Ts]) of a type variable tuple/tuple type in a generic"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^TypeVarTuple$'
+    - kind: splat_type
+    - kind: list_splat
+      inside:
+        kind: subscript
+        stopBy: end
+    - kind: generic_type
+      has:
+        nthChild: 1
+        regex: '^Unpack$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^Unpack$'

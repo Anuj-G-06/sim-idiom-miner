@@ -1,0 +1,25 @@
+id: final-qualifier-modern
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final qualifier for classes and variables
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        pattern: final
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^Final$"
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^Final$"
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^Final$"

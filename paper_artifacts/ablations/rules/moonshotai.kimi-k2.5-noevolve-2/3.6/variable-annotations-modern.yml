@@ -1,0 +1,14 @@
+id: variable-annotations-modern
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: Variable annotations using colon syntax
+  modern_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt, variable-annotations/modern_01.py]
+rule:
+  kind: expression_statement
+  has:
+    kind: assignment
+    has:
+      kind: type

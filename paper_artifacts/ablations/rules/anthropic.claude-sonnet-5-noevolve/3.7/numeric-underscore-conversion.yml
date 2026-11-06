@@ -1,0 +1,21 @@
+id: numeric-underscore-conversion
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: "int()/float()/complex()/Decimal() given a numeric string with underscore separators"
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        regex: '^(int|float|complex|Decimal)$'
+    - has:
+        field: arguments
+        has:
+          kind: string
+          has:
+            kind: string_content
+            regex: '[0-9]_[0-9]'

@@ -1,0 +1,14 @@
+id: frozendict
+language: python
+metadata:
+  idiom_id: frozendict
+  pep: "814"
+  description: frozendict built-in type for immutable dictionaries
+  modern_from: "3.15"
+  derived_from: [frozendict/pep-0814.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: ^frozendict$

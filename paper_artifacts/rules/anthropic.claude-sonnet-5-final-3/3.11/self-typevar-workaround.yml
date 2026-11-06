@@ -1,0 +1,32 @@
+id: self-typevar-workaround
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "self (or cls) parameter explicitly annotated with a TypeVar bound to the enclosing class, the workaround used to spell the type of 'self' before the 'Self' special form existed"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - kind: typed_parameter
+      all:
+        - has:
+            kind: identifier
+            nthChild: 1
+            regex: '^(self|cls)$'
+        - has:
+            field: type
+            kind: type
+            has:
+              kind: identifier
+              pattern: $TNAME
+        - inside:
+            kind: module
+            stopBy: end
+            has:
+              stopBy: end
+              pattern: '$TNAME = $CALL'
+    - pattern: |
+        def $M(cls: type[$T], $$$ARGS) -> $T:
+            $$$BODY

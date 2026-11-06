@@ -1,0 +1,13 @@
+id: typing-set
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Set and typing.FrozenSet (legacy forms)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - pattern: typing.Set[$X]
+    - pattern: typing.FrozenSet[$X]

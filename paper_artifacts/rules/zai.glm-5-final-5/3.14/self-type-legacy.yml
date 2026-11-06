@@ -1,0 +1,20 @@
+id: self-type-legacy
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar with bound used as Self workaround
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    has:
+      field: function
+      kind: identifier
+      regex: ^TypeVar$
+  pattern: |
+    $VAR = TypeVar($NAME, bound=$BOUND)

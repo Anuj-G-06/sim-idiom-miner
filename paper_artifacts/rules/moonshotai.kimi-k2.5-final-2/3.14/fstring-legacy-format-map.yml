@@ -1,0 +1,16 @@
+id: fstring-legacy-format-map
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "str.format_map() method call (legacy form replaced by f-strings)"
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  has:
+    kind: attribute
+    has:
+      kind: identifier
+      regex: "^format_map$"

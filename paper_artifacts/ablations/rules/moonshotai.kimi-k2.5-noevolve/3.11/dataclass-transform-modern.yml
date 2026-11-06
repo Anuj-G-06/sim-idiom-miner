@@ -1,0 +1,11 @@
+id: dataclass-transform-modern
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: Dataclass transform decorator for type checkers
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  regex: dataclass_transform|DataclassTransform
+  kind: identifier

@@ -1,0 +1,15 @@
+id: dict-union-legacy-dict-constructor
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict(d1, **d2) pattern (legacy form)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: "^dict$"

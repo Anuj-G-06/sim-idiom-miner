@@ -1,0 +1,15 @@
+id: literal-string-modern
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString type for arbitrary literal string annotations
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  pattern: LiteralString
+  inside:
+    any:
+      - kind: type
+      - kind: subscript
+      - kind: generic_type

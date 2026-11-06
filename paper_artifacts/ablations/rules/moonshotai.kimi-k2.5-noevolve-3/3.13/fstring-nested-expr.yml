@@ -1,0 +1,15 @@
+id: fstring-nested-expr
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: F-strings with quoted strings inside
+  modern_from: "3.12"
+  derived_from:
+    - fstring-grammar/pep-0701.rst
+rule:
+  kind: string
+  has:
+    kind: interpolation
+    has:
+      kind: string

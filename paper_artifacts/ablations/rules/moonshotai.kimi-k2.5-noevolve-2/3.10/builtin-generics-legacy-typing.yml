@@ -1,0 +1,16 @@
+id: builtin-generics-legacy-typing
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Legacy typing module generics
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from:
+    - builtin-generics/pep-0585.rst
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: ^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AbstractContextManager|AbstractAsyncContextManager|Match|Pattern)$

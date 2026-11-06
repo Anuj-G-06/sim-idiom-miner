@@ -1,0 +1,17 @@
+id: unannotated-function-signature
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: a function signature with no parameter or return type annotation (pre-PEP 484 style)
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  all:
+    - kind: function_definition
+    - not:
+        any:
+          - has: {field: return_type, kind: type}
+          - has: {field: parameters, has: {kind: typed_parameter}}
+          - has: {field: parameters, has: {kind: typed_default_parameter}}

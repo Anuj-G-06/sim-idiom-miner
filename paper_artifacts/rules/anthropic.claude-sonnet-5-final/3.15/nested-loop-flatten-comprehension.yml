@@ -1,0 +1,15 @@
+id: nested-loop-flatten-comprehension
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "Double `for` comprehension/generator expression used to flatten an iterable of iterables (`[x for it in its for x in it]`), replaced by starred comprehensions"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - pattern: "[$X for $Y in $IT for $X in $Y]"
+    - pattern: "{$X for $Y in $IT for $X in $Y}"
+    - pattern: "($X for $Y in $IT for $X in $Y)"
+    - pattern: "{$K: $V for $D in $IT for $K, $V in $D.items()}"

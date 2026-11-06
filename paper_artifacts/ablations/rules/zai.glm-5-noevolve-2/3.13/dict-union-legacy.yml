@@ -1,0 +1,13 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap or dict.update instead of | operator
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - pattern: "ChainMap($VAR)"
+    - pattern: "$DICT.update($OTHER)"

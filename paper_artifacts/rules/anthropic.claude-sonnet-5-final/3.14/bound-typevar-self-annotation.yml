@@ -1,0 +1,45 @@
+id: bound-typevar-self-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "Method where `self` (or `cls: type[...]`) is explicitly annotated with a TypeVar bound to the class, so that the TypeVar can also be used as the return type -- the workaround used before typing.Self existed"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - any:
+        - pattern: |
+            def $NAME(self: $T, $$$ARGS) -> $T:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: $T) -> $T:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: $T) -> $T | None:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: $T, $$$ARGS) -> $T | None:
+                $$$BODY
+        - pattern: |
+            def $NAME(cls: type[$T], $$$ARGS) -> $T:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: $T, other: $T) -> $RET:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: $T, $ARG: Callable[[$T], $X]) -> $RET:
+                $$$BODY
+    - inside:
+        kind: module
+        stopBy: end
+        has:
+          kind: assignment
+          stopBy: end
+          has:
+            field: right
+            kind: call
+            has:
+              field: function
+              regex: '(^|\.)TypeVar$'

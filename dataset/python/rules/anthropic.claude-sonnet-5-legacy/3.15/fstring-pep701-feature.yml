@@ -1,0 +1,41 @@
+id: fstring-pep701-feature
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string using grammar PEP 701 newly allows: reusing the enclosing quote character inside the expression part (including arbitrarily nested same-quote f-strings), a backslash/escape sequence inside the expression part, or a multi-line expression/comment inside the braces of a non-triple-quoted f-string"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  has: {kind: string_start, regex: "^[A-Za-z]{0,3}['\"]"}
+  any:
+    - has:
+        kind: interpolation
+        stopBy: end
+        has: {kind: comment, stopBy: end}
+    - has:
+        kind: interpolation
+        stopBy: end
+        has: {kind: escape_sequence, stopBy: end}
+    - all:
+        - has: {kind: string_start, regex: "^[A-Za-z]{0,2}['\"]$"}
+        - has: {kind: interpolation, regex: "\n"}
+    - all:
+        - has: {kind: string_start, regex: "^[A-Za-z]{0,2}'$"}
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has: {kind: string_start, regex: "^[A-Za-z]{0,2}'$"}
+    - all:
+        - has: {kind: string_start, regex: '^[A-Za-z]{0,2}"$'}
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              stopBy: end
+              has: {kind: string_start, regex: '^[A-Za-z]{0,2}"$'}

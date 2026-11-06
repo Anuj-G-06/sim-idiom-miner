@@ -1,0 +1,18 @@
+id: param-spec-modern
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec usage
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: call
+      pattern: ParamSpec($NAME)
+    - kind: generic_type
+      regex: "ParamSpec"
+    - kind: attribute
+      pattern: $P.args
+    - kind: attribute
+      pattern: $P.kwargs

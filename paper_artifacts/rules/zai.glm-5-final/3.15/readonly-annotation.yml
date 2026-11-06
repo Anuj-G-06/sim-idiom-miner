@@ -1,0 +1,16 @@
+id: readonly-annotation
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly annotation for TypedDict items
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^ReadOnly"
+    - kind: subscript
+      has:
+        kind: identifier
+        regex: "^ReadOnly$"

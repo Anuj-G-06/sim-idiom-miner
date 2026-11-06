@@ -1,0 +1,26 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "self or cls parameter explicitly annotated with a TypeVar (optionally via type[...] for cls) so that it, and the method's return type, resolve to the actual subclass, the pre-PEP-673 workaround for a Self type"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        kind: identifier
+        regex: '^(self|cls)$'
+    - has:
+        field: type
+        kind: type
+    - not:
+        has:
+          field: type
+          kind: type
+          has:
+            stopBy: end
+            kind: identifier
+            regex: '^Self$'

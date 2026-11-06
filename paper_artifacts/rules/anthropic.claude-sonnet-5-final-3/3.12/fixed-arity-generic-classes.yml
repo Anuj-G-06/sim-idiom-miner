@@ -1,0 +1,22 @@
+id: fixed-arity-generic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "a family of Generic subclasses each hard-coded for a fixed number of type parameters (e.g. Array1(Generic[Axis1]), Array2(Generic[Axis1, Axis2])), the workaround replaced by a single class generic over a TypeVarTuple"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: name
+        regex: '^[A-Za-z_]+[0-9]+$'
+    - has:
+        field: superclasses
+        has:
+          kind: subscript
+          has:
+            field: value
+            regex: '^Generic$'

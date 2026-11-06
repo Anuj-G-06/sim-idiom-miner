@@ -1,0 +1,41 @@
+id: walrus-assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "Assign to a variable then immediately test it (if VAR: / if not VAR:) in the following statement, superseded by VAR := EXPR in the condition itself"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - kind: if_statement
+      has:
+        field: condition
+        kind: identifier
+        pattern: $VAR
+      follows:
+        stopBy: end
+        kind: expression_statement
+        has:
+          kind: assignment
+          has:
+            field: left
+            kind: identifier
+            pattern: $VAR
+    - kind: if_statement
+      has:
+        field: condition
+        kind: not_operator
+        has:
+          kind: identifier
+          pattern: $VAR
+      follows:
+        stopBy: end
+        kind: expression_statement
+        has:
+          kind: assignment
+          has:
+            field: left
+            kind: identifier
+            pattern: $VAR

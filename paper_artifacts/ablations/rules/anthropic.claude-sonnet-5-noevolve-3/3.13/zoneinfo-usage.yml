@@ -1,0 +1,20 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo(...) IANA timezone lookup"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^ZoneInfo$"
+    - kind: attribute
+      has:
+        field: object
+        kind: identifier
+        regex: "^ZoneInfo$"

@@ -1,0 +1,10 @@
+id: breakpoint-builtin
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: "breakpoint() built-in enters the debugger at the call site"
+  modern_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  pattern: breakpoint($$$A)

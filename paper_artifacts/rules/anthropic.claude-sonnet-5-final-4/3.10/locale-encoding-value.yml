@@ -1,0 +1,16 @@
+id: locale-encoding-value
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "encoding=\"locale\" keyword argument explicitly requesting the locale-specific encoding, silencing EncodingWarning"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: keyword_argument
+  all:
+    - has: {field: name, regex: '^encoding$'}
+    - has:
+        field: value
+        kind: string
+        regex: "^['\"]locale['\"]$"

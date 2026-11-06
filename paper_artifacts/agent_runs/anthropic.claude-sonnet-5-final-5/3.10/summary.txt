@@ -1,0 +1,452 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: file_read
+
+Tool #73: file_read
+
+Tool #74: file_read
+
+Tool #75: file_read
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: file_read
+
+Tool #90: file_read
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: ast_grep
+
+Tool #116: file_read
+
+Tool #117: file_read
+
+Tool #118: file_read
+
+Tool #119: file_read
+
+Tool #120: file_read
+
+Tool #121: ast_grep
+
+Tool #122: ast_grep
+
+Tool #123: file_read
+Good, `match_statement` kind parses cleanly. Now let's check explicit-encoding examples and class-creation-hooks/zoneinfo/positional-only for completeness.
+Tool #124: file_read
+
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: python_tool
+Good, confirms our plan. Let's examine the docs for union section example to confirm the exact pre-existing pattern shape the docs quote (int | float vs Union).
+Tool #129: python_tool
+Now let's design and test the union-syntax rules.
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+
+Tool #132: add_rule
+
+Tool #133: add_rule
+
+Tool #134: evaluate_rules
+
+Tool #135: evaluate_rules
+
+Tool #136: modify_rule
+
+Tool #137: evaluate_rules
+
+Tool #138: evaluate_rules
+
+Tool #139: ast_grep
+
+Tool #140: ast_grep
+Now let's add the param-spec rules.
+Tool #141: add_rule
+
+Tool #142: add_rule
+
+Tool #143: add_rule
+
+Tool #144: add_rule
+
+Tool #145: add_rule
+
+Tool #146: evaluate_rules
+
+Tool #147: ast_grep
+
+Tool #148: run_rules
+
+Tool #149: ast_grep
+
+Tool #150: ast_grep
+
+Tool #151: python_tool
+
+Tool #152: ast_grep
+
+Tool #153: ast_grep
+
+Tool #154: python_tool
+
+Tool #155: ast_grep
+
+Tool #156: ast_grep
+
+Tool #157: ast_grep
+
+Tool #158: ast_grep
+
+Tool #159: ast_grep
+
+Tool #160: ast_grep
+
+Tool #161: ast_grep
+Found it. Let's fix `callable-ellipsis-params` accordingly (stopBy must be on the inner `has`, searching for `ellipsis` inside `type_parameter`).
+Tool #162: modify_rule
+
+Tool #163: ast_grep
+
+Tool #164: ast_grep
+
+Tool #165: ast_grep
+
+Tool #166: ast_grep
+
+Tool #167: ast_grep
+
+Tool #168: ast_grep
+
+Tool #169: ast_grep
+Now exactly one match (the inner function). Let's fix the full rule with both splat conditions using this correct nesting.
+Tool #170: modify_rule
+
+Tool #171: evaluate_rules
+
+Tool #172: ast_grep
+
+Tool #173: file_read
+Now let's add the type-alias, type-guard, pattern-matching, and explicit-encoding rules.
+Tool #174: add_rule
+
+Tool #175: add_rule
+
+Tool #176: add_rule
+
+Tool #177: add_rule
+
+Tool #178: evaluate_rules
+
+Tool #179: evaluate_rules
+
+Tool #180: evaluate_rules
+
+Tool #181: evaluate_rules
+
+Tool #182: ast_grep
+
+Tool #183: modify_rule
+
+Tool #184: modify_rule
+
+Tool #185: evaluate_rules
+
+Tool #186: ast_grep
+
+Tool #187: ast_grep
+
+Tool #188: file_read
+
+Tool #189: modify_rule
+
+Tool #190: evaluate_rules
+All modern type-guard examples now match. Let's run the full compile and evaluate to check everything, and review other idioms for regressions.
+Tool #191: compile_rules
+
+Tool #192: evaluate_rules
+
+Tool #193: ast_grep
+Good, `keyword_argument` kind is correct. Let's verify this rule actually matches that snippet via scan.
+Tool #194: ast_grep
+
+Tool #195: file_read
+All 13 new/changed rules are saved (46 → 59 rules). Final compile check already passed. Here's a summary.
+
+## Summary of changes for Python 3.10
+
+Python 3.10 introduced five new idioms (PEP 604, 612, 613, 634, 647) and one new stdlib feature (PEP 597) that had examples in `/pydocs` but no rules at all yet. I added rules for their modern forms, and legacy rules where a real distinguishing older shape exists:
+
+**union-syntax (PEP 604)**
+- `union-pipe-type` (add, modern 3.10): `X | Y` used inside a type annotation or as the 2nd arg to `isinstance`/`issubclass`.
+- `union-optional-subscript` (add, modern 3.5 / legacy 3.10): `Optional[X]` / `Union[X, Y]` (incl. `typing.`-qualified), the form PEP 604 replaces.
+- Repaired `dict-union-operator` (idiom dict-union) to exclude annotation/`isinstance`/`issubclass` contexts, since it previously matched the identical `binary_operator |` shape now claimed by union-syntax.
+
+**param-spec (PEP 612)**
+- `param-spec-declaration`, `param-spec-concatenate`, `param-spec-args-kwargs` (add, modern 3.10): `ParamSpec(...)`, `Concatenate[...]`, and `P.args`/`P.kwargs` annotations.
+- `callable-ellipsis-params`, `object-args-kwargs-passthrough` (add, modern 3.5 / legacy 3.10): `Callable[..., R]` and `def f(*args: object, **kwargs: object)`, the pre-ParamSpec way to type parameter-forwarding decorators.
+
+**type-alias (PEP 613)**
+- `type-alias-explicit` (add, modern 3.10): `x: TypeAlias = ...`. No legacy rule: the implicit form is a bare assignment indistinguishable in shape from any ordinary assignment (the PEP's own motivating example), so it has no code shape of its own to match.
+
+**type-guard (PEP 647)**
+- `type-guard-annotation` (add, modern 3.10): `TypeGuard[...]` as a return annotation, including the quoted forward-reference form. No legacy rule — this is new capability, not a replacement.
+
+**pattern-matching (PEP 634)**
+- `match-statement` (add, modern 3.10): the `match`/`case` statement. No legacy rule — `if`/`elif` chains have no shape of their own that specifically signals "this should have been a match".
+
+**explicit-encoding (PEP 597)**
+- `explicit-encoding-helper` (add, modern 3.10): `io.text_encoding(...)` calls and `encoding="locale"` keyword arguments. No legacy rule — omitting `encoding` is just the ordinary default call shape, not a distinct idiom shape.
+
+All other idioms (type-hints, numeric-underscores, variable-annotations, protocol, positional-only-params, builtin-generics, literal-types, typed-dict, final-qualifier, annotated, fstring, walrus, dict-union, async-generators, context-vars, breakpoint, str-affix-removal, class-creation-hooks, dataclasses, zoneinfo) are unaffected by 3.10 and were left as-is after verification via `evaluate_rules`.
+
+`compile_rules` reports all 59 rules valid, and `evaluate_rules` confirms the modern/legacy examples for every 3.10 idiom are now matched (minor, expected residual gaps are PEP-illustration-only snippets, e.g. bare equality demos like `int | str == typing.Union[int, str]` or the explicitly-"Rejected" `TypeAlias[int]` syntax, which are not real idiomatic code shapes).All 13 new/changed rules are saved (46 → 59 rules). Final compile check already passed. Here's a summary.
+
+## Summary of changes for Python 3.10
+
+Python 3.10 introduced five new idioms (PEP 604, 612, 613, 634, 647) and one new stdlib feature (PEP 597) that had examples in `/pydocs` but no rules at all yet. I added rules for their modern forms, and legacy rules where a real distinguishing older shape exists:
+
+**union-syntax (PEP 604)**
+- `union-pipe-type` (add, modern 3.10): `X | Y` used inside a type annotation or as the 2nd arg to `isinstance`/`issubclass`.
+- `union-optional-subscript` (add, modern 3.5 / legacy 3.10): `Optional[X]` / `Union[X, Y]` (incl. `typing.`-qualified), the form PEP 604 replaces.
+- Repaired `dict-union-operator` (idiom dict-union) to exclude annotation/`isinstance`/`issubclass` contexts, since it previously matched the identical `binary_operator |` shape now claimed by union-syntax.
+
+**param-spec (PEP 612)**
+- `param-spec-declaration`, `param-spec-concatenate`, `param-spec-args-kwargs` (add, modern 3.10): `ParamSpec(...)`, `Concatenate[...]`, and `P.args`/`P.kwargs` annotations.
+- `callable-ellipsis-params`, `object-args-kwargs-passthrough` (add, modern 3.5 / legacy 3.10): `Callable[..., R]` and `def f(*args: object, **kwargs: object)`, the pre-ParamSpec way to type parameter-forwarding decorators.
+
+**type-alias (PEP 613)**
+- `type-alias-explicit` (add, modern 3.10): `x: TypeAlias = ...`. No legacy rule: the implicit form is a bare assignment indistinguishable in shape from any ordinary assignment (the PEP's own motivating example), so it has no code shape of its own to match.
+
+**type-guard (PEP 647)**
+- `type-guard-annotation` (add, modern 3.10): `TypeGuard[...]` as a return annotation, including the quoted forward-reference form. No legacy rule — this is new capability, not a replacement.
+
+**pattern-matching (PEP 634)**
+- `match-statement` (add, modern 3.10): the `match`/`case` statement. No legacy rule — `if`/`elif` chains have no shape of their own that specifically signals "this should have been a match".
+
+**explicit-encoding (PEP 597)**
+- `explicit-encoding-helper` (add, modern 3.10): `io.text_encoding(...)` calls and `encoding="locale"` keyword arguments. No legacy rule — omitting `encoding` is just the ordinary default call shape, not a distinct idiom shape.
+
+All other idioms (type-hints, numeric-underscores, variable-annotations, protocol, positional-only-params, builtin-generics, literal-types, typed-dict, final-qualifier, annotated, fstring, walrus, dict-union, async-generators, context-vars, breakpoint, str-affix-removal, class-creation-hooks, dataclasses, zoneinfo) are unaffected by 3.10 and were left as-is after verification via `evaluate_rules`.
+
+`compile_rules` reports all 59 rules valid, and `evaluate_rules` confirms the modern/legacy examples for every 3.10 idiom are now matched (minor, expected residual gaps are PEP-illustration-only snippets, e.g. bare equality demos like `int | str == typing.Union[int, str]` or the explicitly-"Rejected" `TypeAlias[int]` syntax, which are not real idiomatic code shapes).
+
+usage {"inputTokens": 8018059, "outputTokens": 54619, "totalTokens": 8072678}

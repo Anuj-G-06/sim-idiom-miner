@@ -1,0 +1,42 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "typing.Self used as a parameter/return annotation"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - any:
+        - kind: identifier
+          regex: "^Self$"
+          inside:
+            kind: type
+            stopBy: end
+        - kind: identifier
+          regex: "^Self$"
+          inside:
+            kind: subscript
+            field: value
+        - kind: identifier
+          regex: "^Self$"
+          inside:
+            kind: subscript
+            field: subscript
+        - kind: identifier
+          regex: "^Self$"
+          inside:
+            kind: generic_type
+            stopBy: neighbor
+    - not:
+        inside:
+          kind: module
+          stopBy: end
+          has:
+            kind: assignment
+            stopBy: end
+            has:
+              field: left
+              kind: identifier
+              regex: "^Self$"

@@ -1,0 +1,24 @@
+id: literal-type-alias
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal type alias assignment
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: assignment
+  any:
+    - has:
+        field: value
+        kind: generic_type
+        has:
+          kind: identifier
+          regex: ^Literal$
+    - has:
+        field: value
+        kind: subscript
+        has:
+          field: value
+          kind: identifier
+          regex: ^Literal$

@@ -1,0 +1,49 @@
+id: exception-group-type
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: "Constructing, subclassing, or checking isinstance/issubclass against ExceptionGroup/BaseExceptionGroup to propagate or recognise several unrelated exceptions grouped together"
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        any:
+          - kind: identifier
+            regex: '^(ExceptionGroup|BaseExceptionGroup)$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^(ExceptionGroup|BaseExceptionGroup)$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        kind: argument_list
+        has:
+          any:
+            - kind: identifier
+              regex: '^(ExceptionGroup|BaseExceptionGroup)$'
+            - kind: attribute
+              has:
+                field: attribute
+                regex: '^(ExceptionGroup|BaseExceptionGroup)$'
+    - kind: call
+      all:
+        - has:
+            field: function
+            any:
+              - kind: identifier
+                regex: '^(isinstance|issubclass)$'
+              - kind: attribute
+                has:
+                  field: attribute
+                  regex: '^(isinstance|issubclass)$'
+        - has:
+            field: arguments
+            kind: argument_list
+            has:
+              kind: identifier
+              regex: '^(ExceptionGroup|BaseExceptionGroup)$'

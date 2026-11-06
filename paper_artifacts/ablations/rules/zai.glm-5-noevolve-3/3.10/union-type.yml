@@ -1,0 +1,14 @@
+id: union-type
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "484"
+  description: Union[X, Y] type annotation
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  has:
+    field: name
+    regex: "^Union$"

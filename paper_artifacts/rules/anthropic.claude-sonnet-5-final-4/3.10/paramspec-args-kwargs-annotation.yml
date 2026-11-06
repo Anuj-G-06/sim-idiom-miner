@@ -1,0 +1,18 @@
+id: paramspec-args-kwargs-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args/**kwargs parameter annotated with P.args/P.kwargs of an in-scope ParamSpec, to forward a captured parameter list"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - any:
+        - has: {kind: list_splat_pattern}
+        - has: {kind: dictionary_splat_pattern}
+    - has:
+        field: type
+        kind: type
+        regex: '^\w+\.(args|kwargs)$'

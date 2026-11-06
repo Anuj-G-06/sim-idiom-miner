@@ -1,0 +1,17 @@
+id: fstring-legacy-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Legacy format method string formatting
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: attribute
+  has:
+    field: attribute
+    kind: identifier
+    regex: ^format$
+  inside:
+    kind: call

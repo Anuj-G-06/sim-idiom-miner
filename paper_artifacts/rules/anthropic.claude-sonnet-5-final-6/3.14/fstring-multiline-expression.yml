@@ -1,0 +1,18 @@
+id: fstring-multiline-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "f-string whose expression part spans multiple lines, contains a comment, or contains a backslash (escape sequence), none of which were allowed inside f-string expressions before PEP 701"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  any:
+    - has:
+        kind: comment
+        stopBy: end
+    - has:
+        kind: escape_sequence
+        stopBy: end
+    - regex: "\\n"

@@ -1,0 +1,16 @@
+id: Unpack-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "Unpack[TypedDict] for **kwargs"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: generic_type
+  regex: ^Unpack
+  inside:
+    kind: typed_parameter
+    has:
+      kind: identifier
+      regex: ^kwargs$

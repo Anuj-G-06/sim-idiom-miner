@@ -1,0 +1,21 @@
+id: tarfile-extraction-filter-call
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "passing a 'filter' keyword argument to TarFile.extract()/extractall() (or shutil.unpack_archive()) to limit which members get extracted"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: attribute
+        regex: "\\.(extract|extractall)$"
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        has:
+          field: name
+          regex: "^filter$"

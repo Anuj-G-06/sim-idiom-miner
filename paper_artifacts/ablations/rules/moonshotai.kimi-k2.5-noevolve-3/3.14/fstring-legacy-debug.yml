@@ -1,0 +1,15 @@
+id: fstring-legacy-debug
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string debug specifier = (added in Python 3.8)
+  modern_from: "3.8"
+  derived_from:
+    - fstring/pep-0498.rst
+rule:
+  kind: string
+  has:
+    kind: interpolation
+    has:
+      kind: format_specifier

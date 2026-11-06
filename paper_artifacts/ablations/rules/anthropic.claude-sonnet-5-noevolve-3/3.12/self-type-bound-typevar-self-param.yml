@@ -1,0 +1,17 @@
+id: self-type-bound-typevar-self-param
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "Explicit self: T annotation using a TypeVar bound to the class, before the Self type existed"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - kind: typed_parameter
+      regex: '^self\s*:'
+    - not:
+        has:
+          field: type
+          regex: '^Self$'

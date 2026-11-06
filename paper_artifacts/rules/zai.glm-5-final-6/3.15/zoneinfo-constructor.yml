@@ -1,0 +1,18 @@
+id: zoneinfo-constructor
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo time zone construction
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        regex: "^ZoneInfo$"
+    - kind: call
+      has:
+        kind: attribute
+        regex: "^ZoneInfo\\.(no_cache|from_file)$"

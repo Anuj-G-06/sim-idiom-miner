@@ -1,0 +1,22 @@
+id: text-encoding-helper-call
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "io.text_encoding(...) used to resolve a default text encoding, so that an omitted 'encoding' argument warns at the right call site"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  any:
+    - has:
+        field: function
+        kind: identifier
+        regex: '^text_encoding$'
+    - has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          kind: identifier
+          regex: '^text_encoding$'

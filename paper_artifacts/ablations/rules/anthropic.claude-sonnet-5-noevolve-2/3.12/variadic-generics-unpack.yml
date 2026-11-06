@@ -1,0 +1,24 @@
+id: variadic-generics-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "Unpack[X] generic, the backport-compatible spelling of the '*X' star-unpacking syntax"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Unpack$'
+    - kind: subscript
+      has:
+        field: value
+        any:
+          - kind: identifier
+            regex: '^Unpack$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^Unpack$'

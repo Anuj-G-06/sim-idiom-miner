@@ -1,0 +1,13 @@
+id: typeddict-extra-items-kwarg
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: "extra_items= / closed= keyword argument on a TypedDict, typing or forbidding undeclared extra keys"
+  modern_from: "3.13"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  kind: keyword_argument
+  has:
+    field: name
+    regex: "^(extra_items|closed)$"

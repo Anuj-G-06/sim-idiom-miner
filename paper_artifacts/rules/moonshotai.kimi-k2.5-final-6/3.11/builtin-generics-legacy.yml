@@ -1,0 +1,41 @@
+id: builtin-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "Using typing module equivalents (List[X], Dict[X,Y], etc.)"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: List
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: Dict
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: Set
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: FrozenSet
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: Tuple
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        pattern: Type

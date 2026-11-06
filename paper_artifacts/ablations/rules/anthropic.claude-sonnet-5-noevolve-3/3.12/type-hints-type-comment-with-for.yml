@@ -1,0 +1,16 @@
+id: type-hints-type-comment-with-for
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "Type comment on a with/for statement, the only way to type its target"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  inside:
+    any:
+      - kind: with_statement
+      - kind: for_statement
+    stopBy: neighbor

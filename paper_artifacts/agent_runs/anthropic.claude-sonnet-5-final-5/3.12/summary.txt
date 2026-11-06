@@ -1,0 +1,324 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: file_read
+
+Tool #43: file_read
+
+Tool #44: file_read
+
+Tool #45: file_read
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: ast_grep
+
+Tool #69: ast_grep
+
+Tool #70: python_tool
+
+Tool #71: python_tool
+
+Tool #72: python_tool
+
+Tool #73: python_tool
+
+Tool #74: python_tool
+
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: file_read
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+
+Tool #91: ast_grep
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: file_read
+
+Tool #97: file_read
+
+Tool #98: file_read
+
+Tool #99: file_read
+
+Tool #100: file_read
+
+Tool #101: file_read
+
+Tool #102: ast_grep
+
+Tool #103: ast_grep
+
+Tool #104: ast_grep
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: file_read
+
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: compile_rules
+
+Tool #112: evaluate_rules
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+
+Tool #115: ast_grep
+Good, confirms field names. Now let's write and add all the rules.
+Tool #116: add_rule
+
+Tool #117: add_rule
+
+Tool #118: add_rule
+
+Tool #119: add_rule
+
+Tool #120: add_rule
+Now let's add the buffer-protocol, typed-kwargs, override-decorator, fstring-grammar, and tarfile-filter rules.
+Tool #121: add_rule
+
+Tool #122: add_rule
+
+Tool #123: add_rule
+
+Tool #124: add_rule
+
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+
+Tool #128: add_rule
+
+Tool #129: add_rule
+
+Tool #130: add_rule
+Now let's supersede `type-alias-explicit.yml` to reflect that PEP 695's `type` statement replaces it.
+Tool #131: modify_rule
+Now let's compile and evaluate everything.
+Tool #132: compile_rules
+All rules compile. Now let's evaluate.
+Tool #133: evaluate_rules
+
+Tool #134: file_read
+
+Tool #135: ast_grep
+Good, confirmed all three (`T`, `*Ts`, `**P`) are grouped under a single `type_parameters: type_parameter` node, consistent with our rule. Everything checks out. Let's run `run_rules` once more on the new idiom directories to sanity-check actual matches look correct, then finish.
+Tool #136: run_rules
+Everything looks correct. Let's do a final `compile_rules` check to confirm the whole rule set is valid.
+Tool #137: compile_rules
+## Summary
+
+I brought the rule set up to date for Python 3.12 by adding rules for the six brand-new idioms this release introduces, and by reclassifying one rule whose form PEP 695 now supersedes.
+
+**Added (new idioms, all additive — no legacy form since nothing is being replaced):**
+- `type-param-list-syntax` / `type-alias-statement` — PEP 695's `class Foo[T]:`, `def f[T]():`, and `type X = ...` / `type X[T] = ...`.
+- `buffer-protocol-dunder-methods` / `buffer-abc-type` — PEP 688's `__buffer__`/`__release_buffer__` methods and `collections.abc.Buffer` usage.
+- `typed-kwargs-unpack` — PEP 692's `**kwargs: Unpack[SomeTypedDict]`.
+- `override-decorator` — PEP 698's `@typing.override`.
+- `fstring-quote-reuse` / `fstring-relaxed-expression` — PEP 701's grammar relaxations (same-quote reuse inside an f-string's expression part; comments, backslashes, and multi-line expressions inside `{...}`). Verified tree-sitter parses these cleanly (no ERROR nodes).
+- `tarfile-extract-filter-argument` / `tarfile-extraction-filter-attribute` — PEP 706's `extract()/extractall(filter=...)` and `TarFile.extraction_filter`.
+
+**Added (legacy form of a pre-existing mechanism, newly made "legacy" by PEP 695):**
+- `generic-class-explicit-base` — `class X(Generic[T]): ...` with type parameters allocated via a separate `TypeVar`, the pre-695 way to parameterize a class (`modern_from: "3.5"`, `legacy_from: "3.12"`, `idiom_id: type-param-syntax`).
+
+**Superseded:**
+- `type-alias-explicit` (`x: TypeAlias = ...`) — the 3.12 docs explicitly state `typing.TypeAlias` "is deprecated in favor of the `type` statement" (PEP 695). Following the same convention already used for `Optional`/`Union` (tagged under `union-syntax` though it originated in PEP 484), I reassigned this rule's `idiom_id`/`pep` to `type-param-syntax`/`695` and set `legacy_from: "3.12"`, since it's a direct 1:1 shape superseded by the new `type` statement, not a distinct form of the `type-alias` idiom in its own right.
+
+**Left unchanged (checked, no action needed):**
+- `TypeVar`/`ParamSpec`/`TypeVarTuple` call-based declarations (`param-spec-declaration`, `typevar-tuple-declaration`) remain valid per the PEP 695 text and 3.12 docs (not deprecated), so they keep their current `modern_from`/no-`legacy_from` status.
+- Generic functions declared the old way (`def f(a: _T, b: _T) -> _T`) have no distinguishing syntactic shape of their own — they're indistinguishable from an ordinary type-hinted function without semantic knowledge of which names are `TypeVar`s — so, per the "must have a code shape of its own" rule, I deliberately did not add a rule for that sub-case (confirmed via `evaluate_rules`, only `type-param-syntax/legacy_02.py` is left unmatched, as expected).
+- All other idioms/rules were checked against the 3.12 grammar and What's New and need no changes.
+
+Final `compile_rules` and `evaluate_rules` runs confirm every rule compiles, and every idiom's modern/legacy examples are now matched by rules of the correct kind, with only the one expected, intentional exception noted above.## Summary
+
+I brought the rule set up to date for Python 3.12 by adding rules for the six brand-new idioms this release introduces, and by reclassifying one rule whose form PEP 695 now supersedes.
+
+**Added (new idioms, all additive — no legacy form since nothing is being replaced):**
+- `type-param-list-syntax` / `type-alias-statement` — PEP 695's `class Foo[T]:`, `def f[T]():`, and `type X = ...` / `type X[T] = ...`.
+- `buffer-protocol-dunder-methods` / `buffer-abc-type` — PEP 688's `__buffer__`/`__release_buffer__` methods and `collections.abc.Buffer` usage.
+- `typed-kwargs-unpack` — PEP 692's `**kwargs: Unpack[SomeTypedDict]`.
+- `override-decorator` — PEP 698's `@typing.override`.
+- `fstring-quote-reuse` / `fstring-relaxed-expression` — PEP 701's grammar relaxations (same-quote reuse inside an f-string's expression part; comments, backslashes, and multi-line expressions inside `{...}`). Verified tree-sitter parses these cleanly (no ERROR nodes).
+- `tarfile-extract-filter-argument` / `tarfile-extraction-filter-attribute` — PEP 706's `extract()/extractall(filter=...)` and `TarFile.extraction_filter`.
+
+**Added (legacy form of a pre-existing mechanism, newly made "legacy" by PEP 695):**
+- `generic-class-explicit-base` — `class X(Generic[T]): ...` with type parameters allocated via a separate `TypeVar`, the pre-695 way to parameterize a class (`modern_from: "3.5"`, `legacy_from: "3.12"`, `idiom_id: type-param-syntax`).
+
+**Superseded:**
+- `type-alias-explicit` (`x: TypeAlias = ...`) — the 3.12 docs explicitly state `typing.TypeAlias` "is deprecated in favor of the `type` statement" (PEP 695). Following the same convention already used for `Optional`/`Union` (tagged under `union-syntax` though it originated in PEP 484), I reassigned this rule's `idiom_id`/`pep` to `type-param-syntax`/`695` and set `legacy_from: "3.12"`, since it's a direct 1:1 shape superseded by the new `type` statement, not a distinct form of the `type-alias` idiom in its own right.
+
+**Left unchanged (checked, no action needed):**
+- `TypeVar`/`ParamSpec`/`TypeVarTuple` call-based declarations (`param-spec-declaration`, `typevar-tuple-declaration`) remain valid per the PEP 695 text and 3.12 docs (not deprecated), so they keep their current `modern_from`/no-`legacy_from` status.
+- Generic functions declared the old way (`def f(a: _T, b: _T) -> _T`) have no distinguishing syntactic shape of their own — they're indistinguishable from an ordinary type-hinted function without semantic knowledge of which names are `TypeVar`s — so, per the "must have a code shape of its own" rule, I deliberately did not add a rule for that sub-case (confirmed via `evaluate_rules`, only `type-param-syntax/legacy_02.py` is left unmatched, as expected).
+- All other idioms/rules were checked against the 3.12 grammar and What's New and need no changes.
+
+Final `compile_rules` and `evaluate_rules` runs confirm every rule compiles, and every idiom's modern/legacy examples are now matched by rules of the correct kind, with only the one expected, intentional exception noted above.
+
+usage {"inputTokens": 6724741, "outputTokens": 62528, "totalTokens": 6787269}

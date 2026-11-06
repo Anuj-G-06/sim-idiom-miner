@@ -1,0 +1,31 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "X = <type expression> implicit (unannotated) type alias, superseded by X: TypeAlias = <expr> (PEP 613)"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  all:
+    - kind: assignment
+    - not:
+        has:
+          field: type
+          kind: type
+    - has:
+        field: left
+        kind: identifier
+    - has:
+        field: right
+        any:
+          - kind: identifier
+            regex: '^([A-Z]|list$|dict$|set$|tuple$|frozenset$|int$|str$|float$|bool$|bytes$|complex$|type$)'
+          - kind: string
+          - kind: generic_type
+          - kind: subscript
+    - not:
+        inside:
+          kind: function_definition
+          stopBy: end

@@ -1,0 +1,17 @@
+id: union-type-subscript-import
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: typing.Union[X, Y] (legacy form, use X | Y instead)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: subscript
+  has:
+    kind: attribute
+    has:
+      field: attribute
+      kind: identifier
+      regex: '^Union$'

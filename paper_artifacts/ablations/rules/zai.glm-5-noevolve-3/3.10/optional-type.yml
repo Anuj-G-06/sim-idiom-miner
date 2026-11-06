@@ -1,0 +1,14 @@
+id: optional-type
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "484"
+  description: Optional[X] type annotation
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  has:
+    field: name
+    regex: "^Optional$"

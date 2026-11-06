@@ -1,0 +1,12 @@
+id: bp-deco
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: Breakpoint decorator pattern (legacy pdb.set_trace)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  pattern: pdb.set_trace($$$ARGS)

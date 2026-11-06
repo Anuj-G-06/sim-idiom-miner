@@ -1,0 +1,11 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin generic types using subscript notation (list[int], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: ^(?:list|dict|set|frozenset|tuple|type)\[

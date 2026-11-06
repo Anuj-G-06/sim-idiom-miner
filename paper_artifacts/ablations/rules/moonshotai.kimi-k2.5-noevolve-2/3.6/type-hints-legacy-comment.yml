@@ -1,0 +1,12 @@
+id: type-hints-legacy-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Legacy type comments for function type hints
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.txt, type-hints/legacy_08.py]
+rule:
+  kind: comment
+  regex: '# type: \('

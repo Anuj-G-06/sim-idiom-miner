@@ -1,0 +1,16 @@
+id: paramspec-args-kwargs-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "'*args: P.args, **kwargs: P.kwargs' annotating a pass-through signature with the components of a ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: attribute
+  has:
+    field: attribute
+    regex: "^(args|kwargs)$"
+  inside:
+    kind: type
+    stopBy: neighbor

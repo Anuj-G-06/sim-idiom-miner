@@ -1,0 +1,20 @@
+id: optional-type-subscript-import
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: typing.Optional[X] (legacy form, use X | None instead)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: generic_type
+      pattern: "typing.Optional[$T]"
+    - kind: subscript
+      has:
+        kind: attribute
+        has:
+          field: attribute
+          kind: identifier
+          regex: '^Optional$'

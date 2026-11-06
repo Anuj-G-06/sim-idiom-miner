@@ -1,0 +1,35 @@
+id: union-type-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "'X | Y' (or 'X | None') used as a type expression (annotation, isinstance/issubclass argument, or type object value), replacing Union[X, Y] / Optional[X]"
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  all:
+    - kind: binary_operator
+    - has:
+        field: operator
+        regex: "^\\|$"
+    - any:
+        - has:
+            field: left
+            any:
+              - kind: none
+              - kind: identifier
+                regex: "^(int|float|complex|bool|str|bytes|bytearray|memoryview|list|tuple|range|dict|set|frozenset|type|object)$"
+              - kind: identifier
+                regex: "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"
+              - kind: generic_type
+              - kind: subscript
+        - has:
+            field: right
+            any:
+              - kind: none
+              - kind: identifier
+                regex: "^(int|float|complex|bool|str|bytes|bytearray|memoryview|list|tuple|range|dict|set|frozenset|type|object)$"
+              - kind: identifier
+                regex: "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"
+              - kind: generic_type
+              - kind: subscript

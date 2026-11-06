@@ -1,0 +1,23 @@
+id: typeguard-return-type
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "a -> TypeGuard[...] return annotation (possibly a string forward reference) marking a user-defined type guard function"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    kind: type
+    any:
+      - has:
+          kind: identifier
+          regex: '^TypeGuard$'
+          stopBy: end
+      - has:
+          kind: string
+          has:
+            kind: string_content
+            regex: 'TypeGuard'

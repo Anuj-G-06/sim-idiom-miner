@@ -1,0 +1,18 @@
+id: zoneinfo
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo class
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - kind: import_from_statement
+      has:
+        kind: dotted_name
+        regex: "zoneinfo"
+    - kind: call
+      has:
+        kind: identifier
+        regex: "ZoneInfo"

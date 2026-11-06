@@ -1,0 +1,12 @@
+id: builtin-generics-legacy-typing-list
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.List[X] (legacy, replaced by list[X])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: typing.List[$X]

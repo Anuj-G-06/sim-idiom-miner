@@ -1,0 +1,20 @@
+id: builtin-generic-type
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Builtin collection used as a generic type in type annotations
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        field: name
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type)$'

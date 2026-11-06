@@ -1,0 +1,40 @@
+id: walrus-assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "a plain assignment statement immediately followed by an if/while statement whose condition re-tests (or negates) that same name, the older two-step idiom replaced by binding the value with := directly in the condition"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  all:
+    - any:
+        - kind: if_statement
+        - kind: while_statement
+    - has:
+        field: condition
+        all:
+          - not:
+              any:
+                - kind: named_expression
+                - has:
+                    kind: named_expression
+                    stopBy: end
+          - any:
+              - kind: identifier
+                pattern: $NAME
+              - kind: not_operator
+                has:
+                  field: argument
+                  pattern: $NAME
+              - not:
+                  kind: identifier
+                has:
+                  pattern: $NAME
+                  stopBy: end
+    - follows:
+        kind: expression_statement
+        has:
+          kind: assignment
+          pattern: $NAME = $EXPR

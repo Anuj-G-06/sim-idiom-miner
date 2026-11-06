@@ -1,0 +1,14 @@
+id: fstring-legacy-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: Legacy str.format() method for string formatting
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  pattern: $STR.format($$$ARGS)
+constraints:
+  STR:
+    kind: string

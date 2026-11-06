@@ -1,0 +1,58 @@
+id: implicit-type-alias
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "NAME = <type expression>: a plain, unannotated module-level assignment relied on implicitly as a type alias (RHS is a class/typing-generic name, possibly subscripted, or a quoted forward reference to a class), ambiguous with a normal global variable assignment"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - not:
+        has:
+          field: type
+          kind: type
+    - has:
+        field: left
+        kind: identifier
+    - not:
+        inside:
+          kind: function_definition
+          stopBy: end
+    - not:
+        inside:
+          kind: class_definition
+          stopBy: end
+    - any:
+        - has:
+            field: right
+            any:
+              - kind: identifier
+                regex: '^(int|str|float|bool|bytes|complex|list|dict|set|tuple|frozenset|type|object|bytearray|memoryview|range|[A-Z][A-Za-z0-9_]*)$'
+              - kind: attribute
+                has:
+                  field: attribute
+                  kind: identifier
+                  regex: '^(int|str|float|bool|bytes|complex|list|dict|set|tuple|frozenset|type|object|bytearray|memoryview|range|[A-Z][A-Za-z0-9_]*)$'
+              - kind: subscript
+                has:
+                  field: value
+                  any:
+                    - kind: identifier
+                      regex: '^(list|dict|set|tuple|frozenset|type|[A-Z][A-Za-z0-9_]*)$'
+                    - kind: attribute
+                      has:
+                        field: attribute
+                        kind: identifier
+                        regex: '^[A-Z][A-Za-z0-9_]*$'
+        - all:
+            - has:
+                field: right
+                kind: string
+                regex: '^["'']([A-Za-z_][A-Za-z0-9_]*\.)*[A-Z][A-Za-z0-9_]*["'']$'
+            - has:
+                field: left
+                kind: identifier
+                regex: '^[A-Z]'

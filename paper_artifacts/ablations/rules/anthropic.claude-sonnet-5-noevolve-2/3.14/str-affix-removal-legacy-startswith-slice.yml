@@ -1,0 +1,21 @@
+
+id: str-affix-removal-legacy-startswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "manual startswith()/endswith() check followed by a slice to strip a prefix/suffix"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: attribute
+      regex: '^(startswith|endswith)$'
+  inside:
+    kind: if_statement
+    stopBy: neighbor

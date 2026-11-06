@@ -1,0 +1,12 @@
+id: typing-generic-type-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "typing.List/Dict/Tuple/Set/FrozenSet/Type (bare, typing-exclusive spellings) used as a generic in annotation position, superseded by the builtin type subscripted directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^(List|Dict|Tuple|Set|FrozenSet|Type)\[

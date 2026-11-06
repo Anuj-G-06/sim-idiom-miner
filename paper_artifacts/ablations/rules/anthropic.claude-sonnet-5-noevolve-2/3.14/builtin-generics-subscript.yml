@@ -1,0 +1,18 @@
+
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripted builtin collection used as a generic type (e.g. list[int])"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(list|dict|set|frozenset|tuple|type)\['
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type)$'

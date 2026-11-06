@@ -1,0 +1,16 @@
+id: exception-groups-construction
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: ExceptionGroup and BaseExceptionGroup construction
+  modern_from: "3.11"
+  derived_from:
+    - exception-groups/pep-0654.rst
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - regex: ^ExceptionGroup$
+      - regex: ^BaseExceptionGroup$

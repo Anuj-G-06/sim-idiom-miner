@@ -1,0 +1,14 @@
+id: dict-union-splat-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "merging dicts with double-star unpacking in a dict display, e.g. {**d1, **d2}, used before the '|' operator"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  has:
+    kind: dictionary_splat
+    stopBy: end

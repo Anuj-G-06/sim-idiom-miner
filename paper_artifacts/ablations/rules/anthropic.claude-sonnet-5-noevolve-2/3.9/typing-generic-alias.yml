@@ -1,0 +1,33 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "typing module alias for a generic collection (typing.List[...] etc.), replaced by subscripting the builtin/stdlib class directly"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)$"
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        has:
+          field: object
+          regex: "^typing$"
+    - kind: generic_type
+      has:
+        kind: attribute
+        has:
+          field: object
+          regex: "^typing$"

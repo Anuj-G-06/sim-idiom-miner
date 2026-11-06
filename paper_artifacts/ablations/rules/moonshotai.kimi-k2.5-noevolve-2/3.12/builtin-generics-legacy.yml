@@ -1,0 +1,14 @@
+id: builtin-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Legacy typing module generic types
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: '^(typing\.)?(List|Dict|Set|Tuple|FrozenSet|Type)$'

@@ -1,0 +1,13 @@
+id: self-type-legacy
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "484"
+  legacy_from: "3.11"
+  description: TypeVar bound for self-type (legacy)
+  modern_from: "3.5"
+  derived_from:
+    - self-type/pep-0673.rst
+rule:
+  kind: call
+  pattern: TypeVar($N, bound=$C)

@@ -1,0 +1,328 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: evaluate_rules
+
+Tool #42: evaluate_rules
+
+Tool #43: evaluate_rules
+
+Tool #44: evaluate_rules
+
+Tool #45: evaluate_rules
+
+Tool #46: evaluate_rules
+
+Tool #47: evaluate_rules
+
+Tool #48: evaluate_rules
+
+Tool #49: evaluate_rules
+
+Tool #50: evaluate_rules
+
+Tool #51: evaluate_rules
+
+Tool #52: evaluate_rules
+
+Tool #53: evaluate_rules
+
+Tool #54: evaluate_rules
+
+Tool #55: evaluate_rules
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: ast_grep
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+
+Tool #83: ast_grep
+
+Tool #84: ast_grep
+
+Tool #85: ast_grep
+
+Tool #86: ast_grep
+
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+Good, `named_expression` is the node kind for walrus. Let's test the modern rule against all walrus examples.
+Tool #90: ast_grep
+
+Tool #91: file_read
+
+Tool #92: file_read
+
+Tool #93: file_read
+
+Tool #94: file_read
+
+Tool #95: file_read
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: file_read
+
+Tool #102: file_read
+
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: ast_grep
+`positional_separator` is the node kind. Simple rule: function_definition with parameters containing a `positional_separator`.
+Tool #108: ast_grep
+All 5 modern files matched, no cross-idiom collisions. Now let's look at literal-types, typed-dict, and final-qualifier.
+Tool #109: file_read
+
+Tool #110: file_read
+
+Tool #111: file_read
+
+Tool #112: ast_grep
+
+Tool #113: ast_grep
+
+Tool #114: ast_grep
+Great — matches every literal-types modern example extensively (16/18 files have at least one hit; checking which 2 files are missing: modern_09 and modern_17 — wait those appear too). Let's quickly verify coverage with evaluate_rules after adding. Now let's check typed-dict and final-qualifier shapes.
+Tool #115: ast_grep
+
+Tool #116: ast_grep
+
+Tool #117: ast_grep
+
+Tool #118: ast_grep
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+Now let me add all the new rules. Starting with walrus (4 rules):
+Tool #121: add_rule
+
+Tool #122: add_rule
+
+Tool #123: add_rule
+
+Tool #124: add_rule
+Now protocol (3 rules):
+Tool #125: add_rule
+
+Tool #126: add_rule
+
+Tool #127: add_rule
+Need to fix the modern_from for zope rule since only 3.x versions are valid.
+Tool #128: add_rule
+Now positional-only-params, literal-types, typed-dict, final-qualifier:
+Tool #129: add_rule
+
+Tool #130: add_rule
+
+Tool #131: add_rule
+
+Tool #132: add_rule
+Now let's compile and evaluate all rules.
+Tool #133: compile_rules
+All compile. Now let's evaluate.
+Tool #134: evaluate_rules
+
+Tool #135: file_read
+All 31 rules are in place and `compile_rules` reports every one of them as `ok`.
+
+## Summary
+
+Python 3.8 adds six idioms that had no rules yet, and one (walrus) that replaces several older patterns. I added 11 new rules; nothing in the existing 20 needed repair/supersede/delete, since none of their underlying grammar or semantics changed this release.
+
+**walrus (PEP 572) — previously had no rules at all:**
+- `walrus-named-expression` (modern): the `NAME := EXPR` `named_expression` node.
+- `walrus-assign-then-bare-if` (legacy): an assignment immediately followed by an `if`/`elif` that tests the same bare name — the classic "compute, then check" shape the PEP calls out (`env_base = ...; if env_base:` → `if env_base := ...:`).
+- `walrus-loop-and-a-half` (legacy): a `while True:` loop that breaks/returns based on a value just computed — the "loop-and-a-half" idiom.
+- `walrus-assign-then-reuse-in-conditional` (legacy): an assignment followed by a ternary that re-tests the same name (`match = ...; group = match.group(1) if match else None`).
+- A few PEP anecdotes (duplicate-call one-liner, two-match-objects-computed-eagerly, and the author's own "don't do this" example) have no clean, reusable shape, so I deliberately left them unmatched rather than writing an overly broad rule.
+
+**protocol (PEP 544) — previously had no rules:**
+- `protocol-class` (modern): a class with `Protocol`/`Protocol[...]` as a base.
+- `zope-interface-usage` (legacy): `from zope.interface import ...`, the pre-existing third-party structural-typing approach.
+- `abc-register-implementation` (legacy): the `Class.register(other)` pattern used to fake structural subtyping with `abc.ABC`.
+- Left unmatched: plain explicit subclassing of `typing` ABCs like `Iterable[int]`, since that's indistinguishable from ordinary, still-valid nominal inheritance.
+
+**positional-only-params (PEP 570) — new, no legacy form:** `positional-only-separator` matches the `/` marker (`positional_separator` node) in a parameter list.
+
+**literal-types (PEP 586) — new, no legacy form:** `literal-type` matches `Literal[...]` both in annotation context (`generic_type`) and as a bare expression (`subscript`).
+
+**typed-dict (PEP 589) — new, no legacy form:** `typed-dict-definition` matches both the class-based (`class X(TypedDict)`) and functional (`TypedDict('X', {...})`) forms.
+
+**final-qualifier (PEP 591) — new, no legacy form:** `final-qualifier-usage` matches `@final`, `Final[...]`, and bare `Final` annotations.
+
+All new rules were checked with `run_rules`/`evaluate_rules` against their own idiom's examples (achieving full or near-full coverage) and against the whole corpus to confirm they don't spuriously match other idioms' examples.All 31 rules are in place and `compile_rules` reports every one of them as `ok`.
+
+## Summary
+
+Python 3.8 adds six idioms that had no rules yet, and one (walrus) that replaces several older patterns. I added 11 new rules; nothing in the existing 20 needed repair/supersede/delete, since none of their underlying grammar or semantics changed this release.
+
+**walrus (PEP 572) — previously had no rules at all:**
+- `walrus-named-expression` (modern): the `NAME := EXPR` `named_expression` node.
+- `walrus-assign-then-bare-if` (legacy): an assignment immediately followed by an `if`/`elif` that tests the same bare name — the classic "compute, then check" shape the PEP calls out (`env_base = ...; if env_base:` → `if env_base := ...:`).
+- `walrus-loop-and-a-half` (legacy): a `while True:` loop that breaks/returns based on a value just computed — the "loop-and-a-half" idiom.
+- `walrus-assign-then-reuse-in-conditional` (legacy): an assignment followed by a ternary that re-tests the same name (`match = ...; group = match.group(1) if match else None`).
+- A few PEP anecdotes (duplicate-call one-liner, two-match-objects-computed-eagerly, and the author's own "don't do this" example) have no clean, reusable shape, so I deliberately left them unmatched rather than writing an overly broad rule.
+
+**protocol (PEP 544) — previously had no rules:**
+- `protocol-class` (modern): a class with `Protocol`/`Protocol[...]` as a base.
+- `zope-interface-usage` (legacy): `from zope.interface import ...`, the pre-existing third-party structural-typing approach.
+- `abc-register-implementation` (legacy): the `Class.register(other)` pattern used to fake structural subtyping with `abc.ABC`.
+- Left unmatched: plain explicit subclassing of `typing` ABCs like `Iterable[int]`, since that's indistinguishable from ordinary, still-valid nominal inheritance.
+
+**positional-only-params (PEP 570) — new, no legacy form:** `positional-only-separator` matches the `/` marker (`positional_separator` node) in a parameter list.
+
+**literal-types (PEP 586) — new, no legacy form:** `literal-type` matches `Literal[...]` both in annotation context (`generic_type`) and as a bare expression (`subscript`).
+
+**typed-dict (PEP 589) — new, no legacy form:** `typed-dict-definition` matches both the class-based (`class X(TypedDict)`) and functional (`TypedDict('X', {...})`) forms.
+
+**final-qualifier (PEP 591) — new, no legacy form:** `final-qualifier-usage` matches `@final`, `Final[...]`, and bare `Final` annotations.
+
+All new rules were checked with `run_rules`/`evaluate_rules` against their own idiom's examples (achieving full or near-full coverage) and against the whole corpus to confirm they don't spuriously match other idioms' examples.
+
+usage {"inputTokens": 6939454, "outputTokens": 47072, "totalTokens": 6986526}

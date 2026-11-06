@@ -1,0 +1,11 @@
+id: numeric-underscores
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in numeric literals for readability (PEP 515)
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  kind: integer
+  regex: '_[0-9]'

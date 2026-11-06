@@ -1,0 +1,15 @@
+id: str-affix-removal-modern
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: removeprefix and removesuffix methods
+  modern_from: "3.9"
+  derived_from:
+    - str-affix-removal/pep-0616.rst
+rule:
+  any:
+    - kind: call
+      pattern: "$STR.removeprefix($PREFIX)"
+    - kind: call
+      pattern: "$STR.removesuffix($SUFFIX)"

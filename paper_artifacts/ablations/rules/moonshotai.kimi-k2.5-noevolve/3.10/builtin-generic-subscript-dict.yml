@@ -1,0 +1,10 @@
+id: builtin-generic-subscript-dict
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: dict used as generic (e.g., dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: dict[$X, $Y]

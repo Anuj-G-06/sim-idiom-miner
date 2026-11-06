@@ -1,0 +1,11 @@
+id: dict-union-dict-call-kwsplat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) merges a string-keyed dict into another via call+kwarg unpacking, replaced by d1 | d2"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: dict($A, **$B)

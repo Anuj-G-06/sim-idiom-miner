@@ -1,0 +1,25 @@
+id: required-notrequired-type
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "a Required[...] or NotRequired[...] annotation (possibly a string forward reference) marking an individual TypedDict item as required/not-required"
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(Required|NotRequired)$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '(^|\.)(Required|NotRequired)$'
+    - kind: string
+      inside:
+        kind: type
+        stopBy: end
+      has:
+        kind: string_content
+        regex: '(Required|NotRequired)'

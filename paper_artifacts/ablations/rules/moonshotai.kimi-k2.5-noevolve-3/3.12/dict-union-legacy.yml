@@ -1,0 +1,14 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merging legacy approaches
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - pattern: $D.copy()
+    - pattern: $D.update($X)
+    - pattern: dict($X)

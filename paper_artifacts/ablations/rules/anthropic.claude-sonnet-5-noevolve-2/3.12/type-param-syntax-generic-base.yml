@@ -1,0 +1,23 @@
+id: type-param-syntax-generic-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Class deriving from Generic[...] (with type variables declared separately via TypeVar), replaced by the '[T]' type-parameter syntax"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      stopBy: end
+      any:
+        - kind: identifier
+          regex: '^Generic$'
+        - kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: '^Generic$'

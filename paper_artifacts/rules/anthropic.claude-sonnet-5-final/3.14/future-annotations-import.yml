@@ -1,0 +1,14 @@
+id: future-annotations-import
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "`from __future__ import annotations` (PEP 563) stringizing all annotations, superseded as the way to avoid forward-reference errors by PEP 649's deferred evaluation"
+  modern_from: "3.7"
+  legacy_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: future_import_statement
+  has:
+    field: name
+    regex: "^annotations$"

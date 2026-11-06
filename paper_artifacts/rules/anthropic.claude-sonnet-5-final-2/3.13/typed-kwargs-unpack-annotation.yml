@@ -1,0 +1,15 @@
+id: typed-kwargs-unpack-annotation
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs annotated with Unpack[SomeTypedDict] for precise per-keyword typing"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: generic_type
+  regex: '^(typing\.)?Unpack\b'
+  inside:
+    kind: typed_parameter
+    stopBy: end
+    has: {kind: dictionary_splat_pattern}

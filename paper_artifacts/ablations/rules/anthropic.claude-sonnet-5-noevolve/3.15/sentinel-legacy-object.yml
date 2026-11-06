@@ -1,0 +1,15 @@
+id: sentinel-legacy-object
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "X = object() used as a unique sentinel value, replaced by sentinel()"
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    regex: "^object\\(\\)$"

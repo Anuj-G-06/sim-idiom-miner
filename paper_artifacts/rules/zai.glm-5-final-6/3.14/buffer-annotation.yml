@@ -1,0 +1,25 @@
+id: buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Buffer type annotation, isinstance/issubclass check, or __buffer__ method definition
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^Buffer$"
+    - kind: call
+      has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: "^Buffer$"
+    - kind: function_definition
+      has:
+        kind: identifier
+        field: name
+        regex: "^__(buffer|release_buffer)__ $"

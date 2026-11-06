@@ -1,0 +1,18 @@
+id: dict-union-pipe
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d1 | d2 / d1 |= d2 dict merge/update operators (PEP 584)"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: '^\|$'
+    - kind: augmented_assignment
+      has:
+        field: operator
+        regex: '^\|=$'

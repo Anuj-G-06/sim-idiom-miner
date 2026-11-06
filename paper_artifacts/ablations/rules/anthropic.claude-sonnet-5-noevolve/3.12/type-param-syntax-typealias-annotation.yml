@@ -1,0 +1,20 @@
+id: type-param-syntax-typealias-annotation
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Explicit 'X: TypeAlias = ...' declaration, superseded by the new 'type X = ...' statement"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^(typing\\.)?TypeAlias$"
+    - all:
+        - any:
+            - kind: generic_type
+            - kind: subscript
+        - regex: "^(typing\\.)?TypeAlias\\["

@@ -1,0 +1,13 @@
+id: literal-string-modern
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString type annotation
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: type
+  has:
+    kind: identifier
+    regex: "^LiteralString$"

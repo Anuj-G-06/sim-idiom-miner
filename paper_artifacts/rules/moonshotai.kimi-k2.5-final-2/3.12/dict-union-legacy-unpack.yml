@@ -1,0 +1,11 @@
+id: dict-union-legacy-unpack
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict unpacking with {**d, **e} - legacy pattern
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary_splat

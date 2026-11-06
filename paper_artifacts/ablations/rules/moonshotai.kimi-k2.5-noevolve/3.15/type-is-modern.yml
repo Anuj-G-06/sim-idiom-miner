@@ -1,0 +1,11 @@
+id: type-is-modern
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs for type narrowing
+  modern_from: "3.14"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: subscript
+  pattern: TypeIs[$T]

@@ -1,0 +1,46 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "Standard collection (list, dict, set, frozenset, tuple, type, slice, collections.*, collections.abc.*, contextlib.*, re.Pattern/Match) subscripted directly to parameterize it, instead of its typing module parallel"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type|slice|deque|defaultdict|OrderedDict|Counter|ChainMap)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type|slice|deque|defaultdict|OrderedDict|Counter|ChainMap)$'
+    - kind: generic_type
+      has:
+        kind: attribute
+        has:
+          field: object
+          any:
+            - kind: identifier
+              regex: '^(collections|contextlib|re)$'
+            - kind: attribute
+              has:
+                field: object
+                kind: identifier
+                regex: '^collections$'
+    - kind: subscript
+      has:
+        field: value
+        kind: attribute
+        has:
+          field: object
+          any:
+            - kind: identifier
+              regex: '^(collections|contextlib|re)$'
+            - kind: attribute
+              has:
+                field: object
+                kind: identifier
+                regex: '^collections$'

@@ -1,0 +1,21 @@
+id: dict-union-legacy-dict-call-kwargs
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) used to merge dicts, replaced by the | operator"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: "^dict$"
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: dictionary_splat

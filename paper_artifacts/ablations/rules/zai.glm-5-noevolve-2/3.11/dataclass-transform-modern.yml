@@ -1,0 +1,13 @@
+id: dataclass-transform-modern
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: dataclass_transform decorator
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: decorator
+  has:
+    kind: call
+    pattern: dataclass_transform($$$ARGS)

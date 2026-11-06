@@ -1,0 +1,24 @@
+id: walrus-legacy-assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Assigning a name on its own statement, then immediately testing that same name in the following if statement, replaced by combining both with :=
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    stopBy: end
+    kind: identifier
+    pattern: $X
+  follows:
+    kind: expression_statement
+    stopBy: end
+    has:
+      kind: assignment
+      has:
+        field: left
+        pattern: $X

@@ -30,6 +30,7 @@ def test_the_task_names_the_release_and_its_idioms():
     assert "- walrus (PEP 572)" in text and "- union-syntax (PEP 604)" in text
     assert "There are no rules yet" in text
     assert "documentation for this release, including What's New, is in /pydocs/docs" in text
+    assert "an idiom whose PEP replaces no older form gets no legacy rule" in text
 
 
 def test_the_task_counts_the_rules_carried_over(env):
@@ -43,14 +44,20 @@ def test_every_tool_call_is_logged(env):
     event = SimpleNamespace(
         tool_use={"name": "add_rule", "input": {"rule_yaml": "id: walrus"}},
         result={"status": "success", "content": [{"text": "add: walrus"}]},
+        agent=SimpleNamespace(
+            event_loop_metrics=SimpleNamespace(
+                accumulated_usage={"inputTokens": 120, "outputTokens": 30, "totalTokens": 150}
+            )
+        ),
     )
     ToolCallLog(log).log(event)
     entry = json.loads(log.read_text())
-    assert (entry["python"], entry["tool"], entry["status"], entry["result"]) == (
+    assert (entry["python"], entry["tool"], entry["status"], entry["result"], entry["usage"]) == (
         "3.10",
         "add_rule",
         "success",
         "add: walrus",
+        {"inputTokens": 120, "outputTokens": 30, "totalTokens": 150},
     )
 
 

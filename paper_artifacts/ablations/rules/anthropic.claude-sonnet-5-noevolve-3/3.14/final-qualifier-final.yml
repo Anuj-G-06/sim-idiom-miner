@@ -1,0 +1,17 @@
+id: final-qualifier-final
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator, or Final/Final[...] qualifier on an assignment/attribute"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has: {kind: identifier, regex: "^final$"}
+    - kind: identifier
+      regex: "^Final$"
+      inside: {kind: type, stopBy: end}
+    - kind: generic_type
+      has: {kind: identifier, regex: "^Final$"}

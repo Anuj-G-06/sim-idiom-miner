@@ -1,0 +1,16 @@
+id: fstring-legacy-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: String formatting using .format() or .format_map() method (legacy)
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  kind: call
+  has:
+    kind: attribute
+    has:
+      kind: identifier
+      regex: ^(format|format_map)$

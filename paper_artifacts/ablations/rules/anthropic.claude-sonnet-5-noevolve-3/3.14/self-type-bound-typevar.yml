@@ -1,0 +1,14 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "self/cls explicitly annotated with a TypeVar bound to the class, used before typing.Self existed"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  has:
+    kind: identifier
+    regex: "^(self|cls)$"

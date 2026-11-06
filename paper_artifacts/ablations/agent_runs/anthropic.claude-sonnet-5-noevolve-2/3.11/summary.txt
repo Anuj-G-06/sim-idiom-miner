@@ -1,0 +1,782 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+
+Tool #4: file_read
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: ast_grep
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+Good, same `typed_parameter` kind covers `*args: str`. Now let's add the rules.
+Tool #40: add_rule
+
+Tool #41: add_rule
+
+Tool #42: add_rule
+
+Tool #43: add_rule
+
+Tool #44: python_tool
+
+Tool #45: modify_rule
+
+Tool #46: add_rule
+Now the variable-annotations rules:
+Tool #47: add_rule
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+This correctly excludes the function-signature form and the misplaced doc examples (legacy_09, legacy_10). Good. Now add this rule for variable-annotations idiom.
+Tool #50: add_rule
+
+Tool #51: evaluate_rules
+
+Tool #52: evaluate_rules
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: ast_grep
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+Excellent, matches well. Let's add this rule and the two legacy rules.
+Tool #61: add_rule
+
+Tool #62: ast_grep
+
+Tool #63: add_rule
+
+Tool #64: ast_grep
+Good, matches both. Let's add it.
+Tool #65: add_rule
+
+Tool #66: evaluate_rules
+Good, this is acceptable (legacy_01 is too generic a shape to be rule-worthy, as discussed). Let's move to positional-only-params (PEP 570) — no legacy expected since it's new syntax.
+Tool #67: file_read
+
+Tool #68: file_read
+
+Tool #69: file_read
+
+Tool #70: file_read
+
+Tool #71: file_read
+
+Tool #72: ast_grep
+`positional_separator` is the node kind. Let's check when this was introduced in tree-sitter (should be fine for 3.11). Add rule.
+Tool #73: add_rule
+
+Tool #74: evaluate_rules
+Now builtin-generics (PEP 585): modern `list[int]`, legacy `typing.List[int]`.
+Tool #75: file_read
+
+Tool #76: file_read
+
+Tool #77: file_read
+
+Tool #78: file_read
+
+Tool #79: ast_grep
+
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: ast_grep
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: ast_grep
+All 7 modern examples covered (01 and 04 would also match via `dict[str, list[int]]` and `l: list[str]`). Let's add this rule.
+Tool #91: add_rule
+
+Tool #92: ast_grep
+Good, matches legacy_01 correctly (with one false-positive on bare ChainMap in modern_02, which is the ambiguous case discussed — acceptable). Let's add it.
+Tool #93: add_rule
+
+Tool #94: evaluate_rules
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+Now let's combine both forms into the modern rule using `any`.
+Tool #97: modify_rule
+
+Tool #98: modify_rule
+
+Tool #99: evaluate_rules
+Both now fully match. Let's continue to literal-types (PEP 586) — no legacy form expected.
+Tool #100: file_read
+
+Tool #101: add_rule
+
+Tool #102: evaluate_rules
+Now typed-dict (PEP 589): no legacy per manifest (all modern examples).
+Tool #103: file_read
+
+Tool #104: file_read
+
+Tool #105: file_read
+
+Tool #106: file_read
+
+Tool #107: file_read
+
+Tool #108: file_read
+
+Tool #109: file_read
+Need two shapes: class-based (base class TypedDict) and functional call `X = TypedDict('X', {...})`.
+Tool #110: add_rule
+
+Tool #111: evaluate_rules
+Now final-qualifier (PEP 591): no legacy expected.
+Tool #112: file_read
+
+Tool #113: file_read
+
+Tool #114: file_read
+
+Tool #115: file_read
+
+Tool #116: file_read
+
+Tool #117: ast_grep
+
+Tool #118: add_rule
+
+Tool #119: ast_grep
+Good, matches structure as expected. Let's verify with evaluate_rules.
+Tool #120: evaluate_rules
+All match. Now annotated (PEP 593): no legacy.
+Tool #121: file_read
+
+Tool #122: file_read
+
+Tool #123: add_rule
+
+Tool #124: evaluate_rules
+Now union-syntax (PEP 604): modern `X | Y`, legacy `Union[X, Y]` / `Optional[X]`.
+Tool #125: file_read
+
+Tool #126: file_read
+
+Tool #127: file_read
+
+Tool #128: ast_grep
+
+Tool #129: ast_grep
+
+Tool #130: ast_grep
+Good, covers all 10. Let's add modern rule.
+Tool #131: add_rule
+
+Tool #132: add_rule
+
+Tool #133: evaluate_rules
+
+Tool #134: file_read
+
+Tool #135: file_read
+
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: file_read
+
+Tool #139: file_read
+
+Tool #140: ast_grep
+
+Tool #141: ast_grep
+Good coverage. Let's add this as the modern rule, and the Callable[..., X] shape as legacy.
+Tool #142: add_rule
+
+Tool #143: ast_grep
+
+Tool #144: ast_grep
+Good, much more precise. Let's update the rule.
+Tool #145: modify_rule
+Now the legacy rule: `Callable[..., X]` (ellipsis used instead of ParamSpec).
+Tool #146: add_rule
+
+Tool #147: add_rule
+
+Tool #148: evaluate_rules
+Now type-alias (PEP 613).
+Tool #149: file_read
+
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: file_read
+
+Tool #153: file_read
+
+Tool #154: file_read
+
+Tool #155: file_read
+
+Tool #156: file_read
+
+Tool #157: file_read
+
+Tool #158: file_read
+
+Tool #159: file_read
+
+Tool #160: add_rule
+
+Tool #161: evaluate_rules
+Good, matches as expected given the reasoning above (modern_06/07 are explicitly "rejected ideas" syntax, and legacy forms have no distinguishable shape). Now variadic-generics (PEP 646).
+Tool #162: file_read
+
+Tool #163: file_read
+
+Tool #164: file_read
+
+Tool #165: file_read
+
+Tool #166: file_read
+
+Tool #167: file_read
+
+Tool #168: file_read
+
+Tool #169: ast_grep
+
+Tool #170: ast_grep
+
+Tool #171: add_rule
+
+Tool #172: ast_grep
+Good, different parent (`argument_list` vs `subscript`). Let's restrict with `inside: kind: subscript`.
+Tool #173: ast_grep
+This is good; note array slicing `array[0, *idxs, -1]` is also runtime indexing unpacking (PEP 646 also enables that at runtime). Let's update the rule.
+Tool #174: modify_rule
+
+Tool #175: evaluate_rules
+All modern matched; legacy skipped per reasoning above (no distinct shape). Now type-guard (PEP 647), no legacy.
+Tool #176: file_read
+
+Tool #177: file_read
+
+Tool #178: add_rule
+
+Tool #179: evaluate_rules
+
+Tool #180: file_read
+
+Tool #181: ast_grep
+
+Tool #182: modify_rule
+
+Tool #183: evaluate_rules
+Now required-notrequired (PEP 655), no legacy.
+Tool #184: file_read
+
+Tool #185: file_read
+
+Tool #186: add_rule
+
+Tool #187: evaluate_rules
+
+Tool #188: file_read
+Another quoted forward reference. Let's extend similarly.
+Tool #189: modify_rule
+
+Tool #190: evaluate_rules
+Now self-type (PEP 673).
+Tool #191: file_read
+
+Tool #192: file_read
+
+Tool #193: file_read
+
+Tool #194: file_read
+
+Tool #195: file_read
+
+Tool #196: file_read
+
+Tool #197: file_read
+
+Tool #198: file_read
+
+Tool #199: file_read
+
+Tool #200: file_read
+
+Tool #201: ast_grep
+
+Tool #202: ast_grep
+
+Tool #203: file_read
+
+Tool #204: file_read
+
+Tool #205: ast_grep
+
+Tool #206: file_read
+
+Tool #207: file_read
+
+Tool #208: file_read
+
+Tool #209: file_read
+Just a general use of identifier "Self" as a type anywhere. Simple rule: identifier node with text "Self" occurring within a type context (inside `type` node), or dotted `typing.Self`.
+Tool #210: ast_grep
+Excellent, covers all modern examples plus some legacy (acceptable ambiguity). Let's add both rules.
+Tool #211: add_rule
+
+Tool #212: add_rule
+
+Tool #213: evaluate_rules
+
+Tool #214: ast_grep
+Let's extend the modern rule to also match `Self` inside a subscript's bracket contents (field "subscript").
+Tool #215: modify_rule
+
+Tool #216: evaluate_rules
+Good, all 16 modern matched; this is as good as it gets given the inherent naming ambiguity. Let's move on to literal-string (PEP 675), no legacy.
+Tool #217: file_read
+
+Tool #218: add_rule
+
+Tool #219: evaluate_rules
+Now dataclass-transform (PEP 681), no legacy.
+Tool #220: file_read
+
+Tool #221: file_read
+
+Tool #222: add_rule
+
+Tool #223: evaluate_rules
+
+Tool #224: modify_rule
+
+Tool #225: evaluate_rules
+All matched. Now fstring (PEP 498): modern f-strings; legacy `.format()` / `%` formatting.
+Tool #226: file_read
+
+Tool #227: file_read
+
+Tool #228: file_read
+
+Tool #229: file_read
+
+Tool #230: file_read
+
+Tool #231: file_read
+
+Tool #232: file_read
+
+Tool #233: file_read
+
+Tool #234: file_read
+
+Tool #235: file_read
+
+Tool #236: ast_grep
+
+Tool #237: ast_grep
+
+Tool #238: add_rule
+
+Tool #239: add_rule
+
+Tool #240: add_rule
+
+Tool #241: add_rule
+
+Tool #242: evaluate_rules
+All match. Now walrus (PEP 572): modern `:=`, legacy separate assignment statements.
+Tool #243: file_read
+
+Tool #244: file_read
+
+Tool #245: file_read
+
+Tool #246: file_read
+
+Tool #247: file_read
+
+Tool #248: file_read
+
+Tool #249: file_read
+
+Tool #250: file_read
+
+Tool #251: file_read
+Confirms no common distinctive shape. Just write the modern rule.
+Tool #252: ast_grep
+
+Tool #253: add_rule
+
+Tool #254: evaluate_rules
+Good, as expected. Now pattern-matching (PEP 634): modern `match/case`; no clearly defined legacy per manifest (no legacy files listed).
+Tool #255: file_read
+
+Tool #256: ast_grep
+
+Tool #257: add_rule
+
+Tool #258: evaluate_rules
+Now dict-union (PEP 584): modern `|`/`|=` on dicts; legacy `{**a, **b}` / `.update()`.
+Tool #259: file_read
+
+Tool #260: file_read
+
+Tool #261: file_read
+
+Tool #262: file_read
+
+Tool #263: file_read
+
+Tool #264: file_read
+
+Tool #265: file_read
+
+Tool #266: file_read
+
+Tool #267: file_read
+
+Tool #268: python_tool
+
+Tool #269: ast_grep
+
+Tool #270: add_rule
+
+Tool #271: ast_grep
+
+Tool #272: ast_grep
+
+Tool #273: add_rule
+
+Tool #274: evaluate_rules
+
+Tool #275: python_tool
+
+Tool #276: add_rule
+Also add the `dict(x, **y)` call shape as another legacy rule.
+Tool #277: add_rule
+
+Tool #278: evaluate_rules
+20/21 matched; legacy_01 (ChainMap) is a distinct, less common approach — acceptable to leave unmatched. Let's move to exception-groups (PEP 654), no legacy.
+Tool #279: file_read
+
+Tool #280: file_read
+
+Tool #281: python_tool
+
+Tool #282: ast_grep
+
+Tool #283: ast_grep
+
+Tool #284: ast_grep
+Also need ExceptionGroup() call shape. Let's combine.
+Tool #285: add_rule
+
+Tool #286: evaluate_rules
+
+Tool #287: file_read
+
+Tool #288: file_read
+
+Tool #289: file_read
+Let's extend to also match a class base of (Base)ExceptionGroup, and subscript isinstance checks against it.
+Tool #290: modify_rule
+
+Tool #291: evaluate_rules
+Good enough — modern_03 uses a user-defined subclass name, not directly detectable. Now async-generators (PEP 525).
+Tool #292: file_read
+
+Tool #293: file_read
+
+Tool #294: file_read
+
+Tool #295: ast_grep
+
+Tool #296: ast_grep
+
+Tool #297: ast_grep
+Let's add the modern rule.
+Tool #298: add_rule
+
+Tool #299: add_rule
+
+Tool #300: evaluate_rules
+All match. Now context-vars (PEP 567).
+Tool #301: file_read
+
+Tool #302: file_read
+
+Tool #303: file_read
+
+Tool #304: add_rule
+
+Tool #305: add_rule
+
+Tool #306: modify_rule
+
+Tool #307: evaluate_rules
+
+Tool #308: file_read
+
+Tool #309: file_read
+
+Tool #310: file_read
+
+Tool #311: file_read
+Let's extend to include `copy_context()` call and `.run(` call.
+Tool #312: modify_rule
+
+Tool #313: evaluate_rules
+
+Tool #314: file_read
+
+Tool #315: file_read
+
+Tool #316: file_read
+
+Tool #317: add_rule
+
+Tool #318: add_rule
+
+Tool #319: evaluate_rules
+Now str-affix-removal (PEP 616).
+Tool #320: file_read
+
+Tool #321: file_read
+
+Tool #322: file_read
+
+Tool #323: file_read
+
+Tool #324: file_read
+
+Tool #325: file_read
+
+Tool #326: file_read
+
+Tool #327: file_read
+
+Tool #328: file_read
+
+Tool #329: file_read
+Modern: `.removeprefix(` / `.removesuffix(` calls. Legacy: slicing based on `len()` or startswith+slice, or `.replace(...)` used for prefix removal.
+Tool #330: add_rule
+
+Tool #331: ast_grep
+
+Tool #332: ast_grep
+Let's add this and a slicing-with-`startswith`/`endswith` guard rule (slice using `len(...)` as bound, a reasonably distinctive combo).
+Tool #333: add_rule
+
+Tool #334: ast_grep
+
+Tool #335: add_rule
+
+Tool #336: evaluate_rules
+Good — the remaining two use plain numeric slicing, too generic to safely target. Now exception-notes (PEP 678), no legacy.
+Tool #337: file_read
+
+Tool #338: file_read
+
+Tool #339: add_rule
+
+Tool #340: evaluate_rules
+Now class-creation-hooks (PEP 487), no legacy.
+Tool #341: file_read
+
+Tool #342: file_read
+
+Tool #343: file_read
+
+Tool #344: file_read
+
+Tool #345: add_rule
+
+Tool #346: add_rule
+
+Tool #347: evaluate_rules
+Now dataclasses (PEP 557).
+Tool #348: file_read
+
+Tool #349: file_read
+
+Tool #350: file_read
+
+Tool #351: file_read
+
+Tool #352: ast_grep
+
+Tool #353: add_rule
+
+Tool #354: add_rule
+
+Tool #355: evaluate_rules
+Let's check modern_11 for `make_dataclass`.
+Tool #356: file_read
+
+Tool #357: modify_rule
+
+Tool #358: evaluate_rules
+Good, remaining legacy are manual boilerplate (too generic to target safely). Now zoneinfo (PEP 615).
+Tool #359: file_read
+
+Tool #360: file_read
+
+Tool #361: file_read
+
+Tool #362: add_rule
+
+Tool #363: evaluate_rules
+Now the last idiom: explicit-encoding (PEP 597).
+Tool #364: file_read
+
+Tool #365: file_read
+
+Tool #366: add_rule
+
+Tool #367: evaluate_rules
+All 32 idioms have rules now. Let's run the final compile check and a full evaluation across all idioms to catch anything missed.
+Tool #368: compile_rules
+
+Tool #369: evaluate_rules
+
+Tool #370: file_read
+
+Tool #371: file_read
+
+Tool #372: ast_grep
+
+Tool #373: add_rule
+
+Tool #374: evaluate_rules
+All 32 idioms are now covered. Let's do a final full compile check.
+Tool #375: compile_rules
+All 50 rules compile cleanly. Here's a summary of the work.
+
+## Summary
+
+Starting from an empty rule set, I built rules covering all 32 Python 3.11 idioms, reading each idiom's PEP(s) and example files, inspecting tree-sitter parse shapes with `ast-grep --debug-query=cst`, and verifying precision/recall with `evaluate_rules`.
+
+**Idioms with both modern and legacy rules** (12): type-hints (annotations vs. `# type:` function-signature comments), variable-annotations (`x: T` vs. `# type:` variable/with/for comments), protocol (`Protocol` base vs. `ABC.register()`/zope `Interface`), builtin-generics (`list[int]` vs. `typing.List[int]`), union-syntax (`X | Y` vs. `Optional`/`Union`), param-spec (`ParamSpec`/`Concatenate` vs. `Callable[..., R]`), self-type (`Self` vs. TypeVar-bound `self` param), fstring (f-strings vs. `%`-format/`.format()`), dict-union (`|`/`|=` vs. `{**a,**b}`/`dict(x,**y)`/`.update()`), async-generators (`async def`+`yield` vs. manual `__anext__`), context-vars (`ContextVar` vs. `threading.local`), breakpoint (`breakpoint()` vs. `pdb.set_trace()`), str-affix-removal (`removeprefix`/`removesuffix` vs. `.replace('','')`/`len()`-sliced), dataclasses (`@dataclass`/`make_dataclass` vs. `namedtuple`).
+
+**Idioms with modern-only rules** (new constructs with no older equivalent, per instructions): numeric-underscores, positional-only-params, literal-types, typed-dict, final-qualifier, annotated, variadic-generics, type-guard, required-notrequired, literal-string, dataclass-transform, pattern-matching, exception-groups, exception-notes, class-creation-hooks, zoneinfo, explicit-encoding.
+
+**Deliberately skipped legacy rules**: type-alias, variadic-generics, and walrus legacy examples, and a few protocol/dataclasses/str-affix-removal/self-type examples — in each case the "old way" was indistinguishable from ordinary, unrelated code (e.g. a plain assignment, a normal multi-arg `Generic[...]`, arbitrary refactored statements, numeric slicing), so per the rules given I did not fabricate an overly-broad rule for them.
+
+**Known accepted ambiguities** (same AST shape serving two idioms, unresolvable without import/semantic tracking): `|` for dict-union vs. union-syntax; `ChainMap`/`Mapping`/etc. bare names for builtin-generics legacy vs. modern; `Self` name reused as a local TypeVar in self-type's legacy form.
+
+All 50 rules pass `compile_rules`, and `evaluate_rules` confirms each idiom's modern/legacy examples are matched by the corresponding rules (with full or near-full recall, and documented reasons for the handful of intentionally-unmatched “no distinct shape” legacy examples).All 50 rules compile cleanly. Here's a summary of the work.
+
+## Summary
+
+Starting from an empty rule set, I built rules covering all 32 Python 3.11 idioms, reading each idiom's PEP(s) and example files, inspecting tree-sitter parse shapes with `ast-grep --debug-query=cst`, and verifying precision/recall with `evaluate_rules`.
+
+**Idioms with both modern and legacy rules** (12): type-hints (annotations vs. `# type:` function-signature comments), variable-annotations (`x: T` vs. `# type:` variable/with/for comments), protocol (`Protocol` base vs. `ABC.register()`/zope `Interface`), builtin-generics (`list[int]` vs. `typing.List[int]`), union-syntax (`X | Y` vs. `Optional`/`Union`), param-spec (`ParamSpec`/`Concatenate` vs. `Callable[..., R]`), self-type (`Self` vs. TypeVar-bound `self` param), fstring (f-strings vs. `%`-format/`.format()`), dict-union (`|`/`|=` vs. `{**a,**b}`/`dict(x,**y)`/`.update()`), async-generators (`async def`+`yield` vs. manual `__anext__`), context-vars (`ContextVar` vs. `threading.local`), breakpoint (`breakpoint()` vs. `pdb.set_trace()`), str-affix-removal (`removeprefix`/`removesuffix` vs. `.replace('','')`/`len()`-sliced), dataclasses (`@dataclass`/`make_dataclass` vs. `namedtuple`).
+
+**Idioms with modern-only rules** (new constructs with no older equivalent, per instructions): numeric-underscores, positional-only-params, literal-types, typed-dict, final-qualifier, annotated, variadic-generics, type-guard, required-notrequired, literal-string, dataclass-transform, pattern-matching, exception-groups, exception-notes, class-creation-hooks, zoneinfo, explicit-encoding.
+
+**Deliberately skipped legacy rules**: type-alias, variadic-generics, and walrus legacy examples, and a few protocol/dataclasses/str-affix-removal/self-type examples — in each case the "old way" was indistinguishable from ordinary, unrelated code (e.g. a plain assignment, a normal multi-arg `Generic[...]`, arbitrary refactored statements, numeric slicing), so per the rules given I did not fabricate an overly-broad rule for them.
+
+**Known accepted ambiguities** (same AST shape serving two idioms, unresolvable without import/semantic tracking): `|` for dict-union vs. union-syntax; `ChainMap`/`Mapping`/etc. bare names for builtin-generics legacy vs. modern; `Self` name reused as a local TypeVar in self-type's legacy form.
+
+All 50 rules pass `compile_rules`, and `evaluate_rules` confirms each idiom's modern/legacy examples are matched by the corresponding rules (with full or near-full recall, and documented reasons for the handful of intentionally-unmatched “no distinct shape” legacy examples).
+
+usage {"inputTokens": 41831858, "outputTokens": 82258, "totalTokens": 41914116}

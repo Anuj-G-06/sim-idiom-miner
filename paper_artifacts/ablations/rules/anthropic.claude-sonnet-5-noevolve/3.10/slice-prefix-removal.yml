@@ -1,0 +1,12 @@
+id: slice-prefix-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "manual slice 's[len(prefix):]' to remove a prefix, replaced by str.removeprefix"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: slice
+  regex: "^len\\("

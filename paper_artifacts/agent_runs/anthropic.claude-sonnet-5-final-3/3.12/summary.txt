@@ -1,0 +1,258 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: ast_grep
+
+Tool #18: file_read
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: ast_grep
+
+Tool #22: python_tool
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: python_tool
+
+Tool #28: evaluate_rules
+
+Tool #29: evaluate_rules
+
+Tool #30: python_tool
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: python_tool
+
+Tool #39: python_tool
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+Good — async functions use the same `function_definition` kind with `type_parameters` field. Now let's add the new rules for type-param-syntax.
+Tool #42: add_rule
+
+Tool #43: add_rule
+
+Tool #44: add_rule
+
+Tool #45: add_rule
+
+Tool #46: add_rule
+
+Tool #47: add_rule
+
+Tool #48: add_rule
+
+Tool #49: evaluate_rules
+
+Tool #50: python_tool
+Good — these are genuine `Generic[...]` base usages, legitimately matching the shape, just incidental to other idioms' examples (correct, not a false positive). This is the same pattern already tolerated by sibling rules. Now let's handle override-decorator, buffer-protocol, typed-kwargs, and check fstring-grammar/fstring.
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: python_tool
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+Now let's add the three new-idiom rules.
+Tool #62: add_rule
+
+Tool #63: add_rule
+
+Tool #64: add_rule
+
+Tool #65: add_rule
+
+Tool #66: evaluate_rules
+
+Tool #67: evaluate_rules
+
+Tool #68: evaluate_rules
+All three pass cleanly. Now let's look at fstring-grammar (PEP 701) to see if a dedicated rule is needed or whether existing fstring-literal rule suffices, plus check whether tree-sitter parses the new relaxed f-string forms.
+Tool #69: python_tool
+
+Tool #70: ast_grep
+
+Tool #71: run_rules
+
+Tool #72: evaluate_rules
+
+Tool #73: evaluate_rules
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: add_rule
+
+Tool #77: add_rule
+
+Tool #78: add_rule
+
+Tool #79: evaluate_rules
+All 7 matched. Let's check the fstring idiom cross-match isn't problematic, and check overall regression across all idioms now.
+Tool #80: python_tool
+
+Tool #81: evaluate_rules
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: python_tool
+
+Tool #86: ast_grep
+
+Tool #87: ast_grep
+
+Tool #88: add_rule
+
+Tool #89: add_rule
+
+Tool #90: evaluate_rules
+
+Tool #91: run_rules
+
+Tool #92: ast_grep
+
+Tool #93: ast_grep
+
+Tool #94: ast_grep
+
+Tool #95: ast_grep
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: python_tool
+
+Tool #100: ast_grep
+
+Tool #101: ast_grep
+
+Tool #102: modify_rule
+
+Tool #103: evaluate_rules
+All 6 matched now. Now let's check the `encoding-locale-literal` rule (matches 0) — it may have a real bug worth repairing since it's suspicious.
+Tool #104: ast_grep
+
+Tool #105: file_read
+
+Tool #106: python_tool
+
+Tool #107: compile_rules
+All rules compile cleanly. Let's do one final full evaluate pass to confirm overall health and that nothing regressed, focusing on the idioms touched.
+Tool #108: evaluate_rules
+This all looks healthy — every new/changed idiom for 3.12 (type-param-syntax, override-decorator, buffer-protocol, typed-kwargs, fstring-grammar, tarfile-filter) is now fully covered, and the pre-existing idioms are unaffected (their remaining gaps are unrelated pre-3.12 edge cases, not caused by this release).
+Tool #109: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.12 by handling every idiom that PEP 3.12 introduces or changes:
+
+**New idioms (no legacy form, per PEPs that add rather than replace):**
+- **override-decorator** (PEP 698): `override-decorator` — `@override` decorator.
+- **buffer-protocol** (PEP 688): `buffer-protocol-dunder` (`__buffer__`/`__release_buffer__` methods) and `buffer-abc-usage` (`collections.abc.Buffer`).
+- **typed-kwargs** (PEP 692): `typed-kwargs-unpack` — `**kwargs: Unpack[SomeTypedDict]`.
+- **fstring-grammar** (PEP 701): `fstring-quote-reuse`, `fstring-multiline-expression`, `fstring-backslash-expression` — the three relaxed f-string forms the grammar now allows; confirmed tree-sitter parses them without ERROR nodes.
+- **tarfile-filter** (PEP 706): `tarfile-extract-filter-kwarg` (`extract()/extractall(filter=...)`) and `tarfile-extraction-filter-attr` (`TarFile.extraction_filter = ...`). This idiom had **zero** rules despite being a valid 3.12 idiom — now fully covered.
+
+**type-param-syntax** (PEP 695), the one idiom that genuinely replaces older forms:
+- Modern: `type-param-syntax-class`/`type-param-syntax-function` (`class Foo[T]:`, `def f[T](...)`) and `type-alias-statement` (`type X = ...`).
+- Legacy (`legacy_from: "3.12"`): `typevar-declaration` (bare `TypeVar(...)` calls, the old way to allocate a type parameter) and `generic-class-explicit-base` (`class X(Generic[...])`), mirroring the sibling `TypeVarTuple`/`ParamSpec` declaration rules already in place.
+- I deliberately left `type-alias-annotation`, `paramspec-declaration` and `typevartuple-declaration` untouched: their own idioms' manifest examples still present those forms as current/modern (PEP 695 isn't reflected there), exactly like `typing.List[int]` stayed out of `type-hints`'s own example set when `builtin-generics` superseded it — same pattern, just not retroactively applied to those PEPs' own curated examples.
+
+**Bug fix found along the way:** `tarfile-extract-filter-kwarg`'s `regex: '^extractall?$'` only matched `extractal`/`extractall` due to `?` binding to the single preceding character; fixed to `'^extract(all)?$'`.
+
+I verified every change with `evaluate_rules` (each new/changed idiom now matches 100% of its modern and legacy examples) and `compile_rules` (all 83 rules valid). Remaining unmatched examples in untouched idioms (e.g. `type-hints`, `union-syntax`, `exception-groups`) are pre-existing edge cases from earlier PEPs unrelated to 3.12, left alone.## Summary
+
+I brought the rule set up to date for Python 3.12 by handling every idiom that PEP 3.12 introduces or changes:
+
+**New idioms (no legacy form, per PEPs that add rather than replace):**
+- **override-decorator** (PEP 698): `override-decorator` — `@override` decorator.
+- **buffer-protocol** (PEP 688): `buffer-protocol-dunder` (`__buffer__`/`__release_buffer__` methods) and `buffer-abc-usage` (`collections.abc.Buffer`).
+- **typed-kwargs** (PEP 692): `typed-kwargs-unpack` — `**kwargs: Unpack[SomeTypedDict]`.
+- **fstring-grammar** (PEP 701): `fstring-quote-reuse`, `fstring-multiline-expression`, `fstring-backslash-expression` — the three relaxed f-string forms the grammar now allows; confirmed tree-sitter parses them without ERROR nodes.
+- **tarfile-filter** (PEP 706): `tarfile-extract-filter-kwarg` (`extract()/extractall(filter=...)`) and `tarfile-extraction-filter-attr` (`TarFile.extraction_filter = ...`). This idiom had **zero** rules despite being a valid 3.12 idiom — now fully covered.
+
+**type-param-syntax** (PEP 695), the one idiom that genuinely replaces older forms:
+- Modern: `type-param-syntax-class`/`type-param-syntax-function` (`class Foo[T]:`, `def f[T](...)`) and `type-alias-statement` (`type X = ...`).
+- Legacy (`legacy_from: "3.12"`): `typevar-declaration` (bare `TypeVar(...)` calls, the old way to allocate a type parameter) and `generic-class-explicit-base` (`class X(Generic[...])`), mirroring the sibling `TypeVarTuple`/`ParamSpec` declaration rules already in place.
+- I deliberately left `type-alias-annotation`, `paramspec-declaration` and `typevartuple-declaration` untouched: their own idioms' manifest examples still present those forms as current/modern (PEP 695 isn't reflected there), exactly like `typing.List[int]` stayed out of `type-hints`'s own example set when `builtin-generics` superseded it — same pattern, just not retroactively applied to those PEPs' own curated examples.
+
+**Bug fix found along the way:** `tarfile-extract-filter-kwarg`'s `regex: '^extractall?$'` only matched `extractal`/`extractall` due to `?` binding to the single preceding character; fixed to `'^extract(all)?$'`.
+
+I verified every change with `evaluate_rules` (each new/changed idiom now matches 100% of its modern and legacy examples) and `compile_rules` (all 83 rules valid). Remaining unmatched examples in untouched idioms (e.g. `type-hints`, `union-syntax`, `exception-groups`) are pre-existing edge cases from earlier PEPs unrelated to 3.12, left alone.
+
+usage {"inputTokens": 8132545, "outputTokens": 54347, "totalTokens": 8186892}

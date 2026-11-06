@@ -1,0 +1,15 @@
+
+id: manual-init-repr-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Hand-written class defining its own __init__ and __repr__ boilerplate for a data container, replaced by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  all:
+    - has: {kind: block, has: {kind: function_definition, has: {field: name, regex: "^__init__$"}}, stopBy: end}
+    - has: {kind: block, has: {kind: function_definition, has: {field: name, regex: "^__repr__$"}}, stopBy: end}

@@ -1,0 +1,14 @@
+id: startswith-replace-strip
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "an if guarded by str.startswith() whose body calls str.replace() to drop the matched prefix; a legacy form removeprefix() replaces"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has: {field: condition, has: {field: function, kind: attribute, has: {field: attribute, regex: '^startswith$'}}}
+    - has: {field: consequence, has: {kind: call, stopBy: end, has: {field: function, kind: attribute, has: {field: attribute, regex: '^replace$'}}}}

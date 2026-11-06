@@ -1,0 +1,12 @@
+id: fstring-grammar-comment
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "a '#' comment inside the expression part of an f-string, allowed since the grammar formalization"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: comment
+  inside:
+    kind: interpolation

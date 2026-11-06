@@ -1,0 +1,35 @@
+id: type-form-annotation
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: "TypeForm / TypeForm[...] used as (part of) a type annotation, or an explicit TypeForm(...) call, to annotate a value that is itself a type expression"
+  modern_from: "3.15"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^TypeForm$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^TypeForm$'
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: '^TypeForm$'
+    - kind: identifier
+      regex: '^TypeForm$'
+      inside:
+        kind: type
+        stopBy: end
+      not:
+        inside:
+          any:
+            - kind: generic_type
+            - kind: subscript
+          stopBy: end

@@ -1,0 +1,15 @@
+id: union-syntax-legacy
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types using Union[X, Y] or Optional[X] - legacy forms replaced by X | Y
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - pattern: Union[$X, $Y]
+    - pattern: Optional[$X]
+    - pattern: typing.Union[$X, $Y]
+    - pattern: typing.Optional[$X]

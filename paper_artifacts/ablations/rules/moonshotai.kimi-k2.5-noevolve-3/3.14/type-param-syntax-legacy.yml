@@ -1,0 +1,19 @@
+id: type-param-syntax-legacy
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: TypeVar and Generic[] based generics (replaced by [T] syntax)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from:
+    - type-param-syntax/pep-0695.rst
+rule:
+  any:
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: ^Generic$
+    - pattern: TypeVar

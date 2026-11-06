@@ -1,0 +1,54 @@
+id: builtin-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module generics like typing.List[int], typing.Dict[str, int] or bare List[int] - deprecated in favor of built-in generics
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - pattern: typing.List[$T]
+    - pattern: typing.Dict[$T]
+    - pattern: typing.Set[$T]
+    - pattern: typing.FrozenSet[$T]
+    - pattern: typing.Tuple[$T]
+    - pattern: typing.Type[$T]
+    - pattern: typing.Deque[$T]
+    - pattern: typing.DefaultDict[$T]
+    - pattern: typing.OrderedDict[$T]
+    - pattern: typing.Counter[$T]
+    - pattern: typing.ChainMap[$T]
+    - pattern: typing.Awaitable[$T]
+    - pattern: typing.Coroutine[$T]
+    - pattern: typing.AsyncIterable[$T]
+    - pattern: typing.AsyncIterator[$T]
+    - pattern: typing.AsyncGenerator[$T]
+    - pattern: typing.Iterable[$T]
+    - pattern: typing.Iterator[$T]
+    - pattern: typing.Generator[$T]
+    - pattern: typing.Reversible[$T]
+    - pattern: typing.Container[$T]
+    - pattern: typing.Collection[$T]
+    - pattern: typing.Callable[$T]
+    - pattern: typing.AbstractSet[$T]
+    - pattern: typing.MutableSet[$T]
+    - pattern: typing.Mapping[$T]
+    - pattern: typing.MutableMapping[$T]
+    - pattern: typing.Sequence[$T]
+    - pattern: typing.MutableSequence[$T]
+    - pattern: typing.ByteString[$T]
+    - pattern: typing.MappingView[$T]
+    - pattern: typing.KeysView[$T]
+    - pattern: typing.ItemsView[$T]
+    - pattern: typing.ValuesView[$T]
+    - pattern: typing.ContextManager[$T]
+    - pattern: typing.AsyncContextManager[$T]
+    - pattern: typing.Pattern[$T]
+    - pattern: typing.Match[$T]
+    - kind: subscript
+      has:
+        kind: identifier
+        field: value
+        regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$"

@@ -1,0 +1,11 @@
+id: required-type
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required type annotation for TypedDict
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: subscript
+  regex: "^Required\\["

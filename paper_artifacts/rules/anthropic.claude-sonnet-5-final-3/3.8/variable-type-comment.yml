@@ -1,0 +1,19 @@
+id: variable-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable, for-loop or with-statement target typed via a trailing '# type: ...' comment"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  any:
+    - follows:
+        kind: expression_statement
+    - inside:
+        kind: for_statement
+    - inside:
+        kind: with_statement

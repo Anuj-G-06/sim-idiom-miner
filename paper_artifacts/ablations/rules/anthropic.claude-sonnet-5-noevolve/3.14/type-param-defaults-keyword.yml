@@ -1,0 +1,19 @@
+id: type-param-defaults-keyword
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "TypeVar/ParamSpec/TypeVarTuple(..., default=...) gives a type parameter a default"
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: keyword_argument
+  has:
+    field: name
+    regex: ^default$
+  inside:
+    kind: call
+    stopBy: end
+    has:
+      field: function
+      regex: ^(TypeVar|ParamSpec|TypeVarTuple)$

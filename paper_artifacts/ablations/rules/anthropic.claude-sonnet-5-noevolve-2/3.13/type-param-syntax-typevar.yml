@@ -1,0 +1,23 @@
+id: type-param-syntax-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "traditional TypeVar(...) allocation and/or Generic[...] base class, replaced by the class/def [T] bracket syntax"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^TypeVar$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          kind: subscript
+          has:
+            field: value
+            regex: '^Generic$'

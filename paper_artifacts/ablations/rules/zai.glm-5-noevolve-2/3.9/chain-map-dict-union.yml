@@ -1,0 +1,12 @@
+id: chain-map-dict-union
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap for merging dicts
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: ChainMap($DICT1, $DICT2)

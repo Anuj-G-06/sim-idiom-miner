@@ -1,0 +1,22 @@
+id: param-spec-object-forwarding
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object untyped forwarding, superseded by P.args/P.kwargs (PEP 612)"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: typed_parameter
+  has:
+    field: type
+    kind: type
+    has:
+      kind: identifier
+      regex: '^object$'
+  any:
+    - has:
+        kind: list_splat_pattern
+    - has:
+        kind: dictionary_splat_pattern

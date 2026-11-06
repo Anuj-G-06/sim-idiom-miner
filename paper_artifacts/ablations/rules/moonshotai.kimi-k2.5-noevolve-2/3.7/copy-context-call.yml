@@ -1,0 +1,19 @@
+id: copy-context-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: "copy_context() function call for context variables"
+  modern_from: "3.7"
+  derived_from:
+    - context-vars/pep-0567.rst
+rule:
+  any:
+    - kind: call
+      has:
+        kind: identifier
+        regex: '^copy_context$'
+    - kind: call
+      has:
+        kind: attribute
+        regex: 'copy_context'

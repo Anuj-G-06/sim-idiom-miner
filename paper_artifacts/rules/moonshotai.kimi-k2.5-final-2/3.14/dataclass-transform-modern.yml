@@ -1,0 +1,17 @@
+id: dataclass-transform-modern
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: dataclass_transform decorator for dataclass-like libraries
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  any:
+    - pattern: typing.dataclass_transform
+    - pattern: dataclass_transform
+    - kind: identifier
+      pattern: dataclass_transform
+      inside:
+        kind: decorator
+    - pattern: __dataclass_transform__

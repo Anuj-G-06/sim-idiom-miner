@@ -1,0 +1,23 @@
+  idiom (modern recall)      kimi-k2   kimi-k2   kimi-k2 glm-5-fin glm-5-fin glm-5-fin claude-so
+  comprehension-unpacking      4/4       4/4       4/4       4/4       4/4       4/4       4/4  
+  context-vars                 2/2       2/2       2/2       2/2       2/2       2/2       2/2  
+  dataclasses                  6/6       6/6       6/6       6/6       6/6       6/6       6/6  
+  except-without-parens        0/2       2/2       2/2       2/2       0/2       2/2       2/2  
+  exception-groups             0/4       0/4       0/4       4/4       4/4       4/4       4/4  
+  fstring-grammar              0/4       0/4       0/4       0/4       0/4       4/4       4/4  
+  lazy-imports                 0/4       0/4       0/4       0/4       0/4       0/4       0/4  
+  literal-types                3/3       3/3       3/3       3/3       3/3       3/3       3/3  
+  pattern-matching            24/24     24/24     24/24     24/24     24/24     24/24     24/24 
+  positional-only-params       2/3       2/3       2/3       3/3       3/3       2/3       3/3  
+  template-strings             4/4       4/4       4/4       4/4       4/4       4/4       4/4  
+  type-param-defaults          8/8       5/8       0/8       0/8       8/8       0/8       0/8  
+  type-param-syntax           14/14     14/14     14/14     14/14     14/14     14/14     14/14 
+  variadic-generics            9/9       5/9       5/9       5/9       5/9       5/9       9/9  
+  walrus                      37/37     37/37     37/37     37/37     37/37     37/37     37/37 
+  moonshotai.kimi-k2.5-final         modern recall 113/128 = 88%; lookalikes flagged 0/10; modern files hit by a legacy rule 3
+  moonshotai.kimi-k2.5-final-2       modern recall 108/128 = 84%; lookalikes flagged 1/10; modern files hit by a legacy rule 0
+  moonshotai.kimi-k2.5-final-3       modern recall 103/128 = 80%; lookalikes flagged 0/10; modern files hit by a legacy rule 0
+  zai.glm-5-final                    modern recall 108/128 = 84%; lookalikes flagged 0/10; modern files hit by a legacy rule 0
+  zai.glm-5-final-2                  modern recall 114/128 = 89%; lookalikes flagged 0/10; modern files hit by a legacy rule 2
+  zai.glm-5-final-3                  modern recall 111/128 = 87%; lookalikes flagged 4/10; modern files hit by a legacy rule 0
+  anthropic.claude-sonnet-5-final-3  modern recall 116/128 = 91%; lookalikes flagged 2/10; modern files hit by a legacy rule 0

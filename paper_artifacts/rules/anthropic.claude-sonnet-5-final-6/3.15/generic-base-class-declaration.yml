@@ -1,0 +1,27 @@
+id: generic-base-class-declaration
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "declaring a generic class by subclassing Generic[...] (or a parameterized Protocol[...]) with type variables allocated separately via TypeVar/ParamSpec/TypeVarTuple, the pre-PEP-695 way to parameterize a class, replaced by the 'class C[T]:' bracket syntax"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    stopBy: end
+    any:
+      - kind: generic_type
+        has:
+          kind: identifier
+          regex: "^(Generic|Protocol|typing\\.Generic|typing\\.Protocol)$"
+      - kind: subscript
+        has:
+          field: value
+          any:
+            - kind: identifier
+              regex: "^(Generic|Protocol)$"
+            - kind: attribute
+              regex: "\\.(Generic|Protocol)$"

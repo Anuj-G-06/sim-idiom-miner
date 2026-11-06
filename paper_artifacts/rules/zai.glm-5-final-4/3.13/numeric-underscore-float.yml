@@ -1,0 +1,11 @@
+id: numeric-underscore-float
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in float literals for readability
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.txt]
+rule:
+  kind: float
+  regex: \d+_\d+

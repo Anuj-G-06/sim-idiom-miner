@@ -1,0 +1,23 @@
+id: buffer-protocol-modern
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Buffer type annotation for buffer protocol
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: '^Buffer$'
+      inside:
+        kind: type
+    - kind: identifier
+      regex: '^Buffer$'
+      inside:
+        kind: argument_list
+        inside:
+          kind: call
+          has:
+            kind: identifier
+            regex: '^(isinstance|issubclass)$'

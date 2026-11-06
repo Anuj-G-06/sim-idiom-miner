@@ -1,0 +1,17 @@
+id: async-generators-legacy
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: "@asyncio.coroutine instead of async def"
+  modern_from: "3.4"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  kind: decorator
+  has:
+    kind: attribute
+    has:
+      field: attribute
+      kind: identifier
+      regex: '^coroutine$'

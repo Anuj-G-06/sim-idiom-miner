@@ -1,0 +1,14 @@
+id: literal-string-literalstring
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: "LiteralString type annotation indicating a value made only of literal strings"
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: "^LiteralString$"
+    - kind: attribute
+      regex: "^typing\\.LiteralString$"

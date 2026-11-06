@@ -1,0 +1,26 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a concrete builtin/stdlib collection type directly (list[int], dict[str,int], collections.abc.Iterable[int], ...) instead of the parallel typing alias"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      has:
+        field: value
+        stopBy: neighbor
+        regex: '^(list|dict|tuple|set|frozenset|type|deque|defaultdict)$'
+    - kind: subscript
+      has:
+        field: value
+        stopBy: neighbor
+        kind: attribute
+        regex: '^(collections\.|collections\.abc\.|contextlib\.|re\.)'
+    - kind: generic_type
+      has:
+        stopBy: neighbor
+        kind: identifier
+        regex: '^(list|dict|tuple|set|frozenset|type|deque|defaultdict)$'

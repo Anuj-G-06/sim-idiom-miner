@@ -1,0 +1,25 @@
+id: optional-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional[X] / Union[X, Y] in an annotation, replaced by X | Y
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(Optional|Union)$'
+    - kind: subscript
+      has:
+        field: value
+        any:
+          - kind: identifier
+            regex: '^(Optional|Union)$'
+          - kind: attribute
+            has:
+              field: attribute
+              regex: '^(Optional|Union)$'

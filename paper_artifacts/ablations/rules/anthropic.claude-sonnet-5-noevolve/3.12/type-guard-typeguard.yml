@@ -1,0 +1,17 @@
+id: type-guard-typeguard
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: "TypeGuard[T] return annotation narrowing the type of an argument"
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  any:
+    - all:
+        - any:
+            - kind: generic_type
+            - kind: subscript
+        - regex: "^(typing\\.)?TypeGuard\\["
+    - kind: string
+      regex: "TypeGuard\\["

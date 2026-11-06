@@ -1,0 +1,11 @@
+id: fstring-multiline-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: "an f-string interpolation ({...}) whose expression spans multiple lines (or carries a trailing comment), disallowed before the PEP 701 grammar relaxation"
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  regex: '\n'

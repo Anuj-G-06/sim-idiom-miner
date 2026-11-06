@@ -1,0 +1,16 @@
+id: variadic-generics-legacy
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Legacy approach using multiple TypeVars for variadic generics
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern:
+    context: |
+      $A1 = TypeVar('$A1')
+      $A2 = TypeVar('$A2')
+      class $C(Generic[$A1, $A2]): ...
+    selector: class_definition

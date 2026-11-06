@@ -1,0 +1,11 @@
+id: union-syntax-legacy-optional
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional[X] from typing (use X | None instead)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: Optional[$TYPE]

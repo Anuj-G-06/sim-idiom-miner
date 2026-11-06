@@ -1,0 +1,15 @@
+id: protocol-zope-interface
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "zope.interface based interfaces, used before structural Protocol existed"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: import_from_statement
+  has:
+    field: module_name
+    kind: dotted_name
+    regex: "^zope\\.interface$"

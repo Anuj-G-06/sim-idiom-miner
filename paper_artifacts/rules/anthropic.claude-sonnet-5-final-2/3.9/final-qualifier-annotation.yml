@@ -1,0 +1,17 @@
+id: final-qualifier-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "typing.Final used as a variable/attribute annotation, bare or subscripted, e.g. x: Final = 1 or x: Final[int]"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^Final\b'
+    - kind: identifier
+      regex: '^Final$'
+      inside:
+        kind: type
+        stopBy: end

@@ -1,0 +1,13 @@
+id: builtin-generics-modern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in generic types like list[int], dict[str, int]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: "^(list|dict|set|frozenset|tuple|type|collections\\.defaultdict|collections\\.OrderedDict|collections\\.deque|collections\\.ChainMap|collections\\.Counter|collections\\.abc\\.Awaitable|collections\\.abc\\.AsyncIterator|collections\\.abc\\.AsyncIterable|collections\\.abc\\.Iterator|collections\\.abc\\.Iterable|collections\\.abc\\.Container|collections\\.abc\\.Collection|collections\\.abc\\.Callable|collections\\.abc\\.Reversible|collections\\.abc\\.Sequence|collections\\.abc\\.MutableSequence|collections\\.abc\\.ByteString|collections\\.abc\\.Set|collections\\.abc\\.MutableSet|collections\\.abc\\.Mapping|collections\\.abc\\.MutableMapping|collections\\.abc\\.MappingView|collections\\.abc\\.ItemsView|collections\\.abc\\.KeysView|collections\\.abc\\.ValuesView|re\\.Pattern|re\\.Match)$"

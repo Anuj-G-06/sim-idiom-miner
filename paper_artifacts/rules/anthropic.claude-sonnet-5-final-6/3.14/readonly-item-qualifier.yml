@@ -1,0 +1,22 @@
+id: readonly-item-qualifier
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: "ReadOnly[X] type qualifier marking an individual TypedDict item as read-only for type checkers"
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: "^ReadOnly$"
+    - kind: subscript
+      has:
+        field: value
+        any:
+          - kind: identifier
+            regex: "^ReadOnly$"
+          - kind: attribute
+            regex: "\\.ReadOnly$"

@@ -1,0 +1,13 @@
+id: TypeVarTuple-typevar
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "TypeVarTuple variadic type variable"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: ^TypeVarTuple$

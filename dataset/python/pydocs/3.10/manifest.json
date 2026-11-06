@@ -4,7 +4,7 @@
   "release_state": "actual",
   "peps": "2c89d6ac2ccea9d8691f1b75d95c2d7294cc32ca",
   "python": "3.10.22",
-  "exported_at": "2026-10-25T19:49:03+00:00",
+  "exported_at": "2026-10-30T20:16:16+00:00",
   "idioms": {
     "type-hints": {
       "pep": 484,
@@ -2588,14 +2588,6 @@
       ],
       "examples": [
         {
-          "file": "type-guard/legacy_01.py",
-          "kind": "legacy",
-          "source": "pep-0647.rst:77",
-          "runs": false,
-          "repaired": false,
-          "note": "a bool-returning check function, the pre-PEP way TypeGuard replaces"
-        },
-        {
           "file": "type-guard/modern_01.py",
           "kind": "modern",
           "source": "pep-0647.rst:103",
@@ -2641,6 +2633,10 @@
         {
           "source": "pep-0647.rst:36",
           "reason": "reviewed: the built-in narrowing forms (is None, truthiness, isinstance); no user-defined guard"
+        },
+        {
+          "source": "pep-0647.rst:77",
+          "reason": "reviewed: dropped 2026-10-30: code from the PEP's motivation that does without the idiom, not an older form it replaces (was labelled legacy: a bool-returning check function, the pre-PEP way TypeGuard replaces)"
         },
         {
           "source": "pep-0647.rst:219",

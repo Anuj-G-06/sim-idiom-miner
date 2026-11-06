@@ -1,0 +1,13 @@
+id: init-subclass-set-name-hooks
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: "Defining __init_subclass__ or __set_name__ to customize class creation/descriptor binding without a metaclass"
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.txt]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__(init_subclass|set_name)__$'

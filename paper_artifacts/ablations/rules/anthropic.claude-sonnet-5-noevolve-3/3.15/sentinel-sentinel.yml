@@ -1,0 +1,14 @@
+id: sentinel-sentinel
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "sentinel('NAME') used to create a unique sentinel value"
+  modern_from: "3.13"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: '^[Ss]entinel$'

@@ -1,0 +1,186 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: evaluate_rules
+
+Tool #9: evaluate_rules
+
+Tool #10: evaluate_rules
+
+Tool #11: evaluate_rules
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: python_tool
+
+Tool #28: ast_grep
+
+Tool #29: ast_grep
+
+Tool #30: ast_grep
+
+Tool #31: ast_grep
+
+Tool #32: ast_grep
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+
+Tool #35: ast_grep
+
+Tool #36: ast_grep
+
+Tool #37: ast_grep
+
+Tool #38: file_read
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: ast_grep
+
+Tool #48: ast_grep
+
+Tool #49: ast_grep
+
+Tool #50: ast_grep
+
+Tool #51: file_read
+
+Tool #52: file_read
+
+Tool #53: file_read
+
+Tool #54: file_read
+
+Tool #55: add_rule
+
+Tool #56: add_rule
+
+Tool #57: add_rule
+
+Tool #58: add_rule
+
+Tool #59: add_rule
+
+Tool #60: compile_rules
+
+Tool #61: evaluate_rules
+
+Tool #62: evaluate_rules
+
+Tool #63: evaluate_rules
+
+Tool #64: run_rules
+All five new rules look correct and appropriately scoped — none over-match outside their intended idiom in a way that signals a bad rule (the few cross-idiom hits are genuine instances of the same code shape appearing incidentally in other idioms' examples, e.g. `from __future__ import annotations` used for unrelated forward-ref needs).
+
+Now let me double check whether any *existing* rule needs repair due to 3.14 grammar/behavior changes (e.g. the `typing.Union`/`types.UnionType` unification, or anything affecting `optional-subscript`/`union-type-operator`), and re-run the full evaluation to confirm nothing regressed.
+Tool #65: file_read
+
+Tool #66: file_read
+
+Tool #67: ast_grep
+
+Tool #68: python_tool
+
+Tool #69: ast_grep
+No false match — the comma inside the function call in the body (`foo(1, 2)`) is nested inside a `call`/`argument_list` node, not a direct child of `except_clause`, so `has: {pattern: ','}` (which only matches immediate children by default) correctly ignores it. The rule is sound.
+
+Let's do a final full sanity pass with `compile_rules` and a complete `evaluate_rules` to confirm everything is consistent.
+Tool #70: compile_rules
+
+Tool #71: evaluate_rules
+All rules compile, and the three new idioms introduced in 3.14 are now well covered, with the rest of the rule set unaffected (pre-existing partial-coverage gaps in other idioms are unrelated to this release and were left as they were).
+
+## Summary of changes for Python 3.14
+
+This release adds three new idioms, none of which had any rules yet (their PEPs are all `Python-Version: 3.14`). I added rules for each:
+
+**`deferred-annotations` (PEP 649/749)**
+- `custom-annotate-method` (modern, `modern_from: 3.14`): matches a `def __annotate__(self, format):` method — the new hook objects implement to lazily compute annotations.
+- `future-annotations-import` (legacy, `modern_from: 3.7`, `legacy_from: 3.14`): matches `from __future__ import annotations` (PEP 563), which What's New 3.14 explicitly calls deprecated now that deferred evaluation is the default and stringized annotations are no longer needed for forward references.
+- (Plain annotated functions demonstrating forward-reference behavior have no distinguishing syntax of their own — same shape as ordinary PEP 484 annotations — so, per the rules for this task, no rule was forced onto that shape.)
+
+**`except-without-parens` (PEP 758)**
+- `bracketless-multi-except` (modern, `modern_from: 3.14`): matches `except A, B:` / `except* A, B:` — detected via a literal `,` that is a *direct* child of `except_clause` (only possible when no parentheses are used, confirmed via tree-sitter CST inspection).
+- `parenthesized-multi-except` (legacy, `modern_from: 3.0`, `legacy_from: 3.14`): matches `except (A, B):`, i.e. an `except_clause` whose `value` is a `tuple`, explicitly excluding the case where `as` is used (parentheses remain mandatory there, so that's not a stylistic/idiomatic choice to flag as legacy).
+
+**`template-strings` (PEP 750)**
+- `template-string-literal` (modern, `modern_from: 3.14`): matches any `t"..."`/`T"..."`/`rt"..."`/`tr"..."` literal via its `string_start` prefix, which tree-sitter already parses as a normal `string` node with no `ERROR` nodes. No legacy rule — t-strings generalize f-strings but don't replace any older construct.
+
+I verified grammar support for all new forms with `--debug-query=ast/cst` (no `ERROR` nodes), checked each new rule against the idiom's own examples and against the rest of `/pydocs` for over-broad matches (the only cross-idiom hits are genuine instances of the same shape, e.g. `from __future__ import annotations` appearing incidentally in other idioms' examples), and confirmed `compile_rules` reports every one of the now 85 rules as `ok`. No existing rule needed repair/supersession — the other 3.14 changes (e.g. `typing.Union`/`types.UnionType` unification) are runtime-semantics changes with no new syntax, so the existing `union-syntax` rules remain correct as-is.All rules compile, and the three new idioms introduced in 3.14 are now well covered, with the rest of the rule set unaffected (pre-existing partial-coverage gaps in other idioms are unrelated to this release and were left as they were).
+
+## Summary of changes for Python 3.14
+
+This release adds three new idioms, none of which had any rules yet (their PEPs are all `Python-Version: 3.14`). I added rules for each:
+
+**`deferred-annotations` (PEP 649/749)**
+- `custom-annotate-method` (modern, `modern_from: 3.14`): matches a `def __annotate__(self, format):` method — the new hook objects implement to lazily compute annotations.
+- `future-annotations-import` (legacy, `modern_from: 3.7`, `legacy_from: 3.14`): matches `from __future__ import annotations` (PEP 563), which What's New 3.14 explicitly calls deprecated now that deferred evaluation is the default and stringized annotations are no longer needed for forward references.
+- (Plain annotated functions demonstrating forward-reference behavior have no distinguishing syntax of their own — same shape as ordinary PEP 484 annotations — so, per the rules for this task, no rule was forced onto that shape.)
+
+**`except-without-parens` (PEP 758)**
+- `bracketless-multi-except` (modern, `modern_from: 3.14`): matches `except A, B:` / `except* A, B:` — detected via a literal `,` that is a *direct* child of `except_clause` (only possible when no parentheses are used, confirmed via tree-sitter CST inspection).
+- `parenthesized-multi-except` (legacy, `modern_from: 3.0`, `legacy_from: 3.14`): matches `except (A, B):`, i.e. an `except_clause` whose `value` is a `tuple`, explicitly excluding the case where `as` is used (parentheses remain mandatory there, so that's not a stylistic/idiomatic choice to flag as legacy).
+
+**`template-strings` (PEP 750)**
+- `template-string-literal` (modern, `modern_from: 3.14`): matches any `t"..."`/`T"..."`/`rt"..."`/`tr"..."` literal via its `string_start` prefix, which tree-sitter already parses as a normal `string` node with no `ERROR` nodes. No legacy rule — t-strings generalize f-strings but don't replace any older construct.
+
+I verified grammar support for all new forms with `--debug-query=ast/cst` (no `ERROR` nodes), checked each new rule against the idiom's own examples and against the rest of `/pydocs` for over-broad matches (the only cross-idiom hits are genuine instances of the same shape, e.g. `from __future__ import annotations` appearing incidentally in other idioms' examples), and confirmed `compile_rules` reports every one of the now 85 rules as `ok`. No existing rule needed repair/supersession — the other 3.14 changes (e.g. `typing.Union`/`types.UnionType` unification) are runtime-semantics changes with no new syntax, so the existing `union-syntax` rules remain correct as-is.
+
+usage {"inputTokens": 4424233, "outputTokens": 33606, "totalTokens": 4457839}

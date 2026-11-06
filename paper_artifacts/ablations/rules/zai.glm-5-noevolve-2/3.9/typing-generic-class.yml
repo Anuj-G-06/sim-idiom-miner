@@ -1,0 +1,15 @@
+id: typing-generic-class
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic class definition
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.txt]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: '^Generic$'

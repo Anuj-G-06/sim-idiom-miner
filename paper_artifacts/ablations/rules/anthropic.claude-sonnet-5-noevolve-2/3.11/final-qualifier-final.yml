@@ -1,0 +1,28 @@
+id: final-qualifier-final
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator, or Final/Final[...] annotation, marking something as not overridable/reassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - kind: decorator
+      has:
+        kind: identifier
+        regex: '(^final$)|(\.final$)'
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^Final$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '(^Final$)|(\.Final$)'
+    - kind: assignment
+      has:
+        field: type
+        has:
+          kind: identifier
+          regex: '^Final$'

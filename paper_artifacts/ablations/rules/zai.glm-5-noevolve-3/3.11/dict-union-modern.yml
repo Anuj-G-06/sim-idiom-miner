@@ -1,0 +1,19 @@
+id: dict-union-modern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dictionary union using | operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  all:
+    - kind: binary_operator
+    - has:
+        kind: identifier
+        position: left
+    - not:
+        kind: binary_operator
+        has:
+          kind: identifier
+          regex: '^(int|str|float|bool|list|dict|set|tuple|bytes)$'

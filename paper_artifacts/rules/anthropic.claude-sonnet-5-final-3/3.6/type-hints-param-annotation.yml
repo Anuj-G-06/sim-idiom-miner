@@ -1,0 +1,12 @@
+id: type-hints-param-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "function parameter with a type annotation, e.g. def f(x: int)"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: typed_default_parameter

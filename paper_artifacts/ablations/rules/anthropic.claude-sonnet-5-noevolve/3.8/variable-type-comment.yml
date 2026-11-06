@@ -1,0 +1,17 @@
+id: variable-type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "variable type given as a trailing '# type:' comment"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.txt]
+rule:
+  kind: comment
+  regex: '^# type:'
+  not:
+    any:
+      - inside: {kind: function_definition, stopBy: neighbor}
+      - inside: {kind: with_statement, stopBy: neighbor}
+      - inside: {kind: for_statement, stopBy: neighbor}

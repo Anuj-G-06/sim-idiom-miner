@@ -1,0 +1,14 @@
+id: zoneinfo-class
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: "zoneinfo.ZoneInfo used to get an IANA time zone"
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    stopBy: neighbor
+    regex: '(^|\.)ZoneInfo(\.(no_cache|from_file|clear_cache))?$'

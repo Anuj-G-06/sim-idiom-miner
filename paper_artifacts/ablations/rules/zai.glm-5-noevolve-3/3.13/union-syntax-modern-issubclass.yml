@@ -1,0 +1,13 @@
+id: union-syntax-modern-issubclass
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type in isinstance/issubclass calls
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: issubclass($X, $Y)
+constraints:
+  Y:
+    kind: binary_operator

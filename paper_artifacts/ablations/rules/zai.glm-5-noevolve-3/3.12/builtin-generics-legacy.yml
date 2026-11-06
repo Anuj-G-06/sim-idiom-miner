@@ -1,0 +1,21 @@
+id: builtin-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Legacy generic types from typing module (List[], Dict[], Set[], etc.)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        field: value
+        any:
+          - kind: identifier
+            regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Callable|Iterable|Iterator|Sequence|Mapping|MutableMapping|MutableSequence|MutableSet|Container|Collection|Reversible|SupportsInt|SupportsFloat|SupportsBytes|SupportsAbs|SupportsRound|Counter|Deque|DefaultDict|OrderedDict|ChainMap|Awaitable|AsyncIterator|AsyncIterable|Coroutine|AsyncGenerator|AsyncContextManager|ContextManager|Pattern|Match|ByteString)$"
+          - kind: attribute
+            has:
+              field: attribute
+              regex: "^(List|Dict|Set|FrozenSet|Tuple|Type|Callable|Iterable|Iterator|Sequence|Mapping|MutableMapping|MutableSequence|MutableSet|Container|Collection|Reversible|SupportsInt|SupportsFloat|SupportsBytes|SupportsAbs|SupportsRound|Counter|Deque|DefaultDict|OrderedDict|ChainMap|Awaitable|AsyncIterator|AsyncIterable|Coroutine|AsyncGenerator|AsyncContextManager|ContextManager|Pattern|Match|ByteString)$"

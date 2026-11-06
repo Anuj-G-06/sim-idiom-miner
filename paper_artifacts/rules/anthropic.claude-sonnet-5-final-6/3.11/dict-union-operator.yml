@@ -1,0 +1,41 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "'|' or '|=' operator merging two mappings into a new or updated dict"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: binary_operator
+      all:
+        - has:
+            field: operator
+            regex: "^\\|$"
+        - not:
+            any:
+              - has:
+                  field: left
+                  any:
+                    - kind: none
+                    - kind: identifier
+                      regex: "^(int|float|complex|bool|str|bytes|bytearray|memoryview|list|tuple|range|dict|set|frozenset|type|object)$"
+                    - kind: identifier
+                      regex: "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"
+                    - kind: generic_type
+                    - kind: subscript
+              - has:
+                  field: right
+                  any:
+                    - kind: none
+                    - kind: identifier
+                      regex: "^(int|float|complex|bool|str|bytes|bytearray|memoryview|list|tuple|range|dict|set|frozenset|type|object)$"
+                    - kind: identifier
+                      regex: "^[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*$"
+                    - kind: generic_type
+                    - kind: subscript
+    - kind: augmented_assignment
+      has:
+        field: operator
+        regex: "^\\|=$"

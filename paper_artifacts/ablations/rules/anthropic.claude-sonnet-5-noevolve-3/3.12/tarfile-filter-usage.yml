@@ -1,0 +1,22 @@
+id: tarfile-filter-usage
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: "tarfile extraction filter= argument or extraction_filter attribute, used to restrict unsafe extraction"
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - kind: keyword_argument
+      has:
+        field: name
+        regex: '^filter$'
+    - kind: attribute
+      has:
+        field: attribute
+        regex: '^extraction_filter$'
+    - kind: attribute
+      has:
+        field: attribute
+        regex: '^(data_filter|tar_filter|fully_trusted_filter)$'

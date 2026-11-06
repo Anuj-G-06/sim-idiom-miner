@@ -1,0 +1,21 @@
+id: variadic-generics-splat-type
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "*Ts unpacking of a TypeVarTuple (or a tuple of values/types) inside a subscript/generic type parameter list, base class, or *args annotation"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: splat_type
+    - kind: generic_type
+      has:
+        stopBy: end
+        kind: splat_type
+    - kind: subscript
+      has:
+        stopBy: end
+        any:
+          - kind: splat_type
+          - kind: list_splat

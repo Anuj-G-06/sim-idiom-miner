@@ -1,0 +1,22 @@
+id: typing-union-optional
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: "typing.Union[...] / typing.Optional[X], replaced by X | Y syntax"
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - all:
+        - kind: generic_type
+        - has:
+            kind: identifier
+            regex: "^(Union|Optional)$"
+    - all:
+        - kind: subscript
+        - has:
+            field: value
+            kind: identifier
+            regex: "^(Union|Optional)$"

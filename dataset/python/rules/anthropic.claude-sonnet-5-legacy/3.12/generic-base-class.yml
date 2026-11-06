@@ -1,0 +1,19 @@
+id: generic-base-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "class ClassA(Generic[T]): declaring a generic class via an explicit Generic[...] base class; the pre-695 form the new type parameter syntax replaces"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  all:
+    - not: {has: {field: type_parameters, kind: type_parameter}}
+    - has:
+        field: superclasses
+        has:
+          kind: identifier
+          regex: '(^|\.)Generic$'
+          stopBy: end

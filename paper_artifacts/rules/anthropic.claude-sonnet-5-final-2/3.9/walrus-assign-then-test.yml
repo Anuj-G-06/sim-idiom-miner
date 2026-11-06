@@ -1,0 +1,48 @@
+id: walrus-assign-then-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "a value assigned to a name on its own statement, immediately followed by a statement that tests that same name (if/conditional-expression), the pattern replaced by binding the value with ':=' in the test itself"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - kind: if_statement
+      has:
+        field: condition
+        stopBy: end
+        any:
+          - kind: identifier
+            pattern: $VAR
+          - kind: not_operator
+            has:
+              field: argument
+              kind: identifier
+              pattern: $VAR
+          - kind: comparison_operator
+            has:
+              stopBy: end
+              kind: identifier
+              pattern: $VAR
+      follows:
+        stopBy: neighbor
+        kind: expression_statement
+        has:
+          kind: assignment
+          pattern: $VAR = $EXPR
+    - kind: expression_statement
+      has:
+        stopBy: end
+        kind: conditional_expression
+        has:
+          stopBy: end
+          kind: identifier
+          pattern: $VAR
+      follows:
+        stopBy: neighbor
+        kind: expression_statement
+        has:
+          kind: assignment
+          pattern: $VAR = $EXPR

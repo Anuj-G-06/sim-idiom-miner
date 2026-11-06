@@ -1,0 +1,11 @@
+id: override-decorator-override
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "@override decorator on a method"
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: decorator
+  regex: "^@override$"

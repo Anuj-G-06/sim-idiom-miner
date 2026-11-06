@@ -1,0 +1,26 @@
+id: dict-union-legacy
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merging dicts with copy-update or ChainMap (legacy)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^ChainMap$
+    - kind: call
+      all:
+        - has:
+            field: function
+            kind: identifier
+            regex: ^dict$
+        - has:
+            field: arguments
+            kind: argument_list
+            regex: "\\*\\*"

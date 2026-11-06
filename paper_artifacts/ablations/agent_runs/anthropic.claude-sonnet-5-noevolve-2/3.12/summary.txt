@@ -1,0 +1,622 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: notebook
+
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: python_tool
+
+Tool #17: python_tool
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: ast_grep
+
+Tool #22: ast_grep
+
+Tool #23: ast_grep
+
+Tool #24: ast_grep
+
+Tool #25: ast_grep
+
+Tool #26: ast_grep
+
+Tool #27: add_rule
+
+Tool #28: add_rule
+Earliest allowed version is 3.0. Let me fix that.
+Tool #29: add_rule
+Now let's verify with evaluate_rules.
+Tool #30: evaluate_rules
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: ast_grep
+
+Tool #34: ast_grep
+Now add the rule.
+Tool #35: add_rule
+
+Tool #36: python_tool
+
+Tool #37: ast_grep
+
+Tool #38: ast_grep
+
+Tool #39: ast_grep
+
+Tool #40: ast_grep
+
+Tool #41: ast_grep
+
+Tool #42: modify_rule
+
+Tool #43: add_rule
+
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: ast_grep
+Excellent, matches basically all modern variable-annotation examples. Let's add this rule.
+Tool #48: add_rule
+Need to quote properly.
+Tool #49: add_rule
+
+Tool #50: evaluate_rules
+
+Tool #51: evaluate_rules
+
+Tool #52: notebook
+
+Tool #53: file_read
+
+Tool #54: python_tool
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+Excellent, 31 matches covering all modern examples. Now add the rule plus legacy rules.
+Tool #58: add_rule
+
+Tool #59: ast_grep
+
+Tool #60: ast_grep
+
+Tool #61: ast_grep
+
+Tool #62: ast_grep
+Both work well. Let's add these two legacy rules.
+Tool #63: add_rule
+
+Tool #64: add_rule
+
+Tool #65: evaluate_rules
+
+Tool #66: file_read
+
+Tool #67: python_tool
+
+Tool #68: ast_grep
+There's a dedicated node kind `positional_separator`. Simple rule:
+Tool #69: add_rule
+
+Tool #70: evaluate_rules
+Now builtin-generics (PEP 585).
+Tool #71: file_read
+
+Tool #72: python_tool
+
+Tool #73: ast_grep
+
+Tool #74: ast_grep
+
+Tool #75: ast_grep
+
+Tool #76: ast_grep
+
+Tool #77: ast_grep
+
+Tool #78: ast_grep
+
+Tool #79: ast_grep
+All 7 modern examples matched. Now the legacy rule for `typing.X[...]` qualified or bare imported from typing.
+Tool #80: ast_grep
+
+Tool #81: ast_grep
+
+Tool #82: ast_grep
+Good, matches legacy_01 fully (ChainMap bare not matched, but List bare matches and List[str] inside ChainMap too — fine). Let's add both rules.
+Tool #83: add_rule
+
+Tool #84: add_rule
+
+Tool #85: evaluate_rules
+Good. Let's continue with literal-types (PEP 586).
+Tool #86: file_read
+
+Tool #87: python_tool
+
+Tool #88: ast_grep
+All 18 covered. Add the rule.
+Tool #89: add_rule
+Now typed-dict (PEP 589).
+Tool #90: file_read
+
+Tool #91: python_tool
+
+Tool #92: ast_grep
+All 14 covered. Let's add the rule.
+Tool #93: add_rule
+Now final-qualifier (PEP 591).
+Tool #94: file_read
+
+Tool #95: python_tool
+
+Tool #96: ast_grep
+
+Tool #97: ast_grep
+
+Tool #98: ast_grep
+
+Tool #99: ast_grep
+
+Tool #100: ast_grep
+
+Tool #101: add_rule
+
+Tool #102: evaluate_rules
+
+Tool #103: evaluate_rules
+
+Tool #104: evaluate_rules
+Good, acceptable as expected. Let's move to annotated (PEP 593).
+Tool #105: file_read
+
+Tool #106: python_tool
+No legacy form. Simple rule for `Annotated[...]`.
+Tool #107: add_rule
+Now union-syntax (PEP 604) — the key example from instructions.
+Tool #108: python_tool
+
+Tool #109: file_read
+
+Tool #110: ast_grep
+
+Tool #111: ast_grep
+Simple: `binary_operator` with operator field `|`.
+Tool #112: ast_grep
+
+Tool #113: add_rule
+
+Tool #114: add_rule
+
+Tool #115: evaluate_rules
+
+Tool #116: evaluate_rules
+
+Tool #117: file_read
+
+Tool #118: python_tool
+
+Tool #119: ast_grep
+
+Tool #120: ast_grep
+
+Tool #121: ast_grep
+All 16 modern examples covered. Now add modern + legacy rules for param-spec.
+Tool #122: add_rule
+
+Tool #123: ast_grep
+
+Tool #124: ast_grep
+Both legacy examples matched, and nothing else in param-spec incorrectly. Let's add it.
+Tool #125: add_rule
+
+Tool #126: evaluate_rules
+Let's save progress notes and continue with type-alias (PEP 613).
+Tool #127: notebook
+
+Tool #128: file_read
+
+Tool #129: python_tool
+
+Tool #130: ast_grep
+
+Tool #131: ast_grep
+Good, both are "assignment" node with field "type". Let's build the rule.
+Tool #132: ast_grep
+
+Tool #133: add_rule
+
+Tool #134: add_rule
+Now variadic-generics (PEP 646).
+Tool #135: file_read
+
+Tool #136: python_tool
+
+Tool #137: ast_grep
+
+Tool #138: ast_grep
+
+Tool #139: ast_grep
+
+Tool #140: ast_grep
+
+Tool #141: ast_grep
+
+Tool #142: ast_grep
+Excellent coverage. Let's add rules now, including TypeVarTuple call, list_splat-in-subscript, splat_type, and Unpack generic.
+Tool #143: add_rule
+
+Tool #144: add_rule
+
+Tool #145: add_rule
+
+Tool #146: evaluate_rules
+
+Tool #147: evaluate_rules
+Good, as expected (legacy forms intentionally left unmatched as they're too generic/ambiguous). Let's continue to type-guard (PEP 647).
+Tool #148: file_read
+
+Tool #149: python_tool
+No legacy form. Simple rule for `TypeGuard[...]`.
+Tool #150: add_rule
+
+Tool #151: evaluate_rules
+Now required-notrequired (PEP 655).
+Tool #152: file_read
+
+Tool #153: python_tool
+No legacy form (replaces the two-class inheritance pattern, but that's too generic to detect reliably). Simple modern rule for `Required[...]`/`NotRequired[...]`.
+Tool #154: add_rule
+
+Tool #155: evaluate_rules
+Now self-type (PEP 673).
+Tool #156: file_read
+
+Tool #157: python_tool
+
+Tool #158: ast_grep
+
+Tool #159: ast_grep
+
+Tool #160: ast_grep
+
+Tool #161: ast_grep
+
+Tool #162: ast_grep
+
+Tool #163: add_rule
+
+Tool #164: add_rule
+
+Tool #165: evaluate_rules
+
+Tool #166: file_read
+
+Tool #167: python_tool
+No legacy form. Simple rule for bare `LiteralString` identifier used in type context.
+Tool #168: add_rule
+
+Tool #169: evaluate_rules
+Now dataclass-transform (PEP 681).
+Tool #170: file_read
+
+Tool #171: python_tool
+No legacy form. Rule for `@dataclass_transform(...)` decorator (call or bare).
+Tool #172: ast_grep
+All 9 covered.
+Tool #173: add_rule
+Now buffer-protocol (PEP 688).
+Tool #174: file_read
+
+Tool #175: python_tool
+
+Tool #176: ast_grep
+All 3 covered.
+Tool #177: add_rule
+
+Tool #178: evaluate_rules
+
+Tool #179: file_read
+
+Tool #180: python_tool
+
+Tool #181: ast_grep
+
+Tool #182: ast_grep
+All 15 covered.
+Tool #183: add_rule
+Now type-param-syntax (PEP 695).
+Tool #184: file_read
+
+Tool #185: python_tool
+
+Tool #186: ast_grep
+
+Tool #187: ast_grep
+
+Tool #188: ast_grep
+Good, there's dedicated node kinds: `type_parameters` (field on class/function_definition) and `type_alias_statement`. Let's build the rule.
+Tool #189: ast_grep
+
+Tool #190: ast_grep
+All 32 modern examples covered. Let's add the rule, then handle legacy Generic[T] rule, and supersede the type-alias rule.
+Tool #191: add_rule
+
+Tool #192: ast_grep
+
+Tool #193: add_rule
+Now let's supersede the type-alias-typealias rule.
+Tool #194: modify_rule
+
+Tool #195: evaluate_rules
+
+Tool #196: evaluate_rules
+
+Tool #197: notebook
+
+Tool #198: file_read
+
+Tool #199: python_tool
+No legacy form. Simple decorator rule.
+Tool #200: add_rule
+Now fstring-grammar (PEP 701) and fstring (PEP 498).
+Tool #201: file_read
+
+Tool #202: python_tool
+
+Tool #203: ast_grep
+
+Tool #204: ast_grep
+
+Tool #205: ast_grep
+
+Tool #206: ast_grep
+
+Tool #207: ast_grep
+
+Tool #208: ast_grep
+Now let's also check modern_04 (backslash/escape) and modern_06 (newline in interpolation) separately, then combine everything into rules.
+Tool #209: ast_grep
+
+Tool #210: ast_grep
+
+Tool #211: ast_grep
+Now let's combine everything into a comprehensive rule set for fstring-grammar (modern only, no legacy).
+Tool #212: add_rule
+
+Tool #213: evaluate_rules
+All 7 covered. Now let's move to fstring (PEP 498) — bigger idiom.
+Tool #214: python_tool
+
+Tool #215: ast_grep
+
+Tool #216: ast_grep
+Good f-string modern rule covers all. Fix the legacy rule (duplicate `has`).
+Tool #217: ast_grep
+Both rules match correctly (legacy matches also incidentally found in modern_27-30 since those files show before/after comparisons — fine). Let's add both.
+Tool #218: add_rule
+
+Tool #219: add_rule
+
+Tool #220: evaluate_rules
+Excellent, perfect coverage. Let's continue with walrus (PEP 572).
+Tool #221: python_tool
+
+Tool #222: ast_grep
+
+Tool #223: add_rule
+
+Tool #224: evaluate_rules
+As expected — no legacy rule, perfectly matching our design philosophy. Now pattern-matching (PEP 634).
+Tool #225: python_tool
+
+Tool #226: ast_grep
+
+Tool #227: add_rule
+
+Tool #228: evaluate_rules
+Now dict-union (PEP 584).
+Tool #229: python_tool
+
+Tool #230: ast_grep
+
+Tool #231: ast_grep
+Good. Let's add dict-union modern rule combining `|` and `|=`, plus legacy rule.
+Tool #232: add_rule
+
+Tool #233: add_rule
+
+Tool #234: evaluate_rules
+Perfect. Let's save progress and continue with exception-groups (654).
+Tool #235: notebook
+
+Tool #236: python_tool
+
+Tool #237: ast_grep
+
+Tool #238: ast_grep
+
+Tool #239: ast_grep
+Now add both pieces combined into one rule.
+Tool #240: add_rule
+
+Tool #241: evaluate_rules
+
+Tool #242: python_tool
+
+Tool #243: ast_grep
+
+Tool #244: ast_grep
+All 10 modern examples match. Now legacy: class with both `__aiter__` and `__anext__` methods.
+Tool #245: ast_grep
+Both legacy_01 and modern_07's class (which is also matched, acceptable overlap) found. Let's add both rules.
+Tool #246: add_rule
+
+Tool #247: add_rule
+
+Tool #248: evaluate_rules
+Now context-vars (PEP 567).
+Tool #249: python_tool
+
+Tool #250: ast_grep
+
+Tool #251: ast_grep
+
+Tool #252: add_rule
+
+Tool #253: add_rule
+
+Tool #254: evaluate_rules
+Now breakpoint (PEP 553).
+Tool #255: python_tool
+
+Tool #256: ast_grep
+
+Tool #257: ast_grep
+
+Tool #258: add_rule
+
+Tool #259: add_rule
+Now str-affix-removal (PEP 616).
+Tool #260: python_tool
+
+Tool #261: ast_grep
+
+Tool #262: ast_grep
+
+Tool #263: ast_grep
+
+Tool #264: ast_grep
+
+Tool #265: ast_grep
+Now combine both into the legacy rule and add it.
+Tool #266: add_rule
+
+Tool #267: add_rule
+
+Tool #268: evaluate_rules
+
+Tool #269: evaluate_rules
+Good enough (legacy_01/03 use plain slicing which is too generic to match reliably). Let's continue with exception-notes (678).
+Tool #270: python_tool
+No legacy form here. Simple rule.
+Tool #271: add_rule
+Now class-creation-hooks (PEP 487).
+Tool #272: python_tool
+
+Tool #273: file_read
+
+Tool #274: add_rule
+Now dataclasses (PEP 557).
+Tool #275: python_tool
+
+Tool #276: ast_grep
+
+Tool #277: ast_grep
+Both work (modern "@dataclass" matches 15 modern files; legacy covers legacy_02 and legacy_03; legacy_01 lacks class wrapper so won't match, acceptable). Let's add rules.
+Tool #278: add_rule
+
+Tool #279: add_rule
+
+Tool #280: evaluate_rules
+
+Tool #281: evaluate_rules
+
+Tool #282: evaluate_rules
+
+Tool #283: modify_rule
+Now zoneinfo (PEP 615).
+Tool #284: python_tool
+
+Tool #285: add_rule
+
+Tool #286: evaluate_rules
+Now explicit-encoding (PEP 597).
+Tool #287: python_tool
+
+Tool #288: file_read
+
+Tool #289: add_rule
+
+Tool #290: evaluate_rules
+Now the last idiom, tarfile-filter (PEP 706).
+Tool #291: python_tool
+
+Tool #292: ast_grep
+All 6 covered.
+Tool #293: add_rule
+
+Tool #294: compile_rules
+All 54 rules compile successfully. Let's do a final full evaluation sweep.
+Tool #295: evaluate_rules
+This is an excellent, comprehensive result overall. Let me update the notebook with a final summary.
+Tool #296: notebook
+## Summary
+
+I brought the rule set up to date for Python 3.12 by adding 54 rules covering all 38 idioms from scratch (no rules existed previously). For each idiom I:
+
+1. Read the PEP and its modern/legacy examples
+2. Inspected tree-sitter's concrete syntax tree (via `ast-grep --debug-query=cst`) to find the right node kinds/fields
+3. Wrote a modern rule (and a legacy rule where a genuinely distinct, replaced code shape exists), verified with `run_rules`/`evaluate_rules`, then iterated
+
+Key decisions worth highlighting:
+
+- **Legacy-rule attribution**: Following the pattern described for `Optional`/`Union` → `union-syntax` and `typing.List` → `builtin-generics`, I assigned legacy rules to the idiom that *replaces* the old form, even when it originated elsewhere (e.g. `typing.Union`/`Optional` under `union-syntax`, `typing.X` generic aliases under `builtin-generics`, `Callable[..., R]` under `param-spec`, `Generic[T]` base class under `type-param-syntax`). I also **superseded** `type-alias-typealias` (PEP 613's `X: TypeAlias = ...`) by reassigning it to `type-param-syntax` (PEP 695) with `legacy_from: "3.12"`, since PEP 695's `type X = ...` statement explicitly deprecates it — leaving `type-alias` with no active rules, which is the correct outcome once its sole form is fully superseded.
+- **Avoided overfitting legacy forms**: For idioms like `walrus`, `type-alias`, `variadic-generics`, and parts of `protocol`/`self-type`/`dataclasses`, the "legacy" examples were just ordinary pre-existing code with no distinguishing syntactic shape (e.g. plain assignment, plain subclassing, plain if/else) — per instructions I did not write rules that would match "any code that could have used the idiom."
+- **Handled new grammar carefully**: used `--debug-query` to confirm real node kinds (`positional_separator`, `type_parameters`/`type_alias_statement` for PEP 695, `list_splat`/`splat_type` for PEP 646, `except_clause` text-regex for `except*`, f-string `interpolation`/`string_start` structure for PEP 701) rather than guessing.
+- Ran `compile_rules` (all 54 rules valid) and a full `evaluate_rules` sweep confirming essentially complete modern-form coverage and appropriate legacy-form coverage throughout.## Summary
+
+I brought the rule set up to date for Python 3.12 by adding 54 rules covering all 38 idioms from scratch (no rules existed previously). For each idiom I:
+
+1. Read the PEP and its modern/legacy examples
+2. Inspected tree-sitter's concrete syntax tree (via `ast-grep --debug-query=cst`) to find the right node kinds/fields
+3. Wrote a modern rule (and a legacy rule where a genuinely distinct, replaced code shape exists), verified with `run_rules`/`evaluate_rules`, then iterated
+
+Key decisions worth highlighting:
+
+- **Legacy-rule attribution**: Following the pattern described for `Optional`/`Union` → `union-syntax` and `typing.List` → `builtin-generics`, I assigned legacy rules to the idiom that *replaces* the old form, even when it originated elsewhere (e.g. `typing.Union`/`Optional` under `union-syntax`, `typing.X` generic aliases under `builtin-generics`, `Callable[..., R]` under `param-spec`, `Generic[T]` base class under `type-param-syntax`). I also **superseded** `type-alias-typealias` (PEP 613's `X: TypeAlias = ...`) by reassigning it to `type-param-syntax` (PEP 695) with `legacy_from: "3.12"`, since PEP 695's `type X = ...` statement explicitly deprecates it — leaving `type-alias` with no active rules, which is the correct outcome once its sole form is fully superseded.
+- **Avoided overfitting legacy forms**: For idioms like `walrus`, `type-alias`, `variadic-generics`, and parts of `protocol`/`self-type`/`dataclasses`, the "legacy" examples were just ordinary pre-existing code with no distinguishing syntactic shape (e.g. plain assignment, plain subclassing, plain if/else) — per instructions I did not write rules that would match "any code that could have used the idiom."
+- **Handled new grammar carefully**: used `--debug-query` to confirm real node kinds (`positional_separator`, `type_parameters`/`type_alias_statement` for PEP 695, `list_splat`/`splat_type` for PEP 646, `except_clause` text-regex for `except*`, f-string `interpolation`/`string_start` structure for PEP 701) rather than guessing.
+- Ran `compile_rules` (all 54 rules valid) and a full `evaluate_rules` sweep confirming essentially complete modern-form coverage and appropriate legacy-form coverage throughout.
+
+usage {"inputTokens": 71305604, "outputTokens": 106597, "totalTokens": 71412201}

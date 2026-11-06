@@ -1,0 +1,34 @@
+id: dataclasses-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "a class decorated with @dataclass (bare, called, or with keyword options)"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    any:
+      - has:
+          kind: identifier
+          regex: '^dataclass$'
+      - has:
+          kind: call
+          has:
+            field: function
+            regex: '^dataclass$'
+      - has:
+          kind: call
+          has:
+            field: function
+            kind: attribute
+            has:
+              field: attribute
+              regex: '^dataclass$'
+      - has:
+          kind: attribute
+          has:
+            field: attribute
+            regex: '^dataclass$'

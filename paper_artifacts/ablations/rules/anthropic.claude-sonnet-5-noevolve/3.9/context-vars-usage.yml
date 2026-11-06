@@ -1,0 +1,13 @@
+id: context-vars-usage
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Using contextvars.ContextVar / contextvars.copy_context() for per-task state
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: '(^|\.)(ContextVar|copy_context)$'

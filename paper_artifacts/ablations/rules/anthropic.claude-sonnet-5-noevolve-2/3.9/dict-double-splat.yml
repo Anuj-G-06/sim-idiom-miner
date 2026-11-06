@@ -1,0 +1,13 @@
+id: dict-double-splat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Legacy dict merge via {**d1, **d2} double-splat"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  has:
+    kind: dictionary_splat

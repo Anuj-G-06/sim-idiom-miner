@@ -1,0 +1,400 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: python_tool
+
+Tool #4: notebook
+Let me check each rule file's idiom_id to map coverage.
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+Now let's check the PEPs and examples for the 7 new idioms.
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: file_read
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: ast_grep
+
+Tool #28: ast_grep
+
+Tool #29: ast_grep
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: file_read
+
+Tool #37: file_read
+
+Tool #38: file_read
+
+Tool #39: file_read
+
+Tool #40: file_read
+
+Tool #41: file_read
+
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+
+Tool #45: ast_grep
+
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: ast_grep
+
+Tool #51: ast_grep
+
+Tool #52: ast_grep
+
+Tool #53: python_tool
+
+Tool #54: file_read
+
+Tool #55: file_read
+
+Tool #56: file_read
+
+Tool #57: file_read
+
+Tool #58: file_read
+
+Tool #59: file_read
+
+Tool #60: file_read
+
+Tool #61: file_read
+
+Tool #62: file_read
+
+Tool #63: ast_grep
+
+Tool #64: ast_grep
+
+Tool #65: ast_grep
+
+Tool #66: ast_grep
+
+Tool #67: python_tool
+
+Tool #68: python_tool
+
+Tool #69: ast_grep
+
+Tool #70: ast_grep
+
+Tool #71: ast_grep
+Good — dropping the `field:` restriction fixes it. Now let's check `modern_11, 17, 18, 19, 25, 27, 28, 30` with the fixed combined rule.
+Tool #72: ast_grep
+All modern examples now matched except `modern_02.py` (plain `TypeVarTuple('Ts')` declaration, which belongs to its own rule) and `modern_05.py`'s `Unpack[Shape]` line (separate alternative spelling). Let's add rules now.
+Tool #73: add_rule
+
+Tool #74: add_rule
+
+Tool #75: add_rule
+Now let's add the legacy rule for the "ArrayN" workaround pattern.
+Tool #76: ast_grep
+
+Tool #77: add_rule
+Now let's test these on the full variadic-generics directory and check other idioms aren't affected.
+Tool #78: evaluate_rules
+All 35 modern and 2 legacy examples matched, no cross-idiom false positives reported. Now let's move to self-type (PEP 673).
+Tool #79: file_read
+
+Tool #80: file_read
+
+Tool #81: file_read
+
+Tool #82: file_read
+
+Tool #83: file_read
+
+Tool #84: file_read
+
+Tool #85: file_read
+
+Tool #86: file_read
+
+Tool #87: file_read
+
+Tool #88: ast_grep
+
+Tool #89: ast_grep
+
+Tool #90: add_rule
+
+Tool #91: add_rule
+
+Tool #92: add_rule
+Now let's check coverage on self-type examples, including modern ones to avoid false positives.
+Tool #93: evaluate_rules
+
+Tool #94: run_rules
+
+Tool #95: python_tool
+
+Tool #96: python_tool
+No modern examples declare TypeVar. Let's redesign the legacy rule around the TypeVar declaration itself, and drop the param-based rules (or keep them but scoped differently). Let's check the exact AST for the TypeVar call with bound keyword.
+Tool #97: ast_grep
+
+Tool #98: delete_rule
+
+Tool #99: delete_rule
+
+Tool #100: add_rule
+Now let's add the modern rule for `Self` usage, and re-run evaluation.
+Tool #101: ast_grep
+
+Tool #102: ast_grep
+
+Tool #103: add_rule
+
+Tool #104: evaluate_rules
+
+Tool #105: ast_grep
+
+Tool #106: ast_grep
+
+Tool #107: ast_grep
+
+Tool #108: modify_rule
+
+Tool #109: evaluate_rules
+
+Tool #110: run_rules
+
+Tool #111: run_rules
+
+Tool #112: run_rules
+
+Tool #113: add_rule
+
+Tool #114: add_rule
+
+Tool #115: delete_rule
+
+Tool #116: evaluate_rules
+
+Tool #117: run_rules
+
+Tool #118: run_rules
+
+Tool #119: ast_grep
+
+Tool #120: delete_rule
+
+Tool #121: delete_rule
+
+Tool #122: add_rule
+Now let's also tighten the modern `self-type-usage` rule to reduce overlap with legacy examples (exclude matches that are actually the shadowed local `Self` name declared via `TypeVar`). Let's check feasibility first.
+Tool #123: evaluate_rules
+
+Tool #124: file_read
+No legacy form (the "two TypedDicts with different `total`" pattern is mentioned but belongs conceptually to typed-dict idiom, not required-notrequired, since it's not this idiom's own prior syntax — it's typed-dict's existing total mechanism). Let's add modern rules for `Required[...]` and `NotRequired[...]`.
+Tool #125: ast_grep
+
+Tool #126: add_rule
+
+Tool #127: evaluate_rules
+
+Tool #128: file_read
+
+Tool #129: file_read
+
+Tool #130: file_read
+
+Tool #131: file_read
+
+Tool #132: ast_grep
+
+Tool #133: ast_grep
+I'll write a rule matching `LiteralString` inside a `type` node, plus a secondary form for `TypeVar(bound=LiteralString)`.
+Tool #134: add_rule
+
+Tool #135: evaluate_rules
+All 21 matched, no cross-idiom noise. Now `dataclass-transform` (PEP 681).
+Tool #136: file_read
+
+Tool #137: file_read
+
+Tool #138: file_read
+
+Tool #139: file_read
+
+Tool #140: file_read
+
+Tool #141: file_read
+
+Tool #142: file_read
+
+Tool #143: file_read
+
+Tool #144: file_read
+No legacy form (purely new decorator mechanism). Let's add a modern rule for `@typing.dataclass_transform(...)` / `@dataclass_transform(...)` decorator usage.
+Tool #145: ast_grep
+
+Tool #146: add_rule
+
+Tool #147: evaluate_rules
+Now `exception-groups` (PEP 654).
+Tool #148: file_read
+
+Tool #149: file_read
+
+Tool #150: file_read
+
+Tool #151: file_read
+
+Tool #152: file_read
+
+Tool #153: file_read
+
+Tool #154: python_tool
+
+Tool #155: ast_grep
+
+Tool #156: ast_grep
+
+Tool #157: ast_grep
+
+Tool #158: ast_grep
+
+Tool #159: ast_grep
+
+Tool #160: ast_grep
+
+Tool #161: ast_grep
+
+Tool #162: ast_grep
+
+Tool #163: ast_grep
+Excellent, this works well. Let's add this as the rule for the `except*` syntax, plus a rule for `ExceptionGroup`/`BaseExceptionGroup` instantiation/subclassing.
+Tool #164: add_rule
+
+Tool #165: ast_grep
+
+Tool #166: add_rule
+
+Tool #167: evaluate_rules
+
+Tool #168: file_read
+
+Tool #169: modify_rule
+
+Tool #170: modify_rule
+
+Tool #171: evaluate_rules
+Good enough (modern_03 is just using an already-defined custom subclass, fine to leave). Now `exception-notes` (PEP 678).
+Tool #172: file_read
+
+Tool #173: file_read
+
+Tool #174: file_read
+No legacy form (new method). Let's add a rule for `.add_note(...)` calls.
+Tool #175: add_rule
+
+Tool #176: evaluate_rules
+
+Tool #177: file_read
+
+Tool #178: file_read
+
+Tool #179: compile_rules
+
+Tool #180: evaluate_rules
+
+Tool #181: run_rules
+Everything runs cleanly across the whole corpus. Let's do a final `compile_rules` check to confirm a clean bill of health.
+Tool #182: compile_rules
+All 72 rules compile cleanly. Here's a summary of what I did to bring the rule set up to date for Python 3.11.
+
+## Summary
+
+Python 3.11 introduces seven new idioms from the list that had no rules yet. I added rules for each, and verified the rest of the existing 61 rules still hold (no PEP in this release supersedes an existing idiom's modern form, and no grammar changes broke an existing rule).
+
+**New idioms added (PEPs 646, 655, 673, 675, 681, 654, 678):**
+
+- **variadic-generics (PEP 646)**: `typevartuple-declaration` (`TypeVarTuple(...)`), `variadic-generic-star-unpack` (the `*Ts`/`*Tuple[...]` star-unpack grammar change, in both type annotations (`splat_type`) and subscripts/expressions (`list_splat`)), and `typevartuple-unpack-call` (the back-compat `Unpack[Ts]` spelling). Added a legacy rule `numbered-generic-class-family` for the pre-646 workaround of defining `ArrayN(Generic[Axis1, ..., AxisN])` classes per rank.
+- **required-notrequired (PEP 655)**: `required-notrequired-qualifier` for `Required[X]`/`NotRequired[X]`. No legacy form (PEP replaces nothing syntactic; the old `total=` split belongs to typed-dict, not this idiom).
+- **self-type (PEP 673)**: `self-type-usage` for `Self` as a type annotation; legacy rule `self-type-bound-typevar-declaration` for the pre-673 `X = TypeVar("X", bound="Class")` workaround (the only robust, file-local syntactic signal available — self/cls parameter annotations alone proved either too broad, colliding with unrelated idioms like `Annotated`/`LiteralString` self-typed parameters, or required cross-statement name binding that ast-grep can't express).
+- **literal-string (PEP 675)**: `literal-string-usage` for `LiteralString` in annotations/TypeVar bounds. No legacy form.
+- **dataclass-transform (PEP 681)**: `dataclass-transform-decorator` for `@dataclass_transform(...)`. No legacy form.
+- **exception-groups (PEP 654)**: `except-star-clause` for `except*` (matched via a context/selector pattern since `except*` is the same `except_clause` node kind, distinguished only by an anonymous `*` token tree-sitter doesn't expose as a field), and `exception-group-usage` for instantiating/subclassing/`isinstance`-checking `ExceptionGroup`/`BaseExceptionGroup`. No legacy form (new syntax/builtins).
+- **exception-notes (PEP 678)**: `exception-add-note-call` for `exc.add_note(...)`. No legacy form.
+
+All new and existing rules were checked with `evaluate_rules`/`run_rules`/`compile_rules`; coverage is complete or near-complete for every idiom's modern/legacy examples, with only a few expected, benign cross-matches (e.g. idioms whose examples legitimately reuse another idiom's syntax, such as `Required[]` fields living inside a `TypedDict` class).All 72 rules compile cleanly. Here's a summary of what I did to bring the rule set up to date for Python 3.11.
+
+## Summary
+
+Python 3.11 introduces seven new idioms from the list that had no rules yet. I added rules for each, and verified the rest of the existing 61 rules still hold (no PEP in this release supersedes an existing idiom's modern form, and no grammar changes broke an existing rule).
+
+**New idioms added (PEPs 646, 655, 673, 675, 681, 654, 678):**
+
+- **variadic-generics (PEP 646)**: `typevartuple-declaration` (`TypeVarTuple(...)`), `variadic-generic-star-unpack` (the `*Ts`/`*Tuple[...]` star-unpack grammar change, in both type annotations (`splat_type`) and subscripts/expressions (`list_splat`)), and `typevartuple-unpack-call` (the back-compat `Unpack[Ts]` spelling). Added a legacy rule `numbered-generic-class-family` for the pre-646 workaround of defining `ArrayN(Generic[Axis1, ..., AxisN])` classes per rank.
+- **required-notrequired (PEP 655)**: `required-notrequired-qualifier` for `Required[X]`/`NotRequired[X]`. No legacy form (PEP replaces nothing syntactic; the old `total=` split belongs to typed-dict, not this idiom).
+- **self-type (PEP 673)**: `self-type-usage` for `Self` as a type annotation; legacy rule `self-type-bound-typevar-declaration` for the pre-673 `X = TypeVar("X", bound="Class")` workaround (the only robust, file-local syntactic signal available — self/cls parameter annotations alone proved either too broad, colliding with unrelated idioms like `Annotated`/`LiteralString` self-typed parameters, or required cross-statement name binding that ast-grep can't express).
+- **literal-string (PEP 675)**: `literal-string-usage` for `LiteralString` in annotations/TypeVar bounds. No legacy form.
+- **dataclass-transform (PEP 681)**: `dataclass-transform-decorator` for `@dataclass_transform(...)`. No legacy form.
+- **exception-groups (PEP 654)**: `except-star-clause` for `except*` (matched via a context/selector pattern since `except*` is the same `except_clause` node kind, distinguished only by an anonymous `*` token tree-sitter doesn't expose as a field), and `exception-group-usage` for instantiating/subclassing/`isinstance`-checking `ExceptionGroup`/`BaseExceptionGroup`. No legacy form (new syntax/builtins).
+- **exception-notes (PEP 678)**: `exception-add-note-call` for `exc.add_note(...)`. No legacy form.
+
+All new and existing rules were checked with `evaluate_rules`/`run_rules`/`compile_rules`; coverage is complete or near-complete for every idiom's modern/legacy examples, with only a few expected, benign cross-matches (e.g. idioms whose examples legitimately reuse another idiom's syntax, such as `Required[]` fields living inside a `TypedDict` class).
+
+usage {"inputTokens": 13158004, "outputTokens": 63815, "totalTokens": 13221819}

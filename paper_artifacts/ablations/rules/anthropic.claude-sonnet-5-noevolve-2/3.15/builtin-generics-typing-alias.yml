@@ -1,0 +1,15 @@
+id: builtin-generics-typing-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting the typing-module alias of a builtin/stdlib collection (typing.List[int] instead of list[int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: "^(typing\\.)?(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)\\b"
+    - kind: subscript
+      regex: "^(typing\\.)?(List|Dict|Set|FrozenSet|Tuple|Type|ChainMap|Counter|Deque|DefaultDict|OrderedDict|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)\\b"

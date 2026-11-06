@@ -1,0 +1,19 @@
+id: required-notrequired-type
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "Required[X] / NotRequired[X] used on an individual TypedDict item to mark it as required or potentially-missing, overriding the TypedDict's overall totality"
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(Required|NotRequired)$'
+    - kind: subscript
+      has:
+        field: value
+        kind: identifier
+        regex: '^(Required|NotRequired)$'

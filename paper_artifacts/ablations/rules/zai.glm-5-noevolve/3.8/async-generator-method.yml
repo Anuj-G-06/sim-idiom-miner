@@ -1,0 +1,13 @@
+id: async-generator-method
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Async generator (yield in async def)
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.txt]
+rule:
+  kind: function_definition
+  any:
+    - pattern: "async def $NAME($$$) { $$$ yield $$$ }"
+    - pattern: "async def $NAME($$$): $$$ yield $$$"

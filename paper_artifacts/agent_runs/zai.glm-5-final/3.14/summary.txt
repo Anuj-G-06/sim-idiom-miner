@@ -1,0 +1,197 @@
+model zai.glm-5, max_tokens None
+I'll start by reading the manifest and understanding the current state of the rules.
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: notebook
+Now let me read the What's New for Python 3.14 to understand what's new and check the PEPs for new idioms:
+Tool #4: file_read
+Let me read the PEPs for new idioms to understand them better:
+Tool #5: file_read
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+Let me explore the examples and check existing rules:
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+Now let me check tree-sitter parsing for template strings and except without parens:
+Tool #17: ast_grep
+
+Tool #18: ast_grep
+
+Tool #19: ast_grep
+
+Tool #20: ast_grep
+
+Tool #21: notebook
+
+Tool #22: run_rules
+
+Tool #23: run_rules
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+Now I need to:
+1. Update modern_from for type-param-defaults and type-is rules from "3.13" to "3.14" 
+2. Add a rule for template-strings (t-strings)
+3. Add a rule for except-without-parens (though tree-sitter may not parse it yet)
+
+Let me first check if the PEP 696 should really be 3.14 by checking its context:
+Tool #28: python_tool
+Let me check Python 3.13 documentation to verify:
+Tool #29: file_read
+I can see from the Python 3.13 What's New that PEP 696 and PEP 742 were introduced in Python 3.13. The existing rules correctly have `modern_from: "3.13"`. Now let me update the notebook and proceed:
+Tool #30: notebook
+Now let me add rules for the new idioms. First, template-strings:
+Tool #31: add_rule
+Now let me test this rule and also add support for single quotes:
+Tool #32: run_rules
+The rule works well. Now let me extend it to also match single quotes and uppercase T:
+Tool #33: modify_rule
+Now let me try creating a rule for except-without-parens. Since tree-sitter may not parse the new syntax, let me check:
+Tool #34: python_tool
+Good! The syntax parses. Now let me check what tree-sitter shows:
+Tool #35: ast_grep
+Tree-sitter shows it parses the new syntax. The except_clause has multiple `value` children. Let me create a rule:
+Tool #36: add_rule
+Let me fix the rule:
+Tool #37: add_rule
+
+Tool #38: ast_grep
+The problem is that tree-sitter for Python doesn't recognize `except A, B:` as a valid pattern standalone, but it does work within a try statement. Let me try a different approach - match the except_clause directly:
+Tool #39: add_rule
+
+Tool #40: run_rules
+Excellent! The rule works for modern examples. Now I need to ensure this rule doesn't accidentally match the legacy form (parenthesized exceptions). Let me check:
+Tool #41: run_rules
+Let me look at the legacy file to ensure we're not matching it:
+Tool #42: file_read
+
+Tool #43: run_rules
+The legacy file doesn't match (it has parentheses). Now let me compile all rules and evaluate:
+Tool #44: compile_rules
+All rules pass. Now let me evaluate the rules on the examples to make sure everything is working correctly:
+Tool #45: evaluate_rules
+The rules are working. Let me check the except-without-parens examples that didn't match:
+Tool #46: file_read
+
+Tool #47: file_read
+
+Tool #48: file_read
+I see - modern_02.py uses `except*` (exception groups), and modern_05.py has mixed parenthesized and unparenthesized forms. Let me update the rule to handle `except*` as well:
+Tool #49: modify_rule
+
+Tool #50: run_rules
+Excellent! Now all except-without-parens examples match. Let me compile and verify:
+Tool #51: compile_rules
+All rules compile successfully. Let me also check that modern_18 template-string example that didn't match:
+Tool #52: file_read
+I see - this is a raw template string with `rt` prefix. My regex doesn't match it because it requires `t` or `T` at the start. Let me update the rule:
+Tool #53: modify_rule
+
+Tool #54: run_rules
+Now let me compile again and do a final evaluation:
+Tool #55: compile_rules
+
+Tool #56: evaluate_rules
+
+Tool #57: evaluate_rules
+
+Tool #58: evaluate_rules
+
+Tool #59: evaluate_rules
+The results are good. The one except-without-parens example that doesn't match (modern_05.py) is the mixed form with `except (ValueError, TypeError), OSError:` which is actually rejected by the PEP. Let me verify:
+Tool #60: file_read
+Looking at PEP 758's "Rejected Ideas" section, mixed parenthesized and unparenthesized syntax was rejected. So this example is showing what is NOT allowed - it's not a valid modern example. That's fine.
+
+Let me check the type-param-defaults examples that didn't match - they appear to be using the new class syntax with default type params:
+Tool #61: file_read
+
+Tool #62: file_read
+Ah! modern_05.py contains intentionally invalid examples (showing what causes syntax errors), and modern_18.py uses the new PEP 695 class syntax with type param defaults. The current rules correctly don't match the invalid examples. Let me check if we need a rule for the new class syntax:
+
+The example in modern_18.py `class Foo[T = int]:` - this is using PEP 695's type parameter syntax with defaults. This is already handled by existing rules. Let me check if the type-param-class rule matches this:
+Tool #63: run_rules
+Excellent! The type-param-class rule already matches this. Everything is working well.
+
+Now let me update the notebook with final notes and provide a summary:
+Tool #64: notebook
+
+Tool #65: compile_rules
+## Summary
+
+I've successfully brought the rule set up to date for Python 3.14. Here's what was done:
+
+### New Rules Added (2 rules):
+
+1. **template-strings-literal** - Matches template string literals (t-strings) introduced by PEP 750
+   - Matches both `t"..."` and `T"..."` forms
+   - Also matches raw template strings `rt"..."` and `RT"..."`
+   - Set `modern_from: "3.14"`
+
+2. **except-without-parens** - Matches unparenthesized except clauses introduced by PEP 758
+   - Matches `except A, B:` and `except* A, B:` forms (comma-separated exception types without parentheses)
+   - Set `modern_from: "3.14"`
+
+### Existing Rules - No Changes Needed:
+
+- **type-param-defaults** (PEP 696) - The 3 existing rules already have correct `modern_from: "3.13"` since this feature was introduced in Python 3.13
+- **type-is-annotation** (PEP 742) - Already has correct `modern_from: "3.13"` since this feature was introduced in Python 3.13
+
+### No Rules Needed:
+
+- **deferred-annotations (PEP 649)** - This PEP changes how annotations are evaluated at runtime but doesn't introduce new syntax. The existing `type-hints` and `variable-annotations` rules cover all the syntax forms.
+
+### Rule Count:
+- Before: 82 rules
+- After: 84 rules## Summary
+
+I've successfully brought the rule set up to date for Python 3.14. Here's what was done:
+
+### New Rules Added (2 rules):
+
+1. **template-strings-literal** - Matches template string literals (t-strings) introduced by PEP 750
+   - Matches both `t"..."` and `T"..."` forms
+   - Also matches raw template strings `rt"..."` and `RT"..."`
+   - Set `modern_from: "3.14"`
+
+2. **except-without-parens** - Matches unparenthesized except clauses introduced by PEP 758
+   - Matches `except A, B:` and `except* A, B:` forms (comma-separated exception types without parentheses)
+   - Set `modern_from: "3.14"`
+
+### Existing Rules - No Changes Needed:
+
+- **type-param-defaults** (PEP 696) - The 3 existing rules already have correct `modern_from: "3.13"` since this feature was introduced in Python 3.13
+- **type-is-annotation** (PEP 742) - Already has correct `modern_from: "3.13"` since this feature was introduced in Python 3.13
+
+### No Rules Needed:
+
+- **deferred-annotations (PEP 649)** - This PEP changes how annotations are evaluated at runtime but doesn't introduce new syntax. The existing `type-hints` and `variable-annotations` rules cover all the syntax forms.
+
+### Rule Count:
+- Before: 82 rules
+- After: 84 rules
+
+usage {"inputTokens": 5542770, "outputTokens": 5807, "totalTokens": 5548577}

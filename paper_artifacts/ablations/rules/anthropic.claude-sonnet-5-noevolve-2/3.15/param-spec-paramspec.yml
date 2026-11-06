@@ -1,0 +1,24 @@
+id: param-spec-paramspec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "ParamSpec/Concatenate used to forward a callable's parameters (Callable[P, R], P.args/P.kwargs)"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: "^(typing\\.)?(ParamSpec|Concatenate)$"
+    - kind: generic_type
+      regex: "^(typing\\.)?Concatenate\\b"
+    - kind: attribute
+      all:
+        - has:
+            field: attribute
+            regex: "^(args|kwargs)$"
+        - has:
+            field: object
+            kind: identifier

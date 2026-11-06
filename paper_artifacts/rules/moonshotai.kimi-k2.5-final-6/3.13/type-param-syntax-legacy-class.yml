@@ -1,0 +1,15 @@
+id: type-param-syntax-legacy-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Legacy class with Generic[T] pattern (replaced by class ClassA[T])"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      pattern: Generic[$$T]

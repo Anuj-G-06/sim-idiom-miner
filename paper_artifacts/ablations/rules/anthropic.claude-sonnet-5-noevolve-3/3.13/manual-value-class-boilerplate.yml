@@ -1,0 +1,44 @@
+id: manual-value-class-boilerplate
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __repr__/__eq__/__init__ boilerplate for a simple value-holding class, replaced by @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: function_definition
+      has:
+        field: name
+        kind: identifier
+        regex: "^__eq__$"
+      inside:
+        stopBy: neighbor
+        has:
+          kind: function_definition
+          stopBy: neighbor
+          has:
+            field: name
+            kind: identifier
+            regex: "^__repr__$"
+    - kind: function_definition
+      has:
+        field: name
+        kind: identifier
+        regex: "^__repr__$"
+      inside:
+        stopBy: neighbor
+        has:
+          kind: function_definition
+          stopBy: neighbor
+          has:
+            field: name
+            kind: identifier
+            regex: "^__init__$"
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: "^namedtuple$"

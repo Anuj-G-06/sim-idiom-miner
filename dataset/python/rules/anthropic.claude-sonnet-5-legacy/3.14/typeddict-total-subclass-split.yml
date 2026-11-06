@@ -1,0 +1,26 @@
+id: typeddict-total-subclass-split
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "splitting required/not-required keys across a base TypedDict and a subclass with a different total=, the workaround Required[]/NotRequired[] replace"
+  modern_from: "3.8"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst, typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: superclasses
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            regex: '^total$'
+    - not:
+        has:
+          field: superclasses
+          has:
+            kind: identifier
+            regex: '^TypedDict$'
+            stopBy: end

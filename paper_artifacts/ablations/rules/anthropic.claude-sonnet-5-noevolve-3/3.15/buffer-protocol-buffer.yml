@@ -1,0 +1,16 @@
+id: buffer-protocol-buffer
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "typing.Buffer used as a type/isinstance check, or implementing the __buffer__/__release_buffer__ protocol methods"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: '^Buffer$'
+    - kind: function_definition
+      has:
+        field: name
+        regex: '^(__buffer__|__release_buffer__)$'

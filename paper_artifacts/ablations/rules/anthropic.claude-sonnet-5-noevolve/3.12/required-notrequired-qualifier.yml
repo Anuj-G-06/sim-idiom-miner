@@ -1,0 +1,17 @@
+id: required-notrequired-qualifier
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: "Required[T] / NotRequired[T] qualifiers on a TypedDict item"
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - all:
+        - any:
+            - kind: generic_type
+            - kind: subscript
+        - regex: "^(typing\\.)?(Required|NotRequired)\\["
+    - kind: string
+      regex: "(Required|NotRequired)\\["

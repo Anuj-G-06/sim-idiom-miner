@@ -1,0 +1,25 @@
+id: type-param-syntax-legacy-typealias
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Legacy type alias using TypeAlias annotation with explicit TypeVar (not new type statement)"
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  all:
+    - has:
+        kind: type
+        has:
+          any:
+            - kind: identifier
+              pattern: TypeAlias
+            - kind: generic_type
+              has:
+                kind: identifier
+                pattern: TypeAlias
+    - not:
+        precedes:
+          kind: type_alias_statement

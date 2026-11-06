@@ -1,0 +1,29 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "subscripting a builtin or stdlib collection type directly, e.g. list[int], dict[str, int], collections.deque[int], re.Pattern[str]"
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        kind: identifier
+        regex: '^(list|dict|set|frozenset|tuple|type)$'
+    - kind: subscript
+      has:
+        field: value
+        any:
+          - kind: identifier
+            regex: '^(list|dict|set|frozenset|tuple|type)$'
+          - kind: attribute
+            all:
+              - has:
+                  field: attribute
+                  regex: '^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$'
+              - not:
+                  has:
+                    field: object
+                    regex: '^typing$'

@@ -1,0 +1,20 @@
+id: typevar-default-kwarg
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: "TypeVar/ParamSpec/TypeVarTuple declared with a default=... keyword argument, giving the type parameter a default value used when none is specified at the use site"
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        regex: '(^|\.)(TypeVar|ParamSpec|TypeVarTuple)$'
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        has:
+          field: name
+          regex: '^default$'

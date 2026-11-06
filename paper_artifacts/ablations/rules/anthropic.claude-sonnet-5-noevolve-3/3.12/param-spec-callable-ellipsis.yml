@@ -1,0 +1,14 @@
+id: param-spec-callable-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[..., R] used to forward arbitrary arguments, before ParamSpec could preserve them"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: generic_type
+    - kind: subscript
+  regex: '^(typing\.)?Callable\[\s*\.\.\.'

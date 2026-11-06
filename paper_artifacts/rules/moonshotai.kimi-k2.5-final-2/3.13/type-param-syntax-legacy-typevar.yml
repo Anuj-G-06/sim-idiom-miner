@@ -1,0 +1,14 @@
+id: type-param-syntax-legacy-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "Legacy explicit TypeVar declaration replaced by new type parameter syntax"
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    pattern: TypeVar

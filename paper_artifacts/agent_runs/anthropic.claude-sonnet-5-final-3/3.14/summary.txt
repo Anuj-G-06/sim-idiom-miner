@@ -1,0 +1,192 @@
+model us.anthropic.claude-sonnet-5, max_tokens 128000
+
+Tool #1: file_read
+
+Tool #2: file_read
+
+Tool #3: file_read
+
+Tool #4: compile_rules
+
+Tool #5: evaluate_rules
+
+Tool #6: file_read
+
+Tool #7: file_read
+
+Tool #8: file_read
+
+Tool #9: file_read
+
+Tool #10: file_read
+
+Tool #11: file_read
+
+Tool #12: file_read
+
+Tool #13: file_read
+
+Tool #14: file_read
+
+Tool #15: file_read
+
+Tool #16: file_read
+
+Tool #17: file_read
+
+Tool #18: file_read
+
+Tool #19: file_read
+
+Tool #20: file_read
+
+Tool #21: file_read
+
+Tool #22: file_read
+
+Tool #23: python_tool
+
+Tool #24: file_read
+
+Tool #25: file_read
+
+Tool #26: file_read
+
+Tool #27: file_read
+
+Tool #28: file_read
+
+Tool #29: file_read
+
+Tool #30: file_read
+
+Tool #31: file_read
+
+Tool #32: file_read
+
+Tool #33: file_read
+
+Tool #34: file_read
+
+Tool #35: file_read
+
+Tool #36: python_tool
+
+Tool #37: python_tool
+
+Tool #38: python_tool
+
+Tool #39: ast_grep
+
+Tool #40: file_read
+
+Tool #41: ast_grep
+Now let's add the template-strings rule analogous to fstring-literal but matching `t`/`T`/`rt`/`tr` prefixes.
+Tool #42: ast_grep
+
+Tool #43: ast_grep
+
+Tool #44: ast_grep
+Good, that works. Now let's test the template-strings rule properly against the template-strings dir.
+Tool #45: ast_grep
+
+Tool #46: ast_grep
+
+Tool #47: ast_grep
+
+Tool #48: file_read
+
+Tool #49: file_read
+
+Tool #50: file_read
+Good, these all do contain `t"..."` and matched. Now let's add the rule officially.
+Tool #51: add_rule
+Now let's handle the except-without-parens idiom. Let's check tree-sitter parsing of the new unparenthesized except form, and the "mixed" form.
+Tool #52: ast_grep
+
+Tool #53: python_tool
+
+Tool #54: ast_grep
+
+Tool #55: ast_grep
+
+Tool #56: ast_grep
+
+Tool #57: ast_grep
+
+Tool #58: ast_grep
+
+Tool #59: python_tool
+
+Tool #60: ast_grep
+
+Tool #61: ast_grep
+
+Tool #62: file_read
+
+Tool #63: file_read
+
+Tool #64: file_read
+
+Tool #65: add_rule
+
+Tool #66: add_rule
+Now let's handle deferred-annotations. Let's check the `__annotate__` method shape and the `from __future__ import annotations` shape.
+Tool #67: ast_grep
+
+Tool #68: ast_grep
+
+Tool #69: ast_grep
+Matches modern_02 and modern_03 correctly, leaving modern_01/04 (plain forward-ref annotation demos) and legacy_01 (future import) unmatched by this rule, as expected. Now let's add both rules for deferred-annotations.
+Tool #70: add_rule
+
+Tool #71: add_rule
+Now let's compile and evaluate everything.
+Tool #72: compile_rules
+
+Tool #73: evaluate_rules
+
+Tool #74: evaluate_rules
+
+Tool #75: evaluate_rules
+All three new idioms are now well-covered. This matches expectations: template-strings 31/31, except-without-parens 5/5 modern + 1/1 legacy, deferred-annotations 2/4 modern (the other two are generic annotation demos with no distinctive new syntax) + 1/1 legacy. Let's do a final full run to make sure nothing else broke.
+Tool #76: evaluate_rules
+All good — the three new idioms for 3.14 are now fully covered, and no pre-existing rules regressed.
+Tool #77: compile_rules
+All 95 rules compile cleanly. Here's a summary of what I did for the Python 3.14 update.
+
+## Summary
+
+I checked which idioms' PEPs carry `Python-Version: 3.14` (i.e. actually introduced or finalized this release) and found exactly three: **PEP 649/749** (deferred-annotations), **PEP 750** (template-strings), and **PEP 758** (except-without-parens). All other idioms' PEPs predate 3.14, and none of the What's New 3.14 changes (e.g. `types.UnionType`/`typing.Union` unification) introduce a new syntactic form or retire an old one, so no changes were needed there. I added 6 new rules:
+
+**template-strings (PEP 750)** — purely additive feature (t-strings aren't a replacement for f-strings), so only a modern rule:
+- `template-string-literal`: matches `string` nodes whose `string_start` contains a `t`/`T` prefix (alone or combined with `r`), covering `t"..."`, `rt"..."`/`tr"..."`. `modern_from: "3.14"`, no legacy form.
+
+**except-without-parens (PEP 758)**:
+- `except-unparenthesized-types` (modern, `3.14`): `except_clause`/`except*` with a top-level `,` directly under the clause — the new bracket-free multi-exception syntax.
+- `except-parenthesized-types` (legacy, `modern_from: "3.0"`, `legacy_from: "3.14"`): `except_clause` whose `value` is a parenthesized `tuple` and has no top-level comma — the old required-parentheses form this release makes legacy (for the "multiple types" case; the `as`-clause form, which still requires parens, is unchanged so needed no new rule).
+
+**deferred-annotations (PEP 649/749)**:
+- `annotate-function-definition` (modern, `3.14`): a `def __annotate__(...)` method/function — the new lazy-annotation protocol's distinctive shape.
+- `future-annotations-import` (legacy, `modern_from: "3.7"`, `legacy_from: "3.14"`): `from __future__ import annotations` (PEP 563), now superseded as the way to defer annotation evaluation.
+
+I verified each with `ast-grep --debug-query=cst` to confirm tree-sitter parses the new grammar (no `ERROR` nodes) before writing the matchers, then used `evaluate_rules` to confirm each new rule matches its idiom's modern/legacy examples and nothing unrelated. A few example files (plain forward-reference annotations with no distinguishing syntax, e.g. `deferred-annotations/modern_01.py`/`modern_04.py`) intentionally remain unmatched, since they share the ordinary annotation shape already covered by `type-hints` rather than a shape unique to PEP 649. `compile_rules` confirms all 95 rules (89 existing + 6 new) are valid.All 95 rules compile cleanly. Here's a summary of what I did for the Python 3.14 update.
+
+## Summary
+
+I checked which idioms' PEPs carry `Python-Version: 3.14` (i.e. actually introduced or finalized this release) and found exactly three: **PEP 649/749** (deferred-annotations), **PEP 750** (template-strings), and **PEP 758** (except-without-parens). All other idioms' PEPs predate 3.14, and none of the What's New 3.14 changes (e.g. `types.UnionType`/`typing.Union` unification) introduce a new syntactic form or retire an old one, so no changes were needed there. I added 6 new rules:
+
+**template-strings (PEP 750)** — purely additive feature (t-strings aren't a replacement for f-strings), so only a modern rule:
+- `template-string-literal`: matches `string` nodes whose `string_start` contains a `t`/`T` prefix (alone or combined with `r`), covering `t"..."`, `rt"..."`/`tr"..."`. `modern_from: "3.14"`, no legacy form.
+
+**except-without-parens (PEP 758)**:
+- `except-unparenthesized-types` (modern, `3.14`): `except_clause`/`except*` with a top-level `,` directly under the clause — the new bracket-free multi-exception syntax.
+- `except-parenthesized-types` (legacy, `modern_from: "3.0"`, `legacy_from: "3.14"`): `except_clause` whose `value` is a parenthesized `tuple` and has no top-level comma — the old required-parentheses form this release makes legacy (for the "multiple types" case; the `as`-clause form, which still requires parens, is unchanged so needed no new rule).
+
+**deferred-annotations (PEP 649/749)**:
+- `annotate-function-definition` (modern, `3.14`): a `def __annotate__(...)` method/function — the new lazy-annotation protocol's distinctive shape.
+- `future-annotations-import` (legacy, `modern_from: "3.7"`, `legacy_from: "3.14"`): `from __future__ import annotations` (PEP 563), now superseded as the way to defer annotation evaluation.
+
+I verified each with `ast-grep --debug-query=cst` to confirm tree-sitter parses the new grammar (no `ERROR` nodes) before writing the matchers, then used `evaluate_rules` to confirm each new rule matches its idiom's modern/legacy examples and nothing unrelated. A few example files (plain forward-reference annotations with no distinguishing syntax, e.g. `deferred-annotations/modern_01.py`/`modern_04.py`) intentionally remain unmatched, since they share the ordinary annotation shape already covered by `type-hints` rather than a shape unique to PEP 649. `compile_rules` confirms all 95 rules (89 existing + 6 new) are valid.
+
+usage {"inputTokens": 6388364, "outputTokens": 25924, "totalTokens": 6414288}

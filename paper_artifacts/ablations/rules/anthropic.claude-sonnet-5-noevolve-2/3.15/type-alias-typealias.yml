@@ -1,0 +1,19 @@
+id: type-alias-typealias
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "explicit 'x: TypeAlias = ...' annotation (or erroneous 'x = TypeAlias[...]') marking a variable as a type alias"
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        field: type
+        regex: "^(typing\\.)?TypeAlias\\b"
+    - kind: assignment
+      has:
+        field: right
+        regex: "^(typing\\.)?TypeAlias\\b"

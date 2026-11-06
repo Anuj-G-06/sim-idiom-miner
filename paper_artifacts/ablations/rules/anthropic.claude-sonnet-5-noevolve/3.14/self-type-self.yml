@@ -1,0 +1,20 @@
+id: self-type-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "Self used as an annotation to refer to the enclosing class"
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: ^Self$
+      inside:
+        kind: type
+    - kind: attribute
+      has:
+        field: attribute
+        regex: ^Self$
+      inside:
+        kind: type

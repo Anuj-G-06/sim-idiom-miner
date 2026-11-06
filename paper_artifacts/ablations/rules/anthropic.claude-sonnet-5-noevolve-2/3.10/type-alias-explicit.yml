@@ -1,0 +1,22 @@
+id: type-alias-explicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: "Explicit `name: TypeAlias = value` annotation marking a module-level assignment as a type alias"
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  any:
+    - kind: assignment
+      has:
+        field: type
+        regex: '^TypeAlias$'
+    - kind: generic_type
+      has:
+        pattern: $N
+        regex: '^TypeAlias$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^TypeAlias$'

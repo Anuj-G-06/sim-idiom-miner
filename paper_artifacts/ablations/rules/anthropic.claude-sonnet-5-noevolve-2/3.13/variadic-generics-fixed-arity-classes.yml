@@ -1,0 +1,23 @@
+id: variadic-generics-fixed-arity-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "defining a separate Generic[T1], Generic[T1, T2], ... class per arity because a variadic type variable wasn't available, replaced by TypeVarTuple"
+  modern_from: "3.0"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: '^TypeVar$'
+    - kind: class_definition
+      has:
+        field: superclasses
+        has:
+          kind: subscript
+          has:
+            field: value
+            regex: '^Generic$'

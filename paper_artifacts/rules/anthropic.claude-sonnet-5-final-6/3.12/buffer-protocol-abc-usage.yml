@@ -1,0 +1,26 @@
+id: buffer-protocol-abc-usage
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: "using collections.abc.Buffer as a type annotation or in isinstance/issubclass checks to represent an object supporting the buffer protocol"
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: type
+      has:
+        kind: identifier
+        regex: "^Buffer$"
+    - kind: identifier
+      regex: "^Buffer$"
+      inside:
+        kind: argument_list
+        stopBy: end
+        inside:
+          kind: call
+          has:
+            field: function
+            regex: "^(isinstance|issubclass)$"
+    - kind: attribute
+      regex: "\\.Buffer$"

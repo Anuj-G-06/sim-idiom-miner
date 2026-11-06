@@ -1,0 +1,14 @@
+id: sentinel-modern
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: "sentinel() call"
+  modern_from: "3.10"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: '^sentinel$'

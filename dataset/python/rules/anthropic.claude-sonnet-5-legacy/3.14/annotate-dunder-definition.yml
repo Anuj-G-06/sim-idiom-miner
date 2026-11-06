@@ -1,0 +1,13 @@
+id: annotate-dunder-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "a user-defined __annotate__(format) method, the mechanism PEP 649 adds for lazily computing an object's annotations dict"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: '^__annotate__$'

@@ -1,0 +1,16 @@
+id: type-var-creation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TypeVar creation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    has:
+      field: function
+      regex: "^TypeVar$"

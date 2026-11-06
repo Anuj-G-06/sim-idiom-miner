@@ -1,0 +1,19 @@
+id: typing-module-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: "Subscripting typing's duplicated generic aliases (typing.List, typing.Dict, typing.Set, typing.FrozenSet, typing.Tuple, typing.Type, typing.DefaultDict) instead of the builtin/collections class itself"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      has:
+        pattern: $N
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict)$'
+    - kind: subscript
+      has:
+        field: value
+        regex: '^(List|Dict|Set|FrozenSet|Tuple|Type|DefaultDict)$'

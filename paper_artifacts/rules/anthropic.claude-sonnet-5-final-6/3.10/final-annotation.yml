@@ -1,0 +1,21 @@
+id: final-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "variable or attribute annotated with typing.Final (optionally 'Final[T]') to declare it must not be reassigned"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: assignment
+  has:
+    field: type
+    kind: type
+    has:
+      any:
+        - kind: identifier
+          regex: "^Final$"
+        - kind: generic_type
+          has:
+            kind: identifier
+            regex: "^Final$"

@@ -1,0 +1,15 @@
+id: fstring-percent-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "%-style string formatting with the % operator"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.txt]
+rule:
+  all:
+    - pattern: $X % $Y
+    - has:
+        field: left
+        kind: string

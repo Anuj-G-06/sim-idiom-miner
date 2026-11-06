@@ -1,0 +1,16 @@
+id: dict-union-dict-constructor
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) used to merge mappings"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  all:
+    - kind: call
+    - has: {field: function, kind: identifier, regex: "^dict$"}
+    - has:
+        field: arguments
+        has: {stopBy: end, kind: dictionary_splat}

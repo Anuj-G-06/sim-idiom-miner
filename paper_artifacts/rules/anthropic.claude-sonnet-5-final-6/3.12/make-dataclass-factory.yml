@@ -1,0 +1,13 @@
+id: make-dataclass-factory
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "dataclasses.make_dataclass(...) call dynamically creating a data class"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: "(^|\\.)make_dataclass$"
