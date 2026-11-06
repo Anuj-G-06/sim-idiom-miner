@@ -388,6 +388,50 @@ author-relative inputs.
 - E10. **For a design that passes:** scores of unknown commits by year, and the share of AI among
   2025 and 2026 Python commits, weighted by the run 2 design weights, with intervals.
 
+### Result, 5 November 2026: design A passes, design B fails
+
+The pre-registered test ran once, on the analysis window, with seed 0.
+
+- **Design A passes every check.**
+  - Held-out repositories: AUC 0.936 (95% interval 0.915 to 0.954).
+  - Claude Code held out: 0.918. Copilot held out: 0.843.
+  - Later quarters: 0.894 at the lowest cutoff.
+  - Brier score: 0.097, against 0.250 for the base rate.
+  - Pairs matched on repository, quarter and size, which is not a pass condition: 0.829.
+- **Design B fails.** Its held-out AUC is 0.784, but with Claude Code held out it reaches 0.698
+  and with Copilot 0.682, both under the 0.70 bar. Its matched pairs reach 0.565. Design B is not
+  used.
+
+### Amendment, 5 November 2026, after the test: filling in unknown commits with design A
+
+The plan above gave no population share from design A, because its scores are calibrated at even
+odds rather than at the real mix. This amendment was written after the verdict was known, so
+everything it produces is exploratory.
+
+**The estimate.**
+
+- Every unknown commit from 2020 on gets design A's score, and counts as flagged at 0.5 or above.
+- Design A's out-of-fold scores give its catch rate (89.4%) and its false-alarm rate on human-era
+  commits (14.1%).
+- The flagged share in each quarter is corrected for both errors with the Rogan–Gladen estimator:
+  AI share = (flagged − false alarms) / (catch rate − false alarms), clipped to 0 to 1.
+- Thresholds 0.3 and 0.7 are shown as an ablation. They agree to within a few points.
+
+**Drift.** Within the human-era baseline, design A's false alarms rise from 12.2% (2020 H1) to
+14.2% and then 16.0% (2021 H1), about 3.8 points a year. After mid-2021 no commit is known to be
+human, so the rate cannot be measured there. Every estimate is therefore a band between two
+settings:
+
+- **Upper:** false alarms held at the 2020–21 level.
+- **Lower:** false alarms following a straight line through the three half-years, weighted by
+  their commit counts.
+
+Under the lower setting the AI share of unknown commits is near zero until mid-2024, then 3.5% in
+2024 H2 and 6.0% in 2025 H1. Including declared AI, the band for 2026 Q3 is 82% to 87% of Python commits.
+
+**What it is not, yet.** The counts are the sampled commits of the pilot and run 2, unweighted.
+The design-weighted share with intervals that E10 describes has not been run.
+
 ## How results are shown
 
 **Every figure that covers time after 2021-06-29 comes in three views:**
@@ -406,6 +450,10 @@ The lower-bound caveat sits next to every AI number.
   `repos.jsonl`.
 - **`sim_miner/corpus/authorship.py`** reads both tables and `repo_commits.jsonl`, and gives each
   commit its label. Mining itself never classifies.
+- **`sim_miner/authorship/`** holds tier 3: the inputs and masking (`features.py`), the
+  deduplicated dataset (`dataset.py`), frequency discovery (`discover.py`), the test's metrics
+  (`score.py`) and the experiments (`experiments.py`). `sim_miner/scripts/authorship_experiments.py`
+  runs them in stages, and `notebooks/authorship_fill.ipynb` shows the fill.
 
 `measure` runs the first two on every repository. Neither reads file contents, so a clone made
 without them (`--filter=blob:none`) is enough, and the pilot can be labelled without being
