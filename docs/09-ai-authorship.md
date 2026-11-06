@@ -95,6 +95,54 @@ The same check found three names the loose rule had been catching, now listed ex
 - `Copilot Autofix powered by AI`, GitHub's code-scanning fixer;
 - `Gemini 2.5 Pro` and `Gemini 2.5 Flash`, from Robbes et al. Table 1.
 
+**Amended on 5 November 2026, after frequency discovery (E9) and before any model was trained.**
+Discovery over the pilot and run 2 listed 861 identities and trailer lines that recur in three or
+more repositories, first appear after 29 June 2021, and that the catalogue missed. Most belong to
+people who contribute to many projects. An entry joined only when the identity itself names an AI
+coding product or vendor.
+
+- **E-mails:**
+  - `noreply@openai.com`, the Codex CLI (37 repositories, 1,538 commits);
+  - `noreply@moonshot.cn` (Kimi Code);
+  - `noreply@commandcode.ai` (Command Code);
+  - `noreply@codebuff.com` (Codebuff);
+  - `omx@oh-my-codex.dev` (oh-my-codex);
+  - `github@multica.ai` (Multica);
+  - `noreply@paperclip.ing` (Paperclip);
+  - `yesreply@happy.engineering` (Happy, a client for Claude Code and Codex).
+- **Accounts:**
+  - `coderabbitai`, the account's real login, where Robbes et al. list `coderabbit`;
+  - `greptile-apps`, `codeflash-ai`, `ellipsis-dev` and `cubic-dev-ai`.
+- **Lines:** `Assisted-by: OpenAI Codex` and `Assisted-by: Claude`.
+- **A new bot:** `autofix-ci` joins the rule-based fixers. It applies formatters such as ruff and
+  pyupgrade, which modernise idioms, so its commits are not a person's.
+
+**Seen and not added:**
+
+- **A structured trailer template** (`Confidence:`, `Scope-risk:`, `Directive:`, `Tested:`), in
+  12 repositories with 4,375 of its commits in one. It travels with agent commits, but no tool
+  documents it as its mark.
+- **Identities that could be a person or a company account** without naming a coding tool, for
+  example `Aiden <aiden@weco.ai>`, `Isaac <no-reply@databricks.com>` and
+  `PR Bot <pr-bot@minimaxi.com>`.
+
+The full list is `data/processed/authorship/discover.csv`.
+
+**Amended on 5 November 2026, after reading the most frequent unknown commits.**
+
+- **GitHub logins are now read.** A GitHub noreply address, `ID+login@users.noreply.github.com`,
+  carries the account's login, and the matcher did not read it. So
+  `Devin AI <…+devin-ai-integration[bot]@users.noreply.github.com>` stayed unknown on about 1,900
+  commits, and `Copilot App <…+Copilot@…>` on 70.
+- **Matching uses an explicit list of the tools' own logins** (`github_logins`). It does not use the
+  name list, because logins are unique and display names are not: a person whose login is `claude`
+  is not a mark.
+- **Order:** the e-mail is checked first, then the login, then the display name, so the most specific
+  evidence is recorded.
+- **Discovery now judges every spelling of an identity on its own.** It used to decide by the first
+  spelling it met, so the caught `devin-ai-integration[bot]` hid the missed `Devin AI` at the same
+  address.
+
 **Where a mark can be:**
 
 - **A `Co-authored-by:` trailer** whose name or email is in the catalogue, for example
@@ -172,6 +220,218 @@ not.
 - the floor is `declared_ai`;
 - the ceiling is `declared_ai` plus `unknown`.
 
+### Amendment, 5 November 2026: a score for unknown commits
+
+Decided after the pilot distribution (`notebooks/pilot_authorship.ipynb`) and before any model
+is trained. Everything below, including the pass bar, is fixed now. A change needs another dated
+amendment.
+
+**What it gives.** Every `unknown` Python commit gets a score from 0 to 1, the calibrated chance
+it was AI-written, with a 95% interval.
+
+- `declared_ai` stays 1 and `human_era` stays 0. Bots are left out.
+- The score is never cut into labels, and results use it only as corrected shares.
+- Calibrated means a score of 0.3 is right about 30% of the time. Most unknown commits will sit
+  near the base rate, not at 0.5. A commit is "unsure" when its interval contains 0.5.
+
+**Two designs, trained and tested the same way.** The known commits come from different years:
+known human before mid-2021, known AI from 2025. Human commits also grew over those years
+(Horikawa et al., Finding #3), so a model trained on one against the other may learn the year
+rather than the author. Both designs are built, and the test below decides between them.
+
+- **A, known against known:** `declared_ai` against `human_era`.
+- **B, same period:** `declared_ai` against the `unknown` commits of the same repositories and
+  quarters, from 2025 on. This is positive-unlabelled learning (Elkan & Noto, KDD 2008): the
+  chance of AI is the chance of being marked, divided by the share of AI commits that carry a
+  mark, which is estimated on held-out marked commits.
+  - It assumes marked AI commits look like unmarked ones.
+  - The per-agent results show whether that holds.
+
+**Inputs.** Every mark is removed from the message before any input is computed: trailers, tool
+lines, branch names and agent account names. Horikawa et al. show that marks left in the text
+inflate results.
+
+- **Message:** characters, words, lines, bullet lines, Markdown headers, code fences, a
+  conventional-commit prefix, section words ("Summary", "Changes", "Test plan").
+- **Change:** files changed, added and deleted; lines added and deleted; lines per file; the
+  `.py` share of files; test files touched; binary files.
+- **Timing:** minutes since the same author's previous commit in the repository (capped at a
+  day), and lines added per minute.
+- **Relative to the author:** each message and change input divided by the same author's median
+  over their earlier commits in that repository.
+- **No context inputs.** A first draft used the author's and the repository's nearby
+  declared-AI shares, and whether the repository had an agent config file. They were dropped the
+  same day, before any training.
+  - They measure whether people sign their AI commits, not whether they use AI. An author who
+    always signs probably wrote their unsigned commits by hand, yet these inputs would push those
+    commits toward AI.
+  - That breaks design B's assumption that marking does not depend on the commit.
+  - Exposure belongs in the repository comparison, not inside the score.
+- **Never used:**
+  - code content, or embeddings of code: they would let idiom use feed the score;
+  - the commit's date, which is the confound;
+  - the repository's identity.
+- **A text embedding of the masked message** is allowed only as a challenger. It is used only if
+  it beats the hand-made inputs on both held-out repositories and held-out agents.
+
+**Model.** Gradient-boosted trees (scikit-learn's `HistGradientBoostingClassifier`) with balanced
+class weights, calibrated by isotonic regression on held-out folds. The interval comes from 200
+models, each trained on a resample of whole repositories.
+
+**Test.**
+
+- Five folds split by repository.
+- Leave one agent out, for every agent with at least 20 commits in at least 2 repositories.
+- Train on earlier quarters and test on later ones, from 2025 Q2 to 2026 Q3.
+- Pairs matched on repository, quarter and size.
+- Reported: ROC AUC, PR-AUC, precision and recall at the observed share, the Brier score and a
+  calibration curve. All come with 95% intervals from resampling repositories.
+- In design B the negatives are unknown commits, which include unmarked AI. Its measured AUC is
+  therefore a lower bound on the true one.
+
+**Pass bar.** A design's scores are used only if all of these hold:
+
+- AUC at least 0.75 on held-out repositories;
+- AUC at least 0.70 for Claude Code and for Copilot when each is left out of training;
+- AUC at least 0.70 on later quarters;
+- a Brier score better than always predicting the base rate.
+
+If both designs pass, B is used, because it does not compare different years. If neither passes,
+there is no tier 3 score, and AI-era figures stay the range above.
+
+**Scope.** Scores count only for commits from 2025 on, where marked AI commits exist to test
+against. Commits from mid-2021 to 2024 get a score in the table, flagged as outside the tested
+period, and no result uses it.
+
+### Data, deduplication, weights and the experiments (fixed 5 November 2026, before training)
+
+**Data.**
+
+- The pilot's 187 repositories (pins of 21 October).
+- The run 2 draw's 1,325 repositories (pins of 5 November), which have no repository in common
+  with the pilot.
+- Every non-merge commit reachable from each pin, with its line counts.
+
+**Deduplication, in this order, each step counted:**
+
+1. A repository in both samples is kept once, from the pilot.
+2. A commit id found in more than one repository, as forks and mirrors share history, is kept in
+   the first repository in alphabetical order.
+3. Commits with the same author e-mail, author time to the second and subject are one change,
+   rebased or cherry-picked under a new id, and are kept once.
+4. Bots are left out of training and of every share.
+
+**Weights.**
+
+- **In training**, so that no repository, agent or class dominates:
+  - each class gets equal total weight;
+  - within a class, each repository gets equal weight;
+  - within declared AI, each agent gets equal weight before the repositories are balanced.
+- **In the test**, metrics are weighted the same way, so one large repository cannot carry a
+  result.
+- **For population figures**, each run 2 repository is weighted by 1 over its chance of being
+  drawn (`p_selection`). The pilot was not a random draw, so it feeds training and testing but no
+  population figure.
+
+**The pre-registered test** is the one above, run on both designs. Its pass bar decides whether
+any score is used. The model's settings are fixed and not tuned (300 trees, learning rate 0.06, 31
+leaves per tree, L2 penalty 1.0), so no setting is chosen on the test data.
+
+**Four details, fixed before training:**
+
+- **Design A's negatives:** at most 300 human-era commits per repository, drawn at random
+  (seed 0). Every repository already carries equal weight, so further commits from the same
+  repository add little, and the full set would make each fit many times slower. Design B uses
+  all its commits.
+- **Calibration:**
+  - Design A is calibrated with its training weights, so its classes count equally. Its 0.5
+    then means even odds, which is the "unsure" point.
+  - Design B is calibrated with every commit counted once, because the positive-unlabelled
+    correction needs the chance of being marked as it occurs.
+- **The 95% interval per commit** comes from the 200 repository-resampled refits. The calibration
+  map, and for design B the share of AI commits that carry a mark, are held fixed across the
+  refits, so the interval shows how much the model itself varies. Calibrating each refit inside
+  its own folds would take about 1,200 more fits.
+- **The later-quarter bar** applies at each cutoff (2025 Q3, 2025 Q4, 2026 Q1, 2026 Q2) whose
+  test part holds at least 200 marked commits. Every such cutoff must reach an AUC of 0.70. Test
+  repositories are always ones the model did not train on.
+
+**Amended on 5 November 2026, before any model was trained on the final data: the analysis window.**
+Only commits from 1 January 2020 to the pins are analysed: 1,170,192 Python commits in 1,450
+repositories. Mining still keeps all history, because each author's earlier commits feed the
+author-relative inputs.
+
+- **The human-era baseline is the 18 months from 1 January 2020 to 28 June 2021:** 185,369 commits
+  in 745 repositories.
+- **Design A's negatives come from those 18 months.** This also narrows the gap in years that design
+  A could learn instead of authorship.
+- **E2 and E3 run inside the window.** E10's shares were already from 2025 on.
+
+**Exploratory experiments**, reported as such, which cannot change the pass or fail:
+
+- E1. **What deduplication removed**, and the label counts per sample.
+- E2. **How the inputs drift by year** within human-era commits, which measures how much of
+  design A could be learning the year.
+- E3. **Design A scores on human-era commits by year.** All of them are human, so any rise with
+  the year is drift.
+- E4. **Feature families removed one at a time**, and the three-input baseline of Horikawa et al.
+  (message words, changed lines, changed files).
+- E5. **Weighting:** none, classes only, classes and repositories, and classes, repositories and
+  agents, compared on the same held-out repositories.
+- E6. **A text challenger:** TF-IDF of the masked message with logistic regression, under the same
+  test.
+- E7. **Pairs matched on repository, quarter and size.**
+- E8. **The human-era cutoff moved to 2022-11-30** for design A's negatives.
+- E9. **Frequency discovery of marks across both samples** (identities and trailer lines in three
+  or more repositories that the catalogue misses). Confirmed entries join by dated amendment
+  before any model is trained.
+- E10. **For a design that passes:** scores of unknown commits by year, and the share of AI among
+  2025 and 2026 Python commits, weighted by the run 2 design weights, with intervals.
+
+### Result, 5 November 2026: design A passes, design B fails
+
+The pre-registered test ran once, on the analysis window, with seed 0.
+
+- **Design A passes every check.**
+  - Held-out repositories: AUC 0.936 (95% interval 0.915 to 0.954).
+  - Claude Code held out: 0.918. Copilot held out: 0.843.
+  - Later quarters: 0.894 at the lowest cutoff.
+  - Brier score: 0.097, against 0.250 for the base rate.
+  - Pairs matched on repository, quarter and size, which is not a pass condition: 0.829.
+- **Design B fails.** Its held-out AUC is 0.784, but with Claude Code held out it reaches 0.698
+  and with Copilot 0.682, both under the 0.70 bar. Its matched pairs reach 0.565. Design B is not
+  used.
+
+### Amendment, 5 November 2026, after the test: filling in unknown commits with design A
+
+The plan above gave no population share from design A, because its scores are calibrated at even
+odds rather than at the real mix. This amendment was written after the verdict was known, so
+everything it produces is exploratory.
+
+**The estimate.**
+
+- Every unknown commit from 2020 on gets design A's score, and counts as flagged at 0.5 or above.
+- Design A's out-of-fold scores give its catch rate (89.4%) and its false-alarm rate on human-era
+  commits (14.1%).
+- The flagged share in each quarter is corrected for both errors with the Rogan–Gladen estimator:
+  AI share = (flagged − false alarms) / (catch rate − false alarms), clipped to 0 to 1.
+- Thresholds 0.3 and 0.7 are shown as an ablation. They agree to within a few points.
+
+**Drift.** Within the human-era baseline, design A's false alarms rise from 12.2% (2020 H1) to
+14.2% and then 16.0% (2021 H1), about 3.8 points a year. After mid-2021 no commit is known to be
+human, so the rate cannot be measured there. Every estimate is therefore a band between two
+settings:
+
+- **Upper:** false alarms held at the 2020–21 level.
+- **Lower:** false alarms following a straight line through the three half-years, weighted by
+  their commit counts.
+
+Under the lower setting the AI share of unknown commits is near zero until mid-2024, then 3.5% in
+2024 H2 and 6.0% in 2025 H1. Including declared AI, the band for 2026 Q3 is 82% to 87% of Python commits.
+
+**What it is not, yet.** The counts are the sampled commits of the pilot and run 2, unweighted.
+The design-weighted share with intervals that E10 describes has not been run.
+
 ## How results are shown
 
 **Every figure that covers time after 2021-06-29 comes in three views:**
@@ -190,6 +450,10 @@ The lower-bound caveat sits next to every AI number.
   `repos.jsonl`.
 - **`sim_miner/corpus/authorship.py`** reads both tables and `repo_commits.jsonl`, and gives each
   commit its label. Mining itself never classifies.
+- **`sim_miner/authorship/`** holds tier 3: the inputs and masking (`features.py`), the
+  deduplicated dataset (`dataset.py`), frequency discovery (`discover.py`), the test's metrics
+  (`score.py`) and the experiments (`experiments.py`). `sim_miner/scripts/authorship_experiments.py`
+  runs them in stages, and `notebooks/authorship_fill.ipynb` shows the fill.
 
 `measure` runs the first two on every repository. Neither reads file contents, so a clone made
 without them (`--filter=blob:none`) is enough, and the pilot can be labelled without being
