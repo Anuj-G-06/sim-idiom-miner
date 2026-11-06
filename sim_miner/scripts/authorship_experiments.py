@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from ..authorship import experiments as ex
-from ..authorship.dataset import build, load, save_report
+from ..authorship.dataset import build_streaming, load_repos, repo_frames, save_report
 from ..authorship.discover import recurring_marks
 from ..corpus.authorship import load_params
 
@@ -38,33 +38,26 @@ def _log(msg: str) -> None:
 
 def stage_build(args) -> None:
     P = load_params()
-    commits, churn, repos = load(_samples(args.sample))
-    _log(f"loaded {len(commits):,} commits, {len(churn):,} line counts, {len(repos):,} repositories")
-    # docs/09, deduplication step 1: a repository in both samples is kept once, from the first sample given
-    first = repos.drop_duplicates("full_name", keep="first")
-    report_repos = {"repositories": len(repos), "repositories_in_two_samples": len(repos) - len(first)}
-    keep = set(zip(first["full_name"], first["sample"]))
-    commits = commits[[(n, s) in keep for n, s in zip(commits["full_name"], commits["sample"])]]
-    df, report = build(commits, churn, P)
-    report = {**report_repos, **report}
+    samples = _samples(args.sample)
+    # one repository at a time: the full corpus with its messages does not fit in memory at once
+    df, report = build_streaming(samples, P)
+    repos = load_repos(samples)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    cols = [c for c in df.columns if c not in ("message", "coauthors", "py_paths")]
-    df[cols].to_parquet(out / "dataset.parquet", index=False)
-    first.to_parquet(out / "repos.parquet", index=False)
+    df.to_parquet(out / "dataset.parquet", index=False)
+    repos.to_parquet(out / "repos.parquet", index=False)
     save_report(report, out / "build_report.json")
     _log(f"dataset: {len(df):,} rows; {report}")
 
 
 def stage_discover(args) -> None:
     P = load_params()
-    commits, _, _ = load(_samples(args.sample))
-    commits = commits[commits["changes_py"].astype(bool)]
-    found = recurring_marks(commits, P, min_repos=3)
+    frames = (c[c["changes_py"].astype(bool)] for _, _, c in repo_frames(_samples(args.sample)))
+    found = recurring_marks(frames, P, min_repos=3)
     Path(args.out).mkdir(parents=True, exist_ok=True)
     found.to_csv(Path(args.out) / "discover.csv", index=False)
     _log(f"{len(found)} recurring identities and lines the catalogue misses")
-    print(found.head(60).to_string(index=False))
+    print(found.head(80).to_string(index=False))
 
 
 def stage_run(args) -> None:

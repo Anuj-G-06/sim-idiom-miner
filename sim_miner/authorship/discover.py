@@ -34,10 +34,19 @@ def _key(name: str, email: str) -> str:
     return (m.group(1) + "@github") if m else e
 
 
-def recurring_marks(commits: pd.DataFrame, P: dict, min_repos: int = 3, since: float = SINCE) -> pd.DataFrame:
+COLUMNS = ["full_name", "author_timestamp", "author_name", "author_email", "coauthors", "message"]
+
+
+def _rows(commits):
+    """Rows of one frame, or of each frame in turn, so a corpus can be read a repository at a time."""
+    for frame in [commits] if isinstance(commits, pd.DataFrame) else commits:
+        yield from frame[COLUMNS].itertuples(index=False)
+
+
+def recurring_marks(commits, P: dict, min_repos: int = 3, since: float = SINCE) -> pd.DataFrame:
+    """`commits` is a frame, or an iterable of frames (one per repository)."""
     stats: dict = defaultdict(lambda: {"repos": set(), "commits": 0, "first": None, "example": None})
-    for row in commits[["full_name", "author_timestamp", "author_name", "author_email", "coauthors",
-                        "message"]].itertuples(index=False):
+    for row in _rows(commits):
         # one entry per (kind, key) per commit, however many lines repeat it
         seen: dict = {}
         for co in row.coauthors if isinstance(row.coauthors, (list, tuple)) else []:
@@ -56,7 +65,6 @@ def recurring_marks(commits: pd.DataFrame, P: dict, min_repos: int = 3, since: f
             s["repos"].add(row.full_name)
             s["commits"] += 1
             s["first"] = row.author_timestamp if s["first"] is None else min(s["first"], row.author_timestamp)
-    # one count per commit and key, however many times the commit repeats it
     out = []
     for (kind, key), s in stats.items():
         if len(s["repos"]) < min_repos or s["first"] < since:

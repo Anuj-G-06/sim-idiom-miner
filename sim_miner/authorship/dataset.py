@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from ..corpus.authorship import label
-from .features import add_relative, add_timing, dedupe, mask_message, message_features, RELATIVE_OF
+from .features import FAMILIES, RELATIVE_OF, add_relative, add_timing, dedupe, mask_message, message_features
 
 # The agent each catalogue entry names. Every entry must be here (tests check it), so no mark is
 # silently filed under "Other".
@@ -76,8 +76,104 @@ def load(samples: dict[str, Path]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataF
             pd.concat(repos, ignore_index=True))
 
 
+# The masked message is kept for the text challenger (E6), cut to this length to bound memory; every
+# message input is computed before the cut.
+MASKED_CHARS = 4000
+FEATURE_COLUMNS = [c for fam in FAMILIES.values() for c in fam]
+KEEP = (["full_name", "commit_sha", "sample", "author_email", "author_timestamp", "subject", "via_merge", "label",
+         "source", "entry", "agent", "when", "quarter", "year", "masked", "py_files_changed", "py_lines_added",
+         "py_lines_deleted"] + FEATURE_COLUMNS)
+
+
+def _within_repo(c: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """docs/09 deduplication step 3 inside each repository: rebased or cherry-picked copies."""
+    c = c.sort_values(["full_name", "author_timestamp", "commit_sha"], kind="mergesort")
+    key = pd.DataFrame({"r": c["full_name"], "e": c["author_email"].fillna("").str.lower(),
+                        "t": c["author_timestamp"], "s": c["subject"].fillna("")}, index=c.index)
+    dup = key.duplicated(keep="first")
+    return c[~dup], int(dup.sum())
+
+
+def load_repos(samples: dict[str, Path]) -> pd.DataFrame:
+    """One row per repository, from the first sample that holds it, with run 2's selection chances."""
+    frames = []
+    for name, d in samples.items():
+        d = Path(d)
+        r = _jsonl(d / "repos.jsonl").assign(sample=name)
+        manifest = _jsonl(d / "manifest.jsonl")
+        if "p_selection" in manifest:
+            m = manifest.set_index("full_name")
+            r["p_selection"] = m["p_selection"].reindex(r["full_name"]).to_numpy()
+            r["star_band"] = m["band"].reindex(r["full_name"]).to_numpy()
+            r["sample_design"] = m["sample"].reindex(r["full_name"]).to_numpy()
+        frames.append(r)
+    return pd.concat(frames, ignore_index=True).drop_duplicates("full_name", keep="first").reset_index(drop=True)
+
+
+def repo_frames(samples: dict[str, Path], columns: list[str] | None = None):
+    """(sample, repository, commits) one repository at a time, each repository from its first sample."""
+    taken = set()
+    for name, d in samples.items():
+        d = Path(d)
+        for repo in _jsonl(d / "repos.jsonl")["full_name"]:
+            if repo in taken:
+                continue
+            taken.add(repo)
+            c = _jsonl(d / "r" / (repo.replace("/", "__") + ".jsonl"))
+            if not c.empty:
+                yield name, repo, (c[columns] if columns else c)
+
+
 def build(commits: pd.DataFrame, churn: pd.DataFrame, P: dict) -> tuple[pd.DataFrame, dict]:
-    """Labelled, deduplicated Python commits with every input, and a count of each step."""
+    """Labelled, deduplicated Python commits with every input, and a count of each step.
+
+    The order, the same in build_streaming: duplicates inside a repository go
+    first, then each repository's inputs are computed (they are per repository),
+    then duplicates across repositories go (docs/09 steps 2 and 3).
+    """
+    c, report = _prepare(commits, churn, P)
+    return _across(c, report)
+
+
+def build_streaming(samples: dict[str, Path], P: dict) -> tuple[pd.DataFrame, dict]:
+    """build() one repository at a time from each sample's r/ folder, keeping only KEEP columns.
+
+    Samples are read in the order given; a repository already taken from an
+    earlier sample is skipped (docs/09 deduplication step 1).
+    """
+    frames, taken, report = [], set(), {"repositories": 0, "repositories_in_two_samples": 0}
+    for name, d in samples.items():
+        d = Path(d)
+        for repo in _jsonl(d / "repos.jsonl")["full_name"]:
+            report["repositories"] += 1
+            if repo in taken:
+                report["repositories_in_two_samples"] += 1
+                continue
+            taken.add(repo)
+            slug = repo.replace("/", "__")
+            commits = _jsonl(d / "r" / f"{slug}.jsonl")
+            if commits.empty:
+                continue
+            c, rep = _prepare(commits.assign(sample=name), _jsonl(d / "r" / f"{slug}.churn.jsonl"), P)
+            frames.append(c[[k for k in KEEP if k in c.columns]])
+            for k, v in rep.items():
+                report[k] = report.get(k, 0) + v
+    c = pd.concat(frames, ignore_index=True)
+    return _across(c, report)
+
+
+def _across(c: pd.DataFrame, report: dict) -> tuple[pd.DataFrame, dict]:
+    c, d = dedupe(c)  # shared commit ids, then copies across repositories
+    report = dict(report)
+    report["dedupe_shared_commit_ids"] = d["shared_commit_ids"]
+    report["dedupe_rebased_copies"] = report.pop("rebased_within", 0) + d["rebased_copies"]
+    c = c.reset_index(drop=True)
+    report["rows"] = len(c)
+    report.update({"label_" + k: int(v) for k, v in c["label"].value_counts().items()})
+    return c, report
+
+
+def _prepare(commits: pd.DataFrame, churn: pd.DataFrame, P: dict) -> tuple[pd.DataFrame, dict]:
     report = {"commits": len(commits)}
     c = commits[commits["changes_py"].astype(bool)].copy()
     report["python_commits"] = len(c)
@@ -85,9 +181,12 @@ def build(commits: pd.DataFrame, churn: pd.DataFrame, P: dict) -> tuple[pd.DataF
     ok = c["when"].between(PLAUSIBLE_FROM, PLAUSIBLE_TO)
     report["implausible_dates"] = int((~ok).sum())
     c = c[ok]
-    c, d = dedupe(c)
-    report.update({"dedupe_" + k: v for k, v in d.items()})
+    c, report["rebased_within"] = _within_repo(c)
     c = c.reset_index(drop=True)
+    # a main-line commit has no merge: None, however the table was read (JSON gives NaN)
+    c["via_merge"] = c["via_merge"].astype(object).where(c["via_merge"].notna(), None)
+    if c.empty:
+        return c.assign(**{k: pd.Series(dtype=object) for k in KEEP if k not in c.columns}), report
 
     labels = pd.DataFrame([label(r, P) for r in c[["author_timestamp", "author_name", "author_email", "message",
                                                    "coauthors", "via_merge_subject"]].to_dict("records")])
@@ -110,8 +209,10 @@ def build(commits: pd.DataFrame, churn: pd.DataFrame, P: dict) -> tuple[pd.DataF
     c = add_relative(c, RELATIVE_OF)
     c["quarter"] = c["when"].dt.to_period("Q").dt.start_time
     c["year"] = c["when"].dt.year
-    report["rows"] = len(c)
-    report.update({"label_" + k: int(v) for k, v in c["label"].value_counts().items()})
+    c["masked"] = c["masked"].str.slice(0, MASKED_CHARS)
+    # missing text fields as None whatever the repository held, so per-repository frames concatenate alike
+    for col in ("source", "entry", "agent"):
+        c[col] = c[col].astype(object).where(c[col].notna(), None)
     return c, report
 
 
