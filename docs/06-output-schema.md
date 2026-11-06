@@ -20,6 +20,7 @@ a **moment**, not only at HEAD:
 |---|---|---|
 | `repos.jsonl` | repository | `full_name` |
 | `repo_commits.jsonl` | **(repo, commit)** | `full_name` + `commit_sha` |
+| `merged_commits.jsonl` | **(repo, commit a merge brought in)** | `full_name` + `commit_sha`; `via_merge` joins `repo_commits` |
 | `files.jsonl` | **(file, commit)** | `full_name` + `commit_sha` + `file_path` |
 
 `(full_name, commit_sha)` addresses one point in time at both levels, so a
@@ -64,6 +65,8 @@ to the top N; everything below describes both.
 | **`eligibility_testable`** | false when the project declares no floor anywhere. 8 of 20 in the 5 Oct 2026 sample. Those repos contribute files but no denominator |
 | `first_commit_observed`, `last_commit_observed` | the window this run actually walked. Not the API's dates |
 | `funnel_stage_admitted` | which stage let it in |
+| `merged_commits` | how many commits reached the main line through a merge, with a row each in `merged_commits.jsonl` |
+| `ai_config_first_added_sha`, `_date`, `_path` | the first commit, by author date, that added an agent config file at the root (`CLAUDE.md`, `.cursor/` and the rest of criterion B6's list). Marks the repository, never a commit. Null when there is none, which means nothing: about 20% of projects keep these files out of git |
 | `rank_total` + three sub-scores | volume, density, documentation — measured from the file table, not from the API. Present in `corpus.jsonl` |
 
 ### Why `health` is not a ranking term
@@ -97,6 +100,26 @@ The repository's state at a moment.
 | `py_files_touched` | how many `.py` files this commit touched, among those walked |
 | `sloc_touched`, `comment_lines_touched`, `ast_nodes_touched` | summed over **the files this commit touched** — *not* the repository's size at that commit, which would need every file read at every commit. The names say which |
 | `parse_failures`, `test_files_touched` | the same, per commit |
+
+---
+
+## Table 2b: `merged_commits.jsonl`, one row per commit a merge brought in
+
+The tables above walk the main line, and each merge carries the whole diff of
+its branch, so every line that landed is counted once. But the branch's own
+commits, each with its own author, date and trailers, were not recorded, only
+the merge, whose message git writes. This table records them raw for criterion
+B6 ([`09-ai-authorship.md`](09-ai-authorship.md)). They are not measured for
+idioms: a branch can add code and remove it before it merges.
+
+| column | what it is |
+|---|---|
+| `full_name`, `commit_sha` | the commit |
+| `via_merge`, `via_merge_subject` | the main-line merge that brought it in, and that merge's subject, which names the branch |
+| `author_date`, `author_timestamp`, `committer_date`, `committer_timestamp` | its own dates, not the merge's |
+| `author_name`, `author_email`, `committer_name`, `committer_email` | raw. Labelling reads the author only |
+| `subject`, `message`, `coauthors` | the message, and its `Co-authored-by` trailers |
+| `py_paths`, `changes_py` | the `.py` paths it changed. Renames are not detected, so a moved file lists both paths |
 
 ---
 

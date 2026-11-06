@@ -27,7 +27,8 @@ from pathlib import Path
 from .. import paths
 
 TABLES = {"--out": "files.jsonl", "--repos-out": "repos.jsonl",
-          "--commits-out": "repo_commits.jsonl", "--removals-out": "file_removals.jsonl"}
+          "--commits-out": "repo_commits.jsonl", "--removals-out": "file_removals.jsonl",
+          "--merged-out": "merged_commits.jsonl"}
 # measure prints CLONE FAILED and exits 0, so a clean exit without a repo row is a failure.
 NO_REPO_ROW = 99
 

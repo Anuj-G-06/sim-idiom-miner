@@ -88,6 +88,13 @@ REPO_COLUMNS = (
     "py_files_at_head",
     "py_files_cumulative",
     "py_files_drift",
+    # criterion B6 (docs/09): commits that reached the main line through a
+    # merge, and when the repository first added an agent config file. Set
+    # by measure after this row is built, None until then.
+    "merged_commits",
+    "ai_config_first_added_sha",
+    "ai_config_first_added_date",
+    "ai_config_first_added_path",
 )
 
 _FROM_CANDIDATE = (

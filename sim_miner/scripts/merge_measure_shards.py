@@ -24,6 +24,7 @@ TABLES = {
     "repo_commits.jsonl": paths.REPO_COMMITS,
     "file_removals.jsonl": paths.FILE_REMOVALS,
     "repos.jsonl": paths.REPOS,
+    "merged_commits.jsonl": paths.MERGED_COMMITS,
 }
 
 

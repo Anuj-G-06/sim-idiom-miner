@@ -44,7 +44,8 @@ def test_measure_writes_every_table_into_the_repositorys_directory(tmp_path):
     assert arg("--workdir") == str(tmp_path / "cache")
     for flag, table in (("--out", "files.jsonl"), ("--repos-out", "repos.jsonl"),
                         ("--commits-out", "repo_commits.jsonl"),
-                        ("--removals-out", "file_removals.jsonl")):
+                        ("--removals-out", "file_removals.jsonl"),
+                        ("--merged-out", "merged_commits.jsonl")):
         assert arg(flag) == str(d / table)
     assert "--resume" not in argv  # a rerun starts that repository clean
 
