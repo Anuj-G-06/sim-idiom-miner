@@ -1,10 +1,10 @@
-"""Count lines and files per commit for the pilot's repositories (docs/09, tier 3 inputs).
+"""Count lines and files per commit for a manifest's repositories (docs/09, tier 3 inputs).
 
-Reuses the clones pilot_authorship.py made, fetches the file contents they
+Reuses the clones collect_authorship.py walked, fetches any file contents they
 deferred (content.backfill), then writes every non-merge commit's counts
 (commit_churn.churn). Resumable per repository.
 
-    python -m sim_miner.scripts.pilot_churn --cache DIR --out DIR [--workers 4]
+    python -m sim_miner.scripts.collect_churn --manifest FILE --out DIR [--workers 4]
 """
 
 from __future__ import annotations
@@ -20,14 +20,14 @@ from .. import paths
 from ..corpus.commit_churn import churn
 from ..corpus.content import backfill
 from ..corpus.measure import git
-from .pilot_authorship import slug
+from .collect_authorship import slug
 
 
 def one(name: str, cache: Path, root: Path) -> tuple[str, int, float]:
     t0 = time.time()
     dest = cache / slug(name)
     if not (dest / ".git").exists() and not (dest / "HEAD").exists():
-        raise FileNotFoundError("no clone at %s; run pilot_authorship first" % dest)
+        raise FileNotFoundError("no clone at %s; run collect_authorship first" % dest)
     backfill(dest, git)
     counts = churn(dest, git)
     part = root / "r" / (slug(name) + ".churn.jsonl")
@@ -42,7 +42,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--manifest", default=str(paths.MANIFEST))
     ap.add_argument("--cache", default=str(paths.CACHE))
-    ap.add_argument("--out", default=str(paths.INTERIM / "pilot-authorship"))
+    ap.add_argument("--out", required=True, help="the output folder, such as data/interim/corpus-authorship")
     ap.add_argument("--workers", type=int, default=4)
     args = ap.parse_args(argv)
 
