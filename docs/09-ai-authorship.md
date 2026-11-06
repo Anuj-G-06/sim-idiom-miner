@@ -356,6 +356,17 @@ leaves per tree, L2 penalty 1.0), so no setting is chosen on the test data.
   test part holds at least 200 marked commits. Every such cutoff must reach an AUC of 0.70. Test
   repositories are always ones the model did not train on.
 
+**Amended on 5 November 2026, before any model was trained on the final data: the analysis window.**
+Only commits from 1 January 2020 to the pins are analysed: 1,170,192 Python commits in 1,450
+repositories. Mining still keeps all history, because each author's earlier commits feed the
+author-relative inputs.
+
+- **The human-era baseline is the 18 months from 1 January 2020 to 28 June 2021:** 185,369 commits
+  in 745 repositories.
+- **Design A's negatives come from those 18 months.** This also narrows the gap in years that design
+  A could learn instead of authorship.
+- **E2 and E3 run inside the window.** E10's shares were already from 2025 on.
+
 **Exploratory experiments**, reported as such, which cannot change the pass or fail:
 
 - E1. **What deduplication removed**, and the label counts per sample.

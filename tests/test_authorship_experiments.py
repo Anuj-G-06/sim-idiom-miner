@@ -44,6 +44,12 @@ def df():
     return d
 
 
+def test_the_analysis_window_starts_in_2020(df):
+    w = ex.in_window(df)
+    assert (w["when"] >= pd.Timestamp("2020-01-01")).all()
+    assert len(w) == int((df["when"] >= pd.Timestamp("2020-01-01")).sum())
+
+
 def test_designs_hold_the_right_commits(df):
     a = ex.design_a(df, CUT)
     assert set(a.loc[a.y == 0, "label"]) == {"human_era"} and (a.loc[a.y == 0, "when"] < CUT).all()

@@ -18,7 +18,15 @@ from .score import (brier, brier_base, calibrated_oof, group_folds, leave_agent_
                     precision_at_share, pu_correct, raw_oof, repo_bootstrap, weighted_auc, weighted_pr_auc)
 
 FEATURES = [c for fam in FAMILIES.values() for c in fam]
+# The analysis window (docs/09, amended 2026-11-05): commits from 2020 on. Mining keeps all history,
+# since each author's earlier commits feed the author-relative inputs, but nothing earlier is analysed.
+ANALYSIS_FROM = pd.Timestamp("2020-01-01")
 AI_ERA = pd.Timestamp("2025-01-01")
+
+
+def in_window(df: pd.DataFrame) -> pd.DataFrame:
+    """Commits inside the analysis window."""
+    return df[df["when"] >= ANALYSIS_FROM]
 CUTOFFS = [pd.Timestamp(x) for x in ("2025-07-01", "2025-10-01", "2026-01-01", "2026-04-01")]
 PASS = {"heldout_repo_auc": 0.75, "leave_agent_out_auc": 0.70, "later_quarter_auc": 0.70}
 NEG_PER_REPO = 300

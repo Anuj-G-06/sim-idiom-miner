@@ -66,7 +66,8 @@ def stage_run(args) -> None:
     P = load_params()
     cut = pd.Timestamp(P["human_era_end"])
     sens = pd.Timestamp(P["human_era_sensitivity"][0])
-    df = df[df["label"] != "bot"].reset_index(drop=True)
+    # bots out, and only the analysis window (docs/09: commits from 2020 on)
+    df = ex.in_window(df[df["label"] != "bot"]).reset_index(drop=True)
     R: dict = {"seed": args.seed}
     _log(f"run on {len(df):,} non-bot Python commits")
 
@@ -127,7 +128,7 @@ def stage_score(args) -> None:
         _log(R["E10"]["reason"])
     else:
         df = pd.read_parquet(out / "dataset.parquet")
-        df = df[df["label"] != "bot"].reset_index(drop=True)
+        df = ex.in_window(df[df["label"] != "bot"]).reset_index(drop=True)
         repos = pd.read_parquet(out / "repos.parquet")
         d_b = ex.design_b(df)
         oof = pd.read_parquet(out / "oof_B.parquet")
