@@ -14,6 +14,7 @@ and writes results.pkl and the out-of-fold scores.
 from __future__ import annotations
 
 import argparse
+import json
 import pickle
 import sys
 import time
@@ -144,16 +145,28 @@ def stage_score(args) -> None:
         pickle.dump(R, fh)
 
 
+def stage_fill(args) -> None:
+    """Both designs' scores for every unknown commit, for the distribution with unknown filled in."""
+    out = Path(args.out)
+    P = load_params()
+    df = pd.read_parquet(out / "dataset.parquet")
+    df = ex.in_window(df[df["label"] != "bot"]).reset_index(drop=True)
+    scores, c = ex.fill_scores(df, pd.Timestamp(P["human_era_end"]), seed=args.seed)
+    scores.to_parquet(out / "scores_fill.parquet", index=False)
+    (out / "fill.json").write_text(json.dumps({"c": c, "unknown": len(scores)}), encoding="utf-8")
+    _log(f"scored {len(scores):,} unknown commits; c = {c:.3f}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("stage", choices=["build", "discover", "run", "score"])
+    ap.add_argument("stage", choices=["build", "discover", "run", "score", "fill"])
     ap.add_argument("--sample", action="append", default=[], help="name=DIR, in order of precedence")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="the pre-registered test only")
     ap.add_argument("--boot", type=int, default=200, help="refits behind each commit's interval (docs/09: 200)")
     args = ap.parse_args(argv)
-    {"build": stage_build, "discover": stage_discover, "run": stage_run, "score": stage_score}[args.stage](args)
+    {"build": stage_build, "discover": stage_discover, "run": stage_run, "score": stage_score, "fill": stage_fill}[args.stage](args)
     return 0
 
 

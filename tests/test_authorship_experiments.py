@@ -97,6 +97,16 @@ def test_population_share_weights_repositories_by_their_draw_chance():
     assert out.loc[2025, "ai_share"] == pytest.approx(3 / 44)
 
 
+def test_fill_scores_every_unknown_commit_with_both_designs(df):
+    scores, c = ex.fill_scores(df, CUT)
+    unknown = df[df["label"] == "unknown"]
+    assert len(scores) == len(unknown) and set(scores["commit_sha"]) == set(unknown["commit_sha"])
+    for col in ("p_a", "p_b"):
+        assert scores[col].between(0, 1).all()
+    assert 0 < c <= 1
+    assert (scores["in_scope_b"] == (scores["when"] >= ex.AI_ERA)).all()
+
+
 def test_exploratory_experiments_run(df):
     a = ex.design_a(df, CUT)
     by_year = ex.human_era_scores_by_year(df, a, CUT)

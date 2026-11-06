@@ -244,6 +244,35 @@ def pu_scores(d_b: pd.DataFrame, p_b: np.ndarray) -> tuple[np.ndarray, float]:
     return pu_correct(p_b, d_b["y"].to_numpy(), np.ones(len(d_b)))
 
 
+# ---- the fill: both designs' scores for every unknown commit (point estimates) ----------------------
+def fill_scores(df: pd.DataFrame, human_era_end, seed: int = 0) -> tuple[pd.DataFrame, float]:
+    """Scores every unknown commit with both designs, for the distribution with unknown filled in.
+
+    p_a is design A's score, calibrated at even odds: 0.5 means equally AI-like and human-like.
+    p_b is design B's chance of AI, the chance of carrying a mark divided by c, the share of
+    AI commits that carry one. Only p_b sums to an expected number of AI commits. B learned
+    from 2025 on, so earlier commits are flagged out of its scope. No intervals here.
+    """
+    from sklearn.isotonic import IsotonicRegression
+    unk = df[df["label"] == "unknown"]
+    out = unk[["full_name", "commit_sha", "when"]].copy()
+    for design in ("A", "B"):
+        d = design_a(df, human_era_end, seed) if design == "A" else design_b(df)
+        w = training_weights(d, "y", agent_col="agent")
+        y, g = d["y"].to_numpy(), d["full_name"].to_numpy()
+        raw = raw_oof(d[FEATURES], y, w, g, seed=seed)
+        calib = w if design == "A" else np.ones(len(d))
+        iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(raw, y, sample_weight=calib)
+        m = model(seed).fit(d[FEATURES], y, sample_weight=w)
+        p = iso.predict(m.predict_proba(unk[FEATURES])[:, 1])
+        if design == "B":
+            c = float(np.mean(iso.predict(raw[y == 1])))
+            p = np.clip(p / c, 0.0, 1.0)
+        out["p_" + design.lower()] = p
+    out["in_scope_b"] = (out["when"] >= AI_ERA).to_numpy()
+    return out.reset_index(drop=True), c
+
+
 # ---- E10: scores for unknown commits, and population shares ---------------------------------------
 def score_unknowns(df: pd.DataFrame, d_b: pd.DataFrame, p_oof_b: np.ndarray, B: int = 200, seed: int = 0):
     """Design B's chance of AI for every unknown Python commit, with a 95% interval.
