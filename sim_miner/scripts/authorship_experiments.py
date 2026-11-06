@@ -153,6 +153,8 @@ def stage_fill(args) -> None:
     df = ex.in_window(df[df["label"] != "bot"]).reset_index(drop=True)
     scores, c = ex.fill_scores(df, pd.Timestamp(P["human_era_end"]), seed=args.seed)
     scores.to_parquet(out / "scores_fill.parquet", index=False)
+    for design, frame in ex.fill_scores.oof.items():
+        frame.to_parquet(out / f"oof_fill_{design}.parquet", index=False)
     (out / "fill.json").write_text(json.dumps({"c": c, "unknown": len(scores)}), encoding="utf-8")
     _log(f"scored {len(scores):,} unknown commits; c = {c:.3f}")
 

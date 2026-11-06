@@ -256,6 +256,7 @@ def fill_scores(df: pd.DataFrame, human_era_end, seed: int = 0) -> tuple[pd.Data
     from sklearn.isotonic import IsotonicRegression
     unk = df[df["label"] == "unknown"]
     out = unk[["full_name", "commit_sha", "when"]].copy()
+    oof = {}
     for design in ("A", "B"):
         d = design_a(df, human_era_end, seed) if design == "A" else design_b(df)
         w = training_weights(d, "y", agent_col="agent")
@@ -269,7 +270,10 @@ def fill_scores(df: pd.DataFrame, human_era_end, seed: int = 0) -> tuple[pd.Data
             c = float(np.mean(iso.predict(raw[y == 1])))
             p = np.clip(p / c, 0.0, 1.0)
         out["p_" + design.lower()] = p
+        # out-of-fold scores of the training commits, through the same map: for catch and false-alarm rates
+        oof[design] = d[["full_name", "commit_sha", "when", "label"]].assign(y=y, score=iso.predict(raw))
     out["in_scope_b"] = (out["when"] >= AI_ERA).to_numpy()
+    fill_scores.oof = oof  # read by stage_fill; the return value stays (scores, c)
     return out.reset_index(drop=True), c
 
 
