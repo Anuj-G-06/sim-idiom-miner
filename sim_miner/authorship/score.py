@@ -177,6 +177,38 @@ def _rows(X, idx):
     return X.iloc[idx] if isinstance(X, pd.DataFrame) else X[idx]
 
 
+def calibrator(X, y, w, groups, folds: int = 5, seed: int = 0, calib_w=None, **overrides):
+    """The final model and its isotonic map: the map is fitted on out-of-fold scores of all training rows."""
+    raw = raw_oof(X, y, w, groups, folds=folds, seed=seed,
+                  fit=lambda a, b, c: _fit(a, b, c, seed, **overrides))
+    cw = np.asarray(w, float) if calib_w is None else np.asarray(calib_w, float)
+    iso = IsotonicRegression(y_min=0.0, y_max=1.0, out_of_bounds="clip").fit(raw, np.asarray(y), sample_weight=cw)
+    return _fit(X, np.asarray(y), np.asarray(w, float), seed, **overrides), iso
+
+
+def bootstrap_scores(X, y, w, groups, X_score, B: int = 200, seed: int = 0, transform=None, **overrides):
+    """(2.5th percentile, median, 97.5th percentile) of each scored commit's score over B refits.
+
+    Each refit trains on a resample of whole repositories, a repository drawn k
+    times counting k times. `transform` maps a raw score to the reported one
+    (the calibration map, and for design B the division by c); it is held
+    fixed across refits, so the interval shows how much the model varies.
+    """
+    X = X.reset_index(drop=True) if isinstance(X, pd.DataFrame) else X
+    y, w, groups = np.asarray(y), np.asarray(w, float), np.asarray(groups)
+    uniq, inverse = np.unique(groups, return_inverse=True)
+    rng = np.random.default_rng(seed)
+    draws = np.empty((B, len(X_score)))
+    for b in range(B):
+        times = np.bincount(rng.integers(0, len(uniq), len(uniq)), minlength=len(uniq))[inverse]
+        keep = np.flatnonzero(times > 0)
+        m = _fit(_rows(X, keep), y[keep], w[keep] * times[keep], seed + b, **overrides)
+        raw = m.predict_proba(X_score)[:, 1]
+        draws[b] = transform(raw) if transform else raw
+    lo, mid, hi = np.percentile(draws, [2.5, 50, 97.5], axis=0)
+    return lo, mid, hi
+
+
 def repo_bootstrap(y, p, w, groups, metric, B: int = 1000, seed: int = 0) -> tuple[float, float]:
     """95% interval of metric(y, p, w) over resamples of whole repositories."""
     y, p, w, groups = map(np.asarray, (y, p, w, groups))

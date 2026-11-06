@@ -60,6 +60,20 @@ def test_leave_agent_out_keeps_the_agents_repositories_out_of_training():
     assert df.loc[test, "agent"].isin(["Copilot", None]).all()
 
 
+def test_bootstrap_intervals_bracket_the_score_and_respect_repositories():
+    from sim_miner.authorship.score import bootstrap_scores
+    rng = np.random.default_rng(2)
+    n = 1500
+    groups = rng.integers(0, 30, n).astype(str)
+    y = rng.integers(0, 2, n)
+    X = pd.DataFrame({"a": rng.normal(y * 1.5, 1.0), "b": rng.normal(0, 1, n)})
+    Xs = pd.DataFrame({"a": [-2.0, 0.75, 3.0], "b": [0.0, 0.0, 0.0]})
+    lo, mid, hi = bootstrap_scores(X, y, np.ones(n), groups, Xs, B=20, seed=0, transform=lambda p: p, max_iter=40)
+    assert np.all(lo <= mid) and np.all(mid <= hi)
+    assert mid[0] < mid[1] < mid[2]
+    assert np.all((lo >= 0) & (hi <= 1))
+
+
 def test_calibrated_scores_separate_learnable_classes_and_stay_in_range():
     rng = np.random.default_rng(1)
     n = 3000
