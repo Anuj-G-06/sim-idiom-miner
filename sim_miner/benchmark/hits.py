@@ -8,9 +8,12 @@ the 6 Oct corpus 41 rules had already produced 1.46 million spans.
 
     {"full_name", "commit_sha", "file_path", "hits": {run: {rule_id: n}}}
 
-One row per file version that could be read, hits or not, so a version with
-no hits stays distinguishable from one never scanned. Each run is scanned with
-its newest Python-version folder, which holds that run's complete rule set.
+One row per file version that git could read, hits or not, so a version with
+no hits stays distinguishable from one never scanned. A version that ast-grep
+could not read, because Windows Defender blocked it as malware (#64), has
+`"unread": true` and no hits; `by_version` leaves its path out. Each run is
+scanned with its newest Python-version folder, which holds that run's complete
+rule set.
 
 The scan is ast-grep's CLI, pinned to the same version as ast-grep-py
 (pyproject.toml). It runs all 671 rules in one pass per file version, where
@@ -29,7 +32,6 @@ import re
 import shutil
 import subprocess
 import sys
-import tempfile
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -39,7 +41,7 @@ import yaml
 from .. import paths
 from ..corpus.measure import purge_incomplete
 from ..corpus.version import parse as parse_version
-from .build import read_repo_content
+from .build import read_repo_content, scratch, unreadable
 from .detect import load_rules
 
 # File versions per job, read from git at once, so a long history need not
@@ -143,7 +145,7 @@ def _scan(job) -> tuple[str, int, list[dict]]:
     full_name, parts, pairs, cache, config = job
     blobs = read_repo_content(Path(cache) / full_name.replace("/", "__"), pairs)
     names: dict[str, tuple[str, str]] = {}
-    with tempfile.TemporaryDirectory(prefix="sim-hits-") as tmp:
+    with scratch("sim-hits-") as tmp:
         for i, (sha, path) in enumerate(pairs):
             text = blobs.get((sha, path))
             if text is None:
@@ -152,8 +154,13 @@ def _scan(job) -> tuple[str, int, list[dict]]:
             Path(tmp, "%d.py" % i).write_text(text, encoding="utf-8", newline="")
         del blobs
         counts = cli_counts(config, Path(tmp)) if names else {}
+        unread = unreadable(Path(tmp), names)
     rows = []
     for name, (sha, path) in names.items():
+        if name in unread:
+            rows.append({"full_name": full_name, "commit_sha": sha, "file_path": path, "hits": {},
+                         "unread": True})
+            continue
         by_run: dict[str, dict[str, int]] = {}
         for key, n in sorted(counts.get(name, {}).items()):
             run, _, rule_id = key.partition("/")
@@ -162,6 +169,14 @@ def _scan(job) -> tuple[str, int, list[dict]]:
             {"full_name": full_name, "commit_sha": sha, "file_path": path, "hits": by_run}
         )
     return full_name, parts, rows
+
+
+def by_version(rows: list[dict]) -> dict[tuple[str, str], dict]:
+    """(commit, path) -> hits, from one repository's rows, leaving out every version of a path
+    that has an unread version (#64). Such a path reads as no matches throughout: counted as
+    empty only where it was blocked, it would show instances that vanish and come back."""
+    unread = {r["file_path"] for r in rows if r.get("unread")}
+    return {(r["commit_sha"], r["file_path"]): r["hits"] for r in rows if r["file_path"] not in unread}
 
 
 def _window(name: str, pairs: list, commits: Path, spans: dict, since: float) -> list:

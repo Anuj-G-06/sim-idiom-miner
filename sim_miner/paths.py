@@ -104,6 +104,9 @@ RULES = LANGUAGE_DIR / "rules"  # agent-written rules
 
 # Third-party clones. Inside data/ by default so a run touches one tree.
 CACHE = Path(os.environ.get("SIM_CACHE") or (EXTERNAL / "repos"))
+# Where the tools that read files from disk (ast-grep, Ruff, pyupgrade, vermin) get their copies of
+# file versions: one folder, so an antivirus exclusion can cover it (#64).
+TMP = Path(os.environ.get("SIM_TMP") or (INTERIM / "tmp"))
 
 _WRITABLE = (RAW, INTERIM, PROCESSED, SPLITS)
 

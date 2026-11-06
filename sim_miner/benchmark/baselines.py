@@ -29,14 +29,13 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 from .. import paths
 from ..corpus.version import parse as parse_version
-from .build import read_repo_content
+from .build import read_repo_content, scratch, unreadable
 
 RUFF_CMD = ["uvx", "ruff@0.17.2", "check", "--isolated", "--preview", "--no-cache", "--target-version", "py315",
             "--output-format", "json", "--exit-zero"]
@@ -189,7 +188,7 @@ def validate() -> dict:
         if not versions:
             continue
         newest = max(versions, key=lambda p: parse_version(p.name))
-        with tempfile.TemporaryDirectory(prefix="sim-baselines-") as tmp:
+        with scratch("sim-baselines-") as tmp:
             files = []
             for f in sorted(newest.glob("*/*.py")):
                 kind = f.name.split("_")[0]
@@ -238,7 +237,7 @@ def _repo(job) -> tuple[str, int, int]:
         for i in range(0, len(files), CHUNK):
             chunk = files[i:i + CHUNK]
             blobs = read_repo_content(repo_dir, [(sha, p) for p in chunk])
-            with tempfile.TemporaryDirectory(prefix="sim-baselines-") as tmp:
+            with scratch("sim-baselines-") as tmp:
                 names = {}
                 for j, p in enumerate(chunk):
                     text = blobs.get((sha, p))
@@ -249,12 +248,14 @@ def _repo(job) -> tuple[str, int, int]:
                     continue
                 ruff = ruff_flags(Path(tmp))
                 verm = vermin_flags(Path(tmp))
-                pyup = pyupgrade_flags(Path(tmp), sorted(names))  # last: it rewrites the files
+                # A file Windows Defender blocked as malware no tool could read (#64).
+                unread = unreadable(Path(tmp), names)
+                pyup = pyupgrade_flags(Path(tmp), sorted(set(names) - unread))  # last: it rewrites the files
             for name, path in names.items():
                 row = {"full_name": full_name, "commit_sha": sha, "file_path": path,
                        "ruff": ruff.get(name, {}), "pyupgrade": name in pyup,
                        "vermin": verm.get(name, {}).get("idioms", {}), "vermin_min": verm.get(name, {}).get("min"),
-                       "vermin_read": name in verm}
+                       "vermin_read": name in verm, "read": name not in unread}
                 flagged += bool(row["ruff"] or row["pyupgrade"] or row["vermin"])
                 fh.write(json.dumps(row) + "\n")
     tmp_part.replace(part)  # whole files only: a part on disk is a finished repository

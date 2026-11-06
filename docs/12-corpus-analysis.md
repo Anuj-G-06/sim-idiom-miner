@@ -56,6 +56,17 @@ over-matching rule, not against a blind spot all runs share.
 - On mined code there are no labels, so tools and rules are compared by agreement, never scored
   for accuracy.
 
+**Files no tool could read** (added 6 November 2026, after the scan and before any figure; #64).
+Windows Defender, on the machine that ran the corpus, blocks some files of security projects as
+malware, such as exploits and hacking tools, and then no tool can read them. A path with such a
+version is left out whole:
+
+- in the timeline it holds no matches;
+- in the flow every version of it has an unknown count;
+- at the pins it has no rows in IdiomBench's `wild` and `baselines`.
+
+How many there are is in `docs/11-corpus.md`.
+
 ## Who wrote it
 
 Commits carry the labels of `docs/09-ai-authorship.md`:
