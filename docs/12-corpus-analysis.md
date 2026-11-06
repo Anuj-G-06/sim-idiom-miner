@@ -81,13 +81,18 @@ Overview first, detail after. The chart forms follow run 1's notebooks and the d
      percentile.
    - This is actual against potential use, as in Dyer et al. (ICSE 2014). Lines on a common scale
      carry the comparison, after Cleveland and McGill (1984).
-2. **Release to half, PEP by PEP (H3.1, H3.2).**
-   - A dumbbell per PEP, from its release to the month half of the allowed active projects use
-     it.
+2. **PEP by PEP, across the window (H3.1, H3.2).**
+   - A dumbbell per PEP: the share of the allowed active projects using it in January 2020, and in
+     the latest month.
+   - For PEPs released from 2020 on, the months from release until half of the allowed active
+     projects use it. Earlier PEPs had their release before the window, so their lag is not
+     measured.
    - Coloured by syntax against library PEPs. This is the lag of Kula et al. (EMSE 2018), drawn per
      PEP.
 3. **Time from allowed to first use (H2.4, H3.1).**
    - Kaplan-Meier curves by PEP release group, with censoring at the end of a project's activity.
+   - Only (project, PEP) pairs whose clock starts in the window: the floor first allows the PEP in
+     an active month from January 2020 on.
    - Survival analysis as used for open source projects by Samoladas et al. (IST 2010).
    - Pairs from one project are not independent, so the bands are drawn narrower than they should
      be, and are labelled so.
