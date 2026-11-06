@@ -231,3 +231,83 @@ the collectors read by default. Run 1's moved to `data/external/pilot-manifest.j
 **Old clones deleted.** The 1,351 clones from runs 1 and 2 that are not in the corpus (113 GB)
 were deleted. Both runs' pins are kept, so any of them can be cloned again exactly:
 `data/external/pilot-manifest.jsonl` and `data/archive/corpus-manifest-run2.jsonl`.
+
+## Result, 6 November 2026: block 2 is done
+
+Every number below is read from the clones on disk, with no network.
+
+**Measure.** `measure` read every first-parent commit of all 2,000 repositories, and every `.py`
+file at each commit that changed it:
+
+- 1,704,654 commits, the number block 1 counted;
+- 4,086,744 file versions;
+- 361,845 files deleted or renamed away;
+- 1,069,872 commits that main-line merges brought in.
+
+Two repositories, 0xacb/viewgen and shengxinjing/it-roadmap, have no `.py` file anywhere in their
+main line, though GitHub lists them as Python. They stay in the corpus with no file rows.
+
+One git call may take 30 minutes. 1,998 repositories fit in that. In the other two, reading the
+whole history with line counts and rename detection took longer:
+
+- bitwire-it/ipblocklist rewrites lists of millions of lines in its commits;
+- Jman-Github/Patch-Bundle-Registry has commits of thousands of files for rename detection to pair
+  up.
+
+Both were measured again alone, by the same code with a 12-hour limit (`--timeout`).
+
+**A fault, found and fixed (#40).** git quotes a path that holds non-ASCII characters, as in
+`"caf\303\251.py"`. `measure` then read the quoted path, which ends in `.py"`, as a file that is
+not Python, and skipped it. The pilot had no such path, but the corpus does:
+
+- 22 repositories have one in their main line, 2,385 paths in all;
+- at the pins they hold 2,250 of the 451,228 `.py` files;
+- in walkingddd/TgtoDrive (14 of 14 paths) and NiuTrans/Classical-Modern (6 of 6) every `.py`
+  file was invisible, and in makelove/OpenCV-Python-Tutorial (305 of 366) and
+  mouredev/retos-programacion-2023 (1,930 of 3,079) most were.
+
+git now gives `measure` and both collectors every path as UTF-8 (`core.quotePath=false`), which
+leaves ASCII paths exactly as they were. The 22 were measured and collected again:
+
+- their file versions went from 94,904 to 97,663;
+- the same 31,199 commits, and those marked as changing Python went from 15,909 to 18,449;
+- their line counts were counted again.
+
+Only one of the 22, 2025Emma/vibe-coding-cn, had been scanned with the old tables. It was scanned
+again.
+
+**Known, and left as they are.**
+
+- **Symbolic links (#41).** 75 `.py` files at the pins, in 20 repositories, are symbolic links.
+  Their text is the path they point to, so they never match a rule and only add to file counts.
+- **Line endings (#43).** Tables written on Windows end their lines with CRLF. That matters only
+  for byte-level checksums.
+
+**Who wrote each commit.** `collect_authorship` wrote the raw rows of every non-merge commit
+reachable from each pin: 2,526,327 commits in 2,000 repositories, with no failures. No label is
+stored; docs/09's tiers are applied where the rows are read.
+
+**Lines and files per commit.** `collect_churn` counts every non-merge commit's lines and files,
+for the tier 3 model of docs/09. Its first pass counted 1,999 repositories, and the 22 of #40 were
+counted again after the fix. bitwire-it/ipblocklist needs more than 30 minutes here too: on
+6 November it was still being counted, with the 12-hour limit.
+
+## Result, 6 November 2026: block 3
+
+**Rule scan.** `hits --since 2020-01-01` ran the 784 rules of the nine runs over every file version
+the window needs (docs/12): 3,125,921 versions in 1,996 repositories. The two long repositories of
+block 2 joined the tables after the scan, and are scanned next.
+
+**Baseline tools.** Ruff, pyupgrade and vermin read all 451,228 `.py` files at the 2,000 pins.
+
+**A fault, found and fixed (#64).** Windows Defender took files of security projects for malware,
+such as exploits and hacking tools, and blocked every read of them:
+
+- the scan read such a file as having no matches;
+- the baseline tools failed for the whole repository. Ten did, and were run again with the fix,
+  which marks 15 files at their pins as unread.
+
+Every tool now reads its files back and marks a file it cannot read, and docs/12 leaves its path
+out. The tools keep their copies in `data/interim/tmp`. Once that folder is excluded from
+Defender, the repositories where the scan lost a version are scanned again, and their files are
+read like any other.

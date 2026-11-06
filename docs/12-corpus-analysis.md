@@ -37,11 +37,9 @@ each first-parent commit's own files (criterion B4).
 - Every result is also reported on declared floors alone (H2.2), and counts as robust only if it
   holds there too.
 
-**Detectors.** Nine agent rule runs:
-
-- the eight in `dataset/python/rules/`;
-- `anthropic.claude-sonnet-5-legacy`, read from Aditya Oke's `final-runs` branch at e58406c,
-  where it is the strongest run on the curated tests.
+**Detectors.** The nine agent rule runs in `dataset/python/rules/`. One of them,
+`anthropic.claude-sonnet-5-legacy`, is the strongest run on the curated tests. The scan read it
+from Aditya Oke's `final-runs` branch at e58406c; #66 later added the same files to main.
 
 **Used.** A PEP is *used* when a majority of the runs that have a rule for its form match it, which
 is the IdiomBench build's consensus rule. Single runs appear only in the per-run detail. No rule
@@ -146,6 +144,9 @@ Overview first, detail after. The chart forms follow run 1's notebooks and the d
 ## What the figures cannot show
 
 - **Whether a rule is right.** Precision on mined code is unmeasured (#7).
+- **Whether a name is the idiom's.** Rules match names as written, without resolving imports
+  (#67): `@override` from the `overrides` package counts as PEP 698, and
+  `from typing import override as ov` is missed. Syntax idioms are not affected.
 - **Opportunity.** A PEP left unused may have no place in a project's code at all.
 - **The floor a project really runs on.** Declared floors can lag, and few projects are allowed
   the 3.14 and 3.15 PEPs yet.

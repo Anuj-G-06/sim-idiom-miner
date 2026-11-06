@@ -14,33 +14,43 @@ was at a commit, judged against the Python version that project supported then.
 %%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 34, "rankSpacing": 44, "padding": 10, "curve": "basis"}}}%%
 flowchart TB
 
-    Q["GitHub code search<br/>sampled across star bands"]
-    G{{"quality gates"}}
-    C["clone each repository"]
-    W["walk its whole history"]
-    F{{"which Python version<br/>did it support then?"}}
-
-    T1[("repos<br/>a row per repository")]
-    T2[("repo_commits<br/>a row per commit")]
-    T3[("files<br/>a row per file, per commit")]
-
-    R["ast-grep rules<br/>one file per idiom"]
-    M["find idioms,<br/>attribute each to a PEP"]
-    OUT(["THE DATASET: instances.jsonl<br/>a reference, never a copy"])
+    subgraph B1["1 · MINING"]
+        Q["every qualifying Python<br/>repository on GitHub"]
+        D["a seeded random draw,<br/>the same chance for each"]
+        C["clone each at a pinned commit,<br/>whole history"]
+    end
+    subgraph B2["2 · PARAMETERS"]
+        W["walk every commit"]
+        F{{"which Python version<br/>did it support then?"}}
+        A{{"who wrote the commit?<br/>marks, the date, a model"}}
+        T[("repos · commits · files<br/>a row per moment")]
+    end
+    subgraph B3["3 · DETECTION"]
+        R["rules written by AI agents,<br/>one file per idiom"]
+        X["tools people wrote:<br/>Ruff, pyupgrade, vermin"]
+        M["find each idiom,<br/>attribute it to a PEP"]
+    end
+    subgraph B4["4 · ANALYSIS"]
+        J["join each instance<br/>to who wrote it"]
+        N["figures, fixed<br/>before the results"]
+    end
+    OUT(["5 · IDIOMBENCH on Hugging Face<br/>references, never copies"])
     subgraph EV["EVALUATION: designed, not built"]
         E["pair legacy &harr; modern,<br/>then score a model"]
     end
 
-    Q --> G --> C --> W
-    W --> T1
-    W --> T2
-    W --> T3
-    F --> T2
-    F --> T3
-    C --> F
-    T3 --> M
+    Q --> D --> C --> W
+    W --> F
+    W --> A
+    F --> T
+    A --> T
+    T --> M
     R --> M
-    M --> OUT --> E
+    X --> M
+    M --> J --> N
+    M --> OUT
+    J --> OUT
+    OUT --> E
 
     classDef sel   fill:#1f6feb,stroke:#1158c7,color:#ffffff
     classDef meas  fill:#8250df,stroke:#6639ba,color:#ffffff
@@ -50,15 +60,15 @@ flowchart TB
     classDef deliv fill:#116329,stroke:#2da44e,stroke-width:3px,color:#ffffff
     classDef todo  fill:#5a6169,stroke:#8b949e,stroke-width:2px,stroke-dasharray:5 4,color:#ffffff
 
-    class Q,G,C sel
-    class W meas
-    class F floor
-    class T1,T2,T3 store
-    class R,M det
+    class Q,D,C sel
+    class W,J,N meas
+    class F,A floor
+    class T store
+    class R,X,M det
     class OUT deliv
     class E todo
     classDef phase fill:none,stroke:#8b949e,stroke-dasharray:5 4
-    class EV phase
+    class B1,B2,B3,B4,EV phase
 ```
 
 Nothing is read at HEAD. Every `.py` file is measured at each commit that
@@ -101,6 +111,64 @@ uv run sim paths                           # where everything reads and writes
 > Start with `--repos 5`. `SIM_CACHE` and `SIM_DATA` in `.env`
 > move the tree to another disk.
 
+### The corpus run
+
+The corpus is designed in [`docs/11-corpus.md`](docs/11-corpus.md):
+
+- 2,000 permissively licensed Python repositories with 500 or more stars;
+- drawn with equal chance from every qualifying one on 6 November 2026;
+- each cloned with its full history at a pinned commit.
+
+Its analysis was fixed in [`docs/12-corpus-analysis.md`](docs/12-corpus-analysis.md) before any figure
+was drawn. Each step below writes to `data/` and resumes when run again.
+
+```bash
+# block 1: the repositories, on disk at their pins (161 GB)
+python -m sim_miner.scripts.corpus_run enumerate           # every qualifying repository, read whole
+python -m sim_miner.scripts.corpus_run draw                # the licence rule, then the seeded draw
+python -m sim_miner.scripts.corpus_run pin                 # each drawn repository's commit, one day
+python -m sim_miner.scripts.corpus_run acquire --workers 4 # clone at the pin, every file version
+python -m sim_miner.scripts.corpus_run verify --workers 8  # each clone whole and at its pin
+
+# block 2: the parameters, read from the clones with no network
+python -m sim_miner.scripts.measure_parallel data/external/corpus-manifest.jsonl \
+    data/external/corpus-manifest.jsonl data/interim/corpus-measure --workers 6
+python -m sim_miner.scripts.merge_measure_shards data/interim/corpus-measure/r
+python -m sim_miner.scripts.collect_authorship --manifest data/external/corpus-manifest.jsonl \
+    --out data/interim/corpus-authorship
+python -m sim_miner.scripts.collect_churn --manifest data/external/corpus-manifest.jsonl \
+    --out data/interim/corpus-authorship
+# Two repositories have commits too large for git's 30 minutes: huge data files, or
+# thousands of files at once. Running measure_parallel and collect_churn again with
+# --workers 1 --timeout 43200 finishes what is left; then merge again.
+python -m sim_miner.scripts.authorship_experiments discover --sample corpus=data/interim/corpus-authorship \
+    --out data/processed/authorship-corpus     # then build, run --quick and fill, as docs/09 orders them
+
+# block 3: detection, by the agent-written rules and by the tools people wrote
+python -m sim_miner.benchmark.hits --since 2020-01-01 --workers 12
+python -m sim_miner.benchmark.baselines corpus --workers 8          # Ruff, pyupgrade, vermin
+
+# block 4: who wrote each instance, and the tables the notebook reads
+python -m sim_miner.profile.run && python -m sim_miner.profile.tables
+python -m sim_miner.profile.authors flow
+
+# block 5: IdiomBench, in two stages around the step that reads its wild matches
+uv run --extra publish python -m sim_miner.benchmark.publish build
+python -m sim_miner.profile.authors stock                  # who last changed each match at the pin
+uv run --extra publish python -m sim_miner.benchmark.publish finish
+```
+
+Every step reads the nine rule runs in `dataset/python/rules/` by default. Claude Sonnet 5's run
+was read from the `final-runs` branch at `e58406c` for the scan; #66 added the same files to main.
+
+> [!NOTE]
+> On Windows, Defender takes some files of security projects for malware and blocks every read
+> of them, which the tools then cannot scan (#64). Every tool keeps its temporary copies in
+> `data/interim/tmp` (or `SIM_TMP`), so one folder exclusion lets them read those files.
+> Without it, a blocked file is marked unread and left out.
+
+The figures will be in `notebooks/corpus_findings.ipynb`, drawn from blocks 4 and 5.
+
 ## Output
 
 Four tables. `full_name` joins them; `(full_name, commit_sha)` addresses a moment.
@@ -133,14 +201,20 @@ with the legacy one it replaced. A pair is a *task*, and tasks are built in
 
 ## IdiomBench on Hugging Face
 
-The benchmark is published as a Hugging Face dataset with four configurations:
+The benchmark is a Hugging Face dataset. Version 2, the corpus version, has six configurations:
 
 | configuration | splits | one row is |
 | --- | --- | --- |
 | `idioms` | train | an idiom, its PEP and the release that introduced it |
 | `curated` | train, validation | an example with its code: train from the PEPs, read and labelled by hand; validation from the tests of pyupgrade, Ruff, CPython and the typing conformance suite, plus synthetic examples |
-| `wild` | train, validation, test | a rule match in a mined repository at its pinned commit, as a reference; split by repository |
-| `repositories` | train | a mined repository and its split |
+| `wild` | train, validation, test | a rule match in a corpus repository at its pinned commit, as a reference; split by repository |
+| `authorship` | train, validation, test | for a `wild` match with consensus, the commit that last changed its lines and that commit's authorship label, never a name or e-mail |
+| `baselines` | train, validation, test | a `.py` file at the pin, with what Ruff, pyupgrade and vermin report in it |
+| `repositories` | train | a corpus repository and its split |
+
+Version 2 is built from the corpus of `docs/11-corpus.md` and nine rule runs. Version 1, on the Hub
+now, was built from run 1's 188 repositories and eight runs, and has no `authorship` or `baselines`.
+Before version 2 is pushed, version 1 is tagged `v1` on the Hub, so it stays loadable.
 
 Each configuration is typed Parquet. The columns, their types and meanings are listed once,
 in `FIELDS` in [`sim_miner/benchmark/publish.py`](sim_miner/benchmark/publish.py), which
@@ -150,6 +224,8 @@ private.
 
 ```bash
 uv run --extra publish python -m sim_miner.benchmark.publish build   # data/processed/hf/
+python -m sim_miner.profile.authors stock
+uv run --extra publish python -m sim_miner.benchmark.publish finish  # authorship, baselines, the card
 uv run --extra publish hf auth login
 uv run --extra publish python -m sim_miner.benchmark.publish push OWNER/NAME
 ```
