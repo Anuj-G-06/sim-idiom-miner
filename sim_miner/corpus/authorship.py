@@ -64,6 +64,15 @@ def _name_hit(name: str, entries: list[str]) -> str | None:
     return None
 
 
+_NOREPLY = re.compile(r"^(?:\d+\+)?([^@\s]+)@users\.noreply\.github\.com$", re.I)
+
+
+def _github_login(email: str) -> str | None:
+    """The login in a GitHub noreply address (ID+login@users.noreply.github.com), lower-cased."""
+    m = _NOREPLY.match((email or "").strip())
+    return m.group(1).lower() if m else None
+
+
 def _identities(row: dict):
     """(source, name, email) for each co-author trailer, then the author."""
     coauthors = row.get("coauthors")
@@ -89,9 +98,13 @@ def find_mark(row: dict, p: dict) -> tuple[str, str] | None:
     """(where, catalogue entry) of the first AI mark on a commit, or None."""
     m = p["marks"]
     emails = {e.lower(): e for e in m["coauthor_or_author_email"]}
+    logins = {x.lower(): x for x in m.get("github_logins", [])}
     for source, name, email in _identities(row):
         if email.strip().lower() in emails:
             return source, emails[email.strip().lower()]
+        login = _github_login(email)
+        if login in logins:
+            return source, logins[login]
         hit = _name_hit(name, m["coauthor_or_author_name"])
         if hit:
             return source, hit

@@ -56,6 +56,11 @@ AGENT_OF = {
     "github@multica.ai": "Multica", "noreply@paperclip.ing": "Paperclip",
     "coderabbitai": "CodeRabbit", "greptile-apps": "Greptile", "codeflash-ai": "Codeflash",
     "ellipsis-dev": "Ellipsis", "cubic-dev-ai": "cubic",
+    # GitHub logins, read from noreply addresses (added 2026-11-05)
+    "copilot-swe-agent[bot]": "Copilot", "devin-ai-integration[bot]": "Devin", "google-labs-jules[bot]": "Jules",
+    "claude[bot]": "Claude Code", "gemini-code-assist[bot]": "Gemini", "coderabbitai[bot]": "CodeRabbit",
+    "greptile-apps[bot]": "Greptile", "codeflash-ai[bot]": "Codeflash", "ellipsis-dev[bot]": "Ellipsis",
+    "cubic-dev-ai[bot]": "cubic", "sweep-ai[bot]": "Sweep", "codegen-sh[bot]": "Codegen",
 }
 
 PLAUSIBLE_FROM = pd.Timestamp("1995-01-01")

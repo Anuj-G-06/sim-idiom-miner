@@ -128,6 +128,21 @@ coding product or vendor.
 
 The full list is `data/processed/authorship/discover.csv`.
 
+**Amended on 5 November 2026, after reading the most frequent unknown commits.**
+
+- **GitHub logins are now read.** A GitHub noreply address, `ID+login@users.noreply.github.com`,
+  carries the account's login, and the matcher did not read it. So
+  `Devin AI <…+devin-ai-integration[bot]@users.noreply.github.com>` stayed unknown on about 1,900
+  commits, and `Copilot App <…+Copilot@…>` on 70.
+- **Matching uses an explicit list of the tools' own logins** (`github_logins`). It does not use the
+  name list, because logins are unique and display names are not: a person whose login is `claude`
+  is not a mark.
+- **Order:** the e-mail is checked first, then the login, then the display name, so the most specific
+  evidence is recorded.
+- **Discovery now judges every spelling of an identity on its own.** It used to decide by the first
+  spelling it met, so the caught `devin-ai-integration[bot]` hid the missed `Devin AI` at the same
+  address.
+
 **Where a mark can be:**
 
 - **A `Co-authored-by:` trailer** whose name or email is in the catalogue, for example

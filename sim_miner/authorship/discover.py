@@ -44,36 +44,48 @@ def _rows(commits):
 
 
 def recurring_marks(commits, P: dict, min_repos: int = 3, since: float = SINCE) -> pd.DataFrame:
-    """`commits` is a frame, or an iterable of frames (one per repository)."""
-    stats: dict = defaultdict(lambda: {"repos": set(), "commits": 0, "first": None, "example": None})
+    """`commits` is a frame, or an iterable of frames (one per repository).
+
+    Every spelling of an identity is checked against the catalogue on its own, and only the
+    commits where a spelling is missed count. Deciding by the first spelling seen hid Devin's
+    "Devin AI" behind its caught "devin-ai-integration[bot]" (found 2026-11-05).
+    """
+    caught: dict = {}
+
+    def missed(kind, example):
+        if (kind, example) not in caught:
+            probe = _probe(kind, example)
+            caught[(kind, example)] = bool(find_mark(probe, P) or find_bot(probe, P))
+        return not caught[(kind, example)]
+
+    first: dict = {}
+    stats: dict = defaultdict(lambda: {"repos": set(), "commits": 0, "example": None})
     for row in _rows(commits):
-        # one entry per (kind, key) per commit, however many lines repeat it
-        seen: dict = {}
+        # every spelling of each (kind, key) in this commit; the commit counts once per key
+        seen: dict = defaultdict(list)
         for co in row.coauthors if isinstance(row.coauthors, (list, tuple)) else []:
             m = _IDENT.match(co)
             if m:
-                seen.setdefault(("co-author", _key(m.group(1), m.group(2))), co.strip())
-        seen.setdefault(("author", _key(row.author_name, row.author_email)), f"{row.author_name} <{row.author_email}>")
+                seen[("co-author", _key(m.group(1), m.group(2)))].append(co.strip())
+        seen[("author", _key(row.author_name, row.author_email))].append(f"{row.author_name} <{row.author_email}>")
         for line in (row.message if isinstance(row.message, str) else "").splitlines():
             m = _TRAILER.match(line.strip())
             if m and m.group(1).lower() not in _HUMAN_TRAILERS:
-                seen.setdefault(("line", line.strip()[:90]), line.strip()[:90])
-        for (kind, key), example in seen.items():
-            s = stats[(kind, key)]
-            if s["example"] is None:
-                s["example"] = example
-            s["repos"].add(row.full_name)
-            s["commits"] += 1
-            s["first"] = row.author_timestamp if s["first"] is None else min(s["first"], row.author_timestamp)
+                seen[("line", line.strip()[:90])].append(line.strip()[:90])
+        for (kind, key), examples in seen.items():
+            first[(kind, key)] = min(first.get((kind, key), row.author_timestamp), row.author_timestamp)
+            miss = [e for e in examples if missed(kind, e)]
+            if miss:
+                s = stats[(kind, key)]
+                s["example"] = s["example"] or miss[0]
+                s["repos"].add(row.full_name)
+                s["commits"] += 1
     out = []
     for (kind, key), s in stats.items():
-        if len(s["repos"]) < min_repos or s["first"] < since:
-            continue
-        probe = _probe(kind, s["example"])
-        if find_mark(probe, P) or find_bot(probe, P):
+        if len(s["repos"]) < min_repos or first[(kind, key)] < since:
             continue
         out.append({"kind": kind, "key": key, "example": s["example"], "repositories": len(s["repos"]),
-                    "commits": s["commits"], "first_seen": pd.to_datetime(s["first"], unit="s").date()})
+                    "commits": s["commits"], "first_seen": pd.to_datetime(first[(kind, key)], unit="s").date()})
     cols = ["kind", "key", "example", "repositories", "commits", "first_seen"]
     return pd.DataFrame(out, columns=cols).sort_values(["repositories", "commits"], ascending=False,
                                                        ignore_index=True)

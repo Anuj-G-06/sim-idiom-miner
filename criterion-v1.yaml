@@ -384,6 +384,24 @@ ai:
       - codeflash-ai
       - ellipsis-dev
       - cubic-dev-ai
+    # GitHub logins of the tools' own accounts, read from ID+login@users.noreply.github.com in an
+    # author or co-author address. Added 2026-11-05 after reading unknown commits: "Devin AI
+    # <...+devin-ai-integration[bot]@...>" left 1,900 commits unknown. Logins are unique, display
+    # names are not, so only these exact logins count; a person whose login is "claude" does not.
+    github_logins:
+      - Copilot                       # GitHub's own Copilot account
+      - copilot-swe-agent[bot]
+      - devin-ai-integration[bot]
+      - google-labs-jules[bot]
+      - claude[bot]                   # the Claude GitHub app
+      - gemini-code-assist[bot]
+      - coderabbitai[bot]
+      - greptile-apps[bot]
+      - codeflash-ai[bot]
+      - ellipsis-dev[bot]
+      - cubic-dev-ai[bot]
+      - sweep-ai[bot]
+      - codegen-sh[bot]
     author_name_suffix: ["(aider)"]   # aider docs: appended to author and committer names
     lines:                            # a whole line of the message, as the tool writes it
       - "Made-with: Cursor"           # Cursor git docs

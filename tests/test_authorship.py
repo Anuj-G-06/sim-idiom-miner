@@ -38,7 +38,7 @@ def test_the_criterion_fixes_the_dates():
     (_row(coauthors=["Cursor <cursoragent@cursor.com>"]), "coauthor", "cursoragent@cursor.com"),
     (_row(coauthors=["aider (gpt-4o) <aider@aider.chat>"]), "coauthor", "aider@aider.chat"),
     (_row(name="copilot-swe-agent[bot]", email="198982749+Copilot@users.noreply.github.com"),
-     "author", "copilot-swe-agent"),
+     "author", "Copilot"),  # the login in the address wins over the display name
     (_row(name="devin-ai-integration[bot]", email="158243242+devin@users.noreply.github.com"),
      "author", "devin-ai-integration"),
     (_row(name="Paul Gauthier (aider)"), "author", "(aider)"),
@@ -71,13 +71,28 @@ def test_exact_tool_names_still_match():
 @pytest.mark.parametrize("row, entry", [
     # added 2026-11-05 from frequency discovery across the pilot and run 2 (docs/09, E9)
     (_row(coauthors=["Codex gpt-6-astra <noreply@openai.com>"]), "noreply@openai.com"),
-    (_row(coauthors=["coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>"]), "coderabbitai"),
-    (_row(coauthors=["greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>"]), "greptile-apps"),
+    (_row(coauthors=["coderabbitai[bot] <136622811+coderabbitai[bot]@users.noreply.github.com>"]), "coderabbitai[bot]"),
+    (_row(coauthors=["greptile-apps[bot] <165735046+greptile-apps[bot]@users.noreply.github.com>"]), "greptile-apps[bot]"),
     (_row(coauthors=["Kimi Code <noreply@moonshot.cn>"]), "noreply@moonshot.cn"),
     (_row(message="Fix\n\nAssisted-by: OpenAI Codex"), "Assisted-by: OpenAI Codex"),
 ])
 def test_marks_added_after_discovery(row, entry):
     assert label(row, P)["entry"] == entry and label(row, P)["label"] == "declared_ai"
+
+
+@pytest.mark.parametrize("coauthor, entry", [
+    # found reading unknown commits: the login sits in the noreply address, not in the display name
+    ("Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>", "devin-ai-integration[bot]"),
+    ("Copilot App <175728472+Copilot@users.noreply.github.com>", "Copilot"),
+    ("Someone <claude[bot]@users.noreply.github.com>", "claude[bot]"),
+])
+def test_github_logins_in_noreply_addresses_are_marks(coauthor, entry):
+    assert label(_row(coauthors=[coauthor]), P) == {"label": "declared_ai", "source": "coauthor", "entry": entry}
+
+
+def test_a_person_whose_login_shares_a_tool_name_is_not_a_mark():
+    # display names are not unique, logins are: only the tools' own logins are listed
+    assert label(_row(coauthors=["Claude Dupont <9+claude@users.noreply.github.com>"]), P)["label"] == "unknown"
 
 
 def test_autofix_ci_as_coauthor_is_a_bot():

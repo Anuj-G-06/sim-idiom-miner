@@ -25,7 +25,7 @@ def test_the_masking_check_reads_whole_words():
 def test_every_catalogue_entry_names_an_agent():
     m = P["marks"]
     entries = (m["coauthor_or_author_email"] + m["coauthor_or_author_name"] + m["author_name_suffix"]
-               + m["lines"] + m["merge_branch_prefix"])
+               + m["lines"] + m["merge_branch_prefix"] + m["github_logins"])
     assert sorted(set(entries) - set(AGENT_OF)) == []
 
 
