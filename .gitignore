@@ -1,4 +1,5 @@
 dataset/python/agent_runs/
+IdiomBench/
 
 # ── Python ─────────────────────────────────────────────────────────────────────
 __pycache__/
