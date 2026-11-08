@@ -60,8 +60,11 @@ def test_idiom_matches_are_recorded_as_found_without_any_linking(rules):
     code = ("from typing import Optional\ndef f(x: Optional[int]): ...\n"
             "def override(g):\n    return g\nclass C:\n    @override\n    def m(self): ...\n"
             "if (n := len(a)) > 1:\n    pass\n")
-    assert [(m["rule_id"], m["form"], m["line_start"]) for m in mine(code, rules)["matches"]] == [
+    ms = mine(code, rules)["matches"]
+    assert [(m["rule_id"], m["form"], m["line_start"]) for m in ms] == [
         ("optional", "legacy", 2), ("override-decorator", "modern", 6), ("walrus", "modern", 8)]
+    assert ms[0]["code"] == "Optional[int]"
+    assert ms[2]["code"] == "n := len(a)"
 
 
 def test_broken_code_does_not_stop_the_miner(rules):

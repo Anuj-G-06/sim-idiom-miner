@@ -11,7 +11,7 @@ One row per file, facts only:
 
     {"file", "imports": [{module, name, alias, line}],
              "aliases": [{alias, name, module, line}],
-             "matches": [{rule_id, idiom_id, form, line_start, line_end}]}
+             "matches": [{rule_id, idiom_id, form, line_start, line_end, code}]}
 
 Nothing here links a match to an import. An analysis that needs to, joins them itself: by file
 (does it import `Self`, and from typing or typing_extensions?) or by line (is this alias use
@@ -85,7 +85,7 @@ def matches(root: SgNode, rules: list[dict]) -> list[dict]:
         except Exception:  # noqa: BLE001  a malformed rule skips itself, not the file
             continue
         out += [{"rule_id": r["rule_id"], "idiom_id": r["idiom_id"], "form": r["form"],
-                 "line_start": _line(n), "line_end": n.range().end.line + 1} for n in hits]
+                 "line_start": _line(n), "line_end": n.range().end.line + 1, "code": n.text()} for n in hits]
     return sorted(out, key=lambda m: (m["line_start"], m["rule_id"]))
 
 
