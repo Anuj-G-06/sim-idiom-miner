@@ -1,0 +1,22 @@
+# Every use of an alias in the code, with the name it stands for: $A and $ORIG.
+#
+#   from typing import Self as S   ...   def m(self) -> S: ...   ->  A=S  ORIG=Self  (on the line of the use)
+#
+# The alias where it is defined, inside the import, is not a use; nor is the same name after a dot,
+# obj.S, which is an attribute and not the alias.
+id: alias-tracking
+language: python
+rule:
+  kind: identifier
+  pattern: $A
+  not:
+    any:
+      - {inside: {kind: aliased_import, stopBy: end}}
+      - {inside: {kind: attribute, field: attribute}}
+  inside:
+    kind: module
+    stopBy: end
+    has:
+      stopBy: end
+      kind: aliased_import
+      all: [{has: {field: name, pattern: $ORIG}}, {has: {field: alias, pattern: $A}}]

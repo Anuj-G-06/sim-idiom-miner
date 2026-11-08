@@ -1,0 +1,35 @@
+# Every name an import binds, with its module and alias: $MOD, $NAME, $ALIAS.
+#
+#   from typing import Self                ->  MOD=typing      NAME=Self
+#   from typing import override as ov      ->  MOD=typing      NAME=override  ALIAS=ov
+#   from typing import (A, B as C)         ->  one match per name
+#   from __future__ import annotations     ->  NAME=annotations (the miner sets the module to __future__)
+#   import typing / import a.b / import os, sys / import typing as t
+#
+# A statement importing several names has several `name` fields, and `inside: {field: name}` only
+# sees the first, so a name is any dotted_name directly under the statement except its module_name.
+# `from __future__ import ...` is a statement of its own kind, future_import_statement.
+id: import-tracking
+language: python
+rule:
+  any:
+    # from M import N
+    - kind: dotted_name
+      pattern: $NAME
+      not: {inside: {kind: import_from_statement, field: module_name}}
+      inside: {kind: import_from_statement, has: {field: module_name, pattern: $MOD}}
+    # from M import N as A
+    - kind: aliased_import
+      all: [{has: {field: name, pattern: $NAME}}, {has: {field: alias, pattern: $ALIAS}}]
+      inside: {kind: import_from_statement, has: {field: module_name, pattern: $MOD}}
+    # from __future__ import N [as A]
+    - {kind: dotted_name, pattern: $NAME, not: {inside: {kind: aliased_import}}, inside: {kind: future_import_statement}}
+    - kind: aliased_import
+      all: [{has: {field: name, pattern: $NAME}}, {has: {field: alias, pattern: $ALIAS}}]
+      inside: {kind: future_import_statement}
+    # import M
+    - {kind: dotted_name, pattern: $NAME, inside: {kind: import_statement}}
+    # import M as A
+    - kind: aliased_import
+      all: [{has: {field: name, pattern: $NAME}}, {has: {field: alias, pattern: $ALIAS}}]
+      inside: {kind: import_statement}

@@ -46,6 +46,7 @@ include = ["sim_miner*"]
 
 [tool.setuptools.package-data]
 "sim_miner.agent" = ["system_prompt.txt"]
+"sim_miner.mining" = ["rules/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
