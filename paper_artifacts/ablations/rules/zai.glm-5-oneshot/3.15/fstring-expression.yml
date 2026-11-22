@@ -1,0 +1,11 @@
+id: fstring-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: An f-string (expressions inside braces within string literals)
+  modern_from: "3.6"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^[fF]

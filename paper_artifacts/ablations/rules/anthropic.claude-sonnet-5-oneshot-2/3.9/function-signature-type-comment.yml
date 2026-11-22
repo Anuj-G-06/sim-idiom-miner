@@ -1,0 +1,12 @@
+id: function-signature-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "# type: (ArgTypes) -> ReturnType comment used instead of real annotations"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:\s*\(.*\)\s*->'

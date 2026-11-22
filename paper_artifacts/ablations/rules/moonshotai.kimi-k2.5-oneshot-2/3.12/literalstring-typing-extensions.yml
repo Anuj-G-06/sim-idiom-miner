@@ -1,0 +1,12 @@
+id: literalstring-typing-extensions
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString from typing_extensions (backport)
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  any:
+    - pattern: typing_extensions.LiteralString
+    - pattern: __import__("typing_extensions").LiteralString

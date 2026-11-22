@@ -1,0 +1,11 @@
+id: paramspec-callable-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[..., R] used as an untyped stand-in for forwarding a callable's parameters
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: Callable[..., $R]

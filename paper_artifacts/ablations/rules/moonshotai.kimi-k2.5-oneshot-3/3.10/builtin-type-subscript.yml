@@ -1,0 +1,13 @@
+id: builtin-type-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: type[T] as a modern builtin generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: type[$ARGS]
+  inside:
+    kind: subscript
+    stopBy: end

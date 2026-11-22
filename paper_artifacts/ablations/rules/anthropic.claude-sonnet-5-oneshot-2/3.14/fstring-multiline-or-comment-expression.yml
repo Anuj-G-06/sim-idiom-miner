@@ -1,0 +1,15 @@
+id: fstring-multiline-or-comment-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression part (inside { }) spans multiple lines or contains a '#' comment
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation
+  any:
+    - has:
+        kind: comment
+        stopBy: end
+    - regex: "\\n"

@@ -1,0 +1,13 @@
+id: walrus-in-conditional-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Named expression within a conditional expression (ternary if)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: named_expression
+  inside:
+    kind: conditional_expression
+    stopBy: end

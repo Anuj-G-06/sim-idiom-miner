@@ -1,0 +1,13 @@
+id: parameter-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comment on function parameter (Python 2 style)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: parameters
+  has:
+    kind: type

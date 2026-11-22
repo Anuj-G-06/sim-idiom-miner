@@ -1,0 +1,10 @@
+id: sentinel-call
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: Creating sentinel values using the sentinel() builtin
+  modern_from: "3.15"
+  derived_from: [sentinel/pep-0661.rst]
+rule:
+  pattern: sentinel($$$)

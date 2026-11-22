@@ -1,0 +1,14 @@
+id: walrus-in-fstring
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator inside f-string (must be parenthesized)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: string
+  pattern: f"{$STR}"
+  has:
+    kind: named_expression
+    stopBy: end

@@ -1,0 +1,14 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: >-
+    A TypeVar bound to the enclosing class (e.g. `T = TypeVar("T", bound="Shape")`),
+    the pre-PEP-673 workaround used to annotate `self`/`cls`/other parameters,
+    return types, or attributes with "the type of the current class"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: $NAME = TypeVar($STR, bound=$BOUND)

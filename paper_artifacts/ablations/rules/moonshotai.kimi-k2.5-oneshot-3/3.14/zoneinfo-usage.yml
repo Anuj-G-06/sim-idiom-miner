@@ -1,0 +1,20 @@
+id: zoneinfo-usage
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Use of zoneinfo.ZoneInfo for IANA timezone database support
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: ZoneInfo($$$)
+      inside:
+        stopBy: end
+        follows:
+          pattern: from zoneinfo import ZoneInfo
+    - pattern: zoneinfo.ZoneInfo($$$)
+      inside:
+        stopBy: end
+        follows:
+          pattern: import zoneinfo

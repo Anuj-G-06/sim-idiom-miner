@@ -1,0 +1,14 @@
+id: literal-string-generic
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString as generic type argument
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: generic_type
+  inside:
+    has:
+      kind: type_parameter
+      pattern: LiteralString

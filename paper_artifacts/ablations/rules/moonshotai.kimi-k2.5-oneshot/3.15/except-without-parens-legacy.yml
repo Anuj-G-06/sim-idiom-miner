@@ -1,0 +1,23 @@
+id: except-without-parens-legacy
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except/except* with parenthesized tuple of multiple exception types, without as
+  modern_from: "3.0"  # or earlier - multiple exceptions in parens worked in Python 3
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  # Match parenthesized tuple for multiple exceptions (without 'as')
+  has:
+    field: type
+    kind: tuple
+    has:
+      # Ensure at least 2 elements to distinguish from single parenthesized exception
+      kind: expression
+      minCount: 2
+  # No 'as' clause - with 'as', parens are still required, so not legacy
+  not:
+    has:
+      kind: as_pattern

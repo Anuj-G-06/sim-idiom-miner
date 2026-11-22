@@ -1,0 +1,14 @@
+id: endswith-slice-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Conditional suffix removal using endswith and slicing
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_03.py, str-affix-removal/legacy_04.py]
+rule:
+  kind: if_statement
+  has:
+    pattern: $S.endswith($SUFFIX)
+    stopAt: condition

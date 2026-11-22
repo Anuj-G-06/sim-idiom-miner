@@ -1,0 +1,13 @@
+id: parametric-annotation-reference
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Annotation referencing a name that may be rebound, demonstrating deferred evaluation semantics
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst, deferred-annotations/modern_04.py]
+rule:
+  kind: assignment
+  has:
+    kind: type
+    field: right

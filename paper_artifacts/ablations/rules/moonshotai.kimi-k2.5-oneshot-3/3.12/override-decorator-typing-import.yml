@@ -1,0 +1,19 @@
+id: override-decorator-typing-import
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "@typing.override decorator for marking method overrides"
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  kind: decorator
+  pattern: typing.override($$$)
+  inside:
+    kind: decorated_definition
+    inside:
+      kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: identifier

@@ -1,0 +1,26 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string literal with embedded expressions
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  has:
+    kind: string
+    pattern: $S
+  any:
+    - pattern: f"$S"
+    - pattern: F"$S"
+    - pattern: fr"$S"
+    - pattern: fR"$S"
+    - pattern: Fr"$S"
+    - pattern: FR"$S"
+    - pattern: rf"$S"
+    - pattern: rF"$S"
+    - pattern: Rf"$S"
+    - pattern: RF"$S"
+constraints:
+  S:
+    regex: '[fF][rR]?|r[fF][fF][rR]?'

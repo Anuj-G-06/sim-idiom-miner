@@ -1,0 +1,15 @@
+id: no-type-check-decorator
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Use of @no_type_check decorator to disable type checking
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: '^no_type_check$'

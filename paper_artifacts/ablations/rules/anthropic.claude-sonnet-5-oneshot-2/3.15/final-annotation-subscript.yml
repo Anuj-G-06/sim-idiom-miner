@@ -1,0 +1,11 @@
+id: final-annotation-subscript
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final[X] used as a variable/attribute annotation"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: generic_type
+  pattern: Final[$TYPE]

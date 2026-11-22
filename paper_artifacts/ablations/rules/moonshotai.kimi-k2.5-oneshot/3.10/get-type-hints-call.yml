@@ -1,0 +1,11 @@
+id: get-type-hints-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: get_type_hints() function call
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: |
+    get_type_hints($$$ARGS)

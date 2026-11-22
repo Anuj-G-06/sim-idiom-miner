@@ -1,0 +1,11 @@
+id: make-dataclass-function
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Dynamic creation of dataclass using make_dataclass()
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst, dataclasses/modern_11.py]
+rule:
+  kind: assignment
+  pattern: $VAR = make_dataclass($ARGS)

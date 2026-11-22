@@ -1,0 +1,11 @@
+id: exception-group-message-attr
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Access to message attribute of exception group
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: attribute
+  pattern: $EG.message

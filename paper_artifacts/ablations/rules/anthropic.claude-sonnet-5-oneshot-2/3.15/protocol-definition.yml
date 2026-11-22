@@ -1,0 +1,13 @@
+id: protocol-definition
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Defining a structural protocol class by subclassing typing.Protocol (optionally generic, e.g. Protocol[T])
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    regex: Protocol

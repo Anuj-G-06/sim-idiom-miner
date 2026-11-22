@@ -1,0 +1,15 @@
+id: variadic-starred-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    Star-unpacking a TypeVarTuple or tuple type inside a subscript, e.g.
+    Generic[*Shape], Tuple[*Ts], Array[Batch, *Shape], Callable[[*Ts], None]
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  has:
+    kind: list_splat
+    stopBy: end

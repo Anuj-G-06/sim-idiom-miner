@@ -1,0 +1,12 @@
+id: fstring-raw
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: raw f-string
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+  examples: [fstring/modern_07.py, fstring/modern_23.py]
+rule:
+  kind: string
+  regex: '^["'']rf'

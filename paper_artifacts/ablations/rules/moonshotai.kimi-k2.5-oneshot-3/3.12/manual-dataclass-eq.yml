@@ -1,0 +1,17 @@
+id: manual-dataclass-eq
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual __eq__ with dataclass-style class check and tuple comparison
+  modern_from: "3.5"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: ^__eq__$
+  has:
+    kind: if_statement
+    has:
+      kind: comparison_operator
+      pattern: other.__class__ is self.__class__

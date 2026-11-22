@@ -1,0 +1,11 @@
+id: type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comments using # type: syntax for Python 2 compatibility
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: ^#\s*type:\s*(.*)

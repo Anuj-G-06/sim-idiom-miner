@@ -1,0 +1,14 @@
+id: self-typevar-method
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar with bound used for self-type pattern in method annotations
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: generic_type
+  regex: "^[A-Z][a-zA-Z0-9_]*$"
+  not:
+    regex: "^(TypeVar|Optional|Union|List|Dict|Set|Tuple|Callable|Iterable|Iterator|Sequence|Mapping|AsyncIterable|AsyncIterator|Awaitable|Coroutine|AsyncGenerator|Generator|AbstractSet|MutableSet|Reversible|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound|IO|BinaryIO|TextIO|AnyStr|Any|NoReturn|ClassVar|Final|Literal|Annotated|TypedDict|Protocol|runtime_checkable|overload|final|deprecated|get_type_hints|get_origin|get_args|is_typeddict|assert_never|assert_type|clear_overloads|get_overloads|ParamSpec|ParamSpecArgs|ParamSpecKwargs|Concatenate|TypeGuard|TypeIs|Unpack|TypeAliasType|TypeAlias|Self)$"

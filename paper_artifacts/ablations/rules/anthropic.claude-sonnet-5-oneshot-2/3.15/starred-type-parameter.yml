@@ -1,0 +1,17 @@
+id: starred-type-parameter
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    unpacking a TypeVarTuple or tuple type with the star operator inside a
+    subscript, e.g. Generic[*Shape], Array[*Shape], Tuple[*Ts],
+    Callable[[*Ts], None], or the general star-unpacking of any iterable
+    inside an index expression such as array[0, *idxs, -1]
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  has:
+    kind: list_splat
+    stopBy: end

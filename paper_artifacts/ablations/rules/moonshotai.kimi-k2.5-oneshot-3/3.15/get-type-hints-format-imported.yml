@@ -1,0 +1,10 @@
+id: get-type-hints-format-imported
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: get_type_hints with format parameter (imported from typing)
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  pattern: get_type_hints($$$, format=$_)

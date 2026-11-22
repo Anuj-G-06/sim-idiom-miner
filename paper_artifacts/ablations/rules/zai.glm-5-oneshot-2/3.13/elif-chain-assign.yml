@@ -1,0 +1,16 @@
+id: elif-chain-assign
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Sequential if-elif chain with repetitive assignment before each condition
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  pattern: |
+    if $COND1:
+        ...
+    elif $VAR2 := $EXPR2:
+        ...

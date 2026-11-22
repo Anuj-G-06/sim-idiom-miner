@@ -1,0 +1,14 @@
+id: type-comment-assignment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "484"
+  description: Assignment with type comment (var = value # type: Type)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: assignment
+  pattern: $VAR = $VALUE
+  has:
+    kind: type

@@ -1,0 +1,10 @@
+id: typing-newtype
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: NewType() for creating distinct types with no runtime cost
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: $NAME = NewType('$NAME', $BASE)

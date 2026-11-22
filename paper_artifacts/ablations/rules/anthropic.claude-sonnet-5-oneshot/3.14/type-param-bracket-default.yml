@@ -1,0 +1,25 @@
+id: type-param-bracket-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: PEP 695 bracketed type parameter with a `= default` (class/def/type alias)
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    # class Foo[T = int]: ...
+    - pattern: class $NAME[$$$PARAMS, $T = $DEFAULT, $$$MORE]:$$$BODY
+    - pattern: class $NAME[$T = $DEFAULT, $$$MORE]:$$$BODY
+    - pattern: class $NAME[$$$PARAMS, $T = $DEFAULT]:$$$BODY
+    - pattern: class $NAME[$T = $DEFAULT]:$$$BODY
+    # def generic_func[T = int](...): ...
+    - pattern: def $NAME[$$$PARAMS, $T = $DEFAULT, $$$MORE]($$$ARGS):$$$BODY
+    - pattern: def $NAME[$T = $DEFAULT, $$$MORE]($$$ARGS):$$$BODY
+    - pattern: def $NAME[$$$PARAMS, $T = $DEFAULT]($$$ARGS):$$$BODY
+    - pattern: def $NAME[$T = $DEFAULT]($$$ARGS):$$$BODY
+    # type Alias[T = int] = ...
+    - pattern: type $NAME[$$$PARAMS, $T = $DEFAULT, $$$MORE] = $VALUE
+    - pattern: type $NAME[$T = $DEFAULT, $$$MORE] = $VALUE
+    - pattern: type $NAME[$$$PARAMS, $T = $DEFAULT] = $VALUE
+    - pattern: type $NAME[$T = $DEFAULT] = $VALUE

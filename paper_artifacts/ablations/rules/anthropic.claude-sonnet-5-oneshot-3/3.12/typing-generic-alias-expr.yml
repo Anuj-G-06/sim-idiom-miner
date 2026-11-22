@@ -1,0 +1,12 @@
+id: typing-generic-alias-expr
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting a typing module generic alias in an expression context, e.g. typing.List[str], List[str]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: '^(typing\.)?(List|Dict|Tuple|Set|FrozenSet|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Pattern|Match)\['

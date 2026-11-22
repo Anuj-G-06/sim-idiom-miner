@@ -1,0 +1,15 @@
+id: protocol-class-definition
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: A class definition that inherits from typing.Protocol for structural subtyping
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: attribute
+      regex: ^Protocol$

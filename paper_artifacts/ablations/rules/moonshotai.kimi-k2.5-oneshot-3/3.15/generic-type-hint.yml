@@ -1,0 +1,13 @@
+id: generic-type-hint
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type with type parameters
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: '^(List|Dict|Set|FrozenSet|DefaultDict|Tuple|Union|Optional|Callable|Mapping|Sequence|Iterator|Iterable|Generator|Coroutine|AsyncIterable|AsyncIterator|Awaitable|Type|ClassVar|Any|NoReturn|TextIO|BinaryIO|IO|Pattern|Match|Reversible|Collection|Container|Sized|Hashable)$'

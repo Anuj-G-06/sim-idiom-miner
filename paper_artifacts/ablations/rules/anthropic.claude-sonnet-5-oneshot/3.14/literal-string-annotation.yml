@@ -1,0 +1,14 @@
+id: literal-string-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: Use of LiteralString in a type annotation
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  pattern: LiteralString
+  kind: identifier
+  inside:
+    kind: type
+    stopBy: end

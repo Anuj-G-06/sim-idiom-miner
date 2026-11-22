@@ -1,0 +1,14 @@
+id: self-type-attribute-legacy
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: property getter annotated with self as a bound TypeVar returning that same TypeVar, used to type an attribute as the enclosing class
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    @property
+    def $NAME(self: $T) -> $T | None:
+        $$$BODY

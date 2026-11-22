@@ -1,0 +1,14 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression portion reusing the same quote character as the f-string's own delimiter (e.g. f'...{ x['k'] }...')
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - kind: string
+      regex: ^[fF][rR]?'[^']*\{[^}]*'[^}]*\}
+    - kind: string
+      regex: ^[fF][rR]?"[^"]*\{[^}]*"[^}]*\}

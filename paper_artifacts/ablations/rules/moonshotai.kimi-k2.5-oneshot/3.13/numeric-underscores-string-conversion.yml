@@ -1,0 +1,18 @@
+id: numeric-underscores-string-conversion
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: underscores permitted in int/float/complex/Decimal string conversions
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  pattern: int($STR, $BASE) | float($STR) | complex($STR) | Decimal($STR)
+  inside:
+    stopBy: end
+    follows:
+      pattern: from decimal import Decimal
+      optional: true
+constraints:
+  STR:
+    regex: "['\"].*_.*['\"]"

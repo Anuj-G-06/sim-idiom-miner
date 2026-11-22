@@ -1,0 +1,13 @@
+id: zoneinfo-construct
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Construction/use of zoneinfo.ZoneInfo (ZoneInfo(key), ZoneInfo.no_cache(key), ZoneInfo.from_file(fobj), ZoneInfo.clear_cache())
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: ZoneInfo(\.(no_cache|from_file|clear_cache))?$

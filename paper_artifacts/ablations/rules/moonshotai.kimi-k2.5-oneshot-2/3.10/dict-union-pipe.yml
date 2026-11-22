@@ -1,0 +1,20 @@
+id: dict-union-pipe
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d1 | d2 - binary dict union operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $D1 | $D2
+constraints:
+  D1:
+    kind: identifier
+  D2:
+    kind: expression
+has:
+  stopBy: end
+  pattern: dict
+  kind: identifier

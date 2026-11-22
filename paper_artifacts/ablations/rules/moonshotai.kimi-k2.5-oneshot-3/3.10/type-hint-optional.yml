@@ -1,0 +1,13 @@
+id: type-hint-optional
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Optional type from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^Optional$
+  has:
+    kind: type_parameter

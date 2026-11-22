@@ -1,0 +1,18 @@
+id: typing-namedtuple-subclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: typing.NamedTuple subclass for typed data classes (replaced by @dataclass)
+  modern_from: "3.5"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: argument_list
+      has:
+        kind: identifier
+        pattern: NamedTuple

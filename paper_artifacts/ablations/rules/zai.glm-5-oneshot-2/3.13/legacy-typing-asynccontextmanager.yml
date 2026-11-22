@@ -1,0 +1,11 @@
+id: legacy-typing-asynccontextmanager
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Using typing.AsyncContextManager instead of contextlib.AbstractAsyncContextManager
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: AsyncContextManager[$$$PARAMS]

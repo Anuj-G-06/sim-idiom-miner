@@ -1,0 +1,12 @@
+id: typevar-assignment
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: module/class-level assignment of TypeVar(...) later referenced in annotations (old-style declaration of a type parameter)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = TypeVar($$$ARGS)

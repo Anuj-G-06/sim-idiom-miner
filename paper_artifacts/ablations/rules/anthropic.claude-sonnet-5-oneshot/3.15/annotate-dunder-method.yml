@@ -1,0 +1,13 @@
+id: annotate-dunder-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Definition of the __annotate__ dunder method that lazily computes an object's annotations dict
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^__annotate__$

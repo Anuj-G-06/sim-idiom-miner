@@ -1,0 +1,14 @@
+id: buffer-protocol-dunder-methods
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: a class implementing the Python-level buffer protocol via __buffer__/__release_buffer__
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: "def __buffer__(self, $FLAGS):\n  $$$BODY"
+    - pattern: "def __buffer__(self, $FLAGS) -> $RET:\n  $$$BODY"
+    - pattern: "def __release_buffer__(self, $BUF):\n  $$$BODY"
+    - pattern: "def __release_buffer__(self, $BUF) -> $RET:\n  $$$BODY"

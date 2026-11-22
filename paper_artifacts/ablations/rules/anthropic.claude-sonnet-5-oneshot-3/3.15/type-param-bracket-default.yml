@@ -1,0 +1,11 @@
+id: type-param-bracket-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Default value for a type parameter in PEP 695 bracket syntax, e.g. class Foo[T = int], def f[**P = [int, str]](), type Alias[*Ts = *tuple[int]] = ...
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: type_parameter
+  regex: "="

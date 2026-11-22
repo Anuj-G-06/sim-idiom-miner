@@ -1,0 +1,13 @@
+id: typing-counter
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Counter in an annotation or runtime context
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^typing\.Counter$
+  pattern: typing.Counter[$ARGS]

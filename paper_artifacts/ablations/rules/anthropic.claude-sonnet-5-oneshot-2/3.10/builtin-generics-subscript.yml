@@ -1,0 +1,14 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Parameterized builtin or stdlib collection used directly as a generic (list[int], dict[str, int], collections.abc.Mapping[str, int], collections.ChainMap[str, int], re.Pattern[str], etc.)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^(list|tuple|dict|set|frozenset|type|deque|defaultdict|collections\.(abc\.)?[A-Za-z]+|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match))\b
+    - kind: subscript
+      regex: ^(list|tuple|dict|set|frozenset|type|deque|defaultdict|collections\.(abc\.)?[A-Za-z]+|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match))\b

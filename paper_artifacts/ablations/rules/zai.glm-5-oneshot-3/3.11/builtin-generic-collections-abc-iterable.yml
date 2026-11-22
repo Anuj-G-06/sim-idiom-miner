@@ -1,0 +1,10 @@
+id: builtin-generic-collections-abc-iterable
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.Iterable[X] using standard library generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.abc.Iterable[$X]

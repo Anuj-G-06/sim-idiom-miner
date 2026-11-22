@@ -1,0 +1,19 @@
+id: buffer-issubclass-check
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Using issubclass with collections.abc.Buffer
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: identifier
+        regex: ^issubclass$
+    - inside:
+        kind: argument_list
+        has:
+          kind: attribute
+          pattern: collections.abc.Buffer

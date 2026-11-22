@@ -1,0 +1,12 @@
+id: type-guard
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeGuard[T] return annotation (supplanted by TypeIs)
+  modern_from: "3.10"
+  legacy_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  regex: "^TypeGuard$"

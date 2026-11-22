@@ -1,0 +1,16 @@
+id: typing-bytestring-buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: typing.ByteString used as a stand-in annotation/check for buffer-supporting types
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: "$PARAM: ByteString"
+    - pattern: "def $FUNC($$$PARAMS) -> ByteString:"
+    - pattern: isinstance($X, ByteString)
+    - pattern: issubclass($X, ByteString)
+    - pattern: "class $NAME(ByteString):"

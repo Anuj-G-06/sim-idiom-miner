@@ -1,0 +1,19 @@
+id: protocol-explicit-abc-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit subclassing of typing/collections.abc ABCs (Sized, Iterable, etc.) to assert structural conformance, without using Protocol
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        kind: argument_list
+        regex: (Sized|Iterable|Iterator|Hashable|Container|Collection|Reversible|Awaitable|AsyncIterable|AsyncIterator|ContextManager|AsyncContextManager)
+    - not:
+        has:
+          kind: argument_list
+          regex: Protocol

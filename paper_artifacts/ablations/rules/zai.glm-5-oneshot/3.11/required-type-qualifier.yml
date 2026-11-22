@@ -1,0 +1,13 @@
+id: required-type-qualifier
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required[T] type qualifier marking a TypedDict key as required
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+  examples:
+    - required-notrequired/modern_03.py
+    - required-notrequired/modern_05.py
+rule:
+  pattern: Required[$_]

@@ -1,0 +1,11 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string literal with embedded expressions
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst, fstring/modern_01.py, fstring/modern_02.py, fstring/modern_05.py, fstring/modern_06.py, fstring/modern_07.py, fstring/modern_08.py, fstring/modern_09.py, fstring/modern_10.py, fstring/modern_11.py, fstring/modern_12.py, fstring/modern_13.py, fstring/modern_14.py, fstring/modern_15.py, fstring/modern_16.py, fstring/modern_17.py, fstring/modern_18.py, fstring/modern_19.py, fstring/modern_20.py, fstring/modern_21.py, fstring/modern_22.py, fstring/modern_23.py, fstring/modern_24.py, fstring/modern_25.py, fstring/modern_26.py, fstring/modern_27.py, fstring/modern_28.py, fstring/modern_29.py, fstring/modern_30.py]
+rule:
+  kind: string
+  regex: ^[fF][rR]?[bB]?'

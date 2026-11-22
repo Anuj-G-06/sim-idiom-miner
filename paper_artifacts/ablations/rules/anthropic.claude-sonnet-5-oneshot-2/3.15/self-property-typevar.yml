@@ -1,0 +1,18 @@
+id: self-property-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: property getter simulating a Self-typed attribute via a class-bound TypeVar (pre-PEP-673 workaround)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    @property
+    def $NAME(self: $T) -> $T | None:
+      $$$BODY
+constraints:
+  T:
+    not:
+      regex: ^Self$

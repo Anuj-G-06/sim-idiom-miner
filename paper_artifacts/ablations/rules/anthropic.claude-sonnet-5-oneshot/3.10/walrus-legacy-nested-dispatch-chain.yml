@@ -1,0 +1,19 @@
+id: walrus-legacy-nested-dispatch-chain
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Nested if/else lazily computing and testing a candidate, reassigning the same name in the else branch
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: |
+    if $COND:
+        $$$BODY1
+    else:
+        $NAME = $EXPR
+        if $NAME:
+            $$$BODY2
+        else:
+            $$$BODY3

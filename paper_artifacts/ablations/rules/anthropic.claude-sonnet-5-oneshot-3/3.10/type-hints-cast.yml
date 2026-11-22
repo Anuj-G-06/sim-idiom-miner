@@ -1,0 +1,10 @@
+id: type-hints-cast
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Using cast(T, expr) to assert a more specific type to the type checker
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: cast($TYPE, $EXPR)

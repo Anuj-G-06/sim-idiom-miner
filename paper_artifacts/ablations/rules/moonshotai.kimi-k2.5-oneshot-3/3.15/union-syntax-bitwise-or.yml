@@ -1,0 +1,30 @@
+id: union-syntax-bitwise-or
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type syntax in annotations and runtime checks
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: $A | $B
+  inside:
+    kind: expression
+    any:
+      - inside:
+          kind: type
+      - inside:
+          kind: argument_list
+          inside:
+            kind: call
+            regex: ^isinstance$
+      - inside:
+          kind: argument_list
+          inside:
+            kind: call
+            regex: ^issubclass$
+      - inside:
+          kind: subscript
+          inside:
+            kind: call
+            regex: ^str$

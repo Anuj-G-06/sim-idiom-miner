@@ -1,0 +1,14 @@
+id: dict-ior-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict union using |= operator (augmented assignment)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  pattern: $NAME |= $VALUE
+  has:
+    field: operator
+    regex: ^\|=$

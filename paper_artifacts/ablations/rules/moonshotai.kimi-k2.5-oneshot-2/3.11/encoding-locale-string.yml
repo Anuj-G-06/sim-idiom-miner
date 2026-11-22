@@ -1,0 +1,17 @@
+id: encoding-locale-string
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: encoding="locale" to explicitly use locale encoding
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  pattern: encoding="locale"
+  inside:
+    kind: call
+    has:
+      kind: identifier
+      any:
+        - regex: ^open$
+        - regex: ^TextIOWrapper$

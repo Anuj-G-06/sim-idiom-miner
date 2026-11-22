@@ -1,0 +1,37 @@
+id: zoneinfo-zoneinfo
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo class usage from zoneinfo module
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    # Direct ZoneInfo usage after 'from zoneinfo import ZoneInfo'
+    - kind: call
+      pattern: ZoneInfo($$$)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          pattern: from zoneinfo import ZoneInfo
+    # zoneinfo.ZoneInfo usage after 'import zoneinfo'
+    - kind: call
+      pattern: zoneinfo.ZoneInfo($$$)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_statement
+          pattern: import zoneinfo
+    # ZoneInfo.no_cache, ZoneInfo.from_file, ZoneInfo.clear_cache after import
+    - kind: call
+      pattern: ZoneInfo.$METHOD($$$)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          pattern: from zoneinfo import ZoneInfo
+constraints:
+  METHOD:
+    regex: ^(no_cache|from_file|clear_cache)$

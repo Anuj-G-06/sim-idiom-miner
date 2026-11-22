@@ -1,0 +1,13 @@
+id: typing-get-type-hints-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: get_type_hints() to retrieve annotations
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    pattern: get_type_hints

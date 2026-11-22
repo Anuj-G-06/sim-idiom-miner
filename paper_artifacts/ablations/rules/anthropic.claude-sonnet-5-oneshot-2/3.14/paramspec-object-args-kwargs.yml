@@ -1,0 +1,12 @@
+id: paramspec-object-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object - annotating a forwarding function's *args/**kwargs as plain object, the pre-ParamSpec way to signal 'accepts anything' without preserving the signature"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: typed_parameter
+  regex: ^\*{1,2}\w+:\s*object$

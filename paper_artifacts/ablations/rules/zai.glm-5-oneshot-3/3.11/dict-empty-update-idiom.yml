@@ -1,0 +1,16 @@
+id: dict-empty-update-idiom
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d = {} followed by d.update() to merge dicts
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    has:
+      kind: attribute
+      regex: ^update$

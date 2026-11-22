@@ -1,0 +1,22 @@
+id: str-endswith-slice-suffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >-
+    if X.endswith(suffix): ... X[:end] ... — manually slicing off a
+    suffix after checking it with endswith()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  all:
+    - kind: if_statement
+    - has:
+        field: condition
+        pattern: $X.endswith($SUFFIX)
+    - has:
+        field: consequence
+        has:
+          pattern: $X[:$END]
+          stopBy: end

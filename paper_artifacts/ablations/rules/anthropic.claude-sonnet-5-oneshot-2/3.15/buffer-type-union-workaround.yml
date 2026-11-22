@@ -1,0 +1,12 @@
+id: buffer-type-union-workaround
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: type alias/annotation enumerating known buffer types (bytes, bytearray, memoryview[, array.array]) as a workaround for lacking a Buffer protocol type
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: generic_type
+  regex: ^Union\[bytes,\s*bytearray,\s*memoryview(,\s*array\.array(\[[^\]]*\])?)?\]$

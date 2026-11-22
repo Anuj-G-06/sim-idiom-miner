@@ -1,0 +1,22 @@
+id: type-checking-guard-import
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "`if TYPE_CHECKING: from module import names` guard used to avoid a runtime cost for annotation-only imports"
+  modern_from: "3.5"
+  legacy_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  all:
+    - kind: if_statement
+    - has:
+        field: condition
+        regex: TYPE_CHECKING
+    - has:
+        field: consequence
+        has:
+          any:
+            - kind: import_statement
+            - kind: import_from_statement
+          stopBy: end

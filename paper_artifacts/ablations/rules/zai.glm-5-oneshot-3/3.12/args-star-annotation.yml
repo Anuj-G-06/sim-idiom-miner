@@ -1,0 +1,13 @@
+id: args-star-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Annotating *args with an unpacked TypeVarTuple
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: parameters
+  has:
+    kind: typed_parameter
+    pattern: "*$PARAM: *$TYPE"

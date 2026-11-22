@@ -1,0 +1,16 @@
+id: typed-kwargs-unpack
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[TypedDict] - precise typing of **kwargs using TypedDict"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: type
+  pattern: Unpack[$A]
+  inside:
+    kind: keyword_argument
+    regex: '^\*\*\w+'
+    inside:
+      kind: parameters

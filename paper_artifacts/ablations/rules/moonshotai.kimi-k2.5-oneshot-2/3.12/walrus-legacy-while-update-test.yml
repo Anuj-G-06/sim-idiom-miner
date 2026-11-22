@@ -1,0 +1,29 @@
+id: walrus-legacy-while-update-test
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: while loop with update then test using previous value
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  has:
+    kind: block
+    has:
+      kind: assignment
+      pattern:
+        context: 'old = $VAR'
+      followedBy:
+        sibling: true
+        kind: augmented_assignment
+        pattern:
+          context: '$VAR += $TERM'
+        followedBy:
+          sibling: true
+          kind: if_statement
+          has:
+            field: condition
+            kind: comparison
+            pattern: old == $VAR

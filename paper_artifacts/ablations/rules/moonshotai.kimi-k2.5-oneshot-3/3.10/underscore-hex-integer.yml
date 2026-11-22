@@ -1,0 +1,12 @@
+id: underscore-hex-integer
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Hexadecimal integer literal with underscores
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  pattern: $X
+  kind: integer
+  regex: ^0[xX][0-9a-fA-F][_0-9a-fA-F]*[0-9a-fA-F]$|^0[xX][0-9a-fA-F]$

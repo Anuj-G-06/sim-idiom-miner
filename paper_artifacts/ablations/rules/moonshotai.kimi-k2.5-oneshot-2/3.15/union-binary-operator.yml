@@ -1,0 +1,16 @@
+id: union-binary-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax in annotations, isinstance, and issubclass
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  pattern: $LEFT | $RIGHT
+constraints:
+  LEFT:
+    kind: identifier
+  RIGHT:
+    kind: identifier

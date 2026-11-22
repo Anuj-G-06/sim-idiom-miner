@@ -1,0 +1,14 @@
+id: typing-match-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Match subscripted as generic (deprecated, use re.Match[str])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: typing.Match[$_]
+    - pattern: typing.re.Match[$_]

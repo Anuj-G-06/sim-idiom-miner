@@ -1,0 +1,13 @@
+id: explicit-encoding-text-encoding-helper
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: io.text_encoding(encoding) helper used to forward a caller's encoding choice while emitting EncodingWarning at the right stack level
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: ^io\.text_encoding$

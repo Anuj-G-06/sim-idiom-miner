@@ -1,0 +1,11 @@
+id: threading-local-usage
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: threading.local() instance creation (legacy)
+  modern_from: "3.2"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst, context-vars/legacy_01.py]
+rule:
+  pattern: threading.local()

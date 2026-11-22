@@ -1,0 +1,17 @@
+id: typing-get-type-hints-format
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Using typing.get_type_hints with format parameter (VALUE, FORWARDREF, SOURCE)
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        pattern: typing.get_type_hints
+    - has:
+        field: argument
+        pattern: format=$FORMAT

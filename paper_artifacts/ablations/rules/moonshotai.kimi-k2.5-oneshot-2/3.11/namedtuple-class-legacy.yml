@@ -1,0 +1,16 @@
+id: namedtuple-class-legacy
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: 'typing.NamedTuple class-based data classes'
+  modern_from: "3.6"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      regex: ^NamedTuple$

@@ -1,0 +1,19 @@
+id: dict-update-on-fresh-dict
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict() then .update() merge pattern
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    pattern: $VAR.update($OTHER)
+  follows:
+    sibling: true
+    has:
+      kind: assignment
+      pattern: $VAR = dict($SOURCE)

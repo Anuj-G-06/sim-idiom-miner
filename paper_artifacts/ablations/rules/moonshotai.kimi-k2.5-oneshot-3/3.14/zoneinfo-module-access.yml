@@ -1,0 +1,14 @@
+id: zoneinfo-module-access
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: zoneinfo.ZoneInfo module-qualified usage
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  pattern: $FUNC($$$)
+constraints:
+  FUNC:
+    regex: ^zoneinfo\.ZoneInfo(?:\.(?:no_cache|from_file|clear_cache))?$

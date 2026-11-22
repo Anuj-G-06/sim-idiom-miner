@@ -1,0 +1,11 @@
+id: fstring-newline-in-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression part spanning a literal newline within the replacement field braces
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: f(['"]{1,3}).*\{[^{}]*\n[^{}]*\}

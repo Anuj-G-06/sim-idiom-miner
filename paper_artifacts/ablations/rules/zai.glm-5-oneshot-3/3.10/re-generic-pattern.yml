@@ -1,0 +1,11 @@
+id: re-generic-pattern
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: re.Pattern as a generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: re.Pattern
+  kind: generic_type

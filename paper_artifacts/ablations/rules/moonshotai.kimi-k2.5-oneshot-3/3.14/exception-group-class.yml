@@ -1,0 +1,10 @@
+id: exception-group-class
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: ExceptionGroup class usage
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: ExceptionGroup($$$ARGS)

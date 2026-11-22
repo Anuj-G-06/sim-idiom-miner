@@ -1,0 +1,13 @@
+id: walrus-in-conditional-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator inside conditional expression (if-else expression)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: conditional_expression
+  has:
+    kind: named_expression
+    stopBy: end

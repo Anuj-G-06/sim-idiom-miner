@@ -1,0 +1,22 @@
+id: fixed-arity-generic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    defining a separate Generic subclass per arity (e.g. Array1(Generic[Axis1]),
+    Array2(Generic[Axis1, Axis2]), ...) to simulate variadic generics before
+    TypeVarTuple existed
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: name
+        regex: ^[A-Za-z_]+[0-9]+$
+    - has:
+        field: superclasses
+        has:
+          pattern: Generic[$$$ARGS]

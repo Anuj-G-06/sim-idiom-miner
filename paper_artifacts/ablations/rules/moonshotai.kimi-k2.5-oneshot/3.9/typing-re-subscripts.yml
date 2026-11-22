@@ -1,0 +1,12 @@
+id: typing-re-subscripts
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.re parallel types, deprecated in favor of re equivalents
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: ^typing\.re\.(Pattern|Match)$

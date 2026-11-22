@@ -1,0 +1,11 @@
+id: numeric-underscores-decimal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in decimal numeric literals
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  regex: '[1-9]_\d|\d{1,3}(_\d{3})+'

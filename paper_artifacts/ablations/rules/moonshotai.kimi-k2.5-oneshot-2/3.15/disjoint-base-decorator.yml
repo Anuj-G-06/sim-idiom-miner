@@ -1,0 +1,17 @@
+id: disjoint-base-decorator
+language: python
+metadata:
+  idiom_id: disjoint-base
+  pep: "800"
+  description: "@typing.disjoint_base decorator on a class"
+  modern_from: "3.15"
+  derived_from: [disjoint-base/pep-0800.rst]
+rule:
+  kind: decorator
+  has:
+    kind: identifier
+    field: function
+    regex: ^disjoint_base$
+  inside:
+    kind: class_definition
+    stopBy: end

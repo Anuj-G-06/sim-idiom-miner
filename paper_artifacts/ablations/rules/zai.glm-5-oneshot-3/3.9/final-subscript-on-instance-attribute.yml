@@ -1,0 +1,10 @@
+id: final-subscript-on-instance-attribute
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: 'self.attr: Final[T] annotation in __init__'
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  pattern: "self.$ATTR: Final[$TYPE]"

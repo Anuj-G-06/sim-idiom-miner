@@ -1,0 +1,15 @@
+id: typeddict-split-inheritance-total-false
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: >-
+    splitting a TypedDict into a required base class and a total=False
+    subclass to mark some items as potentially-missing
+  modern_from: "3.8"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  pattern: |
+    class $NAME($BASE, total=False):
+        $$$BODY

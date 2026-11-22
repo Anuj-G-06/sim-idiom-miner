@@ -1,0 +1,19 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: >
+    Using the parallel `typing` module alias (e.g. `typing.List`,
+    `typing.Dict`, `typing.ChainMap`, `typing.Pattern`, ...) instead of
+    subscripting the builtin or standard-library class directly, in either
+    an annotation or a runtime expression.
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: '^(typing\.)?(List|Tuple|Dict|Set|FrozenSet|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)\['
+    - kind: subscript
+      regex: '^(typing\.)?(List|Tuple|Dict|Set|FrozenSet|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)\['

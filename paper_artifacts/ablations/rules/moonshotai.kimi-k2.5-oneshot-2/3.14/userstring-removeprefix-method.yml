@@ -1,0 +1,11 @@
+id: userstring-removeprefix-method
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: UserString.removeprefix() method
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $US.removeprefix($PREFIX)
+  kind: call

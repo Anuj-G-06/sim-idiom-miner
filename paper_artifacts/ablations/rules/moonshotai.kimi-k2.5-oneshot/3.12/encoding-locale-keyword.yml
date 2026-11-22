@@ -1,0 +1,23 @@
+id: encoding-locale-keyword
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: encoding="locale" to explicitly request locale encoding
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: keyword_argument
+  any:
+    - regex: ^encoding\s*=\s*['"]locale['"]$
+    - pattern: encoding = "locale"
+    - pattern: encoding = 'locale'
+  inside:
+    kind: call
+    any:
+      - has:
+          kind: identifier
+          regex: ^(open|TextIOWrapper)$
+      - has:
+          kind: attribute
+          regex: ^(io\.open|io\.TextIOWrapper)$

@@ -1,0 +1,21 @@
+id: readonly-annotated-nested
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly nested with Annotated in TypedDict annotation
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  kind: expression
+  pattern: |
+    $OUTER[$INNER[ReadOnly[$X], $...], $...]
+  regex: ^(ReadOnly|Annotated|NotRequired|Required)$
+  inside:
+    kind: class_definition
+    pattern: |
+      class $T(TypedDict):
+        $$$BODY
+constraints:
+  X:
+    kind: expression

@@ -1,0 +1,36 @@
+id: walrus-unnecessary-early-bind
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Pattern where multiple assignments are made before checking which has result (pattern1.match then pattern2.match)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/legacy_03.py]
+rule:
+  kind: if_statement
+  pattern: |
+    if $VAR1:
+      $USE1
+    elif $VAR2:
+      $USE2
+    else:
+      $USE3
+  has:
+    kind: block
+    inside:
+      kind: function_definition
+      stopBy: end
+  follows:
+    kind: expression_statement
+    all:
+      - has:
+          kind: assignment
+          field: left
+          pattern: $VAR1
+      - follows:
+          kind: expression_statement
+          has:
+            kind: assignment
+            field: left
+            pattern: $VAR2

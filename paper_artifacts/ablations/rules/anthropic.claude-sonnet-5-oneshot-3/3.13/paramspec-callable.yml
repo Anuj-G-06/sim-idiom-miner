@@ -1,0 +1,13 @@
+id: paramspec-callable
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[P, R] using a bare ParamSpec variable as the parameter list of a Callable
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: Callable[$P, $R]
+constraints:
+  P:
+    kind: identifier

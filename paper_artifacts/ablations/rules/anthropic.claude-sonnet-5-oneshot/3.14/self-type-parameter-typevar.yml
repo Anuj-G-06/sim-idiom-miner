@@ -1,0 +1,13 @@
+id: self-type-parameter-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "a parameter annotated with the same bound TypeVar used for `self` (pre-Self idiom for parameter types)"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    def $NAME(self: $T, $OTHER: $T, $$$REST) -> $RET:
+        $$$BODY

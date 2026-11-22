@@ -1,0 +1,12 @@
+id: threading-local-subclass
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Subclassing threading.local for context storage
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [context-vars/legacy_01.py]
+rule:
+  kind: class_definition
+  regex: threading\.local\s*\)

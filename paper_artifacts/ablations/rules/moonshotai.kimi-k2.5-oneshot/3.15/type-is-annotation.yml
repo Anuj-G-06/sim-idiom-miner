@@ -1,0 +1,17 @@
+id: type-is-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs[R] as a return type annotation
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  any:
+    - pattern: typing.TypeIs[$T]
+    - pattern: TypeIs[$T]
+    - regex: ^TypeIs$
+      kind: identifier
+  inside:
+    kind: function_definition
+    field: return_type

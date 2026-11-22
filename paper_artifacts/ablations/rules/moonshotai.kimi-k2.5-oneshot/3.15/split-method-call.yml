@@ -1,0 +1,22 @@
+id: split-method-call
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: split() method call on exception group
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        regex: \.split$
+    - has:
+        kind: argument_list
+        has:
+          any:
+            - kind: lambda
+            - kind: identifier
+            - kind: tuple
+            - kind: attribute

@@ -1,0 +1,13 @@
+id: guard-clause-case
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: case clause with an `if` guard expression after the pattern
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  pattern: |
+    match $SUBJECT:
+        case $PATTERN if $COND:
+            $$$BODY

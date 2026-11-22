@@ -1,0 +1,29 @@
+id: zoneinfo-modern
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: IANA timezone database usage via zoneinfo.ZoneInfo
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    # Match ZoneInfo(...) or ZoneInfo.method(...) after 'from zoneinfo import ZoneInfo'
+    - pattern: from zoneinfo import ZoneInfo
+      inside:
+        stopBy: end
+        precedes:
+          any:
+            - pattern: ZoneInfo($$$)
+            - pattern: ZoneInfo.$METHOD($$$)
+    # Match zoneinfo.ZoneInfo(...) or zoneinfo.ZoneInfo.method(...)
+    - pattern: import zoneinfo
+      inside:
+        stopBy: end
+        precedes:
+          any:
+            - pattern: zoneinfo.ZoneInfo($$$)
+            - pattern: zoneinfo.ZoneInfo.$METHOD($$$)
+constraints:
+  METHOD:
+    regex: ^(no_cache|from_file|clear_cache)$

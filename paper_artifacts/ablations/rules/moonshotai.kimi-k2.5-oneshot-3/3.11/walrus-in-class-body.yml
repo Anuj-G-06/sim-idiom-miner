@@ -1,0 +1,13 @@
+id: walrus-in-class-body
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in class body (when not in comprehension - INVALID per PEP)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: named_expression
+    stopBy: end

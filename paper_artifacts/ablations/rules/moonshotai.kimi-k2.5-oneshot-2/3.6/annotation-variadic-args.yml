@@ -1,0 +1,24 @@
+id: annotation-variadic-args
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type annotations for *args and **kwargs parameters
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: parameters
+    has:
+      any:
+        - has:
+            kind: typed_parameter
+            pattern: '*$NAME'
+            has:
+              kind: type
+        - has:
+            kind: typed_parameter
+            pattern: '**$NAME'
+            has:
+              kind: type

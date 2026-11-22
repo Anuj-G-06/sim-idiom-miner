@@ -1,0 +1,10 @@
+id: type-param-syntax-infer-variance
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: TypeVar with explicit infer_variance flag for variance inference
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/legacy_04.py]
+rule:
+  pattern: TypeVar($NAME, infer_variance=True)

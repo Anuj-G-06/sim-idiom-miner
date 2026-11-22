@@ -1,0 +1,34 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias via unannotated assignment with type expression
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+  - not:
+      inside:
+        kind: function_definition
+  - not:
+      inside:
+        kind: class_definition
+        stopBy: end
+  - has:
+      field: left
+      kind: identifier
+  - has:
+      field: right
+      any:
+      - kind: identifier
+        regex: ^(int|str|float|bool|bytes|list|dict|set|frozenset|tuple|type|Any|Union|Optional|Callable|List|Dict|Set|FrozenSet|Tuple|Type|Generic|Protocol|ClassVar|Final|Literal|TypedDict|NotRequired|Required|Annotated|TypeAlias)$
+      - kind: subscript
+      - kind: generic_type
+      - kind: binary_operator
+        has:
+          field: operator
+          regex: ^\|$
+      - kind: string

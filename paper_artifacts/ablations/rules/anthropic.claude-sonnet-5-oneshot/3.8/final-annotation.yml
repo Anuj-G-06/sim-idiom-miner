@@ -1,0 +1,14 @@
+id: final-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final / Final[X] type qualifier marking a variable or attribute as non-reassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - pattern: "$VAR: Final = $VAL"
+    - pattern: "$VAR: Final[$TYPE] = $VAL"
+    - pattern: "$VAR: Final[$TYPE]"
+    - pattern: "$VAR: Final"

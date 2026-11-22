@@ -1,0 +1,30 @@
+id: dict-union-binary
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict | dict - binary union operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $LEFT | $RIGHT
+constraints:
+  LEFT:
+    any:
+      - kind: identifier
+      - kind: subscript
+      - kind: attribute
+      - kind: call
+      - kind: dictionary
+      - kind: list
+      - kind: tuple
+  RIGHT:
+    any:
+      - kind: identifier
+      - kind: subscript
+      - kind: attribute
+      - kind: call
+      - kind: dictionary
+      - kind: list
+      - kind: tuple

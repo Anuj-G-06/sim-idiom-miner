@@ -1,0 +1,14 @@
+id: dict-merge-chainmap
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "collections.ChainMap($Y, $X) used to merge two mappings"
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: (^|\.)ChainMap$

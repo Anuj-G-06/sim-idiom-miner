@@ -1,0 +1,12 @@
+id: dict-unpacking-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "{**d1, **d2} -- merge two dicts via double-star unpacking in a dict display"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  pattern: "{**$D1, **$D2}"

@@ -1,0 +1,16 @@
+id: type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Guarding code (e.g. imports used only for annotations) with "if TYPE_CHECKING:" / "if typing.TYPE_CHECKING:"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - pattern: |
+        if TYPE_CHECKING:
+            $$$BODY
+    - pattern: |
+        if typing.TYPE_CHECKING:
+            $$$BODY

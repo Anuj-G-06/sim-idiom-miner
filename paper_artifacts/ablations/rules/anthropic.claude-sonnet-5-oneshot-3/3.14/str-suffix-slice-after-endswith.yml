@@ -1,0 +1,19 @@
+id: str-suffix-slice-after-endswith
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >
+    slicing off the end of a string with X[:-N] guarded by an explicit
+    X.endswith(Y) check, used to manually strip a known suffix
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[:-$N]
+  inside:
+    stopBy: end
+    kind: if_statement
+    has:
+      field: condition
+      pattern: $X.endswith($Y)

@@ -1,0 +1,10 @@
+id: annotated-alias
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Type alias using Annotated[T, x]
+  modern_from: "3.9"
+  derived_from: [annotated/modern_01.py, annotated/modern_07.py]
+rule:
+  pattern: $NAME = Annotated[$TYPE, $$$METADATA]

@@ -1,0 +1,18 @@
+id: annotated-subscript
+language: python
+metadata:
+  idiom_id: annotated-type
+  pep: "593"
+  description: Annotated[T, ...] in an annotation or alias
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        pattern: Annotated
+    - has:
+        kind: subscript
+        inside:
+          kind: argument_list

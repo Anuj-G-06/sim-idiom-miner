@@ -1,0 +1,16 @@
+id: dataclass-repr-false-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: dataclass with repr=False at class level
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    pattern: |
+      @dataclass(repr=False$$$REST)
+  inside:
+    kind: class_definition

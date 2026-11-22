@@ -1,0 +1,15 @@
+id: typing-generic-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Annotation using parameterized type from typing module (List, Dict, etc.)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: type
+  has:
+    kind: subscript
+    has:
+      kind: identifier
+      regex: ^(List|Dict|Set|Tuple|FrozenSet|DefaultDict|Optional|Union|Callable|Sequence|Mapping|MutableMapping|MutableSequence|MutableSet|Set|FrozenSet|Generator|Coroutine|AsyncIterable|AsyncIterator|Awaitable|Iterable|Iterator|Container|Collection|Type|IO|BinaryIO|TextIO|Pattern|Match)$

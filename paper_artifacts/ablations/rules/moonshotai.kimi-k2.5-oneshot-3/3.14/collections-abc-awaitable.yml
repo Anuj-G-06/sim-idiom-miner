@@ -1,0 +1,11 @@
+id: collections-abc-awaitable
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.Awaitable subscripted as a generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  pattern: collections.abc.Awaitable[$ARGS]

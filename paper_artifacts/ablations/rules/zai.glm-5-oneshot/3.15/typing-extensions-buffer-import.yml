@@ -1,0 +1,10 @@
+id: typing-extensions-buffer-import
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Import of Buffer from typing_extensions for backward compatibility
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  pattern: from typing_extensions import Buffer

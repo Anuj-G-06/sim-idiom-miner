@@ -1,0 +1,14 @@
+id: final-decorator
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: The @final decorator to prevent class inheritance or method overriding
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  pattern: "@final"
+  inside:
+    any:
+      - kind: class_definition
+      - kind: function_definition

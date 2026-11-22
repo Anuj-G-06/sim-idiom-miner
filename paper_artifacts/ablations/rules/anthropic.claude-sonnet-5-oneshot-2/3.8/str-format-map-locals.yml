@@ -1,0 +1,16 @@
+id: str-format-map-locals
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format_map() called on a string literal with locals()/globals()
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  any:
+    - pattern: $STR.format_map(locals())
+    - pattern: $STR.format_map(globals())
+constraints:
+  STR:
+    kind: string

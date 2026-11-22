@@ -1,0 +1,12 @@
+id: protocol-legacy-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: explicit runtime registration of a virtual subclass via ABC.register() to obtain isinstance()/issubclass() compatibility
+  modern_from: "3.4"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  regex: \.register\(

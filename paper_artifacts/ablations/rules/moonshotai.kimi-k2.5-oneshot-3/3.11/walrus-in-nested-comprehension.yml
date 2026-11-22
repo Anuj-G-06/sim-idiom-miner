@@ -1,0 +1,15 @@
+id: walrus-in-nested-comprehension
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in nested comprehension (target in outer scope)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: list_comprehension
+  inside:
+    kind: list_comprehension
+  has:
+    kind: named_expression
+    stopBy: end

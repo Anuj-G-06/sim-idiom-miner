@@ -1,0 +1,19 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting a built-in or standard-library collection type directly, e.g. list[str], dict[str, int], collections.abc.Mapping[str, int]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    any:
+      - kind: identifier
+        regex: ^(tuple|list|dict|set|frozenset|type|deque|defaultdict|OrderedDict|Counter|ChainMap)$
+      - kind: attribute
+        has:
+          field: attribute
+          regex: ^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$

@@ -1,0 +1,13 @@
+id: type-builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Built-in collection generics like List[int], Dict[str, int]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: identifier
+    regex: ^(List|Dict|Set|FrozenSet|DefaultDict|Tuple|Callable|Union|Optional|Generator|Coroutine|AsyncIterable|AsyncIterator|Awaitable|Match|Pattern|IO|BinaryIO|TextIO|Any|NoReturn|ClassVar|Generic|Type|NamedTuple|Protocol|Final)$

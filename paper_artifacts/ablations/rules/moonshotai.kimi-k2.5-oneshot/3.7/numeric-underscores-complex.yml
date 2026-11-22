@@ -1,0 +1,11 @@
+id: numeric-underscores-complex
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Complex number literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: complex_pattern
+  regex: _

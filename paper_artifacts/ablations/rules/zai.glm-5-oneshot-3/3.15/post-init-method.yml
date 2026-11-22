@@ -1,0 +1,13 @@
+id: post-init-method
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: __post_init__ method for post-initialization processing
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def __post_init__($PARAMS):
+      $$$

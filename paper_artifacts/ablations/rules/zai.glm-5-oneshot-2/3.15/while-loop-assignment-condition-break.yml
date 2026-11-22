@@ -1,0 +1,17 @@
+id: while-loop-assignment-condition-break
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: While True loop with assignment in condition check before break
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  pattern: |
+    while True:
+        d = $EXPR
+        if $VAR <= d:
+            break
+        $$$BODY

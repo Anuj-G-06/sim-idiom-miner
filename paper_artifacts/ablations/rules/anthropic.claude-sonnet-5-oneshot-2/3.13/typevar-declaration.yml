@@ -1,0 +1,17 @@
+id: typevar-declaration
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: explicit TypeVar/ParamSpec/TypeVarTuple() assignment used to declare a type parameter
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  has:
+    field: right
+    kind: call
+    has:
+      field: function
+      regex: ^(TypeVar|ParamSpec|TypeVarTuple)$

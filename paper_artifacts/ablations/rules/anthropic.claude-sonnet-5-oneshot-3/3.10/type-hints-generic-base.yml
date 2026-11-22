@@ -1,0 +1,14 @@
+id: type-hints-generic-base
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Defining a user-defined generic class by inheriting from Generic[...]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      pattern: "Generic[$$$T]"

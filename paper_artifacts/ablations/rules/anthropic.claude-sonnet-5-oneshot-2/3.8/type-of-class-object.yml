@@ -1,0 +1,11 @@
+id: type-of-class-object
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Annotating a class object (rather than an instance) with `Type[X]`
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^Type\[

@@ -1,0 +1,11 @@
+id: bufferflags-enum
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Use of inspect.BufferFlags enum
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: attribute
+  regex: ^inspect\.BufferFlags(\.[A-Z_]+)?$

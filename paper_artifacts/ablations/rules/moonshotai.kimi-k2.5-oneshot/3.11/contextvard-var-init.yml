@@ -1,0 +1,11 @@
+id: contextvard-var-init
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar initialization with name and optional default
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: contextvars.ContextVar($NAME, default=$DEFAULT)

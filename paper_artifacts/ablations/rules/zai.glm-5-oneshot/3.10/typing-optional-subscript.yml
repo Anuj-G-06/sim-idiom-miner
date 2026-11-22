@@ -1,0 +1,12 @@
+id: typing-optional-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional[X] from the typing module, equivalent to Union[X, None]
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  regex: ^Optional$

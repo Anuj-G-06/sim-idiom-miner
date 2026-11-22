@@ -1,0 +1,12 @@
+id: typevar-call-assignment
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: A TypeVar allocated via explicit constructor call and bound to a name, used to parameterize a generic class, function, or alias, e.g. T = TypeVar("T")
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: call
+  regex: ^(typing\.)?TypeVar\(

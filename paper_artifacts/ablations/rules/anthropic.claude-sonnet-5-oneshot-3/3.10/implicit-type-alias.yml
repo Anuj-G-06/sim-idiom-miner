@@ -1,0 +1,16 @@
+id: implicit-type-alias
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: unannotated assignment used as an implicit type alias (PEP 484 style), not inside a function
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  all:
+    - pattern: $NAME = $VALUE
+    - not:
+        inside:
+          kind: function_definition
+          stopBy: end

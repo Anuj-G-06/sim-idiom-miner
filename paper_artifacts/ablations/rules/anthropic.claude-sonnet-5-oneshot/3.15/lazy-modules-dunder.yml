@@ -1,0 +1,10 @@
+id: lazy-modules-dunder
+language: python
+metadata:
+  idiom_id: lazy-imports
+  pep: "810"
+  description: "`__lazy_modules__ = [...]` transitional declaration that marks module names as potentially lazy for forward/backward compatibility"
+  modern_from: "3.15"
+  derived_from: [lazy-imports/pep-0810.rst]
+rule:
+  pattern: __lazy_modules__ = $$$VALUES

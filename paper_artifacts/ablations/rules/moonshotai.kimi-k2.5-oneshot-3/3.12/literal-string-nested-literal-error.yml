@@ -1,0 +1,12 @@
+id: literal-string-nested-literal-error
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: Invalid nested usage of LiteralString inside Literal
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  any:
+    - pattern: Literal[$..., LiteralString, $...]
+    - pattern: Literal[LiteralString]

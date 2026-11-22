@@ -1,0 +1,15 @@
+id: pipe-union
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type expression, usable in annotations, isinstance/issubclass, and as a runtime value
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: union_type
+    - kind: binary_operator
+      has:
+        field: operator
+        regex: ^\|$

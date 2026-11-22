@@ -1,0 +1,10 @@
+id: make-dataclass-function
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "make_dataclass() used to dynamically build a dataclass from field specs"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: make_dataclass($$$ARGS)

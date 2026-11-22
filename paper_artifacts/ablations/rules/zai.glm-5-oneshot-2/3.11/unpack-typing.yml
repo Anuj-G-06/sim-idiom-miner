@@ -1,0 +1,17 @@
+id: unpack-typing
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Using Unpack[...] for backwards compatibility (pre-3.11 syntax)
+  modern_from: "3.10"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: call
+  pattern: "Unpack[$$$CONTENT]"
+constraints:
+  CONTENT:
+    # Ensure it's being used in a type annotation context
+    inside:
+      kind: subscript

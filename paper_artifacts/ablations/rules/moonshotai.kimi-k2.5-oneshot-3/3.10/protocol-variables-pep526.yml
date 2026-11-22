@@ -1,0 +1,18 @@
+id: protocol-variables-pep526
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Protocol with instance variable annotations
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $PROTO(Protocol):
+      $NAME: $TYPE
+      $$$REST
+constraints:
+  NAME:
+    not:
+      regex: ^_

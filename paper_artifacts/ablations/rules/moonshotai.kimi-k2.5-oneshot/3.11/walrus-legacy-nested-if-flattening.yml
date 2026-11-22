@@ -1,0 +1,24 @@
+id: walrus-legacy-nested-if-flattening
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Nested if statements that could be flattened with walrus
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: block
+    has:
+      kind: assignment
+      followedBy:
+        kind: if_statement
+        has:
+          kind: identifier
+          pattern: $VAR
+        inside:
+          has:
+            kind: identifier
+            pattern: $VAR

@@ -1,0 +1,17 @@
+id: legacy-manual-boilerplate-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual class with __init__ and __repr__ boilerplate that dataclasses replaces
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/legacy_01.py, dataclasses/legacy_03.py]
+rule:
+  kind: class_definition
+  has:
+    all:
+      - kind: function_definition
+        regex: "^__init__"
+      - kind: function_definition
+        regex: "^__repr__"

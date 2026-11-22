@@ -1,0 +1,13 @@
+id: final-annotation-explicit-type
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final[X] annotation marking a name as not to be reassigned, with an explicit type"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - pattern: "$NAME: Final[$TYPE] = $VALUE"
+    - pattern: "$NAME: Final[$TYPE]"
+    - pattern: "self.$ATTR: Final[$TYPE] = $VALUE"

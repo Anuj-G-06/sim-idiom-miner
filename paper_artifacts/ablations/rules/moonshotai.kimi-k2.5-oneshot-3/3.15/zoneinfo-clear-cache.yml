@@ -1,0 +1,23 @@
+id: zoneinfo-clear-cache
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.clear_cache(only_keys=...) cache invalidation
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  any:
+    - pattern: ZoneInfo.clear_cache($$$)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          regex: ^from zoneinfo import
+    - pattern: zoneinfo.ZoneInfo.clear_cache($$$)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_statement
+          regex: ^import zoneinfo

@@ -1,0 +1,11 @@
+id: contextlib-abstractcontextmanager-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: contextlib.AbstractContextManager[T] using standard library generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^contextlib\.AbstractContextManager$

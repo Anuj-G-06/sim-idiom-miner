@@ -1,0 +1,16 @@
+id: str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format() method call on a string literal for interpolation
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  pattern: $S.format($$$ARGS)
+constraints:
+  S:
+    kind: string
+    not:
+      regex: ^(?i)(f|rf|fr)['"]

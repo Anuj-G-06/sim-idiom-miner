@@ -1,0 +1,18 @@
+id: concatenate-callable
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable parameterized by Concatenate
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: '^Callable$'
+  has:
+    stopBy: end
+    kind: type_parameter
+    has:
+      stopBy: end
+      kind: generic_type
+      regex: '^Concatenate$'

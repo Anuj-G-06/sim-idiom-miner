@@ -1,0 +1,10 @@
+id: typevar-tuple-creation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple creation with direct star unpacking syntax
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: TypeVarTuple($NAME)

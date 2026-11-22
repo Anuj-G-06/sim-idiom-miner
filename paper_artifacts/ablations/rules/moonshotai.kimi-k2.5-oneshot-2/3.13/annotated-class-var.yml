@@ -1,0 +1,16 @@
+id: annotated-class-var
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated type used in class-level annotation
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: class_definition
+  has:
+    pattern:
+      context: |
+        class $CLASS:
+            $FIELD: Annotated[$$$]
+      strictness: ast

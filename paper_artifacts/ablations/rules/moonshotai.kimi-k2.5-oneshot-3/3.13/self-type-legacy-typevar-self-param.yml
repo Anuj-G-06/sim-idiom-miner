@@ -1,0 +1,30 @@
+id: self-type-legacy-typevar-self-param
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar used for explicit self parameter annotation
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        field: type
+        kind: identifier
+        pattern: $TYPEVAR
+    - has:
+        kind: identifier
+        regex: ^self$
+constraints:
+  TYPEVAR:
+    inside:
+      kind: expression_statement
+      follows:
+        kind: expression_statement
+        has:
+          kind: call
+          has:
+            kind: identifier
+            regex: ^TypeVar$

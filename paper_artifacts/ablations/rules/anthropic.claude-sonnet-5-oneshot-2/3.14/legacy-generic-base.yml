@@ -1,0 +1,12 @@
+id: legacy-generic-base
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: class Foo(Generic[T]) — explicit Generic[...] base class to declare type parameters
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: subscript
+  regex: ^Generic\[

@@ -1,0 +1,21 @@
+id: contextvar-constructor
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar(name, default=...) constructor
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  all:
+    - any:
+      - inside:
+          stopBy: end
+          follows:
+            pattern: import contextvars
+      - inside:
+          stopBy: end
+          follows:
+            pattern: from contextvars import ContextVar
+    - pattern: ContextVar($$$)

@@ -1,0 +1,12 @@
+id: legacy-prefix-replace
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: s.replace(prefix, "") to remove a prefix (legacy form, less idiomatic)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_02.py]
+rule:
+  kind: call
+  pattern: $S.replace($PREFIX, "")

@@ -1,0 +1,14 @@
+id: walrus-in-while-condition
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in while condition - loop-and-a-half pattern
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: while_statement
+  all:
+    - has:
+        kind: named_expression
+        stopBy: end

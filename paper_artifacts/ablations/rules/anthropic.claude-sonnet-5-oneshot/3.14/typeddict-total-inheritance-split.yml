@@ -1,0 +1,30 @@
+id: typeddict-total-inheritance-split
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: >
+    Splitting a TypedDict's required and potentially-missing keys across two
+    class definitions by inheriting from a TypedDict base class while giving
+    the subclass a different `total=` value
+  modern_from: "3.8"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            kind: identifier
+            regex: ^total$
+    - has:
+        field: superclasses
+        kind: argument_list
+        has:
+          kind: identifier
+          not:
+            regex: ^TypedDict$

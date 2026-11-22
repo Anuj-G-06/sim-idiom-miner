@@ -1,0 +1,11 @@
+id: override-decorator-qualified
+language: python
+metadata:
+  idiom_id: override-decorator
+  pep: "698"
+  description: "@typing.override decorator marks a method as overriding a parent class method"
+  modern_from: "3.12"
+  derived_from: [override-decorator/pep-0698.rst]
+rule:
+  pattern: "@typing.override"
+  kind: decorator

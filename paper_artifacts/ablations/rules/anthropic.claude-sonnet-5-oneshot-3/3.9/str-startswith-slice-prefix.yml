@@ -1,0 +1,22 @@
+id: str-startswith-slice-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >-
+    if X.startswith(prefix): ... X[start:] ... — manually slicing off a
+    prefix after checking it with startswith()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  all:
+    - kind: if_statement
+    - has:
+        field: condition
+        pattern: $X.startswith($PREFIX)
+    - has:
+        field: consequence
+        has:
+          pattern: $X[$START:]
+          stopBy: end

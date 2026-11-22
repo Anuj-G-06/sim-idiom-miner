@@ -1,0 +1,11 @@
+id: type-param-syntax-type-alias
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic type alias using new type statement
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: |
+    type $NAME[$TYPE_PARAMS] = $VALUE

@@ -1,0 +1,14 @@
+id: typevar-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with default=... parameter (legacy API)
+  modern_from: "3.5"
+  legacy_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: TypeVar($NAME, default=$DEFAULT, $$$REST)
+constraints:
+  NAME:
+    kind: string

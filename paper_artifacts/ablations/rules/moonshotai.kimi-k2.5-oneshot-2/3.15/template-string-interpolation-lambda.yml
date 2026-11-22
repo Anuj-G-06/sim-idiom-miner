@@ -1,0 +1,15 @@
+id: template-string-interpolation-lambda
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Template string with lambda expression in interpolation
+  modern_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: interpolation
+  inside:
+    kind: string
+    regex: ^[tT][\x22\x27]
+  has:
+    kind: lambda

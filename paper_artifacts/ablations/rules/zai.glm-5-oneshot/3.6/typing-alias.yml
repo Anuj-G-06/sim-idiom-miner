@@ -1,0 +1,13 @@
+id: typing-alias
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type alias assignment (capital name assigned a type expression)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  has:
+    kind: identifier
+    regex: ^[A-Z]

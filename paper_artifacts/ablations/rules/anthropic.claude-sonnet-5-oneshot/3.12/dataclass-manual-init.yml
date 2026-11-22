@@ -1,0 +1,12 @@
+id: dataclass-manual-init
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written __init__ that merely copies its parameters (or simple defaults) onto self attributes
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: ^def __init__\(self[^)]*\)(\s*->\s*\w+)?:\s*\n(\s+self\.\w+\s*=[^\n]*\n?)+$

@@ -1,0 +1,12 @@
+id: pdb-set-trace-import
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: import pdb; pdb.set_trace() idiom for entering debugger
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: expression_statement
+  regex: "^import\\s+pdb\\s*;\\s*pdb\\.set_trace\\s*\\(\\s*\\)\\s*$"

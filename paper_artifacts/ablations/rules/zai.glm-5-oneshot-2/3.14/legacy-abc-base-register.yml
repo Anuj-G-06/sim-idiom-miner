@@ -1,0 +1,19 @@
+id: legacy-abc-base-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit registration of a class with an ABC using the .register() method
+  modern_from: "3.4"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    has:
+      kind: attribute
+      regex: \.register$
+      has:
+        kind: identifier
+        regex: ^(Sized|Container|Collection|Reversible|Hashable|Iterable|Iterator|AsyncIterable|AsyncIterator|Awaitable|Callable|ContextManager|AsyncContextManager|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound|ABC)$

@@ -1,0 +1,12 @@
+id: variadic-star-args-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "*args: *Ts annotating variadic positional parameters with a type variable tuple"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern:
+    context: "def f(*args: *Ts): pass"
+    selector: typed_parameter

@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import defaultdict
+from collections.abc import Callable
 from pathlib import Path
 
 import yaml
@@ -56,35 +57,58 @@ def found(e: Example, configs: list[dict]) -> bool:
     return any(root.find(c) for c in configs)
 
 
+def legacy_pool(m: Manifest) -> list[Example]:
+    """The examples legacy recall and precision are computed over: in each source of
+    LEGACY_SOURCES, every example of an idiom that has legacy examples there."""
+    with_legacy = {(e.source, e.idiom_id) for e in m.examples if e.form == Form.LEGACY and e.source in LEGACY_SOURCES}
+    return [e for e in m.examples if (e.source, e.idiom_id) in with_legacy]
+
+
+def legacy_score(m: Manifest, flagged: Callable[[Example], bool]) -> list[int]:
+    """[found, false alarms, legacy examples] over legacy_pool(m), for any detector of legacy forms."""
+    pool = legacy_pool(m)
+    hit = {id(e): flagged(e) for e in pool}
+    tp = sum(hit[id(e)] for e in pool if e.form == Form.LEGACY)
+    fp = sum(hit[id(e)] for e in pool if e.form != Form.LEGACY)
+    return [tp, fp, sum(e.form == Form.LEGACY for e in pool)]
+
+
 def score(m: Manifest, rules: dict) -> dict:
     """One release of the cut, scored with one run's rules for that release."""
     modern = [e for e in m.examples if e.form == Form.MODERN and e.source in MODERN_SOURCES]
-    with_legacy = {(e.source, e.idiom_id) for e in m.examples if e.form == Form.LEGACY and e.source in LEGACY_SOURCES}
-    legacy_pool = [e for e in m.examples if (e.source, e.idiom_id) in with_legacy]
     unchanged = [e for e in m.examples if e.form == Form.UNCHANGED]
-    flagged = {id(e): found(e, rules[e.idiom_id]["legacy"]) for e in legacy_pool}
-    tp = sum(flagged[id(e)] for e in legacy_pool if e.form == Form.LEGACY)
-    fp = sum(flagged[id(e)] for e in legacy_pool if e.form != Form.LEGACY)
     return {
         "modern": [sum(found(e, rules[e.idiom_id]["modern"]) for e in modern), len(modern)],
-        "legacy": [tp, fp, sum(e.form == Form.LEGACY for e in legacy_pool)],
+        "legacy": legacy_score(m, lambda e: found(e, rules[e.idiom_id]["legacy"])),
         "lookalikes": [sum(found(e, rules[e.idiom_id]["modern"]) for e in unchanged), len(unchanged)],
     }
 
 
+def manifests(cut: Cut, versions: list[str], root: Path = ROOT) -> dict[str, Manifest]:
+    """The cut's manifest for each of these releases that it has."""
+    cut = Cut(cut)
+    out = {}
+    for v in versions:
+        mf = root / "Python" / cut.value / v / "manifest.json"
+        if mf.exists():
+            out[v] = Manifest.model_validate_json(mf.read_text(encoding="utf-8"))
+    return out
+
+
+def write_examples(examples: list[Example], folder: Path) -> dict[Path, Example]:
+    """Each example as its own file under `folder` (for tools that read files), by the file's path."""
+    out = {}
+    for i, e in enumerate(examples):
+        f = folder / f"{i:05d}.py"
+        f.write_text(e.code, encoding="utf-8", newline="")
+        out[f.resolve()] = e
+    return out
+
+
 def evaluate(cut: Cut, runs: list[Path], versions: list[str], root: Path = ROOT) -> dict:
     """{run: {version: score}} for every release present in both the cut and the run."""
-    cut = Cut(cut)
-    out: dict = {}
-    for run in runs:
-        out[run.name] = {}
-        for v in versions:
-            mf = root / "Python" / cut.value / v / "manifest.json"
-            if not mf.exists() or not (run / v).is_dir():
-                continue
-            m = Manifest.model_validate_json(mf.read_text(encoding="utf-8"))
-            out[run.name][v] = score(m, load_rules(run / v))
-    return out
+    ms = manifests(cut, versions, root)
+    return {run.name: {v: score(m, load_rules(run / v)) for v, m in ms.items() if (run / v).is_dir()} for run in runs}
 
 
 def pct(a: int, b: int) -> str:

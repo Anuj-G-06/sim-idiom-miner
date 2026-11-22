@@ -1,0 +1,14 @@
+id: dataclass-transform-decorator-function
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "@typing.dataclass_transform() applied to a decorator function"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: decorated_definition
+  pattern: |
+    @typing.dataclass_transform($$$ARGS)
+    def $NAME($$$PARAMS):
+      $$$BODY

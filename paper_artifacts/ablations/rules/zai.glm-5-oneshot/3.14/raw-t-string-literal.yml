@@ -1,0 +1,12 @@
+id: raw-t-string-literal
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Raw template string literal with rt or tr prefix
+  modern_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: string
+  regex: '^[rR][tT]|^[tT][rR]'
+  # Matches rt, Rt, rT, RT, tr, Tr, tR, TR

@@ -1,0 +1,23 @@
+id: exception-group-subgroup
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: ExceptionGroup.subgroup() method call
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: call
+  pattern: $CALL
+  all:
+    - has:
+        kind: attribute
+        has:
+          kind: identifier
+          raw: subgroup
+        inside:
+          kind: attribute
+          stopBy: end
+    - inside:
+        kind: call
+        stopBy: end

@@ -1,0 +1,14 @@
+id: paramspec-callable-subscript
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[P, R] where P is a bare ParamSpec variable forwarded into a Callable subscript
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  pattern: Callable[$P, $R]
+constraints:
+  P:
+    kind: identifier

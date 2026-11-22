@@ -1,0 +1,12 @@
+id: literal-pattern-string
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: literal pattern with string
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: string
+  inside:
+    kind: case_pattern

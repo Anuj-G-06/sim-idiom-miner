@@ -1,0 +1,14 @@
+id: star-args-kwargs-object
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: '*args: object, **kwargs: object pattern in decorator inner function'
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def $FUNC(*args: object, **kwargs: object) -> $RET:
+      $$$BODY

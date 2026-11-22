@@ -1,0 +1,13 @@
+id: type-comment-init
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: A type comment on an augmented assign or init (e.g. a = ... # type: T)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/legacy_01.py]
+rule:
+  kind: augmented_assignment
+  has:
+    kind: type

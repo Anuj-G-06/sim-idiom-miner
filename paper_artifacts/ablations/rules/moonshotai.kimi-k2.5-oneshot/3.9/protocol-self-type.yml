@@ -1,0 +1,18 @@
+id: protocol-self-type
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Protocol with self-type parameter
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def $METHOD(self: $SELF) -> $SELF: ...
+  inside:
+    kind: class_definition
+    pattern: |
+      class $PROTOCOL(Protocol):
+        ...
+    stopBy: end

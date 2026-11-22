@@ -1,0 +1,14 @@
+id: literal-string-return
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString in function return type annotation
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: function_definition
+  inside:
+    follows:
+      kind: type
+      pattern: LiteralString

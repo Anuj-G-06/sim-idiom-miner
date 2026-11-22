@@ -1,0 +1,19 @@
+id: walrus-nested-if-complex
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Nested if-else chains with repeated assignment pattern (deeper nesting that walrus flattens)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/legacy_04.py, walrus/legacy_07.py, walrus/legacy_13.py]
+rule:
+  pattern: |
+    if $VAR:
+      $USE
+    else:
+      if $VAR2 := $EXPR2:
+        $USE2
+      else:
+        if $VAR3 := $EXPR3:
+          $USE3

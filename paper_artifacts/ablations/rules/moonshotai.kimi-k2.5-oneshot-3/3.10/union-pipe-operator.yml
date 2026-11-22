@@ -1,0 +1,32 @@
+id: union-pipe-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax in annotations and isinstance/issubclass
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: $A | $B
+  inside:
+    any:
+      - kind: expression_statement
+      - kind: call
+      - kind: argument_list
+      - kind: function_definition
+      - kind: assignment
+constraints:
+  A:
+    any:
+      - kind: identifier
+      - kind: subscript
+      - kind: attribute
+      - kind: none
+      - kind: call
+  B:
+    any:
+      - kind: identifier
+      - kind: subscript
+      - kind: attribute
+      - kind: none
+      - kind: call

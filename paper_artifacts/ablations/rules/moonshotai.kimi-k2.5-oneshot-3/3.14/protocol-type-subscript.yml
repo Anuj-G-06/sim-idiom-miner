@@ -1,0 +1,13 @@
+id: protocol-type-subscript
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Type[Protocol] annotation for class objects implementing protocol
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def $NAME($PARAM: Type[$PROTO]) -> $RET:
+      ...

@@ -1,0 +1,14 @@
+id: prefix-removal-if-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Remove prefix via if with startswith and slicing
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  pattern: |
+    if $STRING.startswith($PREFIX):
+      $A = $STRING[$LEN:$END]

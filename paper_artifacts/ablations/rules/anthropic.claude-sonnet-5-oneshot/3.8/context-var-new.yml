@@ -1,0 +1,12 @@
+id: context-var-new
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar(...) instantiation to declare a context-local variable
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: ContextVar($$$ARGS)
+    - pattern: contextvars.ContextVar($$$ARGS)

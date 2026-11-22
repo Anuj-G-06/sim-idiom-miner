@@ -1,0 +1,18 @@
+id: nested-if-assign
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Nested if with assignment inside else block
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  pattern: |
+    if $COND1:
+        ...
+    else:
+        $VAR = $EXPR2
+        if $VAR:
+            ...

@@ -1,0 +1,17 @@
+id: type-comment-variable-annotation
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: >-
+    Trailing `# type: X` comment attached to an assignment statement,
+    the PEP 484-style way of annotating a variable's type before
+    PEP 526 syntax existed.
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  follows:
+    kind: expression_statement

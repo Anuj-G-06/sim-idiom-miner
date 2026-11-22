@@ -1,0 +1,10 @@
+id: baseexceptiongroup-type
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: BaseExceptionGroup type instantiation
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: BaseExceptionGroup($MSG, $EXCS)

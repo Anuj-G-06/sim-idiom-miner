@@ -1,0 +1,10 @@
+id: builtin-generic-dict
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: dict[K, V] using builtin generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: dict[$K, $V]

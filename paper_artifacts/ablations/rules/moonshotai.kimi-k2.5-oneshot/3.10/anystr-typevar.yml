@@ -1,0 +1,12 @@
+id: anystr-typevar
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: AnyStr type variable usage
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - pattern: AnyStr
+    - pattern: 'AnyStr'

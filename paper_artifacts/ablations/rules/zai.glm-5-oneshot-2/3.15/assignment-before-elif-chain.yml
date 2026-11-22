@@ -1,0 +1,19 @@
+id: assignment-before-elif-chain
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Assignment statement before if-elif chain checking the assigned variable
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: expression_statement
+  pattern: $VAR = $EXPR
+  follows:
+    stopBy: end
+    pattern: |
+      if $VAR:
+          $$$BODY
+      elif $VAR2:
+          $$$BODY2

@@ -1,0 +1,22 @@
+id: literal-string-return-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString as return type annotation
+  modern_from: "3.11"
+  derived_from: [literal-string/modern_02.py, literal-string/modern_08.py, literal-string/modern_09.py]
+rule:
+  kind: function_definition
+  has:
+    kind: type
+    all:
+      - kind: type
+      - has:
+          stopBy: end
+          kind: generic_type
+          regex: ^LiteralString$
+      - has:
+          kind: identifier
+          regex: ^LiteralString$
+          field: name

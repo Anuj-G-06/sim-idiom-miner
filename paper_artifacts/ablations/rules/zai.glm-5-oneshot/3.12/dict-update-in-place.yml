@@ -1,0 +1,12 @@
+id: dict-update-in-place
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: In-place dict update without copy (d.update(other))
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  pattern: $D.update($OTHER)

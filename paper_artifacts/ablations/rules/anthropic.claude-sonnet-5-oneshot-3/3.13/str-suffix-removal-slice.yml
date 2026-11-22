@@ -1,0 +1,19 @@
+id: str-suffix-removal-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >-
+    manual suffix removal via slicing (X[:-n]) guarded by an
+    `if X.endswith(...)` check
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[:-$N]
+  inside:
+    stopBy: end
+    kind: if_statement
+    has:
+      field: condition
+      pattern: $X.endswith($SUFFIX)

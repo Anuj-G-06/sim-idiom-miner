@@ -1,0 +1,17 @@
+id: dict-or-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict union using | operator (binary)
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $LEFT | $RIGHT
+  follows:
+    stopBy: end
+    kind: expression_statement
+    has:
+      kind: identifier
+      regex: ^(?:d|e|f|g|h|aliases|kernel_aliases|kernel_flags|attrib|hm|_optinfo|data|merged_setting|self|example|n_attrs|e_attrs|g_attrs|DEFAULT_VALUE|clash|dct|new|settings)$

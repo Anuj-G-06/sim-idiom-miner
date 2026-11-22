@@ -1,0 +1,11 @@
+id: super-init-subclass-call
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: super().__init_subclass__() call inside __init_subclass__
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  pattern: |
+    super().__init_subclass__($$$ARGS)

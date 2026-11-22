@@ -1,0 +1,11 @@
+id: type-hints-ignore-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "# type: ignore comment used to silence the type checker for a line or file"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:\s*ignore'

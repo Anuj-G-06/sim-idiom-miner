@@ -1,0 +1,13 @@
+id: numeric-underscores-bin
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Binary literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  has:
+    field: value
+    regex: '^0[bB][01][01_]*[01]$|^0[bB][01]_+[01]$'

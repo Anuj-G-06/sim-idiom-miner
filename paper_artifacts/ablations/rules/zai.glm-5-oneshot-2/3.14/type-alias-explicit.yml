@@ -1,0 +1,10 @@
+id: type-alias-explicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Explicit type alias using TypeAlias annotation
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: type_alias_statement

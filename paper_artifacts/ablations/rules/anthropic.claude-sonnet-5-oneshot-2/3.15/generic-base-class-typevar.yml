@@ -1,0 +1,14 @@
+id: generic-base-class-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: class parameterized the old way via a `Generic[...]` base class (type variables declared separately with `TypeVar`)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    regex: Generic\[

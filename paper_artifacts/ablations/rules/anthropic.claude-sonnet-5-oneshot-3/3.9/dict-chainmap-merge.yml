@@ -1,0 +1,11 @@
+id: dict-chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap(d2, d1) wraps two mappings to approximate a merge (first-seen wins, writes through to originals)
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: ChainMap($A, $B)

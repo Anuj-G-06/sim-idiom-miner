@@ -1,0 +1,20 @@
+id: self-type-legacy-typevar-annotated
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar bound to self type used for self parameter annotation
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: ^(TShape|SelfShape|SelfCircle|Self)$
+  inside:
+    kind: type
+    inside:
+      kind: typed_parameter
+      has:
+        field: name
+        kind: identifier
+        regex: ^self$

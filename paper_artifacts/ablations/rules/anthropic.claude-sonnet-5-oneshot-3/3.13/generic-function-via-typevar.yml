@@ -1,0 +1,11 @@
+id: generic-function-via-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: module-level `NAME = TypeVar(...)` assignment used to parameterize a generic function or class
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: $VAR = TypeVar($$$ARGS)

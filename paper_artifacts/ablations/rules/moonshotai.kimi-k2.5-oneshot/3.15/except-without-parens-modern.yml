@@ -1,0 +1,20 @@
+id: except-without-parens-modern
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except/except* with multiple unparenthesized exception types
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  # Match when there are multiple types without parentheses
+  # This would be an expression_list in the type position
+  has:
+    field: type
+    kind: expression_list
+  # Must not have 'as' clause (parens required with 'as')
+  not:
+    has:
+      kind: as_pattern
+      # or field: alias depending on tree-sitter structure

@@ -1,0 +1,14 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Subscripting a builtin collection type directly, e.g. list[str], dict[str, int], tuple[int, ...]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^(list|tuple|dict|set|frozenset|type)\b
+    - kind: subscript
+      regex: ^(list|tuple|dict|set|frozenset|type)\b

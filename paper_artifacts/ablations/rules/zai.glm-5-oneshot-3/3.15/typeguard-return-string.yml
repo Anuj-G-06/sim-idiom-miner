@@ -1,0 +1,11 @@
+id: typeguard-return-string
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: '"TypeGuard[T]" as a return type annotation (string form)'
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: string
+  regex: ^['"]TypeGuard\[.*\]['"]$

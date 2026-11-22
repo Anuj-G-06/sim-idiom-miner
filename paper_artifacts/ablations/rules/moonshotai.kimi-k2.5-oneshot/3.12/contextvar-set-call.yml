@@ -1,0 +1,16 @@
+id: contextvar-set-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.set() method call with token capture
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: attribute
+  pattern: $VAR.set
+  inside:
+    stopBy: end
+    has:
+      kind: call
+      field: object

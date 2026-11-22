@@ -1,0 +1,11 @@
+id: typealias-call-form
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Type alias using TypeAlias as a call form (alternative syntax)
+  modern_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = TypeAlias[$TYPE]

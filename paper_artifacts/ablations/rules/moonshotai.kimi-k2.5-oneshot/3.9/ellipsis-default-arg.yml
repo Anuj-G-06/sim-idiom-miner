@@ -1,0 +1,12 @@
+id: ellipsis-default-arg
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Ellipsis used as default value in stub files
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: default_parameter
+  has:
+    kind: ellipsis

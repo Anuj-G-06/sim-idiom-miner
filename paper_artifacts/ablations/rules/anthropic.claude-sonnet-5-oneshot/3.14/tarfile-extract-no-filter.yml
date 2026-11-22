@@ -1,0 +1,17 @@
+id: tarfile-extract-no-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: extract()/extractall() called without a filter argument, relying on the implicit default extraction behavior
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - pattern: $OBJ.extract($$$ARGS)
+    - pattern: $OBJ.extractall($$$ARGS)
+  not:
+    has:
+      pattern: filter=$_
+      stopBy: end

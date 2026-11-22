@@ -1,0 +1,12 @@
+id: type-param-paramspec
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  pep_prerequisites: "612"
+  description: ParamSpec with double-star prefix in type parameters
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: type_parameter
+  pattern: "**$NAME"

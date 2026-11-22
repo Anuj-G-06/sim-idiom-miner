@@ -1,0 +1,15 @@
+id: deferred-annotations-__annotate__-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: __annotate__ method implementing deferred annotation computation
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  regex: ^__annotate__$
+  inside:
+    any:
+      - kind: class_definition
+      - kind: module

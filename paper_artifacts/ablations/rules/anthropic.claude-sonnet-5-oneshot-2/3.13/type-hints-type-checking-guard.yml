@@ -1,0 +1,13 @@
+id: type-hints-type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: if typing.TYPE_CHECKING guard used to hide imports needed only for type hints from the runtime interpreter
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  has:
+    field: condition
+    regex: 'TYPE_CHECKING'

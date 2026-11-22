@@ -1,0 +1,13 @@
+id: as-pattern-case
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: as-pattern binding a name to a matched subpattern, e.g. `("north" | "south") as direction`
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: as_pattern
+  inside:
+    kind: case_clause
+    stopBy: end

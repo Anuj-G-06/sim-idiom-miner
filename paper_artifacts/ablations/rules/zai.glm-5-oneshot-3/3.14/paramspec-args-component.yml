@@ -1,0 +1,14 @@
+id: paramspec-args-component
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args component for *args annotation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: parameter
+  has:
+    stopBy: end
+    kind: identifier
+    regex: ^\*$

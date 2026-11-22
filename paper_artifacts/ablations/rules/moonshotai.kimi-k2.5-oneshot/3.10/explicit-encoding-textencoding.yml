@@ -1,0 +1,10 @@
+id: explicit-encoding-textencoding
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: io.text_encoding() helper for passing encoding through APIs
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  pattern: io.text_encoding($$$ARGS)

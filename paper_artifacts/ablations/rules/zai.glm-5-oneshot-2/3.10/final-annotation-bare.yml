@@ -1,0 +1,13 @@
+id: final-annotation-bare
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: Final annotation without type argument
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: type
+  pattern: Final
+  not:
+    kind: generic_type

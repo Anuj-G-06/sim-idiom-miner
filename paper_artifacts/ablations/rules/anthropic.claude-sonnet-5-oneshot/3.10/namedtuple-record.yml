@@ -1,0 +1,11 @@
+id: namedtuple-record
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "collections.namedtuple assigned to a name, used as a simple mutable-less record/data container"
+  modern_from: "3.1"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: $NAME = namedtuple($$$ARGS)

@@ -1,0 +1,14 @@
+id: abc-register-call
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit MyClass.register(Other) call on an abc.ABC to allow runtime isinstance()/issubclass() checks without structural typing support
+  modern_from: "3.4"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: \.register$

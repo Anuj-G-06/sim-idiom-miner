@@ -1,0 +1,11 @@
+id: zoneinfo-ZoneInfoNotFoundError
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfoNotFoundError exception usage
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: identifier
+  pattern: ZoneInfoNotFoundError

@@ -1,0 +1,16 @@
+id: custom-annotate-dunder
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: >-
+    Defining a `__annotate__(self, format)` method to lazily compute an
+    object's annotations dict, the new descriptor-based mechanism introduced
+    by PEP 649 (no prior equivalent existed).
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^__annotate__$

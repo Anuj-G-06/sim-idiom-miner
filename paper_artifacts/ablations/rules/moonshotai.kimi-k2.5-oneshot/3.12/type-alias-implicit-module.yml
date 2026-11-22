@@ -1,0 +1,17 @@
+id: type-alias-implicit-module
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias at module level (unannotated assignment where value is a type)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = $VALUE
+  inside:
+    kind: module
+constraints:
+  VALUE:
+    regex: ^(?:int|str|float|bool|bytes|object|type|list|dict|set|frozenset|tuple|Optional|Union|Callable|List|Dict|Set|FrozenSet|Tuple|Any|Generic|Type|ClassVar|Final|Literal|TypedDict|Protocol|runtime_checkable|overload|abstractmethod|abstractproperty|abstractstaticmethod|abstractclassmethod|final|overload|TypeVar|ParamSpec|Concatenate|Annotated|Pattern|Match|Match[str]|Match[bytes]|Pattern[str]|Pattern[bytes]|Awaitable|Coroutine|AsyncIterable|AsyncIterator|Iterable|Iterator|AsyncGenerator|Generator|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|Bytes|ByteString|bytearray|memoryview|Decimal|Fraction|date|datetime|time|timedelta|timezone|ZoneInfo|Enum|IntEnum|Flag|IntFlag|auto|Final|LiteralString|TypeGuard|Required|NotRequired|Unpack|TypedDict|Never|NoReturn|Self|LiteralString|ReadOnly)

@@ -1,0 +1,11 @@
+id: typing-extensions-buffer
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: typing_extensions.Buffer for older Python versions
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: attribute
+  pattern: typing_extensions.Buffer

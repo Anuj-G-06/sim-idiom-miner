@@ -1,0 +1,14 @@
+id: callable-with-paramspec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[P, R] with ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: subscript
+  pattern: Callable[$P, $R]
+constraints:
+  P:
+    regex: '^[A-Z][a-zA-Z0-9_]*$'

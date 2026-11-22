@@ -1,0 +1,12 @@
+id: future-annotations-import
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "`from __future__ import annotations` (PEP 563 stringized annotations), the mechanism PEP 649's deferred evaluation makes unnecessary"
+  modern_from: "3.7"
+  legacy_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst, deferred-annotations/legacy_01.py]
+rule:
+  kind: import_from_statement
+  pattern: from __future__ import annotations

@@ -1,0 +1,22 @@
+id: typeguard-return-type-string
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: TypeGuard[T] as string return type annotation
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  pattern: "\"$STR\""
+  regex: ^TypeGuard\[[^\[\]]+\]$
+  inside:
+    kind: expression_list
+    inside:
+      kind: expression_statement
+      any:
+      - inside:
+          kind: function_definition
+      - inside:
+          kind: decorated_definition
+          has:
+            kind: function_definition

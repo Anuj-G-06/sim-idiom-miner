@@ -1,0 +1,13 @@
+id: annotated-alias
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Type alias using Annotated
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: assignment
+  pattern:
+    context: $NAME = Annotated[$$$]
+    strictness: ast

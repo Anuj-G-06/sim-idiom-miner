@@ -1,0 +1,12 @@
+id: unpack-backwards-compat
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpack using Unpack[T] for backwards compatibility (legacy)
+  modern_from: "3.10"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  pattern: Unpack[$ANY]

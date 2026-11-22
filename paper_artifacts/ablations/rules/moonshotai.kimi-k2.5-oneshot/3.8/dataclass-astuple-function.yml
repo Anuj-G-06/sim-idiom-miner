@@ -1,0 +1,10 @@
+id: dataclass-astuple-function
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: astuple() to convert dataclass instance to tuple
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: astuple($$$ARGS)

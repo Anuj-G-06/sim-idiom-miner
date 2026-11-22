@@ -1,0 +1,11 @@
+id: type-is-attribute
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs as an attribute access (e.g., typing.TypeIs[T])
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: attribute
+  regex: 'TypeIs$'

@@ -1,0 +1,15 @@
+id: typed-dict-class-syntax
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Class-based TypedDict definition with typing.TypedDict as base class
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      field: argument
+      regex: ^TypedDict$

@@ -1,0 +1,10 @@
+id: concatenate-params
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate[X, ..., P] prepending positional parameters to a ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: Concatenate[$$$ARGS]

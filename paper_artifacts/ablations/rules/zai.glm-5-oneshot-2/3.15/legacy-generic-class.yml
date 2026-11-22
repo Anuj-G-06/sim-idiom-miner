@@ -1,0 +1,16 @@
+id: legacy-generic-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic class inheriting from typing.Generic with TypeVar
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: generic_type
+      regex: ^Generic$

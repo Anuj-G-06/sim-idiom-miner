@@ -1,0 +1,13 @@
+id: contextvar-constructor
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar(...) instantiation to declare a context-local variable
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: ^(contextvars\.)?ContextVar$

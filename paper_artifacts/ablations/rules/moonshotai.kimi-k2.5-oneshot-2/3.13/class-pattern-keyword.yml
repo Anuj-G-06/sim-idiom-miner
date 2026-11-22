@@ -1,0 +1,14 @@
+id: class-pattern-keyword
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: class pattern with keyword arguments (name=pattern)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: case_clause
+  has:
+    kind: class_pattern
+    has:
+      kind: keyword_argument

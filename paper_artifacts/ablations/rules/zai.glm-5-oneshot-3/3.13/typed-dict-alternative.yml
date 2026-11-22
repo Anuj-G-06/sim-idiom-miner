@@ -1,0 +1,10 @@
+id: typed-dict-alternative
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Alternative TypedDict definition using callable syntax
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  pattern: $NAME = TypedDict($ARGS)

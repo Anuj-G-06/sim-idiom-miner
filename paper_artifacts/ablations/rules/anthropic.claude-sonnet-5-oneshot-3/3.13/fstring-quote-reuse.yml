@@ -1,0 +1,30 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression part containing a string literal delimited by the same quote character as the enclosing f-string (quote reuse)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  any:
+    - all:
+        - kind: string
+          regex: ^(f|F)(r|R)?'
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              regex: ^'
+              stopBy: end
+    - all:
+        - kind: string
+          regex: ^(f|F)(r|R)?"
+        - has:
+            kind: interpolation
+            stopBy: end
+            has:
+              kind: string
+              regex: ^"
+              stopBy: end

@@ -1,0 +1,10 @@
+id: notrequired-union-none
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired[X | None] for optional item
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  pattern: NotRequired[$X | None]

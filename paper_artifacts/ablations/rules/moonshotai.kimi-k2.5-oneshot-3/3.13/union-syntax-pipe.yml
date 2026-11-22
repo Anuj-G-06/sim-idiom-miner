@@ -1,0 +1,13 @@
+id: union-syntax-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax in annotations, isinstance, and issubclass
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst, union-syntax/modern_01.py, union-syntax/modern_02.py, union-syntax/modern_03.py, union-syntax/modern_08.py]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: '\|'

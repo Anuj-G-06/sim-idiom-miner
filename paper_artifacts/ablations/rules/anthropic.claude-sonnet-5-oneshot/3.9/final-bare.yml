@@ -1,0 +1,17 @@
+id: final-bare
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final used without a subscript as a variable/attribute annotation"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: identifier
+  regex: ^Final$
+  inside:
+    kind: type
+    inside:
+      any:
+        - kind: assignment
+        - kind: expression_statement

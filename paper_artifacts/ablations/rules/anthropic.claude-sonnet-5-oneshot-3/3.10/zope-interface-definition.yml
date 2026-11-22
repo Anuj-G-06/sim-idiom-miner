@@ -1,0 +1,14 @@
+id: zope-interface-definition
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: class subclassing zope.interface's Interface to declare an interface with Attribute()/invariant() members
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    regex: ^Interface$

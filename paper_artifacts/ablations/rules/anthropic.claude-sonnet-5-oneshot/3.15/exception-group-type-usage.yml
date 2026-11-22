@@ -1,0 +1,11 @@
+id: exception-group-type-usage
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Reference to the builtin ExceptionGroup / BaseExceptionGroup types (construction, raising, catching, subclassing)
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: identifier
+  regex: ^(ExceptionGroup|BaseExceptionGroup)$

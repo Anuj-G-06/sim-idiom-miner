@@ -1,0 +1,19 @@
+id: str-format-map-locals-tagged
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format_map(locals()) with explicit reference pattern
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: call
+  pattern: $STR.format_map(locals())
+  inside:
+    kind: function_definition
+    has:
+      kind: block
+      has:
+        kind: expression_statement
+        stopBy: end

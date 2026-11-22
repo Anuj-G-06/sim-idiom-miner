@@ -1,0 +1,16 @@
+id: contextvars-asyncio-context-param
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: asyncio methods with context parameter (call_soon, call_later, call_at, add_done_callback)
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  regex: \.(call_soon|call_later|call_at|add_done_callback)$
+  has:
+    kind: argument_list
+    has:
+      kind: keyword_argument
+      pattern: context=$CTX

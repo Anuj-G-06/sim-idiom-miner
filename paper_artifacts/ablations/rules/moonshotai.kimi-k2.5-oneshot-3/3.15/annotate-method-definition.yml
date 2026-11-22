@@ -1,0 +1,11 @@
+id: annotate-method-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Definition of __annotate__ method
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  regex: ^__annotate__$

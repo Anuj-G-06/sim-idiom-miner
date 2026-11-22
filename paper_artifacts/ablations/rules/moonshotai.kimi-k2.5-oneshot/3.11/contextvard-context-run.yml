@@ -1,0 +1,11 @@
+id: contextvard-context-run
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context.run() to execute code in context
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $CTX.run($FUNC)

@@ -1,0 +1,19 @@
+id: typeddict-inheritance-notrequired
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired in subclass of TypedDict
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - pattern: Required[$X]
+    - pattern: NotRequired[$X]
+  inside:
+    kind: class_definition
+    has:
+      kind: argument_list
+      has:
+        kind: identifier
+        regex: ^TypedDict$

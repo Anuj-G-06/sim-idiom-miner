@@ -1,0 +1,12 @@
+id: copy-context-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Taking a snapshot of the current Context with copy_context()
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: copy_context($$$ARGS)
+    - pattern: contextvars.copy_context($$$ARGS)

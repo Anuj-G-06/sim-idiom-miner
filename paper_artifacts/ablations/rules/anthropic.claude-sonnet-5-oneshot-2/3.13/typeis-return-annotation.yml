@@ -1,0 +1,15 @@
+id: typeis-return-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs[T] used as a return type annotation to narrow a function's argument type
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  pattern: TypeIs[$$$]
+  inside:
+    kind: type
+    inside:
+      kind: function_definition

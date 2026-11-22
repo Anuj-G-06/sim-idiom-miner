@@ -1,0 +1,10 @@
+id: final-bare-on-instance-attribute
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: 'self.attr: Final annotation in __init__'
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  pattern: "self.$ATTR: Final"

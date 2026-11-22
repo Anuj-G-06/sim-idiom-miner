@@ -1,0 +1,12 @@
+id: literal-types-subscript
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal[...] type annotation
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst, literal-types/modern_01.py, literal-types/modern_02.py, literal-types/modern_03.py, literal-types/modern_04.py, literal-types/modern_05.py, literal-types/modern_06.py, literal-types/modern_07.py]
+rule:
+  kind: generic_type
+  regex: ^Literal$
+  pattern: Literal[$$$ARGS]

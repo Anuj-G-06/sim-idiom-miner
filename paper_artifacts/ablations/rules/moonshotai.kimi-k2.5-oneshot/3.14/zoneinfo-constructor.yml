@@ -1,0 +1,26 @@
+id: zoneinfo-constructor
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Using zoneinfo.ZoneInfo for IANA time zone support
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    # ZoneInfo(key) - primary constructor
+    - pattern: ZoneInfo($KEY)
+    # ZoneInfo.no_cache(key) - alternate constructor
+    - pattern: ZoneInfo.no_cache($KEY)
+    # ZoneInfo.from_file(fobj, ...) - from file constructor
+    - pattern: ZoneInfo.from_file($FOBJ)
+    # ZoneInfo.from_file(fobj, key=...) with keyword args
+    - pattern: ZoneInfo.from_file($FOBJ, $$$ARGS)
+    # ZoneInfo.clear_cache() - clear all cache
+    - pattern: ZoneInfo.clear_cache()
+    # ZoneInfo.clear_cache(only_keys=...) - clear selective cache
+    - pattern: ZoneInfo.clear_cache($$$ARGS)
+constraints:
+  # Ensure we're actually calling zoneinfo.ZoneInfo, not some other ZoneInfo
+  # This is best-effort; we match the pattern and assume it's the right import
+  # The pattern matches the call structure typical of zoneinfo usage

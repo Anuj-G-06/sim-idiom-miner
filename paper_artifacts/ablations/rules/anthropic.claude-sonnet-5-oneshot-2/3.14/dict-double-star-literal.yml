@@ -1,0 +1,11 @@
+id: dict-double-star-literal
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "{**d1, **d2} merges two mappings into a new dict via double-star unpacking"
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: "{**$A, **$B}"

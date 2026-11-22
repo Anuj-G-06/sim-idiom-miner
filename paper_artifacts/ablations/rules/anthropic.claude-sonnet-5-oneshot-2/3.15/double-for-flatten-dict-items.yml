@@ -1,0 +1,12 @@
+id: double-for-flatten-dict-items
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Dict comprehension with two for-clauses, the second unpacking .items() of the first, used to combine dicts
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: dictionary_comprehension
+  pattern: "{$K: $V for $D in $DS for $K, $V in $D.items()}"

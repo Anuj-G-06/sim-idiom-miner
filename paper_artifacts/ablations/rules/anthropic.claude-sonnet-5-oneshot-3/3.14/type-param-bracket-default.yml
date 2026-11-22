@@ -1,0 +1,19 @@
+id: type-param-bracket-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: PEP 695 bracketed type parameter with a default (class/def/type statement)
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  any:
+    - pattern:
+        context: "class A[$T = $DEFAULT]: pass"
+        selector: type_parameter
+    - pattern:
+        context: "class A[*$T = $DEFAULT]: pass"
+        selector: type_parameter
+    - pattern:
+        context: "class A[**$T = $DEFAULT]: pass"
+        selector: type_parameter

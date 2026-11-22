@@ -1,0 +1,10 @@
+id: contextvar-set-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.set(value) used to set the value of a context variable in the current Context
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: $VAR.set($VALUE)

@@ -1,0 +1,12 @@
+id: type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TYPE_CHECKING guard for type-checker-only imports
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  has:
+    pattern: TYPE_CHECKING

@@ -1,0 +1,19 @@
+id: callable-ellipsis-legacy
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[..., R] ellipsis form that loses parameter types (legacy, replaced by ParamSpec)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Callable
+  all:
+    - has:
+        kind: subscript
+        has:
+          kind: tuple
+          has:
+            kind: ellipsis

@@ -1,0 +1,11 @@
+id: cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "`cast(T, value)` call used to assert a value's type to the type checker without any runtime effect"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  pattern: cast($TYPE, $VALUE)

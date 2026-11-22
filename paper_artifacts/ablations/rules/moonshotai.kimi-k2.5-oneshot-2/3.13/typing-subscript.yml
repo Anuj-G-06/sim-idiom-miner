@@ -1,0 +1,13 @@
+id: typing-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type subscript notation like List[int], Dict[str, int]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: '^(Any|Union|Optional|Callable|Tuple|List|Dict|Set|FrozenSet|Type|Generic|Sequence|Mapping|Iterator|Iterable|Collection|Container|MutableMapping|MutableSequence|MutableSet|AbstractSet|Coroutine|Generator|Awaitable|AsyncIterable|AsyncIterator|TypeVar|NewType|NoReturn)$'

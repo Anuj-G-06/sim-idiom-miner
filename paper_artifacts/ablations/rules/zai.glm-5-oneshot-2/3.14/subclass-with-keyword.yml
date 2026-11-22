@@ -1,0 +1,11 @@
+id: subclass-with-keyword
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Passing keyword arguments to base class in class statement
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: class_definition
+  regex: '\)\s*,\s*\w+\s*='

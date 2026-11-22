@@ -1,0 +1,16 @@
+id: type-optional-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Optional[T] syntax for Union[T, None]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  all:
+    - has:
+        kind: identifier
+        pattern: Optional
+    - has:
+        kind: type

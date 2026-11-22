@@ -1,0 +1,21 @@
+id: self-type-attribute-property-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: >
+    A @property getter whose self parameter is annotated with a TypeVar
+    bound to the enclosing class, returning that TypeVar or None, used to
+    emulate a Self-typed attribute.
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - pattern: |
+        @property
+        def $NAME(self: $T) -> $T | None:
+            $$$BODY
+    - inside:
+        kind: class_definition
+        stopBy: end

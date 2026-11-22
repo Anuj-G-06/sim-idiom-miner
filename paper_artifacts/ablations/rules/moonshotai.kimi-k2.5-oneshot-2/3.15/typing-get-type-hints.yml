@@ -1,0 +1,11 @@
+id: typing-get-type-hints
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: get_type_hints() to retrieve annotations with forward references resolved
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  pattern: get_type_hints($TARGET)

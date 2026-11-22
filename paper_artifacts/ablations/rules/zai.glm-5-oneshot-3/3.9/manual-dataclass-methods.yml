@@ -1,0 +1,25 @@
+id: manual-dataclass-methods
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual __init__, __repr__, __eq__ methods with attribute assignments (replaced by @dataclass)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    all:
+      - kind: function_definition
+        has:
+          kind: identifier
+          regex: "^__init__$"
+      - kind: function_definition
+        has:
+          kind: identifier
+          regex: "^__repr__$"
+      - kind: function_definition
+        has:
+          kind: identifier
+          regex: "^__eq__$"

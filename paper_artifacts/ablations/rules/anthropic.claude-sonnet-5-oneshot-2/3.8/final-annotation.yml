@@ -1,0 +1,14 @@
+id: final-annotation
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final / Final[type] annotation marking a name as not reassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  any:
+    - pattern: "$TARGET: Final = $VALUE"
+    - pattern: "$TARGET: Final[$TYPE] = $VALUE"
+    - pattern: "$TARGET: Final"
+    - pattern: "$TARGET: Final[$TYPE]"

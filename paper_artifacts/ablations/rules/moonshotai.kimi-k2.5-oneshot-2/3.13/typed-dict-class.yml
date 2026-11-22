@@ -1,0 +1,16 @@
+id: typed-dict-class
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Class-based TypedDict definition
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $NAME(TypedDict):
+      $$BODY
+constraints:
+  NAME:
+    regex: ^[A-Za-z_][A-Za-z0-9_]*$

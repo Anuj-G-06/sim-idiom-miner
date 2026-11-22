@@ -1,0 +1,13 @@
+id: typeddict-extra-items-class-param
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: TypedDict with extra_items class parameter
+  modern_from: "3.15"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $NAME(TypedDict, extra_items=$__):
+      $$$_

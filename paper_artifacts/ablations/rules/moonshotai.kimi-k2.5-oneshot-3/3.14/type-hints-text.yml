@@ -1,0 +1,13 @@
+id: type-hints-text
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Text alias for str (Python 3) or unicode (Python 2)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: ^Text$
+  inside:
+    kind: type

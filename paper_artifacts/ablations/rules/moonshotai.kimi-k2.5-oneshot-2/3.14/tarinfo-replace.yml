@@ -1,0 +1,13 @@
+id: tarinfo-replace
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Using TarInfo.replace() method
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  any:
+    - pattern: $TARINFO.replace($$$)
+    - pattern: tarfile.TarInfo($$$).replace($$$)

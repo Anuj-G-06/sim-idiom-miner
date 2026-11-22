@@ -1,0 +1,41 @@
+id: legacy-manual-variadic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Manual per-rank generic classes before TypeVarTuple
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst, variadic-generics/legacy_01.py, variadic-generics/legacy_02.py]
+rule:
+  any:
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: subscript
+          all:
+            - has:
+                kind: generic_type
+                regex: ^Generic$
+            - has:
+                kind: type_parameter
+                nthChild: 1
+    - kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: subscript
+          all:
+            - has:
+                kind: generic_type
+                regex: ^Generic$
+            - has:
+                kind: type_parameter
+                nthChild: 2
+  not:
+    inside:
+      kind: class_definition
+      follows:
+        kind: expression_statement
+        pattern: $T = TypeVarTuple('$T')

@@ -1,0 +1,25 @@
+id: typing-generic-collection
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing module generic collection (e.g., List[str], Dict[str, int]) - replaced by built-in generics
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst, builtin-generics/legacy_01.py]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: attribute
+        has:
+          kind: identifier
+          regex: ^(List|Dict|Set|FrozenSet|Tuple|Type|Deque|DefaultDict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|ContextManager|AsyncContextManager|Pattern|Match)$
+        any:
+          - pattern: typing.$NAME
+          - pattern: typing.re.$NAME
+          - pattern: collections.abc.$NAME
+          - pattern: contextlib.$NAME
+          - pattern: re.$NAME
+    - has:
+        kind: subscript

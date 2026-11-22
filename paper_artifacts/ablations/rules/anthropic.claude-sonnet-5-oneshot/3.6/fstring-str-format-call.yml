@@ -1,0 +1,14 @@
+id: fstring-str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "str.format() call on a string literal (e.g. 'The value is {}.'.format(value))"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  pattern: $STR.format($$$ARGS)
+constraints:
+  STR:
+    kind: string

@@ -1,0 +1,14 @@
+id: type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: Type comments for variable annotations (PEP 484 style)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/legacy_01.py, variable-annotations/legacy_02.py, variable-annotations/legacy_03.py]
+rule:
+  kind: assignment
+  has:
+    stopBy: end
+    regex: '#\s*type:'

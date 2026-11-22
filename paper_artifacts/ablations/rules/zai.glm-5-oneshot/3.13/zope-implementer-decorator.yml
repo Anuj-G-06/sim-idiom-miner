@@ -1,0 +1,14 @@
+id: zope-implementer-decorator
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Class decorated with @implementer from zope.interface (legacy form of structural subtyping)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: decorator
+    regex: "^implementer$"

@@ -1,0 +1,14 @@
+id: legacy-manual-rank-generics
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Manually defining separate classes for each fixed rank (legacy workaround)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    pattern: Generic[$VAR]

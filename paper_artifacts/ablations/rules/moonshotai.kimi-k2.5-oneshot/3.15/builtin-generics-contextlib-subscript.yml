@@ -1,0 +1,13 @@
+id: builtin-generics-contextlib-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: contextlib abstract context managers subscripted as generics
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: contextlib.AbstractContextManager[$_]
+    - pattern: contextlib.AbstractAsyncContextManager[$_]

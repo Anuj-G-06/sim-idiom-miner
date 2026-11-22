@@ -1,0 +1,20 @@
+id: numeric-string-constructor-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Call to int()/float()/complex()/Decimal() with a numeric string argument containing underscore digit-group separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        kind: identifier
+        regex: ^(int|float|complex|Decimal)$
+    - has:
+        field: arguments
+        has:
+          kind: string
+          regex: "_"

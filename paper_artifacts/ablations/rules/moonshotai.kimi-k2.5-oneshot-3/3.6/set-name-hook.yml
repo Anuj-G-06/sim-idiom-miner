@@ -1,0 +1,14 @@
+id: set-name-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ descriptor hook for attribute name initialization
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  pattern: |
+    def __set_name__($SELF, $OWNER, $NAME):
+      $$$BODY
+  inside:
+    kind: class_definition

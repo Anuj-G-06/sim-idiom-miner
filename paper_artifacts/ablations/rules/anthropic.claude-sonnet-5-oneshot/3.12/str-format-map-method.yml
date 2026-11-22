@@ -1,0 +1,11 @@
+id: str-format-map-method
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: string interpolation via the str.format_map() method (often with locals())
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  pattern: $X.format_map($$$ARGS)

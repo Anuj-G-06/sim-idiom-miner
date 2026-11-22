@@ -1,0 +1,21 @@
+id: type-hint-type-alias
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type alias defined by a simple assignment (Url = str)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  all:
+    - has:
+        field: left
+        kind: identifier
+        regex: '^[A-Z]'
+    - has:
+        field: right
+        any:
+          - kind: identifier
+          - kind: subscript
+          - kind: attribute

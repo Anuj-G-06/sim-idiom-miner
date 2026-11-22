@@ -1,0 +1,18 @@
+id: dataclass-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Class decorated with @dataclass, generating __init__/__repr__/__eq__/etc.
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: |
+        @dataclass
+        class $NAME:
+            $$$BODY
+    - pattern: |
+        @dataclass($$$ARGS)
+        class $NAME:
+            $$$BODY

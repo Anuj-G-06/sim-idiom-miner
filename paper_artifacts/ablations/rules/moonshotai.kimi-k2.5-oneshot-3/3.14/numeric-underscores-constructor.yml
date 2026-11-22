@@ -1,0 +1,30 @@
+id: numeric-underscores-constructor
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: underscore in int/float/complex/Decimal string argument
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst, numeric-underscores/modern_01.py]
+rule:
+  kind: call
+  all:
+    - has:
+        stopBy: end
+        kind: attribute
+        pattern: $$FUNC
+        regex: ^(int|float|complex|Decimal)$
+    - has:
+        kind: argument_list
+        has:
+          kind: string
+          has:
+            kind: string_content
+            regex: _
+constraints:
+  FUNC:
+    any:
+      - pattern: int
+      - pattern: float
+      - pattern: complex
+      - pattern: Decimal

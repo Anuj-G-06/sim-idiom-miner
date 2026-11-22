@@ -1,0 +1,14 @@
+id: class-variable-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Class-level variable with type comment (pre-PEP 526)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: expression_statement
+  pattern: $NAME = None  # type: $TYPE
+  inside:
+    kind: class_definition

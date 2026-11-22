@@ -1,0 +1,11 @@
+id: dict-union-ior
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d1 |= d2 -- merge d2 into d1 in place"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  pattern: $X |= $Y

@@ -1,0 +1,11 @@
+id: final-subscript
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final[X] annotation marking a name as not reassignable"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: generic_type
+  regex: ^Final\b

@@ -1,0 +1,13 @@
+id: any-type-hint
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Using `Any` as a type hint, meaning the value is consistent with every type
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: ^Any$
+  inside:
+    kind: type

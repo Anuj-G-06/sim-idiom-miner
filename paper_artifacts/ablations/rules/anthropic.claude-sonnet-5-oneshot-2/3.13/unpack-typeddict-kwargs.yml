@@ -1,0 +1,16 @@
+id: unpack-typeddict-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[SomeTypedDict] in a function signature"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        field: type
+        pattern: Unpack[$TD]
+    - has:
+        kind: dictionary_splat_pattern

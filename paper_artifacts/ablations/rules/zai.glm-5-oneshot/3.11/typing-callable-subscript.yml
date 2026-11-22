@@ -1,0 +1,14 @@
+id: typing-callable-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Callable[[X], Y] type hint (legacy form of collections.abc.Callable[[X], Y])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - typing.Callable
+rule:
+  kind: generic_type
+  regex: ^Callable$

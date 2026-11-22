@@ -1,0 +1,31 @@
+id: zoneinfo-str-repr
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: str(zone) or repr(zone) on ZoneInfo object
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  any:
+    - all:
+        - has:
+            kind: identifier
+            pattern: str
+            field: function
+        - has:
+            kind: argument_list
+            has:
+              kind: identifier
+              pattern: zone
+    - all:
+        - has:
+            kind: identifier
+            pattern: repr
+            field: function
+        - has:
+            kind: argument_list
+            has:
+              kind: identifier
+              pattern: zone

@@ -1,0 +1,12 @@
+id: rank-suffixed-generic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: A family of separately defined classes (e.g. Array1, Array2, ...) each generic over a fixed, increasing number of TypeVars, used as a workaround for arbitrary-arity generics before TypeVarTuple existed
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  regex: ^class\s+\w+\d+\(Generic\[

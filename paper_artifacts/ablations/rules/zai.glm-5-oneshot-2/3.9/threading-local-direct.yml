@@ -1,0 +1,11 @@
+id: threading-local-direct
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Creating a threading.local instance for context storage
+  modern_from: "3.1"
+  legacy_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: threading.local()

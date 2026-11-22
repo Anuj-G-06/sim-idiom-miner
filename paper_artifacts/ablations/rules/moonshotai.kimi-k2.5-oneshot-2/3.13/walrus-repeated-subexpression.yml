@@ -1,0 +1,14 @@
+id: walrus-repeated-subexpression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Repeated subexpression where walrus could capture it (e.g., re.match(data) used twice)
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/legacy_02.py]
+rule:
+  kind: if_statement
+  has:
+    kind: conditional_expression
+    pattern: $EXPR.$METHOD($ARGS1) if $EXPR.$METHOD($ARGS2) else $ELSE

@@ -1,0 +1,13 @@
+id: function-annotation-return
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Return type annotation using -> Type syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    pattern: $X

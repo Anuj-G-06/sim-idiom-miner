@@ -1,0 +1,11 @@
+id: format-spec-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Format specifier using underscore as thousands separator
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: format_specifier
+  regex: _# Using _ as a separator character in the format spec

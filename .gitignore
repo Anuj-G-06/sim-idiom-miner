@@ -1,5 +1,8 @@
 dataset/python/agent_runs/
 IdiomBench/
+sim_miner/analysis/
+paper_artifacts/evaluation/results/
+*log.jsonl
 
 # ── Python ─────────────────────────────────────────────────────────────────────
 __pycache__/
@@ -8,7 +11,6 @@ baselines/
 *.egg-info/
 build/
 dist/
-sim_miner/analysis/
 
 
 # ── Tool caches ────────────────────────────────────────────────────────────────

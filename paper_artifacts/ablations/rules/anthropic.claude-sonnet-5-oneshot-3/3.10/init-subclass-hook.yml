@@ -1,0 +1,13 @@
+id: init-subclass-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Defining __init_subclass__ to customize subclass creation
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def __init_subclass__($$$PARAMS):
+        $$$BODY

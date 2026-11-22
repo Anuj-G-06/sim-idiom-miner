@@ -1,0 +1,14 @@
+id: paramspec-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: ParamSpec with default parameter (legacy API)
+  modern_from: "3.9"
+  legacy_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: ParamSpec($NAME, default=$DEFAULT, $$$REST)
+constraints:
+  NAME:
+    kind: string

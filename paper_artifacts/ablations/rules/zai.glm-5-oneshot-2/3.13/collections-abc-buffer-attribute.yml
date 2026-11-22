@@ -1,0 +1,11 @@
+id: collections-abc-buffer-attribute
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Reference to Buffer via collections.abc module
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: attribute
+  pattern: collections.abc.Buffer

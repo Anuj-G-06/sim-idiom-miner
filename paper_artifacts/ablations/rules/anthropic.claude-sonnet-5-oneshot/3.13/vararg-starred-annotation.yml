@@ -1,0 +1,13 @@
+id: vararg-starred-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "*args: *Ts - annotating *args directly with an unpacked TypeVarTuple/tuple type"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: typed_parameter
+  has:
+    field: type
+    kind: list_splat

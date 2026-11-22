@@ -1,0 +1,18 @@
+id: type-type-checking-constant
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: typing.TYPE_CHECKING constant for conditional imports
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: comparison_operator
+    has:
+      any:
+        - kind: attribute
+          pattern: typing.TYPE_CHECKING
+        - kind: subscript
+          pattern: typing['TYPE_CHECKING']

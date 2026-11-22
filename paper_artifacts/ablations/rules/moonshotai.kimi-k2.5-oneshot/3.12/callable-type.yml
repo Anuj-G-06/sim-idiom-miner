@@ -1,0 +1,16 @@
+id: callable-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Callable type hint with argument and return types
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    kind: tuple
+    has:
+      any:
+        - kind: list
+        - kind: ellipsis

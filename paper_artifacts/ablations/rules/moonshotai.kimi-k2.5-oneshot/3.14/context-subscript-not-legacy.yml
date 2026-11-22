@@ -1,0 +1,11 @@
+id: context-subscript-not-legacy
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context subscript assignment warning - only works inside Context.run()
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: subscript
+  pattern: $CTX[$VAR] = $VALUE

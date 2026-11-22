@@ -1,0 +1,15 @@
+id: type-checking-block
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TYPE_CHECKING conditional block for import-time type hints
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: comparison_operator
+    has:
+      kind: attribute
+      regex: "TYPE_CHECKING$"

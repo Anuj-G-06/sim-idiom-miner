@@ -1,0 +1,12 @@
+id: context-run-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Running a callable inside a Context via Context.run(...), or passing Context.run itself as the callable
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: $CTX.run($$$ARGS)
+    - pattern: $CTX.run

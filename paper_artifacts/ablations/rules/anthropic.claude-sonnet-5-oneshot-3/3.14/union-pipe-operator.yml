@@ -1,0 +1,11 @@
+id: union-pipe-operator
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y written directly as a union type (also covers X | None in place of Optional[X])
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  pattern: $A | $B

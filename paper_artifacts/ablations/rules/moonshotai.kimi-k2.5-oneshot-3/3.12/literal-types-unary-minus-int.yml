@@ -1,0 +1,14 @@
+id: literal-types-unary-minus-int
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal with negative int using unary minus
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: unary_operator
+  pattern: -$$$
+  inside:
+    kind: generic_type
+    regex: ^Literal$

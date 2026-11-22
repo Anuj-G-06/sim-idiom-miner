@@ -1,0 +1,11 @@
+id: protocol-type-of-protocol
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Type[Protocol] annotation for class objects
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: type
+  pattern: Type[$PROTOCOL]

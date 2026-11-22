@@ -1,0 +1,13 @@
+id: generic-function-legacy-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: module-level TypeVar() assignment used to declare a type variable for a generic function (or class) before PEP 695
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  any:
+    - pattern: $VAR = TypeVar($$$ARGS)
+    - pattern: $VAR = typing.TypeVar($$$ARGS)

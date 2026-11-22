@@ -1,0 +1,16 @@
+id: literal-optional
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Optional[Literal[...]] for optional literal types
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: generic_type
+  regex: ^Optional
+  has:
+    kind: subscript
+    has:
+      kind: subscript
+      pattern: Literal

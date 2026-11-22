@@ -1,0 +1,15 @@
+id: literal-subscript-nested
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Nested Literal types flattening
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: generic_type
+  regex: ^Literal$
+  all:
+    - has:
+        kind: type
+        regex: ^Literal$

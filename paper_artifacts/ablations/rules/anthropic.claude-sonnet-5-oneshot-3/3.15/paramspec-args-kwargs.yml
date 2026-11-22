@@ -1,0 +1,12 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: forwarding signature typed with P.args / P.kwargs
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern:
+    context: "def f(*args: $P.args, **kwargs: $P.kwargs): pass"
+    selector: parameters

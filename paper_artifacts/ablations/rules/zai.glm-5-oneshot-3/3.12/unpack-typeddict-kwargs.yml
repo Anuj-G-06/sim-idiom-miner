@@ -1,0 +1,10 @@
+id: unpack-typeddict-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Using Unpack[TypedDict] to type **kwargs
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  pattern: "**kwargs: Unpack[$TD]"

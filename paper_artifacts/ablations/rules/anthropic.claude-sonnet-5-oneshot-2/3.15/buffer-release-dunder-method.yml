@@ -1,0 +1,13 @@
+id: buffer-release-dunder-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: class defines __release_buffer__ to support releasing a buffer from Python
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^__release_buffer__$

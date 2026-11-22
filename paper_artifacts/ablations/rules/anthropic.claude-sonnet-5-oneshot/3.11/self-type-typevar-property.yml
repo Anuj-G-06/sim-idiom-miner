@@ -1,0 +1,24 @@
+id: self-type-typevar-property
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: property getter/setter using a class-bound TypeVar for self, returning TypeVar | None (pre-Self workaround for attribute typing)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    @property
+    def $NAME(self: $T) -> $T | None:
+        $$$BODY
+  inside:
+    kind: class_definition
+  all:
+    - inside:
+        kind: module
+        stopBy: end
+        has:
+          kind: assignment
+          stopBy: end
+          pattern: $T = TypeVar($$$ARGS)

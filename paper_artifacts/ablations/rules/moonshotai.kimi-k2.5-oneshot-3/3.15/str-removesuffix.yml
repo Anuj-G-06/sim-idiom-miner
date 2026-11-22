@@ -1,0 +1,11 @@
+id: str-removesuffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: str.removesuffix(suffix) for removing a suffix from a string
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  pattern: $STR.removesuffix($SUFFIX)

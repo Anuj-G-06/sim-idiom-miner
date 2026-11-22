@@ -1,0 +1,13 @@
+id: classmethod-type-var
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Classmethod with Type[T] annotation for cls
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorated_definition
+  pattern: |
+    @classmethod
+    def $NAME(cls: Type[$T], $$$ARGS) -> $RET: $$$BODY

@@ -1,0 +1,10 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d | e creates a new dict by merging two mappings (last value wins)"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $A | $B

@@ -1,0 +1,10 @@
+id: cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Narrowing a value's static type for the type checker with `cast(T, value)`
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: cast($TYPE, $VALUE)

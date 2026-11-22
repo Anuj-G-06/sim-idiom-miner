@@ -1,0 +1,11 @@
+id: generator-coroutine-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generator[Yield, Send, Return] / Coroutine[...] / Awaitable[T] / AsyncIterable[T] / AsyncIterator[T] annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^(Generator|Coroutine|Awaitable|AsyncIterable|AsyncIterator)$

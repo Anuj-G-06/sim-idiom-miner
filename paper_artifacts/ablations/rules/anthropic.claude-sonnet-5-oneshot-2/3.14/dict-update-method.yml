@@ -1,0 +1,11 @@
+id: dict-update-method
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d.update(e) merges e into d in place, the classic way to combine dicts"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $A.update($B)

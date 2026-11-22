@@ -1,0 +1,28 @@
+id: protocol-class
+language: python
+metadata:
+  idiom_id: protocol-class
+  pep: "544"
+  description: Defining a structural protocol by inheriting from typing.Protocol (optionally subscripted, optionally mixed with other protocols)
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  any:
+    - pattern: |
+        class $NAME(Protocol):
+            $$$BODY
+    - pattern: |
+        class $NAME(Protocol[$$$TS]):
+            $$$BODY
+    - pattern: |
+        class $NAME($$$BASES, Protocol):
+            $$$BODY
+    - pattern: |
+        class $NAME($$$BASES, Protocol[$$$TS]):
+            $$$BODY
+    - pattern: |
+        class $NAME(Protocol, $$$BASES):
+            $$$BODY
+    - pattern: |
+        class $NAME(Protocol[$$$TS], $$$BASES):
+            $$$BODY

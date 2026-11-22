@@ -1,0 +1,17 @@
+id: legacy-typevar-assignment
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Traditional TypeVar assignment
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  has:
+    kind: call
+    has:
+      kind: identifier
+      regex: "^(TypeVar|TypeVarTuple|ParamSpec)$"
+    stopBy: end

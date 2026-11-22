@@ -1,0 +1,13 @@
+id: readonly-functional-typeddict
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly in functional TypedDict syntax
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  pattern: TypedDict($NAME, {$$$})
+  has:
+    pattern: ReadOnly[$ARG]
+    stopBy: end

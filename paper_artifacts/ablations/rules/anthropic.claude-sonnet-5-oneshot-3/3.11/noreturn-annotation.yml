@@ -1,0 +1,13 @@
+id: noreturn-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: A function's return annotation declared as typing.NoReturn
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    regex: '(^|\.)NoReturn$'

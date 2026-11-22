@@ -1,0 +1,13 @@
+id: typing-import-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic types from typing module used with subscripts
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    kind: identifier
+    regex: ^(List|Dict|Set|FrozenSet|DefaultDict|Tuple|Callable|Union|Optional|Mapping|Sequence|Iterable|Iterator|Generator|Coroutine|Awaitable|AsyncIterable|AsyncIterator|ByteString|Collection|Container|ContextManager|Hashable|ItemsView|KeysView|ValuesView|MutableMapping|MutableSequence|MutableSet|Reversible|Sized|AbstractSet|IO|BinaryIO|TextIO|Type|Match|Pattern|AnyStr|NoReturn)$

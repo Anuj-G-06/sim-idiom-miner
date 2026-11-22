@@ -1,0 +1,11 @@
+id: generic-collection-abc-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Parameterized typing collection/container ABC such as Mapping[K, V], Sequence[T], Iterable[T]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^(Mapping|MutableMapping|Sequence|MutableSequence|AbstractSet|MutableSet|Iterable|Iterator|Container|Collection|ItemsView|KeysView|ValuesView|MappingView|Reversible|ContextManager|IO|BinaryIO|TextIO|Match|Pattern)$

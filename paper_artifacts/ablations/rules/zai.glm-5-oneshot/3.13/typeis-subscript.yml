@@ -1,0 +1,10 @@
+id: typeis-subscript
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs[T] as a subscripted type in annotations
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  pattern: TypeIs[$TYPE]

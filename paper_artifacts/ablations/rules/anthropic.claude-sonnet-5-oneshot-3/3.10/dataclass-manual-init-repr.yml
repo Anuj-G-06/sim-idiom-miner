@@ -1,0 +1,28 @@
+id: dataclass-manual-init-repr
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written class defining both __init__ (field assignment) and __repr__, the boilerplate @dataclass replaces
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: function_definition
+        has:
+          kind: identifier
+          field: name
+          regex: ^__init__$
+    - has:
+        kind: function_definition
+        has:
+          kind: identifier
+          field: name
+          regex: ^__repr__$
+    - not:
+        has:
+          kind: decorator
+          regex: dataclass

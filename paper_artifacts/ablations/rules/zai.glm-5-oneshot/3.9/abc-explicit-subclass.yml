@@ -1,0 +1,16 @@
+id: abc-explicit-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicitly subclassing an ABC to satisfy a type checker
+  modern_from: "3.4"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: attribute
+      regex: "^(abc|collections\\.abc)\\.[A-Z]"

@@ -1,0 +1,18 @@
+id: type-annotation-function
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter and return type annotations using PEP 3107 syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: function_definition
+      has:
+        kind: parameters
+        has:
+          kind: typed_parameter
+    - kind: function_definition
+      has:
+        kind: type

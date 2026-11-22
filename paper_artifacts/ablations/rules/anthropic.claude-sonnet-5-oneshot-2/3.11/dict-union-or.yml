@@ -1,0 +1,11 @@
+id: dict-union-or
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d1 | d2 merges two mappings into a new dict
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $A | $B
+  kind: binary_operator

@@ -1,0 +1,10 @@
+id: paramspec-args-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Annotating *args with P.args to tie it to a ParamSpec in scope
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: "*$ARGS: $P.args"

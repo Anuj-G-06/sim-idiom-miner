@@ -1,0 +1,13 @@
+id: starred-subscript-unpacking
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Star-unpacking (*Ts, *Shape, *Tuple[...], *idxs) inside a subscript/index expression
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: list_splat
+  inside:
+    kind: subscript
+    stopBy: end

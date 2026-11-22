@@ -1,0 +1,11 @@
+id: dict-union-dict-kwargs-trick
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "Merge two dicts with the dict(d1, **d2) call trick"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: dict($A, **$B)

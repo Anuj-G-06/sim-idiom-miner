@@ -1,0 +1,12 @@
+id: contextvar-reset
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.reset() method call
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $_.reset($$$)
+  regex: \.reset\(.*?\)$

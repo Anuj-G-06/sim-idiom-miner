@@ -1,0 +1,10 @@
+id: self-attr-type
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: class attribute annotated with `Self` (e.g. a self-referential linked structure)
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: "$NAME: Self | None"

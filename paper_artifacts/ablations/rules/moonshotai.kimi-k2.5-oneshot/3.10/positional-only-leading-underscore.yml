@@ -1,0 +1,11 @@
+id: positional-only-leading-underscore
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Positional-only parameter with leading double underscore
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: |
+    def $NAME($$$BEFORE, __$PARAM: $TYPE, $$$AFTER): $$$BODY

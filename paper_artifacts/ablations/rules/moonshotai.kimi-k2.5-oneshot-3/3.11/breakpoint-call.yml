@@ -1,0 +1,23 @@
+id: breakpoint-call
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: breakpoint() built-in call
+  modern_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: call
+  pattern: breakpoint($$$ARGS)
+  inside:
+    any:
+      - kind: module
+      - kind: function_definition
+      - kind: if_statement
+      - kind: for_statement
+      - kind: while_statement
+      - kind: with_statement
+      - kind: try_statement
+      - kind: with_clause
+      - kind: except_clause
+      - kind: finally_clause

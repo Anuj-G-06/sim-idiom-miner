@@ -1,0 +1,12 @@
+id: anystr-type-var
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: AnyStr type variable for str/bytes polymorphism
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: "^AnyStr$"
+  pattern: AnyStr

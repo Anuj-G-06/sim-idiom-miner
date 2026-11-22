@@ -1,0 +1,12 @@
+id: self-param-type
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: a parameter (including self) annotated with the bare `Self` type
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern:
+    context: "def f($P: Self): pass"
+    selector: typed_parameter

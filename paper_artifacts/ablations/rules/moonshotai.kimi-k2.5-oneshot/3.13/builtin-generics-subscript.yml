@@ -1,0 +1,49 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collections as generics (e.g., list[str], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: list[$_]
+    - pattern: dict[$_]
+    - pattern: set[$_]
+    - pattern: frozenset[$_]
+    - pattern: tuple[$_]
+    - pattern: type[$_]
+    - pattern: collections.deque[$_]
+    - pattern: collections.defaultdict[$_]
+    - pattern: collections.OrderedDict[$_]
+    - pattern: collections.Counter[$_]
+    - pattern: collections.ChainMap[$_]
+    - pattern: collections.abc.Awaitable[$_]
+    - pattern: collections.abc.Coroutine[$_]
+    - pattern: collections.abc.AsyncIterable[$_]
+    - pattern: collections.abc.AsyncIterator[$_]
+    - pattern: collections.abc.AsyncGenerator[$_]
+    - pattern: collections.abc.Iterable[$_]
+    - pattern: collections.abc.Iterator[$_]
+    - pattern: collections.abc.Generator[$_]
+    - pattern: collections.abc.Reversible[$_]
+    - pattern: collections.abc.Container[$_]
+    - pattern: collections.abc.Collection[$_]
+    - pattern: collections.abc.Callable[$_]
+    - pattern: collections.abc.Set[$_]
+    - pattern: collections.abc.MutableSet[$_]
+    - pattern: collections.abc.Mapping[$_]
+    - pattern: collections.abc.MutableMapping[$_]
+    - pattern: collections.abc.Sequence[$_]
+    - pattern: collections.abc.MutableSequence[$_]
+    - pattern: collections.abc.ByteString[$_]
+    - pattern: collections.abc.MappingView[$_]
+    - pattern: collections.abc.KeysView[$_]
+    - pattern: collections.abc.ItemsView[$_]
+    - pattern: collections.abc.ValuesView[$_]
+    - pattern: contextlib.AbstractContextManager[$_]
+    - pattern: contextlib.AbstractAsyncContextManager[$_]
+    - pattern: re.Pattern[$_]
+    - pattern: re.Match[$_]

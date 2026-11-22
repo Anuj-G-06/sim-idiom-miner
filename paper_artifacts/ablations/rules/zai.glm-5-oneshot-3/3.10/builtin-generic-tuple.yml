@@ -1,0 +1,11 @@
+id: builtin-generic-tuple
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: tuple[T, ...] or tuple[T1, T2] as a generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: tuple
+  kind: generic_type

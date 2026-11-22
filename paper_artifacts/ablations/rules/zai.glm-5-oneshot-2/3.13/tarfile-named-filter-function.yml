@@ -1,0 +1,22 @@
+id: tarfile-named-filter-function
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile extractall/extract with named filter function from tarfile module
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  has:
+    kind: keyword_argument
+    all:
+      - has:
+          kind: identifier
+          regex: ^filter$
+      - has:
+          kind: attribute
+          pattern: tarfile.$FILTER
+          has:
+            kind: identifier
+            regex: ^(fully_trusted_filter|tar_filter|data_filter)$

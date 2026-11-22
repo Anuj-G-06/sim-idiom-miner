@@ -1,0 +1,11 @@
+id: contextvars-token-old-value
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Token.old_value attribute access
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: attribute
+  regex: \.old_value$

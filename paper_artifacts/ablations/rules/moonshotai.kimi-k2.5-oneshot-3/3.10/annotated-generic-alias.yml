@@ -1,0 +1,23 @@
+id: annotated-generic-alias
+language: python
+metadata:
+  idiom_id: annotated-type
+  pep: "593"
+  description: Annotated type alias with generic parameters (e.g., Const = Annotated[T, ...])
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        pattern: Annotated
+    - has:
+        kind: subscript
+        inside:
+          kind: argument_list
+        has:
+          kind: identifier
+          pattern: $T
+    - inside:
+        kind: assignment

@@ -1,0 +1,13 @@
+id: type-hints-anystr
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: AnyStr constrained TypeVar for str and bytes
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: ^AnyStr$
+  inside:
+    kind: type

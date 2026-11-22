@@ -1,0 +1,12 @@
+id: dict-update-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d.update(e) used to merge/update a dict, replaced by d |= e"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $X.update($Y)
+  kind: call

@@ -1,0 +1,15 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: >-
+    Builtin or stdlib collection class subscripted as an ordinary runtime
+    expression (not merely a textual annotation), e.g. list[str],
+    tuple[int, ...], isinstance(x, list[str]) -- requires the
+    __class_getitem__ support added to these classes in 3.9.
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: ^(\w+\.)*(list|tuple|dict|set|frozenset|type|deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)\[

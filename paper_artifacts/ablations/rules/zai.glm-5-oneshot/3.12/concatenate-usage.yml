@@ -1,0 +1,11 @@
+id: concatenate-usage
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate[...] in a type annotation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Concatenate$

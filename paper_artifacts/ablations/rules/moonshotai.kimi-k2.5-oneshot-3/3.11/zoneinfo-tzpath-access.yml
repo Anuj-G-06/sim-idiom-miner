@@ -1,0 +1,18 @@
+id: zoneinfo-tzpath-access
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: zoneinfo.TZPATH read-only access
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: attribute
+  all:
+    - has:
+        kind: identifier
+        pattern: zoneinfo
+        field: object
+    - has:
+        field: attribute
+        regex: ^TZPATH$

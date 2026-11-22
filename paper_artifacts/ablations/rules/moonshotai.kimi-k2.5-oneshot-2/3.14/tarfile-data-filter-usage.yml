@@ -1,0 +1,17 @@
+id: tarfile-data-filter-usage
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Using tarfile.data_filter as filter
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  any:
+    - pattern: $TARFILE.extract($$$, filter=tarfile.data_filter, $$$)
+    - pattern: $TARFILE.extractall($$$, filter=tarfile.data_filter, $$$)
+    - pattern: tarfile.TarFile.extract($$$, filter=tarfile.data_filter, $$$)
+    - pattern: tarfile.TarFile.extractall($$$, filter=tarfile.data_filter, $$$)
+    - pattern: $X.extraction_filter = tarfile.data_filter
+    - pattern: tarfile.TarFile($$$).extraction_filter = tarfile.data_filter

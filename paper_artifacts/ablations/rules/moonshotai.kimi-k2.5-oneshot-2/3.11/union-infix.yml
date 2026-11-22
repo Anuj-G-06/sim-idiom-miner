@@ -1,0 +1,26 @@
+id: union-infix
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type syntax
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  regex: \|
+  inside:
+    kind: expression
+    any:
+      - inside:
+          kind: function_definition
+      - inside:
+          kind: typed_parameter
+      - inside:
+          kind: assignment
+      - inside:
+          any:
+            - kind: call
+              pattern: isinstance($A, $B)
+            - kind: call
+              pattern: issubclass($A, $B)

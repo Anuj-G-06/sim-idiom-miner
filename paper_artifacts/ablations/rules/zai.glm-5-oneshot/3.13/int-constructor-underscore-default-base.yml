@@ -1,0 +1,15 @@
+id: int-constructor-underscore-default-base
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Numeric string with underscore passed to int() constructor with default base
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  pattern: int($ARG)
+constraints:
+  ARG:
+    kind: string
+    regex: "_"

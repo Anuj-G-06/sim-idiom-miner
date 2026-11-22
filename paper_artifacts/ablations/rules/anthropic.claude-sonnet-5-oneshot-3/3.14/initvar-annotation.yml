@@ -1,0 +1,11 @@
+id: initvar-annotation
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Declaring an init-only pseudo-field with the InitVar[...] annotation
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: generic_type
+  regex: ^InitVar

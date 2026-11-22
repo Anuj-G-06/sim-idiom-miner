@@ -1,0 +1,45 @@
+id: type-param-type-alias-legacy-pre-pep-613
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic type alias using legacy TypeVar without TypeAlias annotation (pre-PEP-613 style)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  all:
+    - not:
+        has:
+          kind: type
+          has:
+            kind: subscript
+            pattern: TypeAlias
+    # Has a type comment or annotation
+    - has:
+        kind: type
+        has:
+          pattern: $$_
+    # Left side is a simple name (the alias name)
+    - has:
+        kind: identifier
+        field: left
+    # Right side contains a TypeVar in a generic type
+    - has:
+        kind: type
+        field: right
+        has:
+          kind: subscript
+          has:
+            pattern: $$TVAR
+          where:
+            $TVAR:
+              regex: ^[A-Z_][a-zA-Z0-9_]*$
+  follows:
+    stopBy:
+      any:
+        - kind: expression_statement
+        - kind: assignment
+    pattern: |
+      $TVAR = TypeVar($$$_)

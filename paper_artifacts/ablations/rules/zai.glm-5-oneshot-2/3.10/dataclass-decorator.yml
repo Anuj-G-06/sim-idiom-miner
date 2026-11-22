@@ -1,0 +1,15 @@
+id: dataclass-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Class decorated with @dataclass
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: "^dataclass$"

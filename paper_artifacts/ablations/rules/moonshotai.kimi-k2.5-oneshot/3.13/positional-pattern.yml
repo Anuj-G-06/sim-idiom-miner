@@ -1,0 +1,15 @@
+id: positional-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: Positional pattern in class pattern using __match_args__
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: case_pattern
+  inside:
+    kind: class_pattern
+    not:
+      has:
+        kind: keyword_pattern

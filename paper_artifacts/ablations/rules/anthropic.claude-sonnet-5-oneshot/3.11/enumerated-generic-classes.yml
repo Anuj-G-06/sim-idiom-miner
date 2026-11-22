@@ -1,0 +1,14 @@
+id: enumerated-generic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    Separate Generic classes defined per arity (e.g. Array1, Array2, ...)
+    as a stand-in for a single variadic generic class
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  regex: ^class\s+\w*[0-9]+\s*\(\s*Generic\[

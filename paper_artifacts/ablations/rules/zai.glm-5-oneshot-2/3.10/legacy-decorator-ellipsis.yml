@@ -1,0 +1,11 @@
+id: legacy-decorator-ellipsis
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Decorator using Callable[...] (ellipsis) losing parameter type information
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/legacy_01.py, param-spec/legacy_02.py]
+rule:
+  pattern: Callable[..., $R]

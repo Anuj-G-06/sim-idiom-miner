@@ -1,0 +1,11 @@
+id: paramspec-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: ParamSpec with default parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst, type-param-defaults/modern_06.py, type-param-defaults/modern_17.py]
+rule:
+  kind: call
+  pattern: ParamSpec($NAME, default=$DEFAULT)

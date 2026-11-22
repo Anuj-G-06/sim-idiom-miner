@@ -1,0 +1,10 @@
+id: zoneinfo-qualname
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: zoneinfo.ZoneInfo type annotation or reference
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  pattern: zoneinfo.ZoneInfo

@@ -1,0 +1,13 @@
+id: return-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Return type annotation on function
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  pattern: $BODY
+  # Need to match that there's a -> before :
+  # Actually use regex on text or find another way

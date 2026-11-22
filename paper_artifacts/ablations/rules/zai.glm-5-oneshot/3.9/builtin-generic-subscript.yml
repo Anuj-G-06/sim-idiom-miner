@@ -1,0 +1,14 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Parameterized standard collection like list[str], dict[str, int]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  pattern: $CONTAINER[$PARAMS]
+constraints:
+  CONTAINER:
+    regex: "^(list|dict|set|frozenset|tuple|type)$"

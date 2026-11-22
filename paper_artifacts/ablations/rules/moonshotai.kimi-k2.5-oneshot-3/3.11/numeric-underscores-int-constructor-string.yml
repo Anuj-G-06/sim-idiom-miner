@@ -1,0 +1,21 @@
+id: numeric-underscores-int-constructor-string
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in string argument to int() constructor
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: identifier
+        regex: '^int$'
+    - has:
+        field: arguments
+        has:
+          kind: argument_list
+          has:
+            kind: string
+            regex: '0[bBoxX]?[0-9a-fA-F]+_[0-9a-fA-F]'

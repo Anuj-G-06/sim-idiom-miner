@@ -1,0 +1,10 @@
+id: param-spec-args
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args annotation on *args
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: "*$ARGS: $P.args"

@@ -1,0 +1,17 @@
+id: self-typevar-bound
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar bound to class for self-typing (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst, self-type/legacy_01.py, self-type/legacy_02.py, self-type/legacy_03.py, self-type/legacy_04.py, self-type/legacy_05.py, self-type/legacy_06.py, self-type/legacy_07.py, self-type/legacy_08.py]
+rule:
+  kind: identifier
+  regex: ^TypeVar$
+  inside:
+    kind: call
+    regex: bound=
+    inside:
+      kind: expression_statement

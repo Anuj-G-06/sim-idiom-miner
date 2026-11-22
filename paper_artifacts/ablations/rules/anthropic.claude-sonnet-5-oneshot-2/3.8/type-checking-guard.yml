@@ -1,0 +1,11 @@
+id: type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Guarding typing-only imports/code behind `if TYPE_CHECKING:`
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  regex: TYPE_CHECKING

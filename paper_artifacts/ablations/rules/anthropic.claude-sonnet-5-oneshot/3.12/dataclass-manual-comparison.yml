@@ -1,0 +1,12 @@
+id: dataclass-manual-comparison
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written rich comparison dunder (__eq__/__ne__/__lt__/__le__/__gt__/__ge__) comparing tuples of self/other attributes, falling back to NotImplemented
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: ^def __(eq|ne|lt|le|gt|ge)__\(self, other\):\s*\n\s+if other\.__class__ is self\.__class__:\s*\n\s+return \([^\n]*\)\s*(==|!=|<|<=|>|>=)\s*\([^\n]*\)\s*\n\s+return NotImplemented\s*$

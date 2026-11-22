@@ -1,0 +1,10 @@
+id: breakpoint-call
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: Built-in breakpoint() call to enter debugger
+  modern_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  pattern: breakpoint($$$)

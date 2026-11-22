@@ -1,0 +1,14 @@
+id: type-alias-assignment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "A plain assignment of a type expression to a (conventionally capitalized) name, creating a type alias, e.g. `Url = str`"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  has:
+    field: left
+    kind: identifier
+    regex: "^[A-Z]"

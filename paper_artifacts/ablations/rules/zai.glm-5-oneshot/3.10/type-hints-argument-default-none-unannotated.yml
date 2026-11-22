@@ -1,0 +1,15 @@
+id: type-hints-argument-default-none-unannotated
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: A function argument with a default of None but no Optional type annotation (a past convention that type checkers no longer assume is optional).
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: parameter
+  has:
+    kind: default_parameter
+    has:
+      kind: none

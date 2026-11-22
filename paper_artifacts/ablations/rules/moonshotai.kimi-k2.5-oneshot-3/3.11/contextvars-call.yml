@@ -1,0 +1,27 @@
+id: contextvars-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: contextvars module import and usage
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - kind: call
+      pattern: contextvars.ContextVar($$$)
+    - kind: call
+      pattern: ContextVar($$$)
+    - kind: call
+      pattern: contextvars.copy_context($$$)
+    - kind: call
+      pattern: copy_context($$$)
+    - kind: call
+      pattern: $CTX.run($$$)
+      regex: \.(run|copy)$
+    - pattern: $VAR.get($$$)
+      regex: \.get$
+    - pattern: $VAR.set($$$)
+      regex: \.set$
+    - pattern: $VAR.reset($$$)
+      regex: \.reset$

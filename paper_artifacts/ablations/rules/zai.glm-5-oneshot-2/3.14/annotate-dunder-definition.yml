@@ -1,0 +1,11 @@
+id: annotate-dunder-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "Definition of an __annotate__ method on a class"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/modern_02.py, deferred-annotations/modern_03.py]
+rule:
+  kind: function_definition
+  regex: ^__annotate__$

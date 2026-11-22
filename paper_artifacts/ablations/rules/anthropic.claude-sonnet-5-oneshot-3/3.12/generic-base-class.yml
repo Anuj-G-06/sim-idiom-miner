@@ -1,0 +1,16 @@
+id: generic-base-class
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: class with an explicit Generic[...] base class and type variables declared separately (old-style generic class declaration)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: subscript
+  pattern: Generic[$$$ARGS]
+  inside:
+    kind: argument_list
+    inside:
+      kind: class_definition

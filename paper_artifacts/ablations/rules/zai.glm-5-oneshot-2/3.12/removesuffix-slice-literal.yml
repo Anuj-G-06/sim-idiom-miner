@@ -1,0 +1,12 @@
+id: removesuffix-slice-literal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Manual suffix removal using slicing with negative literal index
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: subscript
+  pattern: $VAR[:-$N]

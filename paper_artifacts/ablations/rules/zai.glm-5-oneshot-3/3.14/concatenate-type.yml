@@ -1,0 +1,15 @@
+id: concatenate-type
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate type for prepending parameters to ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: call
+  pattern: Concatenate[$$$ARGS, $P]
+  has:
+    stopBy: end
+    kind: identifier
+    regex: ^Concatenate$

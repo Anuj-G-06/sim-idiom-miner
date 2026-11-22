@@ -1,0 +1,11 @@
+id: protocol-legacy-abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: explicitly registering an unrelated/external class as a virtual subclass of an ABC (X.register(Y)) to make isinstance/issubclass succeed, instead of relying on implicit structural typing with typing.Protocol
+  modern_from: "3.4"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  pattern: $CLS.register($ARG)

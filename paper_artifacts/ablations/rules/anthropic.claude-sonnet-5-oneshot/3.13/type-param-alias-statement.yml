@@ -1,0 +1,10 @@
+id: type-param-alias-statement
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: type statement declaring a (optionally generic) type alias, e.g. type X = int or type X[T] = list[T]
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: type_alias_statement

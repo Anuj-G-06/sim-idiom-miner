@@ -1,0 +1,13 @@
+id: numeric-underscores-hex
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Hexadecimal literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  has:
+    field: value
+    regex: '^0[xX][0-9a-fA-F][0-9a-fA-F_]*[0-9a-fA-F]$|^0[xX][0-9a-fA-F]_+[0-9a-fA-F]$'

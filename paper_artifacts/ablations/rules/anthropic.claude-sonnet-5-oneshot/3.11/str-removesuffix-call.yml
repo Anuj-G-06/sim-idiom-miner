@@ -1,0 +1,10 @@
+id: str-removesuffix-call
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: str.removesuffix(suffix) method call
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/modern_04.py, str-affix-removal/modern_05.py]
+rule:
+  pattern: $X.removesuffix($SUFFIX)

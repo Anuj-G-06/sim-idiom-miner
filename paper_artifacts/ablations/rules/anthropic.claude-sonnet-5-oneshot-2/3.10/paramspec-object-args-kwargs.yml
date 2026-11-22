@@ -1,0 +1,16 @@
+id: paramspec-object-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object used to forward arguments without preserving the wrapped signature"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: parameters
+  all:
+    - has:
+        pattern: "*$ARGS: object"
+    - has:
+        pattern: "**$KWARGS: object"

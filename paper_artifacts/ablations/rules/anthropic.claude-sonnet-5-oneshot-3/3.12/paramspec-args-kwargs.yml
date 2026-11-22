@@ -1,0 +1,12 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: P.args, **kwargs: P.kwargs capturing the components of a ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern:
+    context: "def f($$$LEADING, *args: $P.args, **kwargs: $P.kwargs): pass"
+    selector: parameters

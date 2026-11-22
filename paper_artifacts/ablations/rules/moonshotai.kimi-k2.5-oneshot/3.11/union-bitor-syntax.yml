@@ -1,0 +1,24 @@
+id: union-bitor-syntax
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  pattern: $LEFT | $RIGHT
+constraints:
+  LEFT:
+    any:
+      - kind: identifier
+      - kind: attribute
+      - kind: subscript
+      - kind: none
+  RIGHT:
+    any:
+      - kind: identifier
+      - kind: attribute
+      - kind: subscript
+      - kind: none

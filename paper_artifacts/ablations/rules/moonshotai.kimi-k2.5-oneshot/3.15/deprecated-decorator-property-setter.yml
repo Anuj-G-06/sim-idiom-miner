@@ -1,0 +1,13 @@
+id: deprecated-decorator-property-setter
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: "@deprecated decorator on a property setter"
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  pattern: |
+    @$NAME.setter
+    @deprecated($MSG)
+    def $NAME($SELF, $VALUE): $$$

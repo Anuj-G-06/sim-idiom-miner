@@ -1,0 +1,15 @@
+id: notrequired-type-qualifier
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired[T] type qualifier marking a TypedDict key as potentially-missing
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+  examples:
+    - required-notrequired/modern_01.py
+    - required-notrequired/modern_02.py
+    - required-notrequired/modern_04.py
+    - required-notrequired/modern_05.py
+rule:
+  pattern: NotRequired[$_]

@@ -1,0 +1,18 @@
+id: self-type-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Self used as a type annotation (return type, parameter type, self-parameter type, or attribute type)
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - kind: identifier
+      regex: ^Self$
+    - not:
+        inside:
+          kind: import_from_statement
+    - not:
+        inside:
+          pattern: Self = TypeVar($$$ARGS)

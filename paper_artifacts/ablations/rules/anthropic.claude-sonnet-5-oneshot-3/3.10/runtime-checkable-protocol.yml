@@ -1,0 +1,13 @@
+id: runtime-checkable-protocol
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "@runtime_checkable decorator on a Protocol class, enabling isinstance()/issubclass() structural checks"
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  pattern: |
+    @runtime_checkable
+    class $NAME($$$BASES):
+        $$$BODY

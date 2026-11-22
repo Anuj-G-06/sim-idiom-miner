@@ -1,0 +1,16 @@
+id: star-unpack-index
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Using star unpacking in an index/slice expression
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  pattern: "$VAR[*$$$EXPR]"
+constraints:
+  VAR:
+    # Exclude type annotation contexts which are handled by other rules
+    not:
+      regex: "^(Generic|Tuple|Array|Callable)$"

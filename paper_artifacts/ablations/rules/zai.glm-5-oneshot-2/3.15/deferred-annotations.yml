@@ -1,0 +1,14 @@
+id: deferred-annotations
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Deferred evaluation of annotations via __annotate__ descriptor
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: parameter
+    has:
+      kind: typed_parameter

@@ -1,0 +1,15 @@
+id: star-args-typevartuple-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    *args annotated directly as *Ts (or *Tuple[...]), binding each positional
+    argument's type into the type variable tuple; enabled by the PEP 646
+    grammar change for star_annotation on vararg parameters.
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern:
+    context: "def f(*args: *Ts): pass"
+    selector: list_splat_pattern

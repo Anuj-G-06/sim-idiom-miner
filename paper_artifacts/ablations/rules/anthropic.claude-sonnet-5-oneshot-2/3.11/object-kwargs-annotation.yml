@@ -1,0 +1,11 @@
+id: object-kwargs-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Annotating **kwargs as object when forwarding arguments without parameter dependency
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: "**$KWARGS: object"

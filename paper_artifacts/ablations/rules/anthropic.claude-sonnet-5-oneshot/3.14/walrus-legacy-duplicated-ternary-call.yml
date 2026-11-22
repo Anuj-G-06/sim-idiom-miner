@@ -1,0 +1,11 @@
+id: walrus-legacy-duplicated-ternary-call
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: a conditional expression that evaluates the same subexpression twice (once as condition, once as the value) instead of naming it once
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $RESULT = $EXPR.$METHOD($ARG) if $EXPR else $ELSE

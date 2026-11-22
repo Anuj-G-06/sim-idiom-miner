@@ -1,0 +1,18 @@
+id: manual-repr-boilerplate
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Hand-written __repr__ returning an f-string that lists the class name and each attribute's repr, the boilerplate dataclass's generated __repr__ replaces"
+  modern_from: "3.6"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def __repr__(self):
+        $$$BODY
+  has:
+    kind: string
+    regex: '!r'
+    stopBy: end

@@ -1,0 +1,14 @@
+id: walrus-argument-position
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Named expression as positional argument in function call
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: named_expression
+  inside:
+    kind: argument_list
+    inside:
+      kind: call

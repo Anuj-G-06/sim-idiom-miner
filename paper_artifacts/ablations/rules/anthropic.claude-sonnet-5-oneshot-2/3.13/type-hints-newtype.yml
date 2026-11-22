@@ -1,0 +1,10 @@
+id: type-hints-newtype
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Creation of a distinct nominal type via typing.NewType('Name', Base)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: $VAR = NewType($$$ARGS)

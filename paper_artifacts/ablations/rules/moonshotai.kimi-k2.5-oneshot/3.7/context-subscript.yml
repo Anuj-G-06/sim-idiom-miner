@@ -1,0 +1,29 @@
+id: context-subscript
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context[var] subscript access
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: subscript
+  regex: \]
+  pattern: $CTX[$KEY]
+  inside:
+    stopBy: end
+    kind: module
+constraints:
+  CTX:
+    pattern: $X
+    any:
+      - has:
+          kind: call
+          stopBy:
+            kind: identifier
+          pattern: contextvars.copy_context()
+      - has:
+          kind: call
+          stopBy:
+            kind: identifier
+          pattern: copy_context()

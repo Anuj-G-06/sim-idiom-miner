@@ -1,0 +1,27 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args or P.kwargs used in *args/**kwargs annotation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: attribute
+  regex: \.[a-z]+$
+  has:
+    field: object
+    regex: ^[A-Z][a-zA-Z0-9_]*$
+  inside:
+    any:
+      - kind: typed_default_parameter
+      - kind: typed_parameter
+        inside:
+          kind: parameters
+          inside:
+            kind: list_splat_pattern
+      - kind: typed_parameter
+        inside:
+          kind: parameters
+          inside:
+            kind: dictionary_splat_pattern

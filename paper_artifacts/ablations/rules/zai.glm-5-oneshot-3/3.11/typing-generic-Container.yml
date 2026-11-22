@@ -1,0 +1,11 @@
+id: typing-generic-Container
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Container[X] legacy form replaced by collections.abc.Container[X]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: Container[$X]

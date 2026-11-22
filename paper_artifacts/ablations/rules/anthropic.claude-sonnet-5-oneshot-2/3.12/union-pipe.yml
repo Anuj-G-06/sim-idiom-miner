@@ -1,0 +1,11 @@
+id: union-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y written with the `|` operator instead of Union[X, Y] or Optional[X]
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  regex: \|

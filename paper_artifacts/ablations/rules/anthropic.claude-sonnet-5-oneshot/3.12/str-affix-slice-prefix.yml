@@ -1,0 +1,13 @@
+id: str-affix-slice-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >-
+    Manual prefix removal by slicing from a fixed start index to the end,
+    e.g. s[len(prefix):] or s[5:]
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[$START:]

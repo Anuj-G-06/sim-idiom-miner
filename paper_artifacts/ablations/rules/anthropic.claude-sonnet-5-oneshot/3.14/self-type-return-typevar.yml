@@ -1,0 +1,13 @@
+id: self-type-return-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: "self annotated with a bound TypeVar that is reused as the return type (pre-Self idiom)"
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    def $NAME(self: $T, $$$PARAMS) -> $T:
+        $$$BODY

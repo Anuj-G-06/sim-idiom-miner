@@ -1,0 +1,12 @@
+id: tarfile-extract-filter-arg
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: extract()/extractall() call passing a filter= argument
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  any:
+    - pattern: $OBJ.extract($$$ARGS, filter=$FILTER)
+    - pattern: $OBJ.extractall($$$ARGS, filter=$FILTER)

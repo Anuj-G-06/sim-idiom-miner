@@ -1,0 +1,11 @@
+id: match-sequence-tuple
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: sequence pattern using parentheses with trailing comma (...,)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: case_pattern
+  pattern: ($A, $B)

@@ -1,0 +1,16 @@
+id: typeis-annotation
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs[R] return type annotation for type narrowing functions
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  all:
+    - pattern: TypeIs[$X]
+    - inside:
+        kind: function_definition
+        stopBy: end
+  regex: ^TypeIs$

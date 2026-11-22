@@ -1,0 +1,24 @@
+id: tarfile-extract-filter-callable
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: TarFile.extract/extractall with filter=callable (custom filter function or built-in filter)
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst, tarfile-filter/modern_01.py, tarfile-filter/modern_04.py]
+rule:
+  kind: call
+  any:
+    - pattern: tarfile.TarFile.extract($$$, filter=$FILTER, $$$)
+    - pattern: $TAR.extract($$$, filter=$FILTER, $$$)
+    - pattern: $TAR.extractall($$$, filter=$FILTER, $$$)
+    - pattern: tarfile.TarFile.extractall($$$, filter=$FILTER, $$$)
+  not:
+    all:
+      - has:
+          kind: identifier
+          pattern: $FILTER
+          nthChild: 1
+      - has:
+          field: value
+          pattern: 'None'

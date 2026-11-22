@@ -1,0 +1,12 @@
+id: none-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: None used as a type hint (equivalent to type(None))
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: type
+  has:
+    kind: none

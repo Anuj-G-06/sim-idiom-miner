@@ -1,0 +1,10 @@
+id: make-dataclass-call
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: make_dataclass() used to build a dataclass dynamically instead of a decorated class statement
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: make_dataclass($$$ARGS)

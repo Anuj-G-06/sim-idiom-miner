@@ -1,0 +1,13 @@
+id: collections-abc-bytestring-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.ByteString as a modern builtin generic (no params)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.abc.ByteString
+  inside:
+    kind: subscript
+    stopBy: end

@@ -1,0 +1,12 @@
+id: sphinx-docstring-type-fields
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Argument/return types documented with Sphinx-style `:type:`/`:rtype:` docstring fields instead of annotations
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: string
+  regex: ':type\s+\w+:|:rtype:'

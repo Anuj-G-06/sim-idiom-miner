@@ -1,0 +1,12 @@
+id: any-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: The Any type from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - pattern: Any
+    - pattern: typing.Any

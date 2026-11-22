@@ -1,0 +1,14 @@
+id: typing-mutablemapping-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.MutableMapping[K, V] type hint (legacy form of collections.abc.MutableMapping[K, V])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - typing.MutableMapping
+rule:
+  kind: generic_type
+  regex: ^MutableMapping$

@@ -1,0 +1,13 @@
+id: value-pattern-case
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: value pattern using a dotted name to match against a named constant, e.g. `case Color.RED:`
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  pattern: |
+    match $SUBJECT:
+        case $OBJ.$ATTR:
+            $$$BODY

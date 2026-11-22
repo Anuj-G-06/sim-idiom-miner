@@ -1,0 +1,13 @@
+id: stub-ellipsis-default
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Using a literal ellipsis as a stub default value for a typed parameter whose real default can't be spelled
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: default_parameter
+  has:
+    field: value
+    kind: ellipsis

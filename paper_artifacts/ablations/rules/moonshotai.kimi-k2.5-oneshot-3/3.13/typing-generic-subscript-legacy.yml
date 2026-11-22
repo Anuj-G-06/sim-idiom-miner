@@ -1,0 +1,93 @@
+id: typing-generic-subscript-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module equivalents of standard collections (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        field: value
+        any:
+          # Importable directly from typing
+          - pattern: typing.List
+          - pattern: typing.Tuple
+          - pattern: typing.Dict
+          - pattern: typing.Set
+          - pattern: typing.FrozenSet
+          - pattern: typing.Type
+          - pattern: typing.AbstractSet
+          - pattern: typing.Deque
+          - pattern: typing.DefaultDict
+          - pattern: typing.OrderedDict
+          - pattern: typing.Counter
+          - pattern: typing.ChainMap
+          - pattern: typing.Awaitable
+          - pattern: typing.Coroutine
+          - pattern: typing.AsyncIterable
+          - pattern: typing.AsyncIterator
+          - pattern: typing.AsyncGenerator
+          - pattern: typing.Iterable
+          - pattern: typing.Iterator
+          - pattern: typing.Generator
+          - pattern: typing.Reversible
+          - pattern: typing.Container
+          - pattern: typing.Collection
+          - pattern: typing.Callable
+          - pattern: typing.MutableSet
+          - pattern: typing.Mapping
+          - pattern: typing.MutableMapping
+          - pattern: typing.Sequence
+          - pattern: typing.MutableSequence
+          - pattern: typing.ByteString
+          - pattern: typing.MappingView
+          - pattern: typing.KeysView
+          - pattern: typing.ItemsView
+          - pattern: typing.ValuesView
+          - pattern: typing.ContextManager
+          - pattern: typing.AsyncContextManager
+          - pattern: typing.Pattern
+          - pattern: typing.Match
+          # Also match without typing. prefix directly if imported
+          - pattern: List
+          - pattern: Tuple
+          - pattern: Dict
+          - pattern: Set
+          - pattern: FrozenSet
+          - pattern: Type
+          - pattern: AbstractSet
+          - pattern: Deque
+          - pattern: DefaultDict
+          - pattern: OrderedDict
+          - pattern: Counter
+          - pattern: ChainMap
+          - pattern: Awaitable
+          - pattern: Coroutine
+          - pattern: AsyncIterable
+          - pattern: AsyncIterator
+          - pattern: AsyncGenerator
+          - pattern: Iterable
+          - pattern: Iterator
+          - pattern: Generator
+          - pattern: Reversible
+          - pattern: Container
+          - pattern: Collection
+          - pattern: Callable
+          - pattern: MutableSet
+          - pattern: Mapping
+          - pattern: MutableMapping
+          - pattern: Sequence
+          - pattern: MutableSequence
+          - pattern: ByteString
+          - pattern: MappingView
+          - pattern: KeysView
+          - pattern: ItemsView
+          - pattern: ValuesView
+          - pattern: ContextManager
+          - pattern: AsyncContextManager
+          - pattern: Pattern
+          - pattern: Match

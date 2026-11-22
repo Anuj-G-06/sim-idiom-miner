@@ -1,0 +1,13 @@
+id: type-form-annotation-return
+language: python
+metadata:
+  idiom_id: type-form
+  pep: "747"
+  description: TypeForm[T] or TypeForm used as return annotation
+  modern_from: "3.15"
+  derived_from: [type-form/pep-0747.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def $NAME(...) -> TypeForm$$$:
+      $$$

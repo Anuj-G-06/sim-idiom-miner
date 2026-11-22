@@ -1,0 +1,13 @@
+id: typevartuple-definition
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple definition and usage
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - pattern: $NAME = TypeVarTuple('$NAME')
+    - kind: call
+      regex: ^TypeVarTuple$

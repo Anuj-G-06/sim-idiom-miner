@@ -1,0 +1,31 @@
+id: literal-string-subscript-index
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString in type subscript (e.g., List[LiteralString])
+  modern_from: "3.11"
+  derived_from: [literal-string/modern_02.py, literal-string/modern_12.py]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        any:
+          - regex: ^LiteralString$
+          - all:
+              - has:
+                  stopBy: end
+                  kind: attribute
+                  regex: \bLiteralString$
+              - any:
+                  - has:
+                      kind: identifier
+                      field: attribute
+                  - has:
+                      kind: attribute
+                      field: attribute
+    - has:
+        kind: subscript
+        has:
+          kind: tuple

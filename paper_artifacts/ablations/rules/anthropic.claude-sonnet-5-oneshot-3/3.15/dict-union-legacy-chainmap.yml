@@ -1,0 +1,13 @@
+id: dict-union-legacy-chainmap
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "merge via collections.ChainMap(d2, d1), replaced by d1 | d2"
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - pattern: ChainMap($Y, $X)
+    - pattern: collections.ChainMap($Y, $X)

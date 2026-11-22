@@ -1,0 +1,21 @@
+id: typevar-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with default=... parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst, type-param-defaults/modern_01.py, type-param-defaults/modern_02.py, type-param-defaults/modern_03.py]
+rule:
+  kind: call
+  any:
+    - pattern: TypeVar($NAME, default=$DEFAULT)
+    - pattern: TypeVar($NAME, bound=$BOUND, default=$DEFAULT)
+    - pattern: TypeVar($NAME, default=$DEFAULT, bound=$BOUND)
+    - all:
+        - has:
+            pattern: $CONSTRAINTS
+            kind: argument_list
+        - any:
+            - pattern: TypeVar($NAME, $CONSTRAINTS, default=$DEFAULT)
+            - pattern: TypeVar($NAME, $..., default=$DEFAULT, $...)

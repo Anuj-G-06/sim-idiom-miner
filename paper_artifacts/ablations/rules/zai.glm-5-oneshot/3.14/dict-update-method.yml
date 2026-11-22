@@ -1,0 +1,12 @@
+id: dict-update-method
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Update dict in-place using update method
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  pattern: $D.update($OTHER)

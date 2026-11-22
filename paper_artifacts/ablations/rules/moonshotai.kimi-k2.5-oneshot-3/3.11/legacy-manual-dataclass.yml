@@ -1,0 +1,33 @@
+id: legacy-manual-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual implementation of __init__, __repr__, __eq__, etc. that dataclasses would generate
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    any:
+      - kind: function_definition
+        regex: ^__init__$
+      - kind: function_definition
+        regex: ^__repr__$
+      - kind: function_definition
+        regex: ^__eq__$
+      - kind: function_definition
+        regex: ^__ne__$
+      - kind: function_definition
+        regex: ^__lt__$
+      - kind: function_definition
+        regex: ^__le__$
+      - kind: function_definition
+        regex: ^__gt__$
+      - kind: function_definition
+        regex: ^__ge__$
+  not:
+    has:
+      kind: decorator
+      regex: dataclass

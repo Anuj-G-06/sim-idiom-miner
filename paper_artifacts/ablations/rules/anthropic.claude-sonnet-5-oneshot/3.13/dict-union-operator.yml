@@ -1,0 +1,11 @@
+id: dict-union-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merge two mappings into a new dict with the `|` operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  pattern: $X | $Y

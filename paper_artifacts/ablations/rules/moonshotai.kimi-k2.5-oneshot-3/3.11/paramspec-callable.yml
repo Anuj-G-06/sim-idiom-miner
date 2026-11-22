@@ -1,0 +1,23 @@
+id: paramspec-callable
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[P, R] or Callable[Concatenate[..., P], R] with ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Callable$
+  has:
+    kind: type_parameter
+    has:
+      kind: subscript
+      anyOf:
+        - pattern: $P
+          not:
+            has:
+              kind: subscript
+        - begins:
+            kind: identifier
+            regex: ^Concatenate$

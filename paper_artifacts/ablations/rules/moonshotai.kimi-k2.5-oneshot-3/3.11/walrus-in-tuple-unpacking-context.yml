@@ -1,0 +1,11 @@
+id: walrus-in-tuple-unpacking-context
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator where tuple unpacking would have been used
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: assignment
+  pattern: $VAR = ($NAME := $EXPR), $REST

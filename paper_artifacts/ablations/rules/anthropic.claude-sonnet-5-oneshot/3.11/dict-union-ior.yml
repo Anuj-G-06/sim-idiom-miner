@@ -1,0 +1,13 @@
+id: dict-union-ior
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Update a dict in place with the `|=` augmented assignment operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  has:
+    field: operator
+    regex: ^\|=$

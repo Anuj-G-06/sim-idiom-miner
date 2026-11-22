@@ -1,0 +1,11 @@
+id: float-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscore used as a visual separator in a float literal
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: float
+  regex: "_"

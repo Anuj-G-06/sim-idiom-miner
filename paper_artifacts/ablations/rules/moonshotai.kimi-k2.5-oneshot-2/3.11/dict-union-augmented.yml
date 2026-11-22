@@ -1,0 +1,13 @@
+id: dict-union-augmented
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d1 |= d2 dict merge augmented assignment
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: augmented_assignment
+  has:
+    field: operator
+    pattern: "|="

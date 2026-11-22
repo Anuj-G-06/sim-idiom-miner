@@ -1,0 +1,21 @@
+id: readonly-required-nested
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly[Required[X]] or Required[ReadOnly[X]] nested annotation
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  kind: expression
+  any:
+    - pattern: ReadOnly[Required[$X]]
+    - pattern: Required[ReadOnly[$X]]
+  inside:
+    kind: class_definition
+    pattern: |
+      class $T(TypedDict):
+        $$$BODY
+constraints:
+  X:
+    kind: expression

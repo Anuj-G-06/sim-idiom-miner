@@ -1,0 +1,25 @@
+id: numeric-underscores-literal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Numeric literals with underscores as visual separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  any:
+    - pattern: $X
+      kind: integer
+      regex: "[0-9]_"
+    - pattern: $X
+      kind: float
+      regex: "[0-9]_"
+    - pattern: $X
+      kind: integer
+      regex: "0[xX][0-9a-fA-F]_"
+    - pattern: $X
+      kind: integer
+      regex: "0[oO][0-7]_"
+    - pattern: $X
+      kind: integer
+      regex: "0[bB][01]_"

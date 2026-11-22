@@ -1,0 +1,12 @@
+id: abc-structural-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit subclassing of ABCs from typing or collections.abc for structural subtyping
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  regex: (typing\.(Sized|Container|Iterable|Iterator|Collection|Reversible|Hashable|Awaitable|AsyncIterable|AsyncIterator|Callable|ContextManager|AsyncContextManager|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound)|collections\.abc\.(Sized|Container|Iterable|Iterator|Collection|Reversible|Hashable|Awaitable|AsyncIterable|AsyncIterator|Callable|ContextManager|AsyncContextManager))

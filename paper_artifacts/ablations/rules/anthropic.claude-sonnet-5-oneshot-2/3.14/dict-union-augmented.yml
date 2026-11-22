@@ -1,0 +1,10 @@
+id: dict-union-augmented
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "d |= e updates a dict in place by merging in another mapping/iterable"
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $A |= $B

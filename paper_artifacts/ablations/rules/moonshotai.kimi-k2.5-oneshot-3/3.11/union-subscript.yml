@@ -1,0 +1,12 @@
+id: union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union[X, Y] subscript syntax for union types
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  pattern: Union[$ARGS]

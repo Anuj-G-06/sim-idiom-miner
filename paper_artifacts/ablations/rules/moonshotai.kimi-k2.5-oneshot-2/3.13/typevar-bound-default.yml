@@ -1,0 +1,14 @@
+id: typevar-bound-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar with bound and default parameters (legacy API)
+  modern_from: "3.5"
+  legacy_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: TypeVar($NAME, bound=$BOUND, default=$DEFAULT, $$$REST)
+constraints:
+  NAME:
+    kind: string

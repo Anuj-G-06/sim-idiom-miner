@@ -1,0 +1,15 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Splitting a ParamSpec into *args/**kwargs via the P.args / P.kwargs special forms on a function signature
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/modern_01.py, param-spec/modern_09.py, param-spec/modern_11.py]
+rule:
+  kind: parameters
+  all:
+    - has:
+        pattern: "*args: $P.args"
+    - has:
+        pattern: "**kwargs: $P.kwargs"

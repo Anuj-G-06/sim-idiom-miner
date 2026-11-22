@@ -1,0 +1,36 @@
+id: paramspec-concatenate-standalone
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate[X, P] used as type (invalid but syntactically detectable)
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    pattern: Concatenate
+  inside:
+    not:
+      any:
+        - inside:
+            kind: subscript
+            has:
+              field: value
+              pattern: Callable
+        - inside:
+            kind: class_definition
+        - inside:
+            kind: function_definition
+            field: return_type
+        - inside:
+            kind: function_definition
+            has:
+              field: parameters
+              has:
+                kind: typed_parameter
+        - inside:
+            kind: assignment
+    follows:
+      pattern: ":\n"

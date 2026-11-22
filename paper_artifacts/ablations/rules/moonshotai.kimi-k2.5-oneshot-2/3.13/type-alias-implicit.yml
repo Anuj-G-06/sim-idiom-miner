@@ -1,0 +1,23 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias declaration (unannotated assignment of valid type or string literal)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  pattern: $NAME = $VALUE
+constraints:
+  VALUE:
+    any:
+      - kind: identifier
+      - kind: attribute
+      - kind: subscript
+      - kind: string
+      - kind: call
+      - kind: binary_operator
+      - kind: list
+      - kind: tuple
+      - kind: none

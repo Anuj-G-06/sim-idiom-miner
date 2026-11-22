@@ -1,0 +1,14 @@
+id: typeguard-return-annotation-string
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: Function return type annotated with a forward-reference string containing TypeGuard[...]
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    kind: string
+    regex: TypeGuard\[

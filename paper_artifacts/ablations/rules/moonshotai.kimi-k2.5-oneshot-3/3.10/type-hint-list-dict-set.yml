@@ -1,0 +1,13 @@
+id: type-hint-list-dict-set
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic List, Dict, Set from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^(List|Dict|Set|FrozenSet|DefaultDict)$
+  has:
+    kind: type_parameter

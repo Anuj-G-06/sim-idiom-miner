@@ -1,0 +1,16 @@
+id: generic-class-inheritance
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: User-defined generic class using Generic[T] base class
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        field: superclasses
+        has:
+          kind: subscript
+          pattern: Generic[$$$TYPEVARS]

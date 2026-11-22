@@ -1,0 +1,10 @@
+id: cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Telling the type checker to treat an expression as a given type with `cast(T, expr)`
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: cast($TYPE, $EXPR)

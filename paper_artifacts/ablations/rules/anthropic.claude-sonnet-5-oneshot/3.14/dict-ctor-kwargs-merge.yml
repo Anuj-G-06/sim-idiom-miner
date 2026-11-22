@@ -1,0 +1,12 @@
+id: dict-ctor-kwargs-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) -- the 'neat trick' for merging, limited to string keys"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: dict($D1, **$D2)

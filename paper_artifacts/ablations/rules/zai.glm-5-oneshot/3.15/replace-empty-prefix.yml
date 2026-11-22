@@ -1,0 +1,18 @@
+id: replace-empty-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Remove prefix using replace with empty string
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  pattern: $VAR.replace($PREFIX, $EMPTY)
+constraints:
+  PREFIX:
+    kind: string
+  EMPTY:
+    kind: string
+    regex: ^""$

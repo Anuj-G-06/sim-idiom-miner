@@ -1,0 +1,11 @@
+id: type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Guarding type-only imports or code with `if TYPE_CHECKING:` so it is invisible at runtime
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: if_statement
+  regex: 'TYPE_CHECKING'

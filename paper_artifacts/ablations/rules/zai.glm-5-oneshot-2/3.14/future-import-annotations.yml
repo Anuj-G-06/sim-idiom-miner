@@ -1,0 +1,11 @@
+id: future-import-annotations
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "from __future__ import annotations (PEP 563 stringized annotations)"
+  modern_from: "3.7"
+  legacy_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  pattern: from __future__ import annotations

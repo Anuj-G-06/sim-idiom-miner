@@ -1,0 +1,12 @@
+id: forward-reference-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Forward reference as a string literal in a type hint
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: typed_parameter
+  has:
+    kind: string

@@ -1,0 +1,11 @@
+id: tarfile-filter-function-reference
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Reference to tarfile filter functions (data_filter, tar_filter, fully_trusted_filter)
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: attribute
+  regex: ^(?:tarfile\.)?(?:data_filter|tar_filter|fully_trusted_filter)$

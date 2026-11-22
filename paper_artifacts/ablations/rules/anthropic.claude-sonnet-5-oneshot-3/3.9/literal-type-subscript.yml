@@ -1,0 +1,14 @@
+id: literal-type-subscript
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal[...] used in a type annotation to indicate a specific concrete value
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: ^Literal$

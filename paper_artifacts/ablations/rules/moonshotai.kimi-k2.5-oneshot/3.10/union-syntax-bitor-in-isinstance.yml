@@ -1,0 +1,23 @@
+id: union-syntax-bitor-in-isinstance
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types written as X | Y in isinstance/issubclass calls
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: union_type
+  inside:
+    kind: tuple_pattern
+    inside:
+      kind: call
+      any:
+        - kind: call
+          has:
+            field: function
+            pattern: isinstance|$C
+        - kind: call
+          has:
+            field: function
+            pattern: issubclass|$C

@@ -1,0 +1,11 @@
+id: fstring-same-quotes
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string using same quotes inside expression (previously a SyntaxError)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  pattern: f"$QUOTE$...{$INNER}$QUOTE$..."
+  # Actually, need to think about tree-sitter structure

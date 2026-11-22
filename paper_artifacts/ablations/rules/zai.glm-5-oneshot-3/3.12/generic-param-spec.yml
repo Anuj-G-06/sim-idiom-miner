@@ -1,0 +1,16 @@
+id: generic-param-spec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec used as a type argument to Generic
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: argument_list
+  inside:
+    kind: generic_type
+    regex: "^Generic"
+  has:
+    kind: identifier
+    regex: "^P_?\\d*$"

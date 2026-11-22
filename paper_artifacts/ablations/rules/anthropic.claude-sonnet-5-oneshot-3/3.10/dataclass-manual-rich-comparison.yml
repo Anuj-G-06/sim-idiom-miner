@@ -1,0 +1,41 @@
+id: dataclass-manual-rich-comparison
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written rich comparison dunder (__eq__/__ne__/__lt__/__le__/__gt__/__ge__) comparing tuples of self attributes, the boilerplate eq/order=True on @dataclass replaces
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) == ($$$B)
+            return NotImplemented
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) != ($$$B)
+            return NotImplemented
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) < ($$$B)
+            return NotImplemented
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) <= ($$$B)
+            return NotImplemented
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) > ($$$B)
+            return NotImplemented
+    - pattern: |
+        def $NAME(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$A) >= ($$$B)
+            return NotImplemented

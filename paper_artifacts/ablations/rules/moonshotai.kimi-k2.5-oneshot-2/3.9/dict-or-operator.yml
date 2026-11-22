@@ -1,0 +1,13 @@
+id: dict-or-operator
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merge dicts using the | operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: binary_operator
+  has:
+    field: operator
+    regex: '^\|$'

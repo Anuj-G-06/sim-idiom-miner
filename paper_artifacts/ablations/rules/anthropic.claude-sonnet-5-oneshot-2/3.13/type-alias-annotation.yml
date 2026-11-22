@@ -1,0 +1,12 @@
+id: type-alias-annotation
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: "X: TypeAlias = ... explicit type-alias annotation (PEP 613)"
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: assignment
+  pattern: $NAME:TypeAlias = $VALUE

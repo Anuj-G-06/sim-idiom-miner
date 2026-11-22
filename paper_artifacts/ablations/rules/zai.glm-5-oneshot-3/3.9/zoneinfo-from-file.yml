@@ -1,0 +1,11 @@
+id: zoneinfo-from-file
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Construct a ZoneInfo from a file object
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  pattern: ZoneInfo.from_file($FOBJ)

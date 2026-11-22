@@ -1,0 +1,15 @@
+id: assert-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Assert statement checking annotation attribute
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assert_statement
+  has:
+    kind: attribute
+    has:
+      kind: identifier
+      regex: "^__annotations__$"

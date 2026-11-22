@@ -1,0 +1,13 @@
+id: typeddict-extra-items-closed-functional
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: TypedDict functional syntax with closed=True parameter
+  modern_from: "3.15"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  kind: assignment
+  has:
+    kind: call
+    pattern: TypedDict($NAME, $FIELDS, closed=True)

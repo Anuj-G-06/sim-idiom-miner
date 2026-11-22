@@ -1,0 +1,11 @@
+id: annotated-type
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated[T, x] type with metadata
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst, annotated/modern_01.py, annotated/modern_02.py, annotated/modern_03.py, annotated/modern_04.py, annotated/modern_05.py, annotated/modern_06.py, annotated/modern_07.py, annotated/modern_08.py, annotated/modern_09.py, annotated/modern_10.py]
+rule:
+  kind: generic_type
+  regex: '^Annotated$'

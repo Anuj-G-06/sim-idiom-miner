@@ -1,0 +1,19 @@
+id: typing-extensions-buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: typing_extensions.Buffer for backport compatibility
+  modern_from: "3.8"
+  legacy_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  pattern: $ANNO
+  kind: subscript
+  all:
+    - has:
+        kind: attribute
+        regex: ^typing_extensions\.Buffer$
+    - not:
+        inside:
+          kind: import_from_statement

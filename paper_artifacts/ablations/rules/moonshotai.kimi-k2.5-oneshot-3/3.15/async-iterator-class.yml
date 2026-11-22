@@ -1,0 +1,24 @@
+id: async-iterator-class
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Class-based asynchronous iterator with __aiter__ and __anext__
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst, async-generators/legacy_01.py, async-generators/modern_08.py]
+rule:
+  kind: class_definition
+  has:
+    stopBy: end
+    kind: function_definition
+    pattern: |
+      def __aiter__($SELF):
+    inside:
+      stopBy: end
+      kind: class_definition
+      has:
+        stopBy: end
+        kind: function_definition
+        pattern: |
+          async def __anext__($SELF):

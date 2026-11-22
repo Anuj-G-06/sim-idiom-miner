@@ -1,0 +1,11 @@
+id: dict-comprehension-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "{k: v for x in (d1, d2) for (k, v) in x.items()} comprehension-based merge of two mappings, legacy equivalent of d1 | d2"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: "{$K: $V for $X in ($A, $B) for ($K, $V) in $X.items()}"

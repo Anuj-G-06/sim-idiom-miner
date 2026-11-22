@@ -1,0 +1,11 @@
+id: zoneinfo-no-cache
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.no_cache() alternate constructor - bypasses cache
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  pattern: ZoneInfo.no_cache($$$)
+stopBy: end

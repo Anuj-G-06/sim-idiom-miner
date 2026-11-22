@@ -1,0 +1,11 @@
+id: dict-comprehension-unpack
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Double-starred unpacking as the pair of a dict comprehension, e.g. {**d for d in dicts}
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: dictionary_comprehension
+  pattern: "{**$EXPR for $VAR in $ITER $$$REST}"

@@ -1,0 +1,13 @@
+id: walrus-subscript-index
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Named expression in subscript/index position
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: named_expression
+  inside:
+    kind: subscript
+    field: subscript

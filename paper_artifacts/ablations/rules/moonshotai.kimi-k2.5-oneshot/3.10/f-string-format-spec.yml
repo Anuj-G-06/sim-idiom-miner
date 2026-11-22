@@ -1,0 +1,15 @@
+id: f-string-format-spec
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string with format specifier
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: string
+  regex: ^[fF]
+  has:
+    kind: format_expression
+    has:
+      kind: format_specifier

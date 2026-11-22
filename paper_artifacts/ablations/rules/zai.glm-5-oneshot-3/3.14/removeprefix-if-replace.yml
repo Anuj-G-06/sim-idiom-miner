@@ -1,0 +1,17 @@
+id: removeprefix-if-replace
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: 'if startswith prefix: replace(prefix, "") (legacy form of removeprefix)'
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst, str-affix-removal/legacy_02.py]
+rule:
+  kind: if_statement
+  pattern: |
+    if $VAR.startswith($PREFIX):
+      $VAR = $VAR.replace($PREFIX, "")
+constraints:
+  PREFIX:
+    kind: string

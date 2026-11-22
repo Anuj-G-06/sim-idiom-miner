@@ -1,0 +1,14 @@
+id: class-per-rank-legacy
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Class-per-rank workaround with numbered TypeVars before variadic generics
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/legacy_01.py, variadic-generics/legacy_02.py]
+rule:
+  kind: class_definition
+  regex: ^class\s+[A-Z][a-zA-Z0-9_]*[1-9][0-9]*\s*\([^)]*Generic\[
+  inside:
+    kind: module

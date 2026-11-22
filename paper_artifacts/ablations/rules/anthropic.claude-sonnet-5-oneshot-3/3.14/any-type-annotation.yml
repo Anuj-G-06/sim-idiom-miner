@@ -1,0 +1,22 @@
+id: any-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Any used as a type hint for a value considered consistent with every type
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: typed_parameter
+      has:
+        field: type
+        regex: ^(typing\.)?Any$
+    - kind: typed_default_parameter
+      has:
+        field: type
+        regex: ^(typing\.)?Any$
+    - kind: function_definition
+      has:
+        field: return_type
+        regex: ^(typing\.)?Any$

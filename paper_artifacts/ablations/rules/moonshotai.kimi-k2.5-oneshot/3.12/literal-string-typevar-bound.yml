@@ -1,0 +1,11 @@
+id: literal-string-typevar-bound
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: TypeVar bound to LiteralString
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: keyword_argument
+  pattern: bound=LiteralString

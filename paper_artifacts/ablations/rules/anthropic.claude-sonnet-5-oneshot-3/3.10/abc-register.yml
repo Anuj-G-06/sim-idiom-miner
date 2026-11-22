@@ -1,0 +1,12 @@
+id: abc-register
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: explicit X.register(Y) call to mark a class as an (unrelated) implementation of an abstract base class at runtime
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  pattern: $CLS.register($ARG)

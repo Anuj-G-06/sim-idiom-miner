@@ -1,0 +1,12 @@
+id: numbered-arity-generic-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Defining a separate Generic subclass per arity (Array1, Array2, ...) instead of a single class generic over a TypeVarTuple
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: class_definition
+  regex: '^class\s+\w+\d+\(\s*Generic\['

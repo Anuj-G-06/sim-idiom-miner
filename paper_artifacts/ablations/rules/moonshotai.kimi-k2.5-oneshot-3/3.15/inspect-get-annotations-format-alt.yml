@@ -1,0 +1,10 @@
+id: inspect-get-annotations-format-alt
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: get_annotations with format parameter (imported from inspect)
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  pattern: get_annotations($$$, format=$_)

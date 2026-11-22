@@ -1,0 +1,17 @@
+id: builtin-list-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: list[X] type hint using builtin generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - list subscript in annotation or expression
+  examples:
+    - builtin-generics/modern_02.py
+    - builtin-generics/modern_04.py
+    - builtin-generics/modern_05.py
+rule:
+  kind: generic_type
+  regex: ^list$

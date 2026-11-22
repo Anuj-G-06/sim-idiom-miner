@@ -1,0 +1,12 @@
+id: star-args-annotated-unpacked-tuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Annotating *args with an unpacked tuple type
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst, variadic-generics/modern_17.py]
+rule:
+  kind: function_definition
+  pattern: |
+    def $FUNC(*$ARGS: *Tuple[$$$ELEMENTS]): ...

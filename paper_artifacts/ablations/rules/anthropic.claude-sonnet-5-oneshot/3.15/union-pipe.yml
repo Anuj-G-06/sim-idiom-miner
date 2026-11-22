@@ -1,0 +1,10 @@
+id: union-pipe
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y written as a union type expression
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  pattern: $X | $Y

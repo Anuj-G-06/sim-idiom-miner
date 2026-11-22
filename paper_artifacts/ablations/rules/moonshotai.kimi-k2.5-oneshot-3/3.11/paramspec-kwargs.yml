@@ -1,0 +1,19 @@
+id: paramspec-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.kwargs in annotation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: attribute
+  pattern: $P.kwargs
+  all:
+    - regex: \.kwargs$
+    - not:
+        has:
+          kind: subscript
+    - not:
+        has:
+          kind: call

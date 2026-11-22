@@ -1,0 +1,10 @@
+id: buffer-isinstance
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Using Buffer in isinstance checks
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  pattern: isinstance($OBJ, Buffer)

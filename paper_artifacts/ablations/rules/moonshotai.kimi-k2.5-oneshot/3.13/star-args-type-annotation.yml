@@ -1,0 +1,14 @@
+id: star-args-type-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type annotations for *args and **kwargs
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: type
+      pattern: '*$NAME: $TYPE'
+    - kind: type
+      pattern: '**$NAME: $TYPE'

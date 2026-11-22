@@ -1,0 +1,11 @@
+id: dataclass-transform-decorator
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: Apply dataclass_transform to a decorator function
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst, dataclass-transform/modern_01.py, dataclass-transform/modern_04.py, dataclass-transform/modern_07.py]
+rule:
+  kind: decorator
+  pattern: "@typing.dataclass_transform($$$)"

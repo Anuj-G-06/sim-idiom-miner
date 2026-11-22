@@ -1,0 +1,57 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collections parameterized directly (builtins, collections, collections.abc, contextlib, re)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        field: value
+        any:
+          # builtins
+          - pattern: list
+          - pattern: tuple
+          - pattern: dict
+          - pattern: set
+          - pattern: frozenset
+          - pattern: type
+          # collections
+          - pattern: collections.OrderedDict
+          - pattern: collections.Counter
+          - pattern: collections.ChainMap
+          - pattern: collections.deque
+          - pattern: collections.defaultdict
+          # collections.abc
+          - pattern: collections.abc.Awaitable
+          - pattern: collections.abc.Coroutine
+          - pattern: collections.abc.AsyncIterable
+          - pattern: collections.abc.AsyncIterator
+          - pattern: collections.abc.AsyncGenerator
+          - pattern: collections.abc.Iterable
+          - pattern: collections.abc.Iterator
+          - pattern: collections.abc.Generator
+          - pattern: collections.abc.Reversible
+          - pattern: collections.abc.Container
+          - pattern: collections.abc.Collection
+          - pattern: collections.abc.Callable
+          - pattern: collections.abc.Set
+          - pattern: collections.abc.MutableSet
+          - pattern: collections.abc.Mapping
+          - pattern: collections.abc.MutableMapping
+          - pattern: collections.abc.Sequence
+          - pattern: collections.abc.MutableSequence
+          - pattern: collections.abc.ByteString
+          - pattern: collections.abc.MappingView
+          - pattern: collections.abc.KeysView
+          - pattern: collections.abc.ItemsView
+          - pattern: collections.abc.ValuesView
+          # contextlib
+          - pattern: contextlib.AbstractContextManager
+          - pattern: contextlib.AbstractAsyncContextManager
+          # re
+          - pattern: re.Pattern
+          - pattern: re.Match

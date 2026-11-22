@@ -1,0 +1,14 @@
+id: walrus-in-attribute-reference
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator as base of attribute reference
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: attribute
+  has:
+    kind: named_expression
+    field: object
+    stopBy: end

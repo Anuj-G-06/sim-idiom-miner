@@ -1,0 +1,16 @@
+id: builtin-generic-subscript-qualified
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting a builtin/stdlib container type accessed through a module attribute, e.g. collections.deque[int], re.Pattern[str]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: attribute
+    has:
+      field: attribute
+      regex: ^(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)$

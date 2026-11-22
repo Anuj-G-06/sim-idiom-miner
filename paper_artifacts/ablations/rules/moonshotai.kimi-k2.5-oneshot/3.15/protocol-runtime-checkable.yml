@@ -1,0 +1,33 @@
+id: protocol-runtime-checkable
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Runtime-checkable protocol with decorator
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: ^runtime_checkable$
+  inside:
+    kind: class_definition
+    pattern: |
+      class $NAME($$$BASES):
+        $$$BODY
+    constraints:
+      BASES:
+        contains:
+          kind: argument_list
+          has:
+            any:
+              - kind: identifier
+                regex: ^Protocol$
+              - kind: attribute
+                has:
+                  kind: identifier
+                  regex: ^Protocol$
+          stopBy: end

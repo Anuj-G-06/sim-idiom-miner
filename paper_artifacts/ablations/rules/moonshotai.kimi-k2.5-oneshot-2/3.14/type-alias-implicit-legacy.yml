@@ -1,0 +1,43 @@
+id: type-alias-implicit-legacy
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias through assignment of type expression (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  all:
+    - has:
+        kind: identifier
+        field: left
+    - has:
+        kind: expression_list
+        field: right
+        # Match assignments to type expressions: identifiers, subscripts, attribute access, strings
+        any:
+          - has:
+              kind: identifier
+          - has:
+              kind: subscript
+          - has:
+              kind: attribute
+          - has:
+              kind: string
+          - has:
+              kind: binary_operator
+      # Exclude assignments that have a type annotation (those are typed globals)
+    - not:
+        inside:
+          stopBy: end
+          has:
+            kind: type
+            field: type
+  # Must be at module or class level (not in a function)
+  inside:
+    stopBy: end
+    any:
+      - kind: module
+      - kind: class_definition

@@ -1,0 +1,10 @@
+id: dict-union-augmented-assign
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict |= other, in-place update via the union operator
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: $A |= $B

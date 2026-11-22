@@ -1,0 +1,16 @@
+id: deferred-annotations-function
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Function with annotations evaluated lazily via __annotate__
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst, deferred-annotations/modern_01.py]
+rule:
+  kind: function_definition
+  has:
+    kind: parameter
+    has:
+      kind: default_parameter
+      has:
+        kind: type

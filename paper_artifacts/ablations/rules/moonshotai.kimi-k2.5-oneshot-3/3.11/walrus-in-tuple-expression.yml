@@ -1,0 +1,13 @@
+id: walrus-in-tuple-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in tuple expression for reuse of computed value
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: tuple
+  has:
+    kind: named_expression
+    stopBy: end

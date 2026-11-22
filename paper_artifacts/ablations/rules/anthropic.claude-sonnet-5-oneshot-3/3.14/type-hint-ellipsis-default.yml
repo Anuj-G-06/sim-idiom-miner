@@ -1,0 +1,13 @@
+id: type-hint-ellipsis-default
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Annotated parameter using a literal ellipsis as a placeholder default value, as recommended in stub files
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: typed_default_parameter
+  has:
+    field: value
+    kind: ellipsis

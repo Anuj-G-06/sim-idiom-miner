@@ -1,0 +1,11 @@
+id: unpack-kwargs-at-call-site
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Unpacking a TypedDict as **kwargs at a call site for functions using Unpack[TypedDict]
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: argument_list
+  pattern: "**$VAR"

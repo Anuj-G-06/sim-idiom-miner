@@ -1,0 +1,12 @@
+id: set-name-descriptor
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ hook for descriptor initialization
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  pattern: |
+    def __set_name__(self, owner, name):
+        $BODY

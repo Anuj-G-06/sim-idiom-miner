@@ -1,0 +1,13 @@
+id: text-encoding-helper
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: io.text_encoding() helper to explicitly handle encoding=None
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst, explicit-encoding/modern_01.py]
+rule:
+  kind: call
+  pattern:
+    context: io.text_encoding($$$ARGS)
+    strictness: smart

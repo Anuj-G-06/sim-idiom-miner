@@ -1,0 +1,24 @@
+id: manual-init-repr-record
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written class defining both __init__ (assigning constructor parameters to attributes) and a matching __repr__, used as a data container"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        stopBy: end
+        kind: function_definition
+        pattern: |
+          def __init__(self, $$$PARAMS):
+              $$$BODY
+    - has:
+        stopBy: end
+        kind: function_definition
+        pattern: |
+          def __repr__(self):
+              return $$$EXPR

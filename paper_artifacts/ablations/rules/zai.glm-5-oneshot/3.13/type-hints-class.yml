@@ -1,0 +1,15 @@
+id: type-hints-class
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Class inheriting from a generic type from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: attribute
+      regex: ^(Generic|List|Dict|Set|FrozenSet|DefaultDict|OrderedDict|Counter|Deque|DefaultDict|Mapping|MutableMapping|Sequence|MutableSequence|Set|MutableSet|FrozenSet|Iterable|Iterator|Collection|Container|MappingView|ItemsView|KeysView|ValuesView|Awaitable|AsyncIterable|AsyncIterator|Coroutine|Generator|AsyncGenerator|AsyncContextManager|ContextManager|Type|IO|BinaryIO|TextIO|Match|Pattern|AbstractSet|ByteString|Reversible|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound|Hashable|Sized)

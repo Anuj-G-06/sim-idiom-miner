@@ -1,0 +1,14 @@
+id: union-operator-isinstance
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y in isinstance/issubclass calls
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: call
+      pattern: isinstance($OBJ, $TYP | $OTHER)
+    - kind: call
+      pattern: issubclass($CLS, $TYP | $OTHER)

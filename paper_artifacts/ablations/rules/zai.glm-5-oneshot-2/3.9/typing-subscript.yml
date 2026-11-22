@@ -1,0 +1,16 @@
+id: typing-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Subscripted type from typing module (List[int], Optional[str], etc.)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    pattern: $TYPE[$$$ARGS]
+    has:
+      kind: identifier
+      regex: ^(List|Dict|Set|FrozenSet|Tuple|Optional|Union|Callable|Sequence|Mapping|MutableMapping|MutableSequence|MutableSet|Iterable|Iterator|Generator|Coroutine|AsyncIterable|AsyncIterator|Awaitable|Type|Collection|Container|ItemsView|KeysView|ValuesView|DefaultDict|OrderedDict|Counter|Deque|ChainMap|IO|BinaryIO|TextIO|Pattern|Match)$

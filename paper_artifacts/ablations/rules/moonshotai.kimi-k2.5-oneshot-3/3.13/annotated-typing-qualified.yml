@@ -1,0 +1,12 @@
+id: annotated-typing-qualified
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: typing.Annotated[T, x] with qualified name
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: generic_type
+  pattern: |
+    typing.Annotated[$TYPE, $...ANNOTS]

@@ -1,0 +1,29 @@
+id: tarfile-filter-string-name
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Using a string filter name ('fully_trusted', 'tar', 'data') with tarfile extraction
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  all:
+    - any:
+        - pattern: $TAR.extract($$$)
+        - pattern: $TAR.extractall($$$)
+    - has:
+        field: arguments
+        has:
+          kind: keyword_argument
+          regex: ^filter=
+          has:
+            field: value
+            pattern: $FILTER
+            any:
+              - pattern: "'fully_trusted'"
+              - pattern: '"fully_trusted"'
+              - pattern: "'tar'"
+              - pattern: '"tar"'
+              - pattern: "'data'"
+              - pattern: '"data"'

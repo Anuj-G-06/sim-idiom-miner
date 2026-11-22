@@ -1,0 +1,11 @@
+id: tarfile-extraction-filter-attribute
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: Setting TarFile.extraction_filter attribute
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: assignment
+  pattern: $OBJ.extraction_filter = $VALUE

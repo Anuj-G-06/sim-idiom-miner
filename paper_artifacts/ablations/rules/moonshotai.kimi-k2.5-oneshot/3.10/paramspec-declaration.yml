@@ -1,0 +1,16 @@
+id: paramspec-declaration
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec("P") declaration
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/modern_03.py]
+rule:
+  kind: call
+  all:
+    - pattern: ParamSpec($NAME)
+    - has:
+        kind: argument_list
+        has:
+          kind: string

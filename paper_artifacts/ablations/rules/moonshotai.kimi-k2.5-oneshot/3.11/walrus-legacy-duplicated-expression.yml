@@ -1,0 +1,20 @@
+id: walrus-legacy-duplicated-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Same expression computed twice to avoid extra line/walrus
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: argument_list
+    - inside:
+        stopBy: end
+        kind: conditional_expression
+        has:
+          kind: call
+          pattern: $EXPR

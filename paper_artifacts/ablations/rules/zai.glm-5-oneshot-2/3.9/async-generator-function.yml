@@ -1,0 +1,15 @@
+id: async-generator-function
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: async def function containing yield expressions
+  modern_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+  constraints:
+    function_definition:
+      regex: "^async\\s"
+rule:
+  kind: function_definition
+  has:
+    kind: yield

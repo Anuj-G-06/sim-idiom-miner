@@ -1,0 +1,51 @@
+id: builtin-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collection type subscripted directly (e.g., list[int], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: $$TYPE[$$ARGS]
+constraints:
+  TYPE:
+    any:
+      - pattern: list
+      - pattern: tuple
+      - pattern: dict
+      - pattern: set
+      - pattern: frozenset
+      - pattern: type
+      - pattern: collections.deque
+      - pattern: collections.defaultdict
+      - pattern: collections.OrderedDict
+      - pattern: collections.Counter
+      - pattern: collections.ChainMap
+      - pattern: collections.abc.Awaitable
+      - pattern: collections.abc.Coroutine
+      - pattern: collections.abc.AsyncIterable
+      - pattern: collections.abc.AsyncIterator
+      - pattern: collections.abc.AsyncGenerator
+      - pattern: collections.abc.Iterable
+      - pattern: collections.abc.Iterator
+      - pattern: collections.abc.Generator
+      - pattern: collections.abc.Reversible
+      - pattern: collections.abc.Container
+      - pattern: collections.abc.Collection
+      - pattern: collections.abc.Callable
+      - pattern: collections.abc.Set
+      - pattern: collections.abc.MutableSet
+      - pattern: collections.abc.Mapping
+      - pattern: collections.abc.MutableMapping
+      - pattern: collections.abc.Sequence
+      - pattern: collections.abc.MutableSequence
+      - pattern: collections.abc.ByteString
+      - pattern: collections.abc.MappingView
+      - pattern: collections.abc.KeysView
+      - pattern: collections.abc.ItemsView
+      - pattern: collections.abc.ValuesView
+      - pattern: contextlib.AbstractContextManager
+      - pattern: contextlib.AbstractAsyncContextManager
+      - pattern: re.Pattern
+      - pattern: re.Match

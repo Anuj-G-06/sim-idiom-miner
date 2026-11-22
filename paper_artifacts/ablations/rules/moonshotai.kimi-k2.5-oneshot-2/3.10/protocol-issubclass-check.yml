@@ -1,0 +1,13 @@
+id: protocol-issubclass-check
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: issubclass() check against a protocol type
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: call
+  pattern:
+    context: |
+      issubclass($CLS, $PROTOCOL)

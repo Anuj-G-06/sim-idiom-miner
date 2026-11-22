@@ -1,0 +1,14 @@
+id: typing-byte-string-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.ByteString as a deprecated legacy generic (no params)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/legacy_01.py]
+rule:
+  pattern: typing.ByteString
+  inside:
+    kind: subscript
+    stopBy: end

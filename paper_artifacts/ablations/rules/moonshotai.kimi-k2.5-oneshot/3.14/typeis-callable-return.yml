@@ -1,0 +1,13 @@
+id: typeis-callable-return
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs in Callable return type for callback protocols and higher-order functions
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  pattern: TypeIs[$TYPE]
+  inside:
+    kind: subscript
+    regex: ^Callable$

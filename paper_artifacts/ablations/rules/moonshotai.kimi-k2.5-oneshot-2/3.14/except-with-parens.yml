@@ -1,0 +1,19 @@
+id: except-with-parens
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: Parenthesized except clause with multiple exception types (legacy form, still valid)
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  pattern: |
+    try:
+        $...
+    except ($EXCEPT_LIST):
+        $HANDLER
+constraints:
+  EXCEPT_LIST:
+    regex: ','

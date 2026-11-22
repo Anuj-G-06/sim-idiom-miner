@@ -1,0 +1,17 @@
+id: type-hint-positional-only-leading-underscores
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Positional-only parameters with leading double underscores
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    field: parameters
+    has:
+      kind: typed_parameter
+      has:
+        kind: identifier
+        regex: '^__[^_].*'

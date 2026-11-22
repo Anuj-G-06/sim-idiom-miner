@@ -1,0 +1,15 @@
+id: builtin-generic-annotation
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: >-
+    Builtin or stdlib collection class subscripted directly in a type
+    annotation (parameter, return, or variable annotation), e.g.
+    dict[str, list[int]] -- usable since 3.7 under
+    `from __future__ import annotations`, unconditionally since 3.9.
+  modern_from: "3.7"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^(\w+\.)*(list|tuple|dict|set|frozenset|type|deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)\[

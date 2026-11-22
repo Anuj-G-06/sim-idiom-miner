@@ -1,0 +1,11 @@
+id: star-annotation-args
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Star annotation on *args
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: function_definition
+  pattern: "def $NAME($$$PARAMS, *$$$ARGS: *$$$TYPE, $$$REST): $$$BODY"

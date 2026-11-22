@@ -1,0 +1,21 @@
+id: zoneinfo-constructor
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo(key) primary constructor
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        has:
+          kind: identifier
+          field: name
+          pattern: ZoneInfo
+    - has:
+        kind: argument_list
+        has:
+          kind: string

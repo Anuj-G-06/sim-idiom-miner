@@ -1,0 +1,11 @@
+id: paramspec-concatenate
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate with prefix types and ParamSpec (Callable[Concatenate[A, P], R])
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  pattern: Callable[Concatenate[$PRE, $P], $RET]

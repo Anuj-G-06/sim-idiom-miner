@@ -1,0 +1,11 @@
+id: builtin-generic-collections
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Using collections module types as generics (e.g., collections.deque[int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^collections\.(deque|defaultdict|OrderedDict|Counter|ChainMap)$

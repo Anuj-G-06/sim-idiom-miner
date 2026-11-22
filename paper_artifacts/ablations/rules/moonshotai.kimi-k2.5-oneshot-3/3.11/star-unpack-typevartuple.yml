@@ -1,0 +1,14 @@
+id: star-unpack-typevartuple
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Star-unpacking TypeVarTuple in generic parameters
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: '*$Ts'
+  inside:
+    kind: subscript
+    inside:
+      kind: generic_type

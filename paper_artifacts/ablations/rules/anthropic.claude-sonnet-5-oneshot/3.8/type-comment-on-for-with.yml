@@ -1,0 +1,15 @@
+id: type-comment-on-for-with
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Typing the target of a `for` or `with` statement with a trailing `# type:` comment, since such targets cannot carry real annotations
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:'
+  inside:
+    any:
+      - kind: for_statement
+      - kind: with_statement

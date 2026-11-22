@@ -1,0 +1,13 @@
+id: typevartuple-star-args
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    *args annotated directly with an unpacked TypeVarTuple or tuple type,
+    e.g. def f(*args: *Ts) or def f(*args: *Tuple[*Ts, Env])
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: parameters
+  regex: \*\w+\s*:\s*\*

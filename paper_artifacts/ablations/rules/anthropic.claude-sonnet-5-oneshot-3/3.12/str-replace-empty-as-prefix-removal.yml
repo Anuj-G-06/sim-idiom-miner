@@ -1,0 +1,18 @@
+id: str-replace-empty-as-prefix-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: replace() with an empty string used to strip a known prefix, guarded by an explicit startswith() check
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: call
+  pattern: $X.replace($PREFIX, "")
+  inside:
+    stopBy: end
+    kind: if_statement
+    has:
+      field: condition
+      pattern: $X.startswith($PREFIX)

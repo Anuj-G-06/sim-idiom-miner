@@ -1,0 +1,25 @@
+id: generic-param-spec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Generic[P] using ParamSpec"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  has:
+    stopBy: end
+    kind: subscript
+    inside:
+      stopBy: end
+      kind: identifier
+      regex: ^Generic$
+    has:
+      stopBy: end
+      kind: identifier
+      matches: param-spec-param-ref
+utils:
+  param-spec-param-ref:
+    kind: identifier
+    pattern: $P

@@ -1,0 +1,12 @@
+id: typing-deque-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Deque subscripted as generic (deprecated, use collections.deque[T])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: typing.Deque[$_]

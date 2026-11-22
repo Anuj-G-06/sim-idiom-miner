@@ -1,0 +1,20 @@
+id: redundant-required-subscript
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Redundant Required[X] in total=True TypedDict
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  pattern: Required[$X]
+  inside:
+    kind: typed_parameter
+    inside:
+      kind: class_definition
+      has:
+        pattern: TypedDict
+        stopBy: end
+      not:
+        has:
+          pattern: total=False

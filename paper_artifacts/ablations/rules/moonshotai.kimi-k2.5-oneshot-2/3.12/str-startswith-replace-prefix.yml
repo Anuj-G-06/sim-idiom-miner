@@ -1,0 +1,17 @@
+id: str-startswith-replace-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Check startswith then replace prefix literal
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst, str-affix-removal/legacy_02.py]
+rule:
+  kind: if_statement
+  pattern: |
+    if $STR.startswith($PREFIX):
+        $TARGET = $STR.replace($PREFIX, "")
+        $REST
+    else:
+        $ELSE

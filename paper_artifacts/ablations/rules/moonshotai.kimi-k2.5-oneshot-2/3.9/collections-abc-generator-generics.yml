@@ -1,0 +1,12 @@
+id: collections-abc-generator-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.Generator[T, S, R] in annotations (PEP 585)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern:
+    context: collections.abc.Generator[$$$ARGS]

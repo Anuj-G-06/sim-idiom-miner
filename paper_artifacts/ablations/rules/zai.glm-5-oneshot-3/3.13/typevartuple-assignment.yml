@@ -1,0 +1,11 @@
+id: typevartuple-assignment
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: TypeVarTuple assigned to a variable (legacy form for variadic type parameters)
+  modern_from: "3.11"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: $VAR = TypeVarTuple($ARGS)

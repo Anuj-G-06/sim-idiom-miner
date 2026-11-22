@@ -1,0 +1,12 @@
+id: paramspec-args-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: P.args parameter annotated with a ParamSpec's args component"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern:
+    context: "def f(*$ARGS: $P.args): pass"
+    selector: typed_parameter

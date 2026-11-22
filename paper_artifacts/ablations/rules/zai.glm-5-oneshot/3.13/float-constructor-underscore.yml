@@ -1,0 +1,15 @@
+id: float-constructor-underscore
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Numeric string with underscore passed to float() constructor
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  pattern: float($ARG)
+constraints:
+  ARG:
+    kind: string
+    regex: "_"

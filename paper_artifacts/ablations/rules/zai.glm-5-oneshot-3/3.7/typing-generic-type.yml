@@ -1,0 +1,11 @@
+id: typing-generic-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Use of subscripted typing module generic
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^(Union|Optional|Tuple|Callable|List|Dict|Set|FrozenSet|DefaultDict|Sequence|MutableSequence|Iterable|Iterator|Mapping|MutableMapping|Set|AbstractSet|Collection|Container|Generator|AsyncIterable|AsyncIterator|Awaitable|Coroutine|Type|IO|BinaryIO|TextIO|Match|Pattern)

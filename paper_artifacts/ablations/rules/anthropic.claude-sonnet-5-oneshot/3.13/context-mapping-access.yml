@@ -1,0 +1,12 @@
+id: context-mapping-access
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Read-only Mapping access on a Context object (ctx[var], ctx.items()) for introspection
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: $CTX[$VAR]
+    - pattern: $CTX.items()

@@ -1,0 +1,11 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string literal with formalized grammar (lifted restrictions on quotes, backslashes, comments, nesting)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: "^[fFrR]"

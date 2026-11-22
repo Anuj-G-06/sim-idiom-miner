@@ -1,0 +1,15 @@
+id: manual-init-repr-eq-methods
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Manual __init__, __repr__, __eq__ methods (replaced by dataclasses)"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/legacy_01.py, dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: ^__(init|repr|eq|ne|lt|le|gt|ge)__$
+  pattern: |
+    def $METHOD($SELF, ...):
+      $BODY

@@ -1,0 +1,12 @@
+id: contextlib-abstractasynccontextmanager-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: contextlib.AbstractAsyncContextManager[T] in annotations (PEP 585)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern:
+    context: contextlib.AbstractAsyncContextManager[$$$ARGS]

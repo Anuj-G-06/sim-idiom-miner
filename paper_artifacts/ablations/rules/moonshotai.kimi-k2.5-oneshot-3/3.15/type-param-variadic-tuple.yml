@@ -1,0 +1,12 @@
+id: type-param-variadic-tuple
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  pep_prerequisites: "646"
+  description: Variadic type variable with star prefix in type parameters
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: type_parameter
+  pattern: "*$NAME"

@@ -1,0 +1,10 @@
+id: match-as-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: as pattern with 'as' for capturing matched subpattern
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: as_pattern

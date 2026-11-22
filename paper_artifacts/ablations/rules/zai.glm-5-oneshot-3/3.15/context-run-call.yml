@@ -1,0 +1,11 @@
+id: context-run-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Running a callable within a Context using Context.run()
+  modern_from: "3.7"
+  derived_from: [context-vars/modern_03.py, context-vars/modern_05.py, context-vars/modern_08.py, context-vars/modern_12.py]
+rule:
+  kind: call
+  pattern: $CTX.run($FUNC)

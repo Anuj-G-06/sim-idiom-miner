@@ -1,0 +1,14 @@
+id: match-statement-mapping-patterns
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: Match statement with mapping patterns (dict patterns)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: match_statement
+  has:
+    kind: case_clause
+    has:
+      kind: dict_pattern

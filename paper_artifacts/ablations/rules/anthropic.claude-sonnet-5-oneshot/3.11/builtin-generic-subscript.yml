@@ -1,0 +1,11 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Subscripting a builtin or stdlib collection type directly, e.g. list[str], dict[str, int], collections.ChainMap[str, list[str]]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^(list|tuple|dict|set|frozenset|type|deque|defaultdict|OrderedDict|Counter|ChainMap|collections\.(deque|defaultdict|OrderedDict|Counter|ChainMap)|collections\.abc\.\w+|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match))\[

@@ -1,0 +1,11 @@
+id: replace-for-prefix-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Replace call used only to remove a prefix substring
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_02.py]
+rule:
+  pattern: $S.replace($SUBSTR, "")

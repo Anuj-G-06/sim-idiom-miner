@@ -1,0 +1,13 @@
+id: context-kwarg-argument
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: passing a context= keyword argument to schedule a callback inside a captured Context
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: keyword_argument
+  has:
+    field: name
+    regex: ^context$

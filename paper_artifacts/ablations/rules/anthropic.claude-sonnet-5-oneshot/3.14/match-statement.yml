@@ -1,0 +1,10 @@
+id: match-statement
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: match/case structural pattern matching statement
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: match_statement

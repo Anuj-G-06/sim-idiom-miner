@@ -1,0 +1,14 @@
+id: raw-template-string-tr
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Raw template string literals with tr prefix
+  modern_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: string
+  regex: ^['"](?:interpolated_string)?["']$
+  pattern:
+    context: 'tr"Hello {name}"'
+role: expression

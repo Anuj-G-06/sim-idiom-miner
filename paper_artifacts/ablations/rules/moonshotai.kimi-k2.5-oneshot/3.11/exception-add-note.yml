@@ -1,0 +1,13 @@
+id: exception-add-note
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: exception.add_note() method call to enrich exceptions with notes
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  kind: call
+  pattern:
+    selector: attribute
+    context: $OBJ.add_note($NOTE)

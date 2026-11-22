@@ -1,0 +1,14 @@
+id: walrus-in-call-argument
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator as positional argument in function call
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: call
+  has:
+    kind: argument_list
+    has:
+      kind: named_expression

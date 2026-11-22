@@ -1,0 +1,38 @@
+id: call-typeis-function
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: Calling a function that returns TypeIs in a conditional context
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: call
+  inside:
+    kind: if_statement
+    has:
+      kind: conditional_expression
+      has:
+        kind: comparison_operator
+        stopBy: end
+  any:
+    - matches: call-typeis-named
+    - matches: call-typeis-annotated
+    - matches: call-typeis-attribute
+utils:
+  call-typeis-named:
+    kind: call
+    has:
+      kind: identifier
+  call-typeis-annotated:
+    kind: call
+    has:
+      kind: generator_expression
+            # TypeIs function result used directly in condition
+                    # e.g., if is_str(x):
+  call-typeis-attribute:
+    kind: call
+    has:
+      kind: attribute
+      field: value
+        # e.g., if obj.is_type(x):

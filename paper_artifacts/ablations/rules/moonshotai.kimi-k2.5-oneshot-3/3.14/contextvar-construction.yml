@@ -1,0 +1,19 @@
+id: contextvar-construction
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar constructor call
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  all:
+    - any:
+        - pattern: ContextVar($$$ARGS)
+        - pattern: contextvars.ContextVar($$$ARGS)
+    - has:
+        field: function
+        any:
+          - pattern: ContextVar
+          - pattern: contextvars.ContextVar

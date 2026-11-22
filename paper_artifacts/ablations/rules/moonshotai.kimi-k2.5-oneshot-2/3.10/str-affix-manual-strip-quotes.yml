@@ -1,0 +1,17 @@
+id: str-affix-manual-strip-quotes
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Manual quote stripping with startswith/endswitch and slice
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: |
+    def $FUNC($TEXT):
+        if $TEXT.startswith($QUOTE):
+            $TEXT = $TEXT[1:]
+        if $TEXT.endswith($QUOTE):
+            $TEXT = $TEXT[:-1]
+        return $TEXT

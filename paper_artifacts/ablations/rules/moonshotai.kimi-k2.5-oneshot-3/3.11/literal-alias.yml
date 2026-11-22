@@ -1,0 +1,17 @@
+id: literal-alias
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Literal[X, Y, ...] in a type alias assignment
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: generic_type
+  regex: ^Literal$
+  inside:
+    kind: type
+    inside:
+      kind: expression_statement
+      inside:
+        kind: module

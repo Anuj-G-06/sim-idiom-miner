@@ -1,0 +1,11 @@
+id: fstring-backslash-in-expr
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: backslash / escape sequence appearing inside the expression part (between { and }) of an f-string
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^(f|F)[^\n]*\{[^}]*\\[^}]*\}

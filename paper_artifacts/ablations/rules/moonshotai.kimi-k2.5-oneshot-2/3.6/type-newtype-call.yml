@@ -1,0 +1,16 @@
+id: type-newtype-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: NewType() call to create simple unique types
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: identifier
+        pattern: NewType
+    - has:
+        kind: argument_list

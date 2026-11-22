@@ -1,0 +1,16 @@
+id: typed-function-signature
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Parameter and/or return type annotations on a function definition, used as type hints
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: typed_default_parameter
+    - kind: function_definition
+      has:
+        field: return_type
+        pattern: $RET

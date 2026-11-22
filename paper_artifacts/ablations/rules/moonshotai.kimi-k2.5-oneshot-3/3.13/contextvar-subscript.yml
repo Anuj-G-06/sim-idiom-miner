@@ -1,0 +1,16 @@
+id: contextvar-subscript
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar with subscript type annotation ContextVar[Type]
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        regex: ^ContextVar$
+    - has:
+        kind: type_parameter

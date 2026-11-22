@@ -1,0 +1,30 @@
+id: collections-abc-buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: collections.abc.Buffer used as a type annotation
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^Buffer$
+  any:
+    - inside:
+        kind: attribute
+        has:
+          field: object
+          pattern: collections.abc
+    - inside:
+        kind: attribute
+        has:
+          field: object
+          pattern: collections.abc
+        pattern: $IMPORT
+        follows:
+          kind: import_statement
+          has:
+            kind: dotted_name
+            has:
+              kind: identifier
+              pattern: collections

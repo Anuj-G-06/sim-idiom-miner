@@ -1,0 +1,15 @@
+id: typing-bytestring-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: typing.ByteString in an annotation (superseded by Buffer)
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: generic_type
+  regex: ^ByteString$
+  has:
+    kind: identifier
+    regex: ^typing$

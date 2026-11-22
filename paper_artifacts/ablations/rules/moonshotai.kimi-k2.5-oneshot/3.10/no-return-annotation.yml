@@ -1,0 +1,14 @@
+id: no-return-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: NoReturn as return type annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - pattern: |
+        def $NAME($$$PARAMS) -> NoReturn: $$$BODY
+    - pattern: |
+        def $NAME($$$PARAMS) -> 'NoReturn': $$$BODY

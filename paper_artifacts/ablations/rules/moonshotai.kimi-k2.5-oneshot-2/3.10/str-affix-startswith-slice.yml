@@ -1,0 +1,22 @@
+id: str-affix-startswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Prefix removal via startswith check and string slicing
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - pattern: |
+        if $STR.startswith($PREFIX):
+            $___ = $STR[len($PREFIX):]
+        else:
+            $___ = $STR
+    - pattern: |
+        if $STR.startswith($PREFIX):
+            $___ = $STR[len($PREFIX):]
+    - pattern: |
+        if $STR.startswith($PREFIX):
+            $STR[$___] = $STR[len($PREFIX):]

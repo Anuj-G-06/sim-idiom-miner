@@ -1,0 +1,14 @@
+id: type-comment-function-signature
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comment for function signature in Python 2 style (legacy form)
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: |
+    def $FUNC($$$PARAMS):
+      # type: ($$$TYPES) -> $RET
+      $BODY

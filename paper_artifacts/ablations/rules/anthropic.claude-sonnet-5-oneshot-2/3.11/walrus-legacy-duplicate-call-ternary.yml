@@ -1,0 +1,11 @@
+id: walrus-legacy-duplicate-call-ternary
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "The same call expression repeated as both the condition and (via attribute access) the value of a conditional expression, instead of binding it once"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $CALL.$ATTR($$$ARGS) if $CALL else $ORELSE

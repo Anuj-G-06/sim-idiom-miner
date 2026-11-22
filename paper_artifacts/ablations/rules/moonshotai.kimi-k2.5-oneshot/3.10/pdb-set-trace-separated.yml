@@ -1,0 +1,15 @@
+id: pdb-set-trace-separated
+language: python
+metadata:
+  idiom_id: breakpoint
+  pep: "553"
+  description: import pdb followed by pdb.set_trace() on separate lines
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [breakpoint/pep-0553.rst]
+rule:
+  kind: expression_statement
+  pattern: pdb.set_trace()
+  follows:
+    kind: import_statement
+    pattern: import pdb

@@ -1,0 +1,22 @@
+id: str-format-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: string literal .format(...) method call
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        all:
+          - kind: attribute
+          - has:
+              field: attribute
+              regex: ^format$
+          - has:
+              field: object
+              kind: string

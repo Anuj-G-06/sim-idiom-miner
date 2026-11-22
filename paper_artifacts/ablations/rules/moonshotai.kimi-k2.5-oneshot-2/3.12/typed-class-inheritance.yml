@@ -1,0 +1,21 @@
+id: typed-class-inheritance
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Class inheriting from subscripted generic type (e.g., Dict[str, int])
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    has:
+      kind: subscript
+      any:
+        - has:
+            kind: identifier
+            regex: ^(Dict|List|Set|FrozenSet|Tuple|Callable|Union|Optional|Mapping|Sequence|Iterable|Iterator|Collection|Container|Sized|Hashable|Reversible|SupportsAbs|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound|SupportsBytes|Awaitable|AsyncIterable|AsyncIterator|Coroutine|Generator|DefaultDict|Counter|OrderedDict|ChainMap|AbstractSet|MutableSet|MappingView|KeysView|ItemsView|ValuesView|MutableMapping|MutableSequence|ByteString|IO|TextIO|BinaryIO|Type|ClassVar|Final|Literal|TypedDict|Protocol|Annotated|ParamSpec|TypeVarTuple|Unpack|Concatenate|Required|NotRequired|Never|NoReturn|AnyStr)$
+        - has:
+            kind: attribute
+            pattern: typing.$TYPE

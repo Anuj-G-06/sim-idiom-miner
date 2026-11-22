@@ -1,0 +1,12 @@
+id: builtin-generics-typing-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: subscripting the typing-module generic alias whose name differs from its builtin/collections/contextlib replacement, e.g. typing.List[int], typing.Deque[int], typing.AbstractSet[int]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: (?:^|\.)(List|Tuple|Dict|FrozenSet|Type|Deque|DefaultDict|AbstractSet|ContextManager|AsyncContextManager)\[

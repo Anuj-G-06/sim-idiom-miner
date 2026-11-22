@@ -1,0 +1,40 @@
+id: paramspec-args-kwargs-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args and P.kwargs in function parameter annotations
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: parameters
+    has:
+      any:
+        - kind: typed_parameter
+          all:
+            - has:
+                kind: identifier
+                regex: ^(\*args|\*\*kwargs)$
+            - has:
+                kind: attribute
+                pattern: $P.$ATTR
+                where:
+                  ATTR:
+                    matches:
+                      kind: identifier
+                      regex: ^(args|kwargs)$
+        - kind: typed_default_parameter
+          all:
+            - has:
+                kind: identifier
+                regex: ^(\*args|\*\*kwargs)$
+            - has:
+                kind: attribute
+                pattern: $P.$ATTR
+                where:
+                  ATTR:
+                    matches:
+                      kind: identifier
+                      regex: ^(args|kwargs)$

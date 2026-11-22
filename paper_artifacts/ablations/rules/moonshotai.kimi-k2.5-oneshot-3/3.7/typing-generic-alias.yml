@@ -1,0 +1,13 @@
+id: typing-generic-alias
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type alias like List[X], Dict[K,V], Set[X], etc.
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    regex: ^(List|Dict|Set|FrozenSet|DefaultDict|Counter|Deque|Tuple|Callable|Mapping|MutableMapping|Sequence|MutableSequence|Iterable|Iterator|Collection|Container|Sized|Hashable|Iterator|Reversible|Generator|AsyncIterable|AsyncIterator|Coroutine|Awaitable|ContextManager|AsyncContextManager|BinaryIO|TextIO|IO|Pattern|Match|AbstractSet|MutableSet|KeysView|ItemsView|ValuesView|ByteString)$

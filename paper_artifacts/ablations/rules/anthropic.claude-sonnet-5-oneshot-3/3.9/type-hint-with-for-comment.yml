@@ -1,0 +1,15 @@
+id: type-hint-with-for-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comment attached to a `with` or `for` statement target, the only way to annotate such targets
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '^#\s*type:\s*[^(].*$'
+  inside:
+    any:
+      - kind: with_statement
+      - kind: for_statement

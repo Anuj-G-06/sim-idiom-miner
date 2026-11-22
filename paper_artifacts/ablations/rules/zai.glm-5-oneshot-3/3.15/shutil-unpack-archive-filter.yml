@@ -1,0 +1,10 @@
+id: shutil-unpack-archive-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: filter argument to shutil.unpack_archive
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  pattern: shutil.unpack_archive($$$, filter=$FILTER)

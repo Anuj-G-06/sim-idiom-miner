@@ -1,0 +1,16 @@
+id: unpack-kwargs-annotation
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[TypedDict] precise keyword argument typing"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  pattern: $PARAM
+  has:
+    kind: type
+    pattern: Unpack[$TD]
+  inside:
+    kind: parameters

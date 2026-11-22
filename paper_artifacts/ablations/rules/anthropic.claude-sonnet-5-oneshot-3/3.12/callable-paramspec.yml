@@ -1,0 +1,11 @@
+id: callable-paramspec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Callable[P, R] using a bare ParamSpec as the parameters expression
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Callable\[\s*[A-Za-z_]\w*\s*,

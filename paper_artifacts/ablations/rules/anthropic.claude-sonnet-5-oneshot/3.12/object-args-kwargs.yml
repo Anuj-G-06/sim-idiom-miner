@@ -1,0 +1,16 @@
+id: object-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object annotations used to forward arbitrary arguments before ParamSpec existed"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  all:
+    - kind: parameters
+    - has:
+        pattern: "*$ARGS: object"
+    - has:
+        pattern: "**$KWARGS: object"

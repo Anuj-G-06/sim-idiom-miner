@@ -1,0 +1,11 @@
+id: legacy-decorator-object-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Decorator inner function using object for *args/**kwargs
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/legacy_01.py, param-spec/legacy_02.py]
+rule:
+  pattern: "def $FUNC(*$ARGS: object, **$KWARGS: object) -> $RET:\n    $$$BODY"

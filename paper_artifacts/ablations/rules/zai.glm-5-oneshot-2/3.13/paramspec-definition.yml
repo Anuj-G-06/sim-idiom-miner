@@ -1,0 +1,13 @@
+id: paramspec-definition
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec variable definition
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: assignment
+  has:
+    pattern: ParamSpec($NAME)
+    kind: call

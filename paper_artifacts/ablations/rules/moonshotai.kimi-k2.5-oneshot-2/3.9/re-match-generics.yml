@@ -1,0 +1,12 @@
+id: re-match-generics
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: re.Match[T] in annotations (PEP 585)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern:
+    context: re.Match[$$$ARGS]

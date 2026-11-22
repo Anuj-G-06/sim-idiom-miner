@@ -1,0 +1,18 @@
+id: typing-re-pattern-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.re.Pattern and typing.re.Match (legacy)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    any:
+      - pattern: typing.re.Pattern
+      - pattern: typing.re.Match
+      - pattern: re.Pattern
+      - pattern: re.Match

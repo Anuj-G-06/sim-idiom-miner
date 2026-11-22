@@ -1,0 +1,11 @@
+id: kwargs-untyped
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: Untyped **kwargs with no annotation
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  pattern: $FUNC(**$KWARGS)

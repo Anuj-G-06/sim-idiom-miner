@@ -1,0 +1,56 @@
+id: variadic-generics-legacy-per-arity-classes
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Pre-PEP 646 workaround using separate classes per arity (Array1, Array2, etc.)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst, variadic-generics/legacy_01.py, variadic-generics/legacy_02.py]
+rule:
+  kind: class_definition
+  any:
+    - has:
+        kind: subscript
+        pattern: Generic[Axis1]
+        inside:
+          kind: class_definition
+          has:
+            kind: identifier
+            regex: Array1$
+    - has:
+        kind: subscript
+        pattern: Generic[Axis1, Axis2]
+        inside:
+          kind: class_definition
+          has:
+            kind: identifier
+            regex: Array2$
+    - has:
+        kind: subscript
+        pattern: Generic[Axis1, Axis2, Axis3]
+        inside:
+          kind: class_definition
+          has:
+            kind: identifier
+            regex: Array3$
+    - has:
+        kind: subscript
+        pattern: Generic[Axis1, $$$]
+        inside:
+          kind: class_definition
+          has:
+            kind: identifier
+            regex: ^Array\d+$
+  all:
+    - not:
+        any:
+          - has:
+              kind: subscript
+              pattern: Generic[*Ts]
+          - has:
+              kind: subscript
+              pattern: Generic[*Shape]
+          - has:
+              kind: subscript
+              pattern: Generic[*$$$]

@@ -1,0 +1,11 @@
+id: type-hints-overload
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Describing multiple call signatures for one function/method using the `@overload` decorator
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorator
+  regex: '^@overload$'

@@ -1,0 +1,25 @@
+id: tarfile-extract-filter-kwarg
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: extract()/extractall() call with a filter= keyword argument
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: ^(extract|extractall)$
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            regex: ^filter$

@@ -1,0 +1,30 @@
+id: literal-string-self-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString as self parameter annotation in method overload
+  modern_from: "3.11"
+  derived_from: [literal-string/modern_19.py, literal-string/modern_20.py]
+rule:
+  kind: function_definition
+  has:
+    kind: parameters
+    has:
+      kind: parameter
+      all:
+        - has:
+            kind: identifier
+            regex: ^self$
+            field: name
+        - has:
+            kind: type
+            all:
+              - has:
+                  stopBy: end
+                  kind: generic_type
+                  regex: ^LiteralString$
+              - has:
+                  kind: identifier
+                  regex: ^LiteralString$
+                  field: name

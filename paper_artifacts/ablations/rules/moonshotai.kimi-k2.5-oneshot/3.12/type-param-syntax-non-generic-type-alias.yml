@@ -1,0 +1,11 @@
+id: type-param-syntax-non-generic-type-alias
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Non-generic type alias with new type statement
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst, type-param-syntax/modern_13.py, type-param-syntax/modern_28.py]
+rule:
+  kind: type_alias_statement
+regex: ^type\s+[A-Za-z_]\w+\s*=

@@ -1,0 +1,12 @@
+id: functools-reduce-iconcat
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: functools.reduce with operator.iconcat for list concatenation
+  modern_from: "3.0"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: call
+  pattern: functools.reduce(operator.iconcat, $ARGS)

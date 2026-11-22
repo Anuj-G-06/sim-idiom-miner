@@ -1,0 +1,11 @@
+id: ellipsis-stub-default-value
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Annotated parameter using a literal ellipsis as a stand-in default value in stub signatures
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: typed_default_parameter
+  regex: =\s*\.\.\.\s*$

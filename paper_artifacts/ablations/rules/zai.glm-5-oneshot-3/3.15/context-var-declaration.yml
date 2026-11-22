@@ -1,0 +1,11 @@
+id: context-var-declaration
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Declaration of a ContextVar
+  modern_from: "3.7"
+  derived_from: [context-vars/modern_01.py, context-vars/modern_09.py, context-vars/modern_10.py, context-vars/modern_11.py]
+rule:
+  kind: call
+  pattern: ContextVar($NAME, $REST)

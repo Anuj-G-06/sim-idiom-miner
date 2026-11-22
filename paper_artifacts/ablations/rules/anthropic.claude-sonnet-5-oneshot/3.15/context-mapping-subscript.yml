@@ -1,0 +1,10 @@
+id: context-mapping-subscript
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: subscript access (read or write) on a Context object, using its Mapping interface
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: $CTX[$VAR]

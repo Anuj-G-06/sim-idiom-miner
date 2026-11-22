@@ -1,0 +1,14 @@
+id: underscore-float-literal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: float literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: identifier
+  regex: ^\d+_[\d_]*\d+(?:\.\d[\d_]*)?(?:[eE][+-]?\d[\d_]*)?$
+  inside:
+    kind: float
+    stopBy: end

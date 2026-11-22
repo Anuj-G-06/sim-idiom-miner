@@ -1,0 +1,12 @@
+id: contextvar-constructor
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Instantiating a contextvars.ContextVar to hold per-task/per-context state
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  any:
+    - pattern: ContextVar($$$ARGS)
+    - pattern: contextvars.ContextVar($$$ARGS)

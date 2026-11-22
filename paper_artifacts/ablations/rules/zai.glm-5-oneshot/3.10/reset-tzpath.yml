@@ -1,0 +1,11 @@
+id: reset-tzpath
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Resetting the time zone search path
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  pattern: reset_tzpath

@@ -1,0 +1,14 @@
+id: typing-contextmanager-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.ContextManager[X] type hint (legacy form of contextlib.AbstractContextManager[X])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - typing.ContextManager
+rule:
+  kind: generic_type
+  regex: ^ContextManager$

@@ -1,0 +1,18 @@
+id: contextvars-creation
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Create a ContextVar with ContextVar() constructor
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: contextvars.ContextVar($$$)
+  any:
+    - inside:
+        stopBy: end
+        kind: module
+    - inside:
+        stopBy: end
+        kind: decorator

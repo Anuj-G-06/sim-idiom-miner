@@ -1,0 +1,13 @@
+id: context-run-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Running a callable inside a captured Context via Context.run(callable, ...)
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: \.run$

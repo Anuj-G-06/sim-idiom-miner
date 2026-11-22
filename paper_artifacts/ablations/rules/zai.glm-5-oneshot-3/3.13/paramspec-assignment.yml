@@ -1,0 +1,11 @@
+id: paramspec-assignment
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: ParamSpec assigned to a variable (legacy form for parameter specifications)
+  modern_from: "3.10"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  pattern: $VAR = ParamSpec($ARGS)

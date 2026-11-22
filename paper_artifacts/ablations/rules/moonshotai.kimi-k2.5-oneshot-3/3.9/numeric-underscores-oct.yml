@@ -1,0 +1,13 @@
+id: numeric-underscores-oct
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Octal literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  has:
+    field: value
+    regex: '^0[oO][0-7][0-7_]*[0-7]$|^0[oO][0-7]_+[0-7]$'

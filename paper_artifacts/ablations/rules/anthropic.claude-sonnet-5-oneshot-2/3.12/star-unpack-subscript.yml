@@ -1,0 +1,16 @@
+id: star-unpack-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >
+    Star-unpacking inside a subscript, e.g. Generic[*Shape], Array[*Shape],
+    Tuple[*Ts], Callable[[*Ts], ...], or plain indexing such as x[0, *idxs, -1];
+    enabled by the PEP 646 grammar change allowing starred expressions in
+    index operations.
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  has:
+    kind: list_splat

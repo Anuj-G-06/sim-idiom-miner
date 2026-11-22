@@ -1,0 +1,10 @@
+id: starred-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: A starred capture pattern in sequence matching
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: list_splat_pattern

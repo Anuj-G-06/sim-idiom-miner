@@ -1,0 +1,12 @@
+id: dataclass-transform-decorator
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "@typing.dataclass_transform(...) applied to a decorator function, class, or metaclass to mark it as providing dataclass-like semantics"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  any:
+    - pattern: "@typing.dataclass_transform($$$)"
+    - pattern: "@dataclass_transform($$$)"

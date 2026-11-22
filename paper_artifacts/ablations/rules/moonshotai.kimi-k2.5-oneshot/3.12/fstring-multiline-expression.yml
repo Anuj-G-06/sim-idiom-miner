@@ -1,0 +1,15 @@
+id: fstring-multiline-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string with expression spanning multiple lines
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^[fF]
+  has:
+    kind: interpolation
+    has:
+      regex: \n

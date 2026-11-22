@@ -1,0 +1,11 @@
+id: no-type-check-decorator
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Disabling type-hint interpretation for a function/class via @no_type_check (or @no_type_check_decorator)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorator
+  regex: ^@no_type_check(_decorator)?$

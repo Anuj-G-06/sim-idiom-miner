@@ -1,0 +1,25 @@
+id: exception-group-derive-method
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Overriding derive() in ExceptionGroup subclass
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: function_definition
+  all:
+    - has:
+        kind: identifier
+        regex: ^derive$
+    - has:
+        kind: parameters
+        pattern: "($SELF, $EXCS)"
+  inside:
+    kind: class_definition
+    pattern: |
+      class $NAME($BASE):
+        ...
+    constraints:
+      BASE:
+        regex: (ExceptionGroup|BaseExceptionGroup)

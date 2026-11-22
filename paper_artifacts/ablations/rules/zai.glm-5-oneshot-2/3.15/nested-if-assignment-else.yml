@@ -1,0 +1,20 @@
+id: nested-if-assignment-else
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Assignment in else branch followed by nested if checking the assigned value
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  pattern: |
+    if $COND:
+        $$$BODY
+    else:
+        $VAR = $EXPR
+        if $VAR:
+            $$$BODY2
+        else:
+            $$$BODY3

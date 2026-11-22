@@ -1,0 +1,21 @@
+id: generic-subscription-partial
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Generic class with partial subscription using type parameter defaults
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst, type-param-defaults/modern_02.py, type-param-defaults/modern_04.py]
+rule:
+  kind: subscript
+  all:
+    - has:
+        kind: identifier
+        regex: ^[A-Z][a-zA-Z0-9_]*$
+    - has:
+        kind: subscript
+        has:
+          kind: tuple
+          has:
+            kind: type
+            nthChild: 1

@@ -1,0 +1,20 @@
+id: typed-dict-class-inherit
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Class-based TypedDict with inheritance
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  all:
+    - kind: class_definition
+      has:
+        backwardDepth: 99
+        pattern: "(TypedDict,total=$T)|(TypedDict)"
+    - has:
+        kind: argument_list
+        has:
+          kind: identifier
+          not:
+            regex: ^TypedDict$,$

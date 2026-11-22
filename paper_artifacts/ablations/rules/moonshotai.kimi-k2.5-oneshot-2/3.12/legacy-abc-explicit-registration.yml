@@ -1,0 +1,16 @@
+id: legacy-abc-explicit-registration
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit ABC registration as legacy alternative to Protocol
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst, protocol/legacy_04.py]
+rule:
+  kind: expression_statement
+  pattern: |
+    $ABC.register($CONCRETE)
+constraints:
+  ABC:
+    regex: '^[A-Z][a-zA-Z0-9_]*$'

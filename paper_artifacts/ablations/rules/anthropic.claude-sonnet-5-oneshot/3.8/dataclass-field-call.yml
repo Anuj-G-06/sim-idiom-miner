@@ -1,0 +1,10 @@
+id: dataclass-field-call
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "field(...) used as the default value of an annotated class attribute"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: field($$$ARGS)

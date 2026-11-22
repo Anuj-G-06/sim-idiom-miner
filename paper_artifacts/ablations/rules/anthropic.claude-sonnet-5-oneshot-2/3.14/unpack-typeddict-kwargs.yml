@@ -1,0 +1,18 @@
+id: unpack-typeddict-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs: Unpack[SomeTypedDict] annotation on a function's keyword-variadic parameter"
+  modern_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: typed_parameter
+  all:
+    - has:
+        kind: dictionary_splat_pattern
+    - has:
+        kind: generic_type
+        has:
+          kind: identifier
+          regex: ^Unpack$

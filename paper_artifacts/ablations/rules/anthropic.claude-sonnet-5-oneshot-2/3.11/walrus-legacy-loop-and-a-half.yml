@@ -1,0 +1,16 @@
+id: walrus-legacy-loop-and-a-half
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "`while True:` loop containing a bare `if COND:` used to exit the loop (loop-and-a-half), instead of binding the test expression in the while header"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: |
+    while True:
+        $$$A
+        if $COND:
+            $$$B
+        $$$C

@@ -1,0 +1,12 @@
+id: zoneinfo-construction
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Construction of IANA time zones via zoneinfo.ZoneInfo (and its alternate constructors/cache controls)
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: ZoneInfo($$$)
+    - pattern: ZoneInfo.$METHOD($$$)

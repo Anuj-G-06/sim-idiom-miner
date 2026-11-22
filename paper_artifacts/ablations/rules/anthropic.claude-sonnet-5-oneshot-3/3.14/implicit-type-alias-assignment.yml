@@ -1,0 +1,18 @@
+id: implicit-type-alias-assignment
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias via plain, unannotated assignment to a type-like value (name, attribute, subscript, or forward-reference string)
+  modern_from: "3.0"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  pattern: $NAME = $VALUE
+constraints:
+  VALUE:
+    any:
+      - kind: identifier
+      - kind: attribute
+      - kind: subscript
+      - kind: string

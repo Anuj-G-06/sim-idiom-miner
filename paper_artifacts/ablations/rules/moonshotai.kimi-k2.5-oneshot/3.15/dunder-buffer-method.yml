@@ -1,0 +1,11 @@
+id: dunder-buffer-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: class with __buffer__ method
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^__buffer__$

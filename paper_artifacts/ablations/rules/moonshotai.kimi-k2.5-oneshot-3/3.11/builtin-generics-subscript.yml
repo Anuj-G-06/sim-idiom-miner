@@ -1,0 +1,24 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in types subscripted directly (e.g., list[str], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: $BASE[$...ARGS]
+constraints:
+  BASE:
+    any:
+      - kind: identifier
+        any:
+          - pattern: list
+          - pattern: dict
+          - pattern: set
+          - pattern: frozenset
+          - pattern: tuple
+          - pattern: type
+      - kind: attribute
+        regex: ^(collections\.|collections\.abc\.|contextlib\.|re\.)

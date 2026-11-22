@@ -1,0 +1,13 @@
+id: dict-chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap(d2, d1) used to layer two mappings together as a merge substitute
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  any:
+    - pattern: ChainMap($X, $Y)
+    - pattern: collections.ChainMap($X, $Y)

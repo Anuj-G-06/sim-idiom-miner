@@ -1,0 +1,15 @@
+id: builtin-generic-annotation
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: >
+    Parameterizing a builtin or standard-library collection directly in a
+    type annotation, e.g. `def f(x: dict[str, int])`. Idiomatic from 3.7
+    onward in files using `from __future__ import annotations`, and
+    unconditionally from 3.9.
+  modern_from: "3.7"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: '^(list|tuple|dict|set|frozenset|type|collections\.deque|collections\.defaultdict|collections\.OrderedDict|collections\.Counter|collections\.ChainMap|collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match)|deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)\['

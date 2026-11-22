@@ -1,0 +1,13 @@
+id: overload-decorator
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "@overload decorated function definitions describing multiple signatures of the same function"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorator
+  has:
+    kind: identifier
+    regex: ^overload$

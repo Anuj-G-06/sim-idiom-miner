@@ -1,0 +1,15 @@
+id: yield-from-loop
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: Generator function with yield from inside a loop
+  modern_from: "3.3"
+  legacy_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def $$$NAME($$$PARAMS):
+        for $$$VAR in $$$ITER:
+            yield from $$$EXPR

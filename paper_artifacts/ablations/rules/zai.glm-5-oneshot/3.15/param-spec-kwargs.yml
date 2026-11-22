@@ -1,0 +1,10 @@
+id: param-spec-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.kwargs annotation on **kwargs
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: "**$KWARGS: $P.kwargs"

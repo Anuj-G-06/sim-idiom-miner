@@ -1,0 +1,11 @@
+id: numeric-underscore-conversion
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: String with underscores passed to int(), float(), complex(), or Decimal()
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  regex: '(int|float|complex|Decimal)\s*\(\s*[''"][0-9a-fA-FxXbBoO._]+[''"]'

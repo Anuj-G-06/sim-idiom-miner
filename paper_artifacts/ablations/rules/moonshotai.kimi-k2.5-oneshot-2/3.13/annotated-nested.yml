@@ -1,0 +1,16 @@
+id: annotated-nested
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Nested Annotated types that flatten
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: generic_type
+  regex: ^Annotated
+  has:
+    stopBy: neighbor
+    pattern:
+      context: Annotated[$$$]
+      strictness: ast

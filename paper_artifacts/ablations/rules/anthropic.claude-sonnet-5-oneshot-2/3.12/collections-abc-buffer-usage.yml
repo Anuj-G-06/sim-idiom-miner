@@ -1,0 +1,15 @@
+id: collections-abc-buffer-usage
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: collections.abc.Buffer used as a type annotation, base class, or in isinstance/issubclass checks
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: "$PARAM: Buffer"
+    - pattern: "def $FUNC($$$PARAMS) -> Buffer:"
+    - pattern: isinstance($X, Buffer)
+    - pattern: issubclass($X, Buffer)
+    - pattern: "class $NAME(Buffer):"

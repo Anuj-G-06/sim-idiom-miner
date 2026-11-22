@@ -1,0 +1,12 @@
+id: variable-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "526"
+  description: Variable annotated with a type (PEP 526)
+  modern_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: type

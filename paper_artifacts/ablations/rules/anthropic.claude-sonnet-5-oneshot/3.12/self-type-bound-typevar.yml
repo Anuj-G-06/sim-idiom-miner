@@ -1,0 +1,11 @@
+id: self-type-bound-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar bound to the enclosing class, assigned to a name and used to annotate self/cls and the return type (pre-PEP 673 self-type workaround)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: $NAME = TypeVar($LIT, bound=$BOUND)

@@ -1,0 +1,12 @@
+id: type-hints-function-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "whole-signature type comment (# type: (Arg1, Arg2) -> Ret) used instead of annotations, for Python 2/3 straddling code"
+  modern_from: "3.0"
+  legacy_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: ^#\s*type:\s*\(.*\)\s*->

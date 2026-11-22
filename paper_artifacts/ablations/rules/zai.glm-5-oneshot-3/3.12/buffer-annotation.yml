@@ -1,0 +1,14 @@
+id: buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Buffer type annotation for objects supporting the buffer protocol
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^Buffer$
+  not:
+    inside:
+      kind: import_statement

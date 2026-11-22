@@ -1,0 +1,17 @@
+id: replace-prefix-only
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: replace used where only prefix should be removed (startwith guard)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst, str-affix-removal/legacy_02.py]
+rule:
+  kind: call
+  pattern: $STR.replace($OLD, '')
+
+constraints:
+  OLD:
+    kind: string
+    pattern: $PREFIX

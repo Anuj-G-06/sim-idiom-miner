@@ -1,0 +1,17 @@
+id: literal-parameterized-type-alias
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Type alias using Literal type in annotation or assignment
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: assignment
+  has:
+    kind: type
+    has:
+      kind: generic_type
+      has:
+        field: function
+        pattern: Literal

@@ -1,0 +1,11 @@
+id: typeguard-string-annotation
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: '"TypeGuard[X]" as a string return annotation (forward reference)'
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: string
+  regex: ^['"]TypeGuard\[.*\]['"]$

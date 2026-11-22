@@ -1,0 +1,13 @@
+id: annotation-colon-return
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function return type annotation using arrow syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: type
+  inside:
+    kind: function_definition
+    stopBy: end

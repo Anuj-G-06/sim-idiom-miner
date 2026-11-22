@@ -1,0 +1,12 @@
+id: except-bare-list
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except ExceptionA, ExceptionB, ... - unparenthesized list of exception types
+  modern_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  has:
+    kind: expression_list

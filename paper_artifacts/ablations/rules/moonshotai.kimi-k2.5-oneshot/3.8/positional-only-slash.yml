@@ -1,0 +1,12 @@
+id: positional-only-slash
+language: python
+metadata:
+  idiom_id: positional-only-params
+  pep: "570"
+  description: positional-only parameters using / separator
+  modern_from: "3.8"
+  derived_from: [positional-only-params/pep-0570.rst, positional-only-params/modern_01.py, positional-only-params/modern_02.py, positional-only-params/modern_03.py, positional-only-params/modern_04.py, positional-only-params/modern_05.py]
+rule:
+  kind: parameters
+  has:
+    kind: positional_separator

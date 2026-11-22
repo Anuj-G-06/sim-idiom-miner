@@ -1,0 +1,16 @@
+id: self-type-self-param-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: self parameter explicitly annotated with a (non-Self) TypeVar, standing in for the enclosing class
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  pattern: self:$T
+constraints:
+  T:
+    not:
+      regex: ^Self$

@@ -1,0 +1,11 @@
+id: dataclass-replace
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "replace() function to create modified copy of dataclass"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  pattern: replace($$$ARGS)

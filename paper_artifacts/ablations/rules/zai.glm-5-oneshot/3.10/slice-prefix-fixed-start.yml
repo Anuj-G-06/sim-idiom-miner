@@ -1,0 +1,11 @@
+id: slice-prefix-fixed-start
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Remove prefix via slicing with fixed numeric start index
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_01.py]
+rule:
+  pattern: $S[$N:]

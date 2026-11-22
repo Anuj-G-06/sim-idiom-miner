@@ -1,0 +1,18 @@
+id: redundant-notrequired-subscript
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Redundant NotRequired[X] in total=False TypedDict
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  pattern: NotRequired[$X]
+  inside:
+    kind: typed_parameter
+    inside:
+      kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          pattern: total=False

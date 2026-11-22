@@ -1,0 +1,11 @@
+id: class-kwarg-subclass
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Passing keyword arguments in class definition to be consumed by __init_subclass__
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: class_definition
+  regex: ",\\s*\\w+\\s*="

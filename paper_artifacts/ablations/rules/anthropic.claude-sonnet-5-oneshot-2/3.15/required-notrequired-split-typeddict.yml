@@ -1,0 +1,20 @@
+id: required-notrequired-split-typeddict
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: >
+    splitting required/potentially-missing keys across two TypedDict classes
+    via inheritance with a differing total= keyword, the pre-PEP-655 way to
+    mix required and optional keys in one TypedDict
+  modern_from: "3.8"
+  legacy_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      kind: keyword_argument
+      regex: ^total\s*=

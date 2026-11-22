@@ -1,0 +1,16 @@
+id: self-type-cls-type-typevar
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: classmethod's cls parameter annotated as type[T] with a (non-Self) TypeVar bound to the class
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: typed_parameter
+  pattern: cls:type[$T]
+constraints:
+  T:
+    not:
+      regex: ^Self$

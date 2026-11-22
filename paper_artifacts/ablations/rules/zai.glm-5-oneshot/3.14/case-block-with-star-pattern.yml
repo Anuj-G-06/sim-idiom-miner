@@ -1,0 +1,14 @@
+id: case-block-with-star-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: A case block using star patterns for sequence unpacking
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: case_clause
+  has:
+    kind: pattern
+    descendant:
+      kind: star_pattern

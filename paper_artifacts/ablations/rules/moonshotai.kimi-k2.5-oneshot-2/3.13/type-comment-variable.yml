@@ -1,0 +1,17 @@
+id: type-comment-variable
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comment on variable assignment
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: '#\\s*type:\\s*'
+  not:
+    regex: '#\\s*type:\\s*(ignore|)\\s*$'
+  inside:
+    kind: expression_statement
+    has:
+      kind: assignment

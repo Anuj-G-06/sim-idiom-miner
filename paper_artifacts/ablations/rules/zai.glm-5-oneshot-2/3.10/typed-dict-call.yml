@@ -1,0 +1,11 @@
+id: typed-dict-call
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Call-based TypedDict definition
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = TypedDict($ARGS)

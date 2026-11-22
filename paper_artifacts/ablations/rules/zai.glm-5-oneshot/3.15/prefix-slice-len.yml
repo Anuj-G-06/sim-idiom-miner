@@ -1,0 +1,15 @@
+id: prefix-slice-len
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Remove prefix by slicing with len() of prefix literal
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: subscript
+  pattern: $VAR[len($PREFIX):]
+constraints:
+  PREFIX:
+    kind: string

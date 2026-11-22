@@ -1,0 +1,14 @@
+id: tarfile-parse-with-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile.open with filter argument for parsing
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  any:
+    - pattern: tarfile.open($$$, filter=$FILTER, $$$)
+    - pattern: tarfile.TarFile.open($$$, filter=$FILTER, $$$)
+    - pattern: TarFile.open($$$, filter=$FILTER, $$$)

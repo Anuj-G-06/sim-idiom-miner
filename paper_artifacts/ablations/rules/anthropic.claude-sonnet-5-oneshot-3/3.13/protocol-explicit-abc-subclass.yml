@@ -1,0 +1,23 @@
+id: protocol-explicit-abc-subclass
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: class explicitly inheriting from a structural ABC (e.g. Sized, Iterable[int]) to mark conformance, instead of relying on implicit structural typing
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      any:
+        - kind: identifier
+          regex: ^(Callable|Awaitable|Iterable|Iterator|AsyncIterable|AsyncIterator|Hashable|Sized|Container|Collection|Reversible|ContextManager|AsyncContextManager|Supports\w+)$
+        - kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: ^(Callable|Awaitable|Iterable|Iterator|AsyncIterable|AsyncIterator|Hashable|Sized|Container|Collection|Reversible|ContextManager|AsyncContextManager|Supports\w+)$

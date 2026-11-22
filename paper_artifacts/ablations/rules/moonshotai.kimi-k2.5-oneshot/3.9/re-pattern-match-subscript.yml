@@ -1,0 +1,11 @@
+id: re-pattern-match-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: re.Pattern and re.Match subscripted as generics
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  regex: ^re\.(Pattern|Match)$

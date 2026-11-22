@@ -1,0 +1,23 @@
+id: legacy-generic-function-typevar
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic function using TypeVar in annotations
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: type
+    has:
+      kind: identifier
+      matches: typevar-usage
+utils:
+  typevar-usage:
+    kind: identifier
+    pattern: $T
+constraints:
+  T:
+    regex: ^_[A-Z][a-zA-Z0-9_]*$

@@ -1,0 +1,12 @@
+id: optional-union-subscript
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Optional[X] / Union[X, Y, ...] subscript used to express a union type
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  regex: ^(Optional|Union)

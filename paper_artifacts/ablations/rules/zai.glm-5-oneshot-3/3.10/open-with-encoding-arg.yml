@@ -1,0 +1,11 @@
+id: open-with-encoding-arg
+language: python
+metadata:
+  idiom_id: explicit-encoding
+  pep: "597"
+  description: "open() with encoding argument explicitly specified"
+  modern_from: "3.10"
+  derived_from: [explicit-encoding/pep-0597.rst]
+rule:
+  kind: call
+  pattern: open($FILE, encoding=$ENC, $$$)

@@ -1,0 +1,16 @@
+id: str-removeprefix-call
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "s.removeprefix(prefix) call"
+  modern_from: "3.9"
+  derived_from:
+    - str-affix-removal/pep-0616.rst
+    - str-affix-removal/modern_01.py
+    - str-affix-removal/modern_02.py
+    - str-affix-removal/modern_03.py
+    - str-affix-removal/modern_04.py
+    - str-affix-removal/modern_06.py
+rule:
+  pattern: $X.removeprefix($Y)

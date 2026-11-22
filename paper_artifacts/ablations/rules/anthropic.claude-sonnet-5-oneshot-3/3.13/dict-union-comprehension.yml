@@ -1,0 +1,12 @@
+id: dict-union-comprehension
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merge two dicts via a dict comprehension iterating over both mappings
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary_comprehension
+  pattern: "{$K: $V for $X in ($A, $B) for ($K, $V) in $X.items()}"

@@ -1,0 +1,14 @@
+id: annotated-atom
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated[T, metadata] used with from typing import Annotated
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: identifier
+  pattern: Annotated
+  inside:
+    kind: import_from_statement
+    stopBy: end

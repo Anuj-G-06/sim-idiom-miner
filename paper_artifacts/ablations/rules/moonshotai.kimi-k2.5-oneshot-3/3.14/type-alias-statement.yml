@@ -1,0 +1,10 @@
+id: type-alias-statement
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Type alias statement using 'type' keyword
+  modern_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst, type-param-syntax/modern_03.py, type-param-syntax/modern_13.py, type-param-syntax/modern_19.py, type-param-syntax/modern_28.py, type-param-syntax/modern_29.py]
+rule:
+  kind: type_alias_statement

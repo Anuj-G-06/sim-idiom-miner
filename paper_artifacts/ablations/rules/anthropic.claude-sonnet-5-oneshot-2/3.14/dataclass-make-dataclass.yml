@@ -1,0 +1,12 @@
+id: dataclass-make-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "make_dataclass(...) call used to programmatically create a Data Class"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: make_dataclass($$$ARGS)
+    - pattern: dataclasses.make_dataclass($$$ARGS)

@@ -1,0 +1,11 @@
+id: numeric-underscore-octal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in octal literals for digit grouping
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  regex: ^0[oO][0-7]*_[0-7]

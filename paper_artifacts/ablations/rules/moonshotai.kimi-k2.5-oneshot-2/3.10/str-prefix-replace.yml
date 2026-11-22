@@ -1,0 +1,15 @@
+id: str-prefix-replace
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Prefix removal via str.replace (fragile, replaces all occurrences)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: |
+    if $STR.startswith($PREFIX):
+        $___ = $STR.replace($PREFIX, "")
+    else:
+        $___

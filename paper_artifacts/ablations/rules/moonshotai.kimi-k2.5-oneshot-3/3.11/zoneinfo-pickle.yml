@@ -1,0 +1,23 @@
+id: zoneinfo-pickle
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: pickle.loads with ZoneInfo pickle data
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        has:
+          kind: identifier
+          pattern: pickle
+          field: name
+        field: object
+        regex: ^loads$
+    - has:
+        kind: argument_list
+        has:
+          kind: identifier

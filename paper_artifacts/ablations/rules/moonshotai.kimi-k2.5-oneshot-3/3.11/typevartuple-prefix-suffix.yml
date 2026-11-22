@@ -1,0 +1,16 @@
+id: typevartuple-prefix-suffix
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple with prefixed or suffixed types
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - pattern: Generic[$TYPES, *$Ts]
+    - pattern: Generic[*, $TS]
+    - pattern: Generic[$T1, *$Ts, $T2]
+    - pattern: Tuple[$TYPES, *$Ts]
+    - pattern: Tuple[*, $TS]
+    - pattern: Tuple[$T1, *$Ts, $T2]

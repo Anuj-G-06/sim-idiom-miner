@@ -1,0 +1,11 @@
+id: copy-context-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Call to contextvars.copy_context()
+  modern_from: "3.7"
+  derived_from: [context-vars/modern_02.py, context-vars/modern_03.py, context-vars/modern_04.py, context-vars/modern_05.py, context-vars/modern_06.py, context-vars/modern_07.py, context-vars/modern_08.py, context-vars/modern_12.py]
+rule:
+  kind: call
+  pattern: copy_context

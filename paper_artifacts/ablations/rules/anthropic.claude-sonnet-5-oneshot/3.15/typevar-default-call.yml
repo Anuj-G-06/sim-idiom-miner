@@ -1,0 +1,22 @@
+id: typevar-default-call
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVar("T", default=...) call specifying a default type for the type parameter
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        kind: identifier
+        regex: ^TypeVar$
+    - has:
+        field: arguments
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            regex: ^default$

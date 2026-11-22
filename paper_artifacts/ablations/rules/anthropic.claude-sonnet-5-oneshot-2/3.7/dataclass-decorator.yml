@@ -1,0 +1,21 @@
+id: dataclass-decorator
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "@dataclass decorator applied to a class definition"
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst, dataclasses/modern_01.py, dataclasses/modern_02.py, dataclasses/modern_03.py, dataclasses/modern_04.py, dataclasses/modern_05.py, dataclasses/modern_06.py, dataclasses/modern_07.py, dataclasses/modern_08.py, dataclasses/modern_09.py, dataclasses/modern_10.py, dataclasses/modern_12.py, dataclasses/modern_13.py, dataclasses/modern_14.py, dataclasses/modern_15.py, dataclasses/modern_16.py]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    has:
+      any:
+        - kind: identifier
+          regex: ^dataclass$
+        - kind: call
+          has:
+            kind: identifier
+            field: function
+            regex: ^dataclass$

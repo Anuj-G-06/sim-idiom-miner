@@ -1,0 +1,13 @@
+id: annotated-parameter
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated[T, x] used as a parameter annotation
+  modern_from: "3.9"
+  derived_from: [annotated/modern_10.py]
+rule:
+  kind: type
+  pattern: Annotated[$TYPE, $META]
+  inside:
+    kind: parameters

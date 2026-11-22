@@ -1,0 +1,10 @@
+id: tarfile-data-filter-func
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile.data_filter function
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  pattern: tarfile.data_filter

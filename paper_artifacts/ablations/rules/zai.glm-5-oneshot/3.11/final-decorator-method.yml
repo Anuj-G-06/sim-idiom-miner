@@ -1,0 +1,15 @@
+id: final-decorator-method
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator on a method to prevent overriding"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: "^final$"

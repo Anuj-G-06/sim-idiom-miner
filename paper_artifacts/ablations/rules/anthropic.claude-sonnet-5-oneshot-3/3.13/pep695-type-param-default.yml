@@ -1,0 +1,11 @@
+id: pep695-type-param-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: PEP 695 type parameter list with an inline default, e.g. class Foo[T = int], def f[**P = [int]], type X[*Ts = *tuple[int]]
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: type_parameter
+  regex: '='

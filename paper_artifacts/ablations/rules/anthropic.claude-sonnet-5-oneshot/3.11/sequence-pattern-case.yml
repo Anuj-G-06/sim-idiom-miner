@@ -1,0 +1,12 @@
+id: sequence-pattern-case
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: case clause whose pattern is a sequence (list or tuple) pattern, e.g. `case [action, obj]:`
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  any:
+    - kind: list_pattern
+    - kind: tuple_pattern

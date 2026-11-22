@@ -1,0 +1,10 @@
+id: builtin-generic-collections-Counter
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.Counter[X] using standard library generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.Counter[$X]

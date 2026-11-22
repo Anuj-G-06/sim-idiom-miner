@@ -1,0 +1,14 @@
+id: typing-chainmap-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.ChainMap[K, V] type hint (legacy form of collections.ChainMap[K, V])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - typing.ChainMap
+rule:
+  kind: generic_type
+  regex: ^ChainMap$

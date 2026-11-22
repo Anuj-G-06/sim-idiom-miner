@@ -1,0 +1,22 @@
+id: deprecated-decorator-modern
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: "@warnings.deprecated() decorator usage"
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  any:
+    - pattern: |
+        @warnings.deprecated($MSG)
+        class $CLS: ...
+    - pattern: |
+        @warnings.deprecated($MSG)
+        def $FUNC(...): ...
+    - pattern: |
+        @deprecated($MSG)
+        class $CLS: ...
+    - pattern: |
+        @deprecated($MSG)
+        def $FUNC(...): ...

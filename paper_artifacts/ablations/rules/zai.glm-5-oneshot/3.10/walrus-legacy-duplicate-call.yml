@@ -1,0 +1,14 @@
+id: walrus-legacy-duplicate-call
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Same function call duplicated in conditional expression
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $EXPR if $CALL else $ALT
+constraints:
+  CALL:
+    regex: .+

@@ -1,0 +1,26 @@
+id: dataclass-inheritance
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: dataclass inheriting from another dataclass
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  all:
+    - has:
+        kind: identifier
+        field: name
+        pattern: $CLASS
+    - has:
+        kind: argument_list
+        has:
+          kind: identifier
+          pattern: $BASE
+    - inside:
+        kind: decorated_definition
+        has:
+          kind: decorator
+          pattern: |
+            @dataclass$$$DEC

@@ -1,0 +1,11 @@
+id: numeric-underscores-float-literal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Floating-point literals with underscore separators (e.g., 1_000.0, 1.5_5e2)
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: float
+  regex: '[_]'

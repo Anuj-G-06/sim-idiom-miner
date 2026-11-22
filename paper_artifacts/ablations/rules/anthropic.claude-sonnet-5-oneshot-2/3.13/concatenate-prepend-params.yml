@@ -1,0 +1,11 @@
+id: concatenate-prepend-params
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate[X, ..., P] used to prepend/remove a finite number of positional parameters onto a ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/modern_02.py, param-spec/modern_07.py, param-spec/modern_08.py]
+rule:
+  kind: subscript
+  pattern: Concatenate[$$$ARGS]

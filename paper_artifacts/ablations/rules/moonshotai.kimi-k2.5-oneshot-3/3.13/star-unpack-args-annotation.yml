@@ -1,0 +1,10 @@
+id: star-unpack-args-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: '*args annotated with unpacked TypeVarTuple (*args: *Ts)'
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: 'def $FUNC(*$ARGS: *$TYPE): ...'

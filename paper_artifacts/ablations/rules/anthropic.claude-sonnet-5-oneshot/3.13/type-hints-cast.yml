@@ -1,0 +1,10 @@
+id: type-hints-cast
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Telling a type checker to trust a narrower/wider type than it infers, via `typing.cast(T, value)`
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: cast($$$ARGS)

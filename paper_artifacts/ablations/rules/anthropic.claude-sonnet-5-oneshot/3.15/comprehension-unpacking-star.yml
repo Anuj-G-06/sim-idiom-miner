@@ -1,0 +1,19 @@
+id: comprehension-unpacking-star
+language: python
+metadata:
+  idiom_id: comprehension-unpacking
+  pep: "798"
+  description: "*expr or **expr as the (sole) element of a list/set/dict comprehension or generator expression"
+  modern_from: "3.15"
+  derived_from: [comprehension-unpacking/pep-0798.rst]
+rule:
+  any:
+    - pattern: "[*$X for $Y in $Z]"
+    - pattern: "[*$X for $Y in $Z if $COND]"
+    - pattern: "{*$X for $Y in $Z}"
+    - pattern: "{*$X for $Y in $Z if $COND}"
+    - pattern: "{**$X for $Y in $Z}"
+    - pattern: "{**$X for $Y in $Z if $COND}"
+    - pattern: "(*$X for $Y in $Z)"
+    - pattern: "(*$X for $Y in $Z if $COND)"
+    - pattern: "(*$X async for $Y in $Z)"

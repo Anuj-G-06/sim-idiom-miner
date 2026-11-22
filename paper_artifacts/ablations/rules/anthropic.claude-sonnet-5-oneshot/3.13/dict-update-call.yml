@@ -1,0 +1,12 @@
+id: dict-update-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: In-place dict merge via the `update` method with a single argument
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: $D.update($E)

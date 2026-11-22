@@ -1,0 +1,15 @@
+id: generic-base-class
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: A user-defined class parameterized by subclassing typing.Generic[...]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  regex: '(^|\.)Generic\['
+  inside:
+    kind: argument_list
+    inside:
+      kind: class_definition

@@ -1,0 +1,19 @@
+id: readonly-items-functional-syntax
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly[X] in TypedDict functional syntax
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  pattern: ReadOnly[$T]
+  inside:
+    kind: dictionary
+    inside:
+      kind: argument_list
+      inside:
+        kind: call
+        has:
+          kind: identifier
+          regex: ^TypedDict$

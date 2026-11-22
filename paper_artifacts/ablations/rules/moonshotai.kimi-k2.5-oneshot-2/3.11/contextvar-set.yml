@@ -1,0 +1,10 @@
+id: contextvar-set
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.set() method call
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst, context-vars/modern_03.py, context-vars/modern_05.py, context-vars/modern_06.py, context-vars/modern_11.py]
+rule:
+  pattern: $VAR.set($VALUE)

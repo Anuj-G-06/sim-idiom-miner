@@ -1,0 +1,11 @@
+id: numeric-underscore-format-thousands
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscore as thousands separator in format specifier
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: format_specifier
+  regex: "_"

@@ -1,0 +1,11 @@
+id: callable-type-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Callable type using Callable[[...], ...] subscript syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  pattern: Callable[$$$ARGS]

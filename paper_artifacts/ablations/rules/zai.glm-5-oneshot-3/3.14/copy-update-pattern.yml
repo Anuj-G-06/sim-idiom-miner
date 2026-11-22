@@ -1,0 +1,14 @@
+id: copy-update-pattern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d.copy() followed by d.update()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    pattern: $D.update($X)

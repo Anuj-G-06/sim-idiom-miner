@@ -1,0 +1,13 @@
+id: variadic-star-unpack-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >-
+    Star-unpacking an expression (a TypeVarTuple, a tuple type, or any
+    iterable) directly inside a subscript, e.g. Generic[*Ts], Tuple[*Ts],
+    Array[Batch, *Shape], array[0, *idxs, -1]
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: $BASE[$$$PRE, *$ITEM, $$$POST]

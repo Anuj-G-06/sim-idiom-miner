@@ -1,0 +1,13 @@
+id: typevartuple-default-kwarg
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVarTuple("Ts", default=Unpack[...]) call with a default keyword argument
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: TypeVarTuple($$$ARGS)
+  has:
+    pattern: default=$DEFAULT
+    stopBy: end

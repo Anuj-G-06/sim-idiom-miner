@@ -1,0 +1,10 @@
+id: fstring-interpolation
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: Expression inside braces in an f-string
+  modern_from: "3.5"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: interpolation

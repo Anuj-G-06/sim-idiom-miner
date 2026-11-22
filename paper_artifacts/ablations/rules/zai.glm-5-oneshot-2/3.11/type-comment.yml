@@ -1,0 +1,18 @@
+id: type-comment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "484"
+  description: Type comment on variable assignment
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from:
+    - variable-annotations/pep-0526.rst
+    - variable-annotations/legacy_01.py
+    - variable-annotations/legacy_02.py
+    - variable-annotations/legacy_03.py
+rule:
+  kind: expression_statement
+  has:
+    kind: assignment
+  regex: '#\s*type:'

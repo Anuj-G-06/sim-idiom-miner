@@ -1,0 +1,11 @@
+id: zoneinfo-from-import
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: from zoneinfo import ... - importing from the zoneinfo module
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: import_from_statement
+  regex: ^from\s+zoneinfo\s+import

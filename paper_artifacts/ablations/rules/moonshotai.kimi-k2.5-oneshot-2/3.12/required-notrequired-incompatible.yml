@@ -1,0 +1,12 @@
+id: required-notrequired-incompatible
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired[Required[X]] or Required[NotRequired[X]] error pattern
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  any:
+    - pattern: NotRequired[Required[$X]]
+    - pattern: Required[NotRequired[$X]]

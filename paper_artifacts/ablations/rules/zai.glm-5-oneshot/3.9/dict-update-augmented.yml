@@ -1,0 +1,13 @@
+id: dict-update-augmented
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d1 |= d2 in-place update
+  modern_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: assignment
+  has:
+    kind: augmented_assignment
+    operator: "|="

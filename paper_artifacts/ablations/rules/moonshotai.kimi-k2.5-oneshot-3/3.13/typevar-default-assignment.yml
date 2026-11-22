@@ -1,0 +1,17 @@
+id: typevar-default-assignment
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: Assignment of TypeVar with default to a variable (common pattern)
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst, type-param-defaults/modern_01.py, type-param-defaults/modern_02.py]
+rule:
+  kind: assignment
+  all:
+    - has:
+        kind: identifier
+        stopBy: end
+    - has:
+        kind: call
+        pattern: TypeVar($NAME, default=$DEFAULT)

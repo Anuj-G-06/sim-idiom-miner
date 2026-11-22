@@ -1,0 +1,15 @@
+id: typed-dict-functional
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: functional/assignment-based TypedDict definition (Movie = TypedDict('Movie', {...}))
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        kind: identifier
+        regex: ^TypedDict$

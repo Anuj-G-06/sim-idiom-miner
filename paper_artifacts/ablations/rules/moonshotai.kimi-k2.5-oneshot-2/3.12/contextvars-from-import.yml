@@ -1,0 +1,11 @@
+id: contextvars-from-import
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: from-import of contextvars components
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: import_from_statement
+  regex: from\s+contextvars\s+import

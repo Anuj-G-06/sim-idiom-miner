@@ -1,0 +1,17 @@
+id: star-unpack-in-type-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >-
+    *Ts used to unpack a TypeVarTuple or a tuple type inside a subscript,
+    e.g. Generic[*Ts], Array[*Shape], Tuple[*Ts], Callable[[*Ts], ...]
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  any:
+    - kind: subscript
+    - kind: generic_type
+  has:
+    kind: list_splat
+    stopBy: end

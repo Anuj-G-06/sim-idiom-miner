@@ -1,0 +1,15 @@
+id: str-affix-removal-endswith-slice-suffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Manual suffix removal via endswith() and string slicing with negative len()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst, str-affix-removal/legacy_04.py]
+rule:
+  any:
+    - pattern: |
+        $STR[:-len($SUFFIX)]
+    - pattern: |
+        $STR[$STR.__len__() - len($SUFFIX):]

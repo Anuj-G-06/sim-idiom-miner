@@ -1,0 +1,18 @@
+id: union-syntax-bitor-in-annotation
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union types written as X | Y in type annotations
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  any:
+    - kind: union_type
+    - pattern: $LHS | $RHS
+      inside:
+        kind: generic_type
+        inside:
+          kind: type
+          inside:
+            kind: type

@@ -1,0 +1,35 @@
+id: collections-abc-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc module generic type (e.g., collections.abc.Iterable[int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  any:
+    - pattern: collections.abc.Awaitable[$A]
+    - pattern: collections.abc.Coroutine[$A]
+    - pattern: collections.abc.AsyncIterable[$A]
+    - pattern: collections.abc.AsyncIterator[$A]
+    - pattern: collections.abc.AsyncGenerator[$A]
+    - pattern: collections.abc.Iterable[$A]
+    - pattern: collections.abc.Iterator[$A]
+    - pattern: collections.abc.Generator[$A]
+    - pattern: collections.abc.Reversible[$A]
+    - pattern: collections.abc.Container[$A]
+    - pattern: collections.abc.Collection[$A]
+    - pattern: collections.abc.Callable[$A]
+    - pattern: collections.abc.Set[$A]
+    - pattern: collections.abc.MutableSet[$A]
+    - pattern: collections.abc.Mapping[$A]
+    - pattern: collections.abc.MutableMapping[$A]
+    - pattern: collections.abc.Sequence[$A]
+    - pattern: collections.abc.MutableSequence[$A]
+    - pattern: collections.abc.ByteString[$A]
+    - pattern: collections.abc.MappingView[$A]
+    - pattern: collections.abc.KeysView[$A]
+    - pattern: collections.abc.ItemsView[$A]
+    - pattern: collections.abc.ValuesView[$A]

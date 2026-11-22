@@ -1,0 +1,28 @@
+id: type-hints-forward-reference-string
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Forward reference to a not-yet-defined name written as a quoted string inside a parameter or return type annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: typed_parameter
+      has:
+        field: type
+        any:
+          - kind: string
+          - has: { kind: string, stopBy: end }
+    - kind: typed_default_parameter
+      has:
+        field: type
+        any:
+          - kind: string
+          - has: { kind: string, stopBy: end }
+    - kind: function_definition
+      has:
+        field: return_type
+        any:
+          - kind: string
+          - has: { kind: string, stopBy: end }

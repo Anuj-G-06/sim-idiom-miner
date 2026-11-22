@@ -1,0 +1,12 @@
+id: match-class-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: Match statement with class patterns ClassName(args)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: match_statement
+  has:
+    kind: class_pattern

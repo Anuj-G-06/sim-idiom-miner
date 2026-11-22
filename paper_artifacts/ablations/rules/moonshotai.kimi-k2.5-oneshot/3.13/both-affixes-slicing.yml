@@ -1,0 +1,17 @@
+id: both-affixes-slicing
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Slice-based removal of both prefix and suffix
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: |
+    def $FUNC($TEXT):
+      if $TEXT.startswith($PREFIX):
+        $TEXT = $TEXT[1:]
+      if $TEXT.endswith($SUFFIX):
+        $TEXT = $TEXT[:-1]
+      return $TEXT

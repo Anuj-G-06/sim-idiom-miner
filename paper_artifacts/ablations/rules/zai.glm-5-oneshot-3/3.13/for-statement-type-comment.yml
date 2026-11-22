@@ -1,0 +1,15 @@
+id: for-statement-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: A for statement with a # type: comment for the loop variables
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst, type-hints/pep-0526.rst]
+rule:
+  kind: for_statement
+  regex: '#\s*type:'
+  has:
+    kind: comment
+    field: body

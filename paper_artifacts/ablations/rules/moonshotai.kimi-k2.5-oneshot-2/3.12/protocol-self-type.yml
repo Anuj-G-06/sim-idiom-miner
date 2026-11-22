@@ -1,0 +1,22 @@
+id: protocol-self-type
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Self-type protocol with TypeVar bound
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst, protocol/modern_12.py]
+rule:
+  kind: function_definition
+  pattern: |
+    def $METHOD(self: $SELF) -> $SELF: ...
+  inside:
+    kind: class_definition
+    has:
+      kind: argument_list
+      has:
+        kind: identifier
+        regex: '^Protocol$'
+constraints:
+  SELF:
+    regex: '^[A-Z_][a-zA-Z0-9_]*$'

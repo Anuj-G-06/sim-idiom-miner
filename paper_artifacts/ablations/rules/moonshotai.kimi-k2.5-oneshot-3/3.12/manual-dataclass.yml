@@ -1,0 +1,23 @@
+id: manual-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual dataclass implementation with typed __init__ and simple assignments
+  modern_from: "3.5"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: function_definition
+    regex: ^__init__$
+    has:
+      kind: block
+      has:
+        kind: expression_statement
+        has:
+          kind: assignment
+          pattern: self.$FIELD = $VALUE
+    inside:
+      kind: class_definition

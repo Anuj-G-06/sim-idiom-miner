@@ -1,0 +1,21 @@
+id: numeric-underscores-float-constructor-string
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Underscores in string argument to float() constructor
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: identifier
+        regex: '^float$'
+    - has:
+        field: arguments
+        has:
+          kind: argument_list
+          has:
+            kind: string
+            regex: '\d+_\d'

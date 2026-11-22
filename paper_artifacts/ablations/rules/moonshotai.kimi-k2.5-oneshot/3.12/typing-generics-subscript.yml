@@ -1,0 +1,50 @@
+id: typing-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing module generic type (e.g., typing.List[int], typing.Dict[str, int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  any:
+    - pattern: typing.List[$A]
+    - pattern: typing.Dict[$A]
+    - pattern: typing.Set[$A]
+    - pattern: typing.FrozenSet[$A]
+    - pattern: typing.Tuple[$A]
+    - pattern: typing.Type[$A]
+    - pattern: typing.Deque[$A]
+    - pattern: typing.DefaultDict[$A]
+    - pattern: typing.ChainMap[$A]
+    - pattern: typing.Counter[$A]
+    - pattern: typing.OrderedDict[$A]
+    - pattern: typing.Awaitable[$A]
+    - pattern: typing.Coroutine[$A]
+    - pattern: typing.AsyncIterable[$A]
+    - pattern: typing.AsyncIterator[$A]
+    - pattern: typing.AsyncGenerator[$A]
+    - pattern: typing.Iterable[$A]
+    - pattern: typing.Iterator[$A]
+    - pattern: typing.Generator[$A]
+    - pattern: typing.Reversible[$A]
+    - pattern: typing.Container[$A]
+    - pattern: typing.Collection[$A]
+    - pattern: typing.Callable[$A]
+    - pattern: typing.AbstractSet[$A]
+    - pattern: typing.MutableSet[$A]
+    - pattern: typing.Mapping[$A]
+    - pattern: typing.MutableMapping[$A]
+    - pattern: typing.Sequence[$A]
+    - pattern: typing.MutableSequence[$A]
+    - pattern: typing.ByteString[$A]
+    - pattern: typing.MappingView[$A]
+    - pattern: typing.KeysView[$A]
+    - pattern: typing.ItemsView[$A]
+    - pattern: typing.ValuesView[$A]
+    - pattern: typing.ContextManager[$A]
+    - pattern: typing.AsyncContextManager[$A]
+    - pattern: typing.Pattern[$A]
+    - pattern: typing.Match[$A]

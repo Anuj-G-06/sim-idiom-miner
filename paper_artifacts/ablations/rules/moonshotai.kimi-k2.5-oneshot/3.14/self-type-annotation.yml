@@ -1,0 +1,45 @@
+id: self-type-annotation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Use of typing.Self in annotations (methods, parameters, attributes, classmethods, __new__)
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: ^Self$
+  pattern: $SELF
+  inside:
+    kind: type
+    inside:
+      any:
+        - kind: function_definition
+          inside:
+            kind: class_definition
+        - kind: typed_parameter
+          inside:
+            any:
+              - kind: parameters
+                inside:
+                  kind: function_definition
+                  inside:
+                    kind: class_definition
+              - kind: parameters
+                inside:
+                  kind: function_definition
+                  inside:
+                    kind: function_definition
+                    inside:
+                      kind: class_definition
+        - kind: typed_default_parameter
+          inside:
+            kind: parameters
+            inside:
+              kind: function_definition
+              inside:
+                kind: class_definition
+        - kind: argument_list
+          inside:
+            kind: class_definition
+        - kind: class_definition

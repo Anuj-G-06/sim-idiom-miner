@@ -1,0 +1,12 @@
+id: variadic-args-annotation
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: "*args annotated directly with an unpacked TypeVarTuple: def f(*args: *Ts)"
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern:
+    context: "def $FUNC(*$ARGS: *$TS): pass"
+    selector: parameters

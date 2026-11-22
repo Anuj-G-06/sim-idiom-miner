@@ -1,0 +1,15 @@
+id: typevartuple-empty-parameter-list
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Explicitly empty type parameter list for variadic (Alias[()])
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: generic_type
+  has:
+    kind: subscript
+    has:
+      kind: tuple
+      pattern: ()

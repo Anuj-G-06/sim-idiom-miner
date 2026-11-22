@@ -1,0 +1,21 @@
+id: numeric-underscores-constructor
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: numeric constructors with underscores in string arguments
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: identifier
+        regex: '^(int|float|complex|Decimal)$'
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: string
+          regex: '.*_.*'

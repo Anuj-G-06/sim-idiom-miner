@@ -1,0 +1,27 @@
+id: type-param-syntax-legacy-function-alt
+language: python
+metadata:
+  idiom_id: type-param-syntax
+  pep: "695"
+  description: Generic function using pre-declared TypeVar with any pattern
+  modern_from: "3.5"
+  legacy_from: "3.12"
+  derived_from: [type-param-syntax/pep-0695.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    # Has TypeVar name in annotation
+    regex: "_[A-Z][A-Za-z0-9_]*|^[A-Z][a-z0-9]*(_co|_contra)?$"
+  # Module has TypeVar import and TypeVar assignment
+  inside:
+    kind: module
+    has:
+      kind: expression_statement
+      has:
+        kind: assignment
+        pattern: |
+          $TV = TypeVar($QUOTE, $REST)
+  not:
+    has:
+      kind: type_parameter

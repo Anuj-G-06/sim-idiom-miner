@@ -1,0 +1,22 @@
+id: required-in-typeddict
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: Required[X] as a TypedDict item annotation
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: generic_type
+  regex: ^Required$
+  inside:
+    kind: type
+    inside:
+      kind: assignment
+      inside:
+        kind: class_definition
+        has:
+          kind: argument_list
+          has:
+            kind: identifier
+            pattern: TypedDict

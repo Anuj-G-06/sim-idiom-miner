@@ -1,0 +1,12 @@
+id: guard
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: guard clause with if in case blocks
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst]
+rule:
+  kind: if_clause
+  inside:
+    kind: case_clause

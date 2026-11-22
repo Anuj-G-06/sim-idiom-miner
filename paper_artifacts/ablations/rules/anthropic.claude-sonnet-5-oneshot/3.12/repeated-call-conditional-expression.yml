@@ -1,0 +1,11 @@
+id: repeated-call-conditional-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: the same call/subexpression is written twice, once as the test and once as the base of an attribute access, inside a single conditional expression
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: $RESULT = $CALL.$ATTR if $CALL else $DEFAULT

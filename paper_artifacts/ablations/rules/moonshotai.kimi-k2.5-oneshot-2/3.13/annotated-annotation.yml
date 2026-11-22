@@ -1,0 +1,14 @@
+id: annotated-annotation
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated type used in variable annotation
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: typed_parameter
+  has:
+    field: type
+    kind: generic_type
+    regex: ^Annotated

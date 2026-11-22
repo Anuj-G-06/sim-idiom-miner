@@ -1,0 +1,17 @@
+id: typeguard-return-annotation
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: Function return annotation using TypeGuard[X] to define a user-defined type guard
+  modern_from: "3.10"
+  derived_from: [type-guard/pep-0647.rst]
+rule:
+  kind: function_definition
+  has:
+    field: return_type
+    any:
+      - kind: generic_type
+        regex: ^TypeGuard
+      - kind: string
+        regex: ^(['"]?)TypeGuard

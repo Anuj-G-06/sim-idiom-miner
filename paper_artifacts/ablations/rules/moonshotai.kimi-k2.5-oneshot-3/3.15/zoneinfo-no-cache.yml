@@ -1,0 +1,23 @@
+id: zoneinfo-no-cache
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.no_cache(key) alternate constructor
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  any:
+    - pattern: ZoneInfo.no_cache($KEY)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          regex: ^from zoneinfo import
+    - pattern: zoneinfo.ZoneInfo.no_cache($KEY)
+      inside:
+        stopBy: end
+        follows:
+          kind: import_statement
+          regex: ^import zoneinfo

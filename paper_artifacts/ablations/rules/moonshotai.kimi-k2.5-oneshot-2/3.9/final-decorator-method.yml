@@ -1,0 +1,15 @@
+id: final-decorator-method
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator on method"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: decorator
+  regex: "^@final$"
+  inside:
+    kind: function_definition
+    inside:
+      kind: class_definition

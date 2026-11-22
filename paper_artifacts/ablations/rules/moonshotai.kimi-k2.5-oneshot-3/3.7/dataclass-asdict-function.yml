@@ -1,0 +1,11 @@
+id: dataclass-asdict-function
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: asdict() function to convert dataclass to dict
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  regex: ^(asdict|dataclasses\.asdict)$

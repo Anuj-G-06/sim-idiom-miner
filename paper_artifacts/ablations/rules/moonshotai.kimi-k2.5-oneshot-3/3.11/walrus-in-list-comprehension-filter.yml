@@ -1,0 +1,19 @@
+id: walrus-in-list-comprehension-filter
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in comprehension filter clause
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  any:
+    - kind: list_comprehension
+    - kind: set_comprehension
+    - kind: generator_expression
+  has:
+    kind: for_in_clause
+    has:
+      kind: if_clause
+      has:
+        kind: named_expression

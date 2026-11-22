@@ -1,0 +1,11 @@
+id: type-hints-async-iterator-typing
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: AsyncIterator type hint from typing
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^AsyncIterator$

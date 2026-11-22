@@ -1,0 +1,21 @@
+id: deferred-annotations-typing-get-type-hints-forwardref
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Using typing.get_type_hints with FORWARDREF format
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        pattern: $MOD.get_type_hints
+    - has:
+        kind: keyword_argument
+        stopBy: end
+        regex: format\s*=\s*(inspect\.FORWARDREF|2)
+constraints:
+  MOD:
+    regex: ^(typing|)$

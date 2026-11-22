@@ -1,0 +1,19 @@
+id: union-or-syntax
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union syntax in annotations, isinstance, and issubclass
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: binary_operator
+  pattern: $LHS | $RHS
+contexts:
+  - kind: annotation
+  - kind: argument_list
+    inside:
+      kind: call
+      has:
+        kind: identifier
+        regex: ^(isinstance|issubclass)$

@@ -1,0 +1,14 @@
+id: fstring-percent-format
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "%-formatting of a string literal (e.g. 'error: %s' % msg)"
+  modern_from: "3.0"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  pattern: $STR % $ARGS
+constraints:
+  STR:
+    kind: string

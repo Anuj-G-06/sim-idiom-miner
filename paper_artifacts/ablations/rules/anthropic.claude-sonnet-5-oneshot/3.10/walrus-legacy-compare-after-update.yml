@@ -1,0 +1,17 @@
+id: walrus-legacy-compare-after-update
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Save old value, update, then compare old and new to decide whether to return
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: |
+    while True:
+        $OLD = $NAME
+        $NAME += $DELTA
+        if $OLD == $NAME:
+            return $NAME
+        $$$BODY

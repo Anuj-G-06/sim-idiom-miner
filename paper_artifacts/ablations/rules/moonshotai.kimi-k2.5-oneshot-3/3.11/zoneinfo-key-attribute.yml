@@ -1,0 +1,18 @@
+id: zoneinfo-key-attribute
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: zone.key attribute access
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: attribute
+  all:
+    - has:
+        kind: identifier
+        pattern: zone
+        field: object
+    - has:
+        field: attribute
+        regex: ^key$

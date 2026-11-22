@@ -1,0 +1,16 @@
+id: function-type-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: A function definition with a # type: comment for its signature
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: expression_statement
+  regex: '#\s*type:\s*\('
+  has:
+    kind: comment
+  inside:
+    kind: function_definition
+    field: body

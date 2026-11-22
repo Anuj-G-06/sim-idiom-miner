@@ -1,0 +1,12 @@
+id: frozendict-union-operator
+language: python
+metadata:
+  idiom_id: frozendict
+  pep: "814"
+  description: Merge operator on frozendict
+  modern_from: "3.15"
+  derived_from: [frozendict/pep-0814.rst]
+  examples: [frozendict/modern_04.py, frozendict/modern_05.py]
+rule:
+  kind: binary_operator
+  pattern: frozendict($...) | $OTHER

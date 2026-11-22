@@ -1,0 +1,17 @@
+id: manual-init-self-assign
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: hand-written __init__ assigning a constructor parameter to a same-named self attribute
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: self.$ATTR = $ATTR
+  inside:
+    kind: function_definition
+    stopBy: end
+    has:
+      field: name
+      regex: ^__init__$

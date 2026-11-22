@@ -1,0 +1,22 @@
+id: namedtuple-call
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: collections.namedtuple() (or bare namedtuple()) used to define a simple data container class
+  modern_from: "3.1"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - kind: call
+      has:
+        field: function
+        regex: ^namedtuple$
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: attribute
+          regex: ^namedtuple$

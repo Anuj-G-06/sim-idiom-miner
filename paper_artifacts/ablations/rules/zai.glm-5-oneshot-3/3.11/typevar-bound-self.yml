@@ -1,0 +1,23 @@
+id: typevar-bound-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: TypeVar bound to the enclosing class used to represent the self type
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: assignment
+  pattern: $VAR = TypeVar($ARGS)
+  has:
+    stopBy: end
+    kind: argument_list
+    has:
+      stopBy: end
+      kind: keyword_argument
+      has:
+        stopBy: end
+        field: name
+        kind: identifier
+        regex: "^bound$"

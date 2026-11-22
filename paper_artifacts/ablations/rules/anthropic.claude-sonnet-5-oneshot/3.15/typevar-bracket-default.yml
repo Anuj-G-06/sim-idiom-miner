@@ -1,0 +1,11 @@
+id: typevar-bracket-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: PEP 695 bracket type parameter with a default, e.g. class Foo[T = int] / def f[T = int] / type Alias[T = int]
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: type_parameter
+  regex: ^\w+\s*(:[^=]+)?=\s*

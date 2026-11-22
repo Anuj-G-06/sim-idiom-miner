@@ -1,0 +1,15 @@
+id: contextvars-contextvar-get
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.get() method call
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: attribute
+  regex: \.get$
+  inside:
+    kind: call
+    has:
+      kind: argument_list

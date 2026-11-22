@@ -1,0 +1,25 @@
+id: dict-copy-then-update
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict.copy() followed by .update() - legacy merge pattern
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    pattern: $DICT.copy()
+  inside:
+    kind: expression_statement
+    follows:
+      sibling: true
+      has:
+        kind: call
+        pattern: $VAR.update($OTHER)
+        constraints:
+          VAR:
+            equals: $DICT
+      pattern: $VAR.update($OTHER)

@@ -1,0 +1,11 @@
+id: slice-with-len-suffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Remove suffix via slicing with -len() as end index
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $S[:-len($SUFFIX)]

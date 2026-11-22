@@ -1,0 +1,15 @@
+id: with-stmt-no-comment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: With statement without type comment
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: with_statement
+  not:
+    has:
+      kind: comment
+      regex: '#\s*type:'

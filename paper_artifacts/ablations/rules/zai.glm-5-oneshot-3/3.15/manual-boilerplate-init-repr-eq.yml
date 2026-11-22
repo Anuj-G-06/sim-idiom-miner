@@ -1,0 +1,19 @@
+id: manual-boilerplate-init-repr-eq
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Manual __init__, __repr__, __eq__ boilerplate (replaced by @dataclass)
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $CLASS:
+      def __init__(self, $$$$):
+        $$$
+      def __repr__(self):
+        $$$
+      def __eq__(self, other):
+        $$$

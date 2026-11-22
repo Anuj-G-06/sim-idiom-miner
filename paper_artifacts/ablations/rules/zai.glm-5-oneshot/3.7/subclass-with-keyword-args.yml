@@ -1,0 +1,13 @@
+id: subclass-with-keyword-args
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Class definition passing keyword arguments to __init_subclass__
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    pattern: $BASE, $KWARG=$VALUE

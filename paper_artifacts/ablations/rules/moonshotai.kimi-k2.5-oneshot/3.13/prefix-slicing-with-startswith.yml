@@ -1,0 +1,26 @@
+id: prefix-slicing-with-startswith
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Slice-based prefix removal guarded by startswith()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        kind: boolean_operator
+        any:
+          - pattern: $OBJ.startswith($PREFIX)
+          - has:
+              kind: comparison_operator
+              pattern: $OBJ.startswith($PREFIX)
+    - has:
+        kind: slice
+        pattern: $OBJ[len($PREFIX):]
+    - not:
+        has:
+          kind: expression_statement
+          pattern: $OBJ.removeprefix($PREFIX)

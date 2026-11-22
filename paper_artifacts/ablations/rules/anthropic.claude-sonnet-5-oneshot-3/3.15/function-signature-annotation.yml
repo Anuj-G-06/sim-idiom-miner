@@ -1,0 +1,27 @@
+id: function-signature-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: >
+    Parameter and/or return type given inline in a function definition using
+    PEP 3107 annotation syntax (`def f(x: T) -> R:`), now given the meaning of
+    a type hint.
+  modern_from: "3.5"
+  derived_from:
+    - type-hints/modern_01.py
+    - type-hints/modern_05.py
+    - type-hints/modern_08.py
+    - type-hints/modern_09.py
+    - type-hints/modern_48.py
+    - type-hints/modern_49.py
+    - type-hints/modern_50.py
+    - type-hints/modern_65.py
+rule:
+  any:
+    - kind: typed_parameter
+    - kind: typed_default_parameter
+    - kind: function_definition
+      has:
+        field: return_type
+        kind: type

@@ -1,0 +1,18 @@
+id: rank-specific-generics
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Pre-variadic workaround defining separate classes per rank (Array1, Array2, ...)
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst, variadic-generics/legacy_01.py, variadic-generics/legacy_02.py]
+rule:
+  kind: class_definition
+  has:
+    stopBy: end
+    kind: argument_list
+    regex: ^\[.*,.*\]$  # Has at least one comma = 2+ type parameters
+    parent:
+      kind: generic_type
+      pattern: Generic[$ARGS]

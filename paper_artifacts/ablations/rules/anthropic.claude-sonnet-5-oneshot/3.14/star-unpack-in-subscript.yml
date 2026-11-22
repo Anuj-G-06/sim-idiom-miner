@@ -1,0 +1,15 @@
+id: star-unpack-in-subscript
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: >-
+    Unpacking a TypeVarTuple or tuple type with the star operator inside a
+    subscript, e.g. Generic[*Shape], Array[*Shape], Tuple[*Ts],
+    Callable[[*Ts], None], or any other starred expression inside [...]
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  has:
+    kind: list_splat

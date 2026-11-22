@@ -1,0 +1,23 @@
+id: type-alias
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type aliases defined by simple variable assignments
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  any:
+    - has:
+        kind: identifier
+        pattern: $NAME
+        nthChild: 1
+        regex: ^[A-Z]
+    - has:
+        kind: identifier
+        pattern: $ALIAS
+        nthChild: 1
+        regex: ^(Url|Vector|T|AnyStr|ST|T_co|E|B_co|U|UserId|TcpPacketId)$
+  has:
+    kind: type

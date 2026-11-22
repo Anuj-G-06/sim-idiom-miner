@@ -1,0 +1,19 @@
+id: cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type cast using typing.cast()
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    equals: cast
+  inside:
+    any:
+      - kind: assignment
+      - kind: return_statement
+      - kind: expression_statement

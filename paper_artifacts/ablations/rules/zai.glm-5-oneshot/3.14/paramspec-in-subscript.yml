@@ -1,0 +1,18 @@
+id: paramspec-in-subscript
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec variable P used directly as first argument to Callable[P, R]
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/modern_01.py]
+rule:
+  kind: subscript
+  pattern: Callable[$P, $R]
+  has:
+    stopBy: end
+    kind: argument_list
+    has:
+      stopBy: end
+      kind: identifier
+      regex: ^[A-Z][a-zA-Z0-9_]*$

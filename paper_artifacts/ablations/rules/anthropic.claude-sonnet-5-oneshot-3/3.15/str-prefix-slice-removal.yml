@@ -1,0 +1,19 @@
+id: str-prefix-slice-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >
+    startswith() guard followed by slicing the matched prefix off the
+    front of the string ([len(prefix):] or a literal length)
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[$N:]
+  inside:
+    stopBy: end
+    kind: if_statement
+    has:
+      field: condition
+      pattern: $X.startswith($PREFIX)

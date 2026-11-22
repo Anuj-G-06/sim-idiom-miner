@@ -1,0 +1,13 @@
+id: dataclass-transform-attribute
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: Runtime attribute __dataclass_transform__ set by the decorator
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: assignment
+  has:
+    kind: identifier
+    regex: ^__dataclass_transform__$

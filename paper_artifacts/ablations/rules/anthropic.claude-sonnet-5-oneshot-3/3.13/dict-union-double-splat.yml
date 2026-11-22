@@ -1,0 +1,12 @@
+id: dict-union-double-splat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merge two dicts via double-star unpacking into a new dict literal
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  pattern: "{**$A, **$B}"

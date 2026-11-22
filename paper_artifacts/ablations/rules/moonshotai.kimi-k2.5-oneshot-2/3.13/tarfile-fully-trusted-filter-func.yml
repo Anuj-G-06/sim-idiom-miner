@@ -1,0 +1,10 @@
+id: tarfile-fully-trusted-filter-func
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile.fully_trusted_filter function
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  pattern: tarfile.fully_trusted_filter

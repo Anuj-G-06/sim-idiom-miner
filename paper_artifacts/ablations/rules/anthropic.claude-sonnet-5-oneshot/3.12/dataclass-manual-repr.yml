@@ -1,0 +1,12 @@
+id: dataclass-manual-repr
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Hand-written __repr__ building a formatted string of the class name and its attributes
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: function_definition
+  regex: ^def __repr__\(self\):\s*\n\s+return f['\"].*self\..*['\"]\s*$

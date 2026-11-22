@@ -1,0 +1,11 @@
+id: context-copy
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context.copy() method to create a shallow copy of a context
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $CONTEXT.copy

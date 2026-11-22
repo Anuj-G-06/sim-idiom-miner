@@ -1,0 +1,13 @@
+id: type-checking-guard
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TYPE_CHECKING guard for imports only needed for type checking
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  pattern: TYPE_CHECKING
+  inside:
+    kind: if_statement

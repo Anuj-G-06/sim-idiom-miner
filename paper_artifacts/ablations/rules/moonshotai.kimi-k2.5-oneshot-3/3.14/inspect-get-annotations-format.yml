@@ -1,0 +1,17 @@
+id: inspect-get-annotations-format
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Using inspect.get_annotations with format parameter (VALUE, FORWARDREF, SOURCE)
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        pattern: inspect.get_annotations
+    - has:
+        field: argument
+        pattern: format=$FORMAT

@@ -1,0 +1,12 @@
+id: paramspec-kwargs-annotation
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "**kwargs: P.kwargs parameter annotated with a ParamSpec's kwargs component"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern:
+    context: "def f(**$KWARGS: $P.kwargs): pass"
+    selector: typed_parameter

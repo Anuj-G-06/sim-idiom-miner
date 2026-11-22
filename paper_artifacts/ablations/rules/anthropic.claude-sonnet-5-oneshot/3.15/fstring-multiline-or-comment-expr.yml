@@ -1,0 +1,11 @@
+id: fstring-multiline-or-comment-expr
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression part spanning multiple lines or containing a '#' comment
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: \{[^{}]*(\n|#)[^{}]*\}

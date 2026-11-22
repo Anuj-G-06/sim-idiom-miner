@@ -1,0 +1,14 @@
+id: typeguard-string-return
+language: python
+metadata:
+  idiom_id: type-guard
+  pep: "647"
+  description: Function returning TypeGuard[T] as a string (forward reference)
+  modern_from: "3.10"
+  derived_from: [type-guard/modern_02.py]
+rule:
+  kind: string
+  regex: ^['\"]TypeGuard\[.+$
+  inside:
+    kind: function_definition
+    field: return_type

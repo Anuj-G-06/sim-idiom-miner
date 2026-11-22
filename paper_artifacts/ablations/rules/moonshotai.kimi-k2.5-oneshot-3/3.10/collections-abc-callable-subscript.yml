@@ -1,0 +1,13 @@
+id: collections-abc-callable-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.Callable[[T, S], R] as a modern builtin generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.abc.Callable[$ARGS]
+  inside:
+    kind: subscript
+    stopBy: end

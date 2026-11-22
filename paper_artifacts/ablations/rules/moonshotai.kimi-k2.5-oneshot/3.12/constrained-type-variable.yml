@@ -1,0 +1,15 @@
+id: constrained-type-variable
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type variable with explicit constraints
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  regex: ^TypeVar$
+  has:
+    kind: tuple
+    inside:
+      kind: argument_list

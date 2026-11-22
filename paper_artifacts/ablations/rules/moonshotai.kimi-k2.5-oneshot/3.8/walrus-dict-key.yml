@@ -1,0 +1,14 @@
+id: walrus-dict-key
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator in dictionary comprehension key expression (evaluated before value)
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: named_expression
+  inside:
+    kind: for_in_clause
+    field: key
+    stopBy: end

@@ -1,0 +1,54 @@
+id: typing-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing module equivalents of built-in generics (e.g., List[str], Dict[str, int])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: $BASE[$...ARGS]
+constraints:
+  BASE:
+    kind: identifier
+    any:
+      - pattern: List
+      - pattern: Dict
+      - pattern: Set
+      - pattern: FrozenSet
+      - pattern: Tuple
+      - pattern: Type
+      - pattern: Deque
+      - pattern: DefaultDict
+      - pattern: OrderedDict
+      - pattern: Counter
+      - pattern: ChainMap
+      - pattern: Awaitable
+      - pattern: Coroutine
+      - pattern: AsyncIterable
+      - pattern: AsyncIterator
+      - pattern: AsyncGenerator
+      - pattern: Iterable
+      - pattern: Iterator
+      - pattern: Generator
+      - pattern: Reversible
+      - pattern: Container
+      - pattern: Collection
+      - pattern: Callable
+      - pattern: AbstractSet
+      - pattern: MutableSet
+      - pattern: Mapping
+      - pattern: MutableMapping
+      - pattern: Sequence
+      - pattern: MutableSequence
+      - pattern: ByteString
+      - pattern: MappingView
+      - pattern: KeysView
+      - pattern: ItemsView
+      - pattern: ValuesView
+      - pattern: ContextManager
+      - pattern: AsyncContextManager
+      - pattern: Pattern
+      - pattern: Match

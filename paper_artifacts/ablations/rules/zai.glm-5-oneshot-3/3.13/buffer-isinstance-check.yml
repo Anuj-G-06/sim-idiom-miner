@@ -1,0 +1,11 @@
+id: buffer-isinstance-check
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: isinstance check against collections.abc.Buffer
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/modern_02.py]
+rule:
+  kind: call
+  pattern: isinstance($OBJ, Buffer)

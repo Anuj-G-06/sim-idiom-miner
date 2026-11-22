@@ -1,0 +1,10 @@
+id: exceptiongroup-exceptions-attr
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Accessing the exceptions attribute of an ExceptionGroup to iterate over nested exceptions
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: $EG.exceptions

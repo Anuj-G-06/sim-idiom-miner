@@ -1,0 +1,11 @@
+id: buffer-method-definition
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Definition of __buffer__ special method
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/modern_03.py]
+rule:
+  kind: function_definition
+  pattern: "__buffer__"

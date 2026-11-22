@@ -1,0 +1,35 @@
+id: zoneinfo-identifier
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Direct ZoneInfo usage with from-import
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    # ZoneInfo(...) - simple call
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^ZoneInfo$
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          pattern: from zoneinfo import ZoneInfo
+    # ZoneInfo.no_cache(...), ZoneInfo.from_file(...), ZoneInfo.clear_cache()
+    - kind: call
+      has:
+        field: function
+        kind: attribute
+        has:
+          field: object
+          kind: identifier
+          regex: ^ZoneInfo$
+      inside:
+        stopBy: end
+        follows:
+          kind: import_from_statement
+          pattern: from zoneinfo import ZoneInfo

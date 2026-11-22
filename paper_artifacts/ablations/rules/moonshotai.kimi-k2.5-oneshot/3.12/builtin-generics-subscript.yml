@@ -1,0 +1,49 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collection as generic type (e.g., list[int], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  any:
+    - pattern: list[$A]
+    - pattern: dict[$A]
+    - pattern: set[$A]
+    - pattern: frozenset[$A]
+    - pattern: tuple[$A]
+    - pattern: type[$A]
+    - pattern: deque[$A]
+    - pattern: defaultdict[$A]
+    - pattern: ChainMap[$A]
+    - pattern: Counter[$A]
+    - pattern: OrderedDict[$A]
+    - pattern: Awaitable[$A]
+    - pattern: Coroutine[$A]
+    - pattern: AsyncIterable[$A]
+    - pattern: AsyncIterator[$A]
+    - pattern: AsyncGenerator[$A]
+    - pattern: Iterable[$A]
+    - pattern: Iterator[$A]
+    - pattern: Generator[$A]
+    - pattern: Reversible[$A]
+    - pattern: Container[$A]
+    - pattern: Collection[$A]
+    - pattern: Callable[$A]
+    - pattern: AbstractSet[$A]
+    - pattern: MutableSet[$A]
+    - pattern: Mapping[$A]
+    - pattern: MutableMapping[$A]
+    - pattern: Sequence[$A]
+    - pattern: MutableSequence[$A]
+    - pattern: ByteString[$A]
+    - pattern: MappingView[$A]
+    - pattern: KeysView[$A]
+    - pattern: ItemsView[$A]
+    - pattern: ValuesView[$A]
+    - pattern: AbstractContextManager[$A]
+    - pattern: AbstractAsyncContextManager[$A]
+    - pattern: Pattern[$A]
+    - pattern: Match[$A]

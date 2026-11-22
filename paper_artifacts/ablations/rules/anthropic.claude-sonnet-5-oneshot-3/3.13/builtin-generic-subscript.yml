@@ -1,0 +1,14 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collection types (list, dict, tuple, set, frozenset, type, collections.*, collections.abc.*, contextlib.*, re.Pattern, re.Match) subscripted directly as generics
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^(list|dict|set|frozenset|tuple|type|collections\.deque|collections\.defaultdict|collections\.OrderedDict|collections\.Counter|collections\.ChainMap|collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match)|deque|defaultdict|OrderedDict|Counter|ChainMap)
+    - kind: subscript
+      regex: ^(list|dict|set|frozenset|tuple|type|collections\.deque|collections\.defaultdict|collections\.OrderedDict|collections\.Counter|collections\.ChainMap|collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)|contextlib\.(AbstractContextManager|AbstractAsyncContextManager)|re\.(Pattern|Match)|deque|defaultdict|OrderedDict|Counter|ChainMap)

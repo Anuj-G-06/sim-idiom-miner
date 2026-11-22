@@ -1,0 +1,14 @@
+id: legacy-args-kwargs-object
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "*args: object, **kwargs: object pattern for forwarding parameters"
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/legacy_01.py, param-spec/legacy_02.py]
+rule:
+  kind: function_definition
+  pattern: |
+    def $NAME($$$BEFORE, *$ARGS: object, **$KWARGS: object$$$AFTER):
+      $$$BODY

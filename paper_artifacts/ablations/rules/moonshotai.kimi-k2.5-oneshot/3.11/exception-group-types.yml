@@ -1,0 +1,22 @@
+id: exception-group-types
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: ExceptionGroup and BaseExceptionGroup types
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  any:
+    - kind: identifier
+      regex: ^(ExceptionGroup|BaseExceptionGroup)$
+      pattern: $TYPE
+      inside:
+        kind: raise_statement
+    - kind: identifier
+      regex: ^(ExceptionGroup|BaseExceptionGroup)$
+      pattern: $TYPE
+      inside:
+        kind: call
+        inside:
+          kind: raise_statement

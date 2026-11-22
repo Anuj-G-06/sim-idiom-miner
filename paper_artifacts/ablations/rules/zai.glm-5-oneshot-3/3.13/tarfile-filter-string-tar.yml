@@ -1,0 +1,11 @@
+id: tarfile-filter-string-tar
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: 'tar filter string for tarfile extraction'
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: keyword_argument
+  pattern: filter='tar'

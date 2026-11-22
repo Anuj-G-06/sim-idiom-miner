@@ -1,0 +1,14 @@
+id: dunder-annotate-method
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: "Defining a __annotate__(format) method/function implementing the PEP 649 lazy-annotation-computation protocol"
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst, deferred-annotations/modern_02.py, deferred-annotations/modern_03.py]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    kind: identifier
+    regex: ^__annotate__$

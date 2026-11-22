@@ -1,0 +1,14 @@
+id: typing-async-iterable-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.AsyncIterable[T] as a deprecated legacy generic
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/legacy_01.py]
+rule:
+  pattern: typing.AsyncIterable[$ARGS]
+  inside:
+    kind: subscript
+    stopBy: end

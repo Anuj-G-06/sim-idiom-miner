@@ -1,0 +1,11 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: An f-string literal with an expression part
+  modern_from: "3.6"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^[fFrR]

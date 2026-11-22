@@ -1,0 +1,11 @@
+id: positional-only-parameters-lambda
+language: python
+metadata:
+  idiom_id: positional-only-params
+  pep: "570"
+  description: Lambda expression with positional-only parameters using / separator
+  modern_from: "3.8"
+  derived_from: [positional-only-params/pep-0570.rst]
+rule:
+  kind: lambda_parameters
+  regex: "/"

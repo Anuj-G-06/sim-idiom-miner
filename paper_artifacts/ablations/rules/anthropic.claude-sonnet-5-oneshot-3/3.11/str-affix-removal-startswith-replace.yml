@@ -1,0 +1,19 @@
+id: str-affix-removal-startswith-replace
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >
+    if X.startswith(prefix): ... X.replace(prefix, "") ... -- using
+    replace() to strip off a known prefix, instead of removeprefix()
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  all:
+    - pattern: |
+        if $X.startswith($PREFIX):
+            $$$BODY
+    - has:
+        pattern: $X.replace($PREFIX, $EMPTY)
+        stopBy: end

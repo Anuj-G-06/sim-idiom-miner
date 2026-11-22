@@ -1,0 +1,11 @@
+id: numeric-underscores-int-constructor-no-base
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: int() constructor call with string containing underscores, no base argument
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  pattern: int('$$$_$$$')
+  kind: call

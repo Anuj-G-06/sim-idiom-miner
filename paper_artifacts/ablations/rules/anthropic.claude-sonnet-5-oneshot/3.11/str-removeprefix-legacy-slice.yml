@@ -1,0 +1,20 @@
+id: str-removeprefix-legacy-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "if X.startswith(prefix): X[N:] manual slicing to strip a known prefix"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_01.py, str-affix-removal/legacy_03.py]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        kind: call
+        stopBy: end
+        pattern: $X.startswith($PREFIX)
+    - has:
+        kind: subscript
+        stopBy: end
+        pattern: $X[$N:]

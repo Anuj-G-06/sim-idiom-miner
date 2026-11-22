@@ -1,0 +1,12 @@
+id: underscore-binary-integer
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Binary integer literal with underscores
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  pattern: $X
+  kind: integer
+  regex: ^0[bB][01][_01]*[01]$|^0[bB][01]$

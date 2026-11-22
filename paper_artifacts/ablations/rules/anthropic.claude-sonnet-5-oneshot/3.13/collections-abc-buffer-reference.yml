@@ -1,0 +1,19 @@
+id: collections-abc-buffer-reference
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Use of collections.abc.Buffer (as import, annotation, or isinstance/issubclass check)
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: dotted_name
+      regex: ^collections\.abc\.Buffer$
+    - kind: identifier
+      regex: ^Buffer$
+      inside:
+        kind: import_from_statement
+        has:
+          field: module_name
+          regex: ^collections\.abc$

@@ -1,0 +1,12 @@
+id: protocol-legacy-zope-implementer
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: "@implementer(...) decorator explicitly declaring that a class implements a zope.interface Interface"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: decorator
+  regex: \bimplementer\(

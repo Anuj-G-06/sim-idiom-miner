@@ -1,0 +1,12 @@
+id: set-generic-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Set[T] generic subscript syntax
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  pattern: Set[$$$ARGS]

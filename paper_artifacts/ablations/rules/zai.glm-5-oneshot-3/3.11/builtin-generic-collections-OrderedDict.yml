@@ -1,0 +1,10 @@
+id: builtin-generic-collections-OrderedDict
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.OrderedDict[K, V] using standard library generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.OrderedDict[$K, $V]

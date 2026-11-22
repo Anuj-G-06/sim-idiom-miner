@@ -1,0 +1,14 @@
+id: builtin-generic-stdlib-attribute
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Subscripting a standard-library collection/ABC class accessed via its module, e.g. collections.ChainMap[str, list[str]], collections.abc.Iterable[int], contextlib.AbstractContextManager[int], re.Pattern[str]
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: generic_type
+      regex: ^(collections\.(abc\.)?|contextlib\.|re\.)(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)\b
+    - kind: subscript
+      regex: ^(collections\.(abc\.)?|contextlib\.|re\.)(deque|defaultdict|OrderedDict|Counter|ChainMap|Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|AbstractContextManager|AbstractAsyncContextManager|Pattern|Match)\b

@@ -1,0 +1,14 @@
+id: variadic-generics-typevartuple-def
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple constructor call
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: identifier
+    regex: ^TypeVarTuple$

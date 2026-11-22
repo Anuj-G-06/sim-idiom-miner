@@ -1,0 +1,14 @@
+id: template-string-concatenation
+language: python
+metadata:
+  idiom_id: template-strings
+  pep: "750"
+  description: Implicit concatenation of template string literals
+  modern_from: "3.14"
+  derived_from: [template-strings/pep-0750.rst]
+rule:
+  kind: string
+  has:
+    kind: string
+    regex: ^[tT][\x22\x27]
+  regex: ^[tT][\x22\x27]

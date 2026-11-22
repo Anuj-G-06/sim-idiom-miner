@@ -1,0 +1,48 @@
+id: dataclass-transform-inheritance
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "Class inheriting from a class decorated with @dataclass_transform"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: class_definition
+  has:
+    kind: argument_list
+    has:
+      kind: identifier
+      pattern: $BASE
+      any:
+        - follows:
+            kind: decorated_definition
+            has:
+              kind: decorator
+              has:
+                kind: call
+                any:
+                  - pattern: typing.dataclass_transform($$$)
+                  - pattern: dataclass_transform($$$)
+            inside:
+              kind: class_definition
+              stopBy: end
+              has:
+                kind: identifier
+                nthChild: 1
+                pattern: $BASE
+        - precedes:
+            kind: decorated_definition
+            has:
+              kind: decorator
+              has:
+                kind: call
+                any:
+                  - pattern: typing.dataclass_transform($$$)
+                  - pattern: dataclass_transform($$$)
+            inside:
+              kind: class_definition
+              stopBy: end
+              has:
+                kind: identifier
+                nthChild: 1
+                pattern: $BASE

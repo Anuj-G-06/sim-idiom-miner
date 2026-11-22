@@ -1,0 +1,10 @@
+id: union-bitwise-or
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: X | Y union type syntax
+  modern_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst, union-syntax/modern_01.py, union-syntax/modern_02.py, union-syntax/modern_03.py]
+rule:
+  kind: union_type

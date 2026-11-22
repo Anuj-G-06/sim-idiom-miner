@@ -1,0 +1,41 @@
+id: dataclass-legacy-comparison-dunders
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "Hand-written __eq__/__ne__/__lt__/__le__/__gt__/__ge__ comparing self/other as tuples with a NotImplemented fallback, the boilerplate @dataclass(eq=True, order=True) generates"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  any:
+    - pattern: |
+        def __eq__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) == ($$$OTHER)
+            return NotImplemented
+    - pattern: |
+        def __ne__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) != ($$$OTHER)
+            return NotImplemented
+    - pattern: |
+        def __lt__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) < ($$$OTHER)
+            return NotImplemented
+    - pattern: |
+        def __le__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) <= ($$$OTHER)
+            return NotImplemented
+    - pattern: |
+        def __gt__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) > ($$$OTHER)
+            return NotImplemented
+    - pattern: |
+        def __ge__(self, other):
+            if other.__class__ is self.__class__:
+                return ($$$SELF) >= ($$$OTHER)
+            return NotImplemented

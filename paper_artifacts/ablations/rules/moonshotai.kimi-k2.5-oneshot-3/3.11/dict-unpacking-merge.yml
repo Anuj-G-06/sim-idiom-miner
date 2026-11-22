@@ -1,0 +1,15 @@
+id: dict-unpacking-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merging via {**a, **b} unpacking
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: dictionary
+  has:
+    kind: pair
+    has:
+      kind: dictionary_splat

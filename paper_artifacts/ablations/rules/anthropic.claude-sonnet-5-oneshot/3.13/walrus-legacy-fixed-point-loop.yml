@@ -1,0 +1,17 @@
+id: walrus-legacy-fixed-point-loop
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "`while True:` loop that saves the old value, updates it, and compares old vs. new to decide whether to exit"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: |
+    while True:
+        $OLD = $VAR
+        $$$UPDATE
+        if $OLD == $VAR:
+            $$$EXIT
+        $$$BODY

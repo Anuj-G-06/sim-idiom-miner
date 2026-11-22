@@ -1,0 +1,19 @@
+id: buffer-BufferFlags
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Use of inspect.BufferFlags
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: attribute
+  all:
+    - has:
+        kind: identifier
+        field: object
+        regex: ^inspect$
+    - has:
+        kind: identifier
+        field: attribute
+        regex: ^BufferFlags$

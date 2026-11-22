@@ -1,0 +1,11 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: implicit type alias via plain unannotated assignment (`NAME = Type`)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  pattern: $NAME = $VALUE

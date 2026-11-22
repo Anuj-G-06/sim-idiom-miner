@@ -1,0 +1,11 @@
+id: context-var-set
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Setting a value on a ContextVar and receiving a Token
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $VAR.set($$$)

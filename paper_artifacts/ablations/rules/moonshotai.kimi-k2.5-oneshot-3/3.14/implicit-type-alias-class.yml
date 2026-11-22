@@ -1,0 +1,24 @@
+id: implicit-type-alias-class
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias inside class scope
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = $VALUE
+  inside:
+    kind: class_definition
+constraints:
+  NAME:
+    regex: ^[a-z_]
+  VALUE:
+    any:
+      - kind: identifier
+      - kind: attribute
+      - kind: subscript
+      - kind: call
+      - kind: string

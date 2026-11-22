@@ -1,0 +1,11 @@
+id: union-in-issubclass
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: issubclass() with union operator
+  modern_from: "3.10"
+  derived_from: [union-syntax/modern_01.py]
+rule:
+  kind: call
+  regex: "^issubclass\\s*\\("

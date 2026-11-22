@@ -1,0 +1,19 @@
+id: walrus-legacy-assign-then-truthy-if
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: a bare-name assignment statement immediately followed by an `if NAME:` (optionally elif/else) testing that same name
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  all:
+    - has:
+        field: condition
+        kind: identifier
+        pattern: $VAR
+    - follows:
+        kind: expression_statement
+        pattern: $VAR = $EXPR

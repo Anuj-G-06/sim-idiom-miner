@@ -1,0 +1,14 @@
+id: type-hint-type-comment-with
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comments on with statement variables using # type: syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: ^#\s*type:\s*
+  inside:
+    kind: with_statement
+    stopBy: end

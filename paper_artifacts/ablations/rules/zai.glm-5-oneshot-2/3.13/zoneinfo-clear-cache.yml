@@ -1,0 +1,12 @@
+id: zoneinfo-clear-cache
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.clear_cache(...) method
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+  references: [zoneinfo/modern_03.py, zoneinfo/modern_04.py]
+rule:
+  kind: call
+  pattern: ZoneInfo.clear_cache($$$)

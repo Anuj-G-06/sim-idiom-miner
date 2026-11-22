@@ -1,0 +1,16 @@
+id: str-affix-replace-prefix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: >-
+    Manual prefix removal using str.replace(prefix, "") where the
+    replacement is an empty string
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X.replace($PREFIX, $EMPTY)
+constraints:
+  EMPTY:
+    regex: ^("{2}|'{2})$

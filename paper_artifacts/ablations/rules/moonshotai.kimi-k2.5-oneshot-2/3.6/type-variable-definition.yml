@@ -1,0 +1,20 @@
+id: type-variable-definition
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TypeVar definition for generic types
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  has:
+    kind: call
+    all:
+      - has:
+          kind: identifier
+          pattern: TypeVar
+      - has:
+          kind: argument_list
+          has:
+            kind: string

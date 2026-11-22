@@ -1,0 +1,13 @@
+id: paramspec-default-kwarg
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: ParamSpec("P", default=[...]) call with a default keyword argument
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  pattern: ParamSpec($$$ARGS)
+  has:
+    pattern: default=$DEFAULT
+    stopBy: end

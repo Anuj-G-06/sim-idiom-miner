@@ -1,0 +1,26 @@
+id: annotation-function-parameters
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function parameter annotations using PEP 3107 syntax
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: parameters
+    has:
+      any:
+        - has:
+            kind: default_parameter
+            has:
+              kind: type
+        - has:
+            kind: typed_parameter
+            has:
+              kind: type
+        - has:
+            kind: typed_default_parameter
+            has:
+              kind: type

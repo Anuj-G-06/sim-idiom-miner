@@ -1,0 +1,11 @@
+id: str-slice-neg-len-suffix
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: "manual suffix removal via slicing with -len(): s[:-len(suffix)]"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[:-len($Y)]

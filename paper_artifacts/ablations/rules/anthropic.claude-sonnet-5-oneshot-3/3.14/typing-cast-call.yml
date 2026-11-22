@@ -1,0 +1,13 @@
+id: typing-cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: typing.cast(T, value) call used to tell a type checker that an expression has a more specific type
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    regex: ^(typing\.)?cast$

@@ -1,0 +1,19 @@
+id: sentinel-enum-idiom
+language: python
+metadata:
+  idiom_id: sentinel
+  pep: "661"
+  description: Legacy idiom creating a sentinel with a single-valued Enum
+  modern_from: "3.4"
+  legacy_from: "3.15"
+  derived_from: [sentinel/legacy_02.py]
+rule:
+  pattern: $VAR = $ENUMTYPE.$NAME
+constraints:
+  ENUMTYPE:
+    regex: ^\w+Type$
+utils:
+  enum-class:
+    kind: class_definition
+    has:
+      pattern: Enum

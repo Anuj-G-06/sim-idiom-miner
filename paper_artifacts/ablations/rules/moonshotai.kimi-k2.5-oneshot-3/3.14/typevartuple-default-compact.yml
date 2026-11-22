@@ -1,0 +1,11 @@
+id: typevartuple-default-compact
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: TypeVarTuple with default in compact syntax
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: type_parameter
+  pattern: "*$NAME = $DEFAULT"

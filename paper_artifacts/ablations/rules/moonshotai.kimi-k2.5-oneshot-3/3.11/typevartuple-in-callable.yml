@@ -1,0 +1,11 @@
+id: typevartuple-in-callable
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple in Callable parameter list
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: Callable[[$PARAMS], $RET]
+  regex: '\[\s*\*'

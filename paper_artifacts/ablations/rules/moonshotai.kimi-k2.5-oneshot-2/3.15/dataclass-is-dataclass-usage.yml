@@ -1,0 +1,13 @@
+id: dataclass-is-dataclass-usage
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: is_dataclass() function usage for type checking
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  has:
+    kind: identifier
+    regex: ^is_dataclass$

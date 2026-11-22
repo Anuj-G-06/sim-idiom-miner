@@ -1,0 +1,11 @@
+id: numeric-underscores-decimal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: Decimal integer or float with underscore separators (e.g. 1_000_000, 10_000.0)
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: integer
+  regex: \d_\d

@@ -1,0 +1,14 @@
+id: except-star-with-parens
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: except* with parenthesized exception tuple (legacy form)
+  modern_from: "3.11"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  regex: '^except\*'
+  has:
+    kind: tuple

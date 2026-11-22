@@ -1,0 +1,14 @@
+id: paramspec-declaration
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Declaration of a ParamSpec variable
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: assignment
+  pattern: $P = ParamSpec($NAME)
+  has:
+    stopBy: end
+    pattern: ParamSpec

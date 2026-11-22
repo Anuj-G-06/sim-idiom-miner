@@ -1,0 +1,12 @@
+id: deprecated-decorator-modern
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: Use of @warnings.deprecated() decorator to mark deprecations
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  pattern: "@deprecated($MSG)"
+  inside:
+    kind: decorator

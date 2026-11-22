@@ -1,0 +1,15 @@
+id: str-format-map-locals
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: str.format_map(locals()) for variable interpolation
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: call
+  pattern: $FMT.format_map(locals())
+constraints:
+  FMT:
+    kind: string

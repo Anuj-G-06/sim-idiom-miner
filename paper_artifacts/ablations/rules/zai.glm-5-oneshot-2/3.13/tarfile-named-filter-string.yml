@@ -1,0 +1,19 @@
+id: tarfile-named-filter-string
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile extractall/extract with named filter string (fully_trusted, tar, data)
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  has:
+    kind: keyword_argument
+    all:
+      - has:
+          kind: identifier
+          regex: ^filter$
+      - has:
+          kind: string
+          regex: ^(fully_trusted|tar|data)$

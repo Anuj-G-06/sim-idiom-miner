@@ -1,0 +1,24 @@
+id: callable-concatenate
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: "Callable[Concatenate[X, P], R] using Concatenate"
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  has:
+    stopBy: end
+    kind: subscript
+    inside:
+      stopBy: end
+      kind: generic_type
+      regex: ^Callable$
+    has:
+      stopBy: end
+      kind: subscript
+      has:
+        stopBy: end
+        kind: identifier
+        regex: ^Concatenate$

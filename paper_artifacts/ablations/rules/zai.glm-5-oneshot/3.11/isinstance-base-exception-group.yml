@@ -1,0 +1,10 @@
+id: isinstance-base-exception-group
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: isinstance check for BaseExceptionGroup
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: isinstance($VAR, BaseExceptionGroup)

@@ -1,0 +1,12 @@
+id: legacy-suffix-slice-1
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: s[:-1] after endswith('"') to remove a single-character suffix
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_03.py]
+rule:
+  kind: subscript
+  pattern: $S[:-1]

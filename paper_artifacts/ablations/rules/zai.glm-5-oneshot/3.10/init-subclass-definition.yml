@@ -1,0 +1,11 @@
+id: init-subclass-definition
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Definition of __init_subclass__ hook in a class body
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: function_definition
+  regex: "^__init_subclass__$"

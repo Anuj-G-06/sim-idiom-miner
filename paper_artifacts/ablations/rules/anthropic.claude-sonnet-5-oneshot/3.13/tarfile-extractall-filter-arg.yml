@@ -1,0 +1,16 @@
+id: tarfile-extractall-filter-arg
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: extract()/extractall() call passing an explicit filter= argument (string name or callable), selecting a non-trusting extraction policy
+  modern_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  all:
+    - pattern: $OBJ.$METHOD($$$ARGS)
+    - has:
+        pattern: filter=$_
+constraints:
+  METHOD:
+    regex: ^(extract|extractall)$

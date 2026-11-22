@@ -1,0 +1,12 @@
+id: chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Merge two mappings by wrapping them in a `collections.ChainMap`
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: ChainMap($D2, $D1)

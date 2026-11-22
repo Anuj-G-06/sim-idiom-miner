@@ -1,0 +1,15 @@
+id: paramspec-args
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args annotation for *args parameter
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: attribute
+  pattern: $P.args
+constraints:
+  P:
+    kind: identifier
+    regex: "^[A-Z_][A-Z0-9_]*$"

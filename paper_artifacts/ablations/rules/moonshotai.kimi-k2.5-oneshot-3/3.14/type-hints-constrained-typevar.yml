@@ -1,0 +1,25 @@
+id: type-hints-constrained-typevar
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: TypeVar with constraints (e.g., TypeVar('T', int, float))
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: call
+  regex: ^TypeVar$
+  has:
+    kind: argument_list
+    has:
+      kind: keyword_argument
+      any:
+        - has:
+            kind: identifier
+            regex: ^covariant$
+        - has:
+            kind: identifier
+            regex: ^contravariant$
+        - has:
+            kind: identifier
+            regex: ^bound$

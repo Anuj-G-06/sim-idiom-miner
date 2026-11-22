@@ -1,0 +1,10 @@
+id: named-dataclass
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: Using a named dataclass returned from make_class()
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: "$CLASS = make_dataclass($NAME, $FIELDS)"

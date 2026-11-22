@@ -1,0 +1,14 @@
+id: typing-module-usage
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Usage of typing module constructs like Any, Union, Optional, etc.
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: attribute
+      pattern: typing.$NAME
+    - kind: generic_type
+      regex: ^(Any|Union|Optional|List|Dict|Set|FrozenSet|Tuple|Callable|TypeVar|Generic|Type|NoReturn|ClassVar|AnyStr|Text|Pattern|Match|IO|BytesIO|TextIO|BinaryIO|Counter|DefaultDict|Deque|OrderedDict|ChainMap|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ItemsView|KeysView|ValuesView|Awaitable|Coroutine|AsyncIterable|AsyncIterator|Iterable|Iterator|Generator|Reversible|Container|Collection|Sized|Hashable|SupportsInt|SupportsFloat|SupportsComplex|SupportsAbs|SupportsRound|SupportsBytes|ByteString|ContextManager|NewType|NamedTuple|TypedDict|Protocol|Final|Literal|GetTypeHints|get_type_hints|cast|overload|no_type_check|TYPE_CHECKING)

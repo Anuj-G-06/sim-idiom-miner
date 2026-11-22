@@ -1,0 +1,11 @@
+id: typevartuple-unpack-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Unpacking a TypeVarTuple with Unpack for backwards compatibility
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: generic_type
+  regex: '^Unpack\s*$'

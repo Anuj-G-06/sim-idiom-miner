@@ -1,0 +1,11 @@
+id: notrequired-subscript
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired[X] type qualifier marking a TypedDict item as potentially-missing
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: generic_type
+  regex: ^NotRequired$

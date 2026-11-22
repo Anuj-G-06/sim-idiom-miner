@@ -1,0 +1,14 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args and P.kwargs usage in *args and **kwargs annotations
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  any:
+    - kind: subscript
+      pattern: $P.args
+    - kind: subscript
+      pattern: $P.kwargs

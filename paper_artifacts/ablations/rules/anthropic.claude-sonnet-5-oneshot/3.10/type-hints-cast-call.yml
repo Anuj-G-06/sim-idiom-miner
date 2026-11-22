@@ -1,0 +1,10 @@
+id: type-hints-cast-call
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: "cast(T, expr) call telling the type checker to treat expr as type T"
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: cast($$$ARGS)

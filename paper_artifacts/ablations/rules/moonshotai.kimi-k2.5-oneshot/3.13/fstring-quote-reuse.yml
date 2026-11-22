@@ -1,0 +1,22 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string with reused quotes in expression part
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  regex: ^[fF]
+  has:
+    kind: interpolation
+    has:
+      kind: string
+      pattern: $OUTER_QUOTE
+constraints:
+  OUTER_QUOTE:
+    regex: ^["']+$
+    follows:
+      kind: string_start
+      regex: ^[fF]

@@ -1,0 +1,14 @@
+id: type-hints-python2-short
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Python 2 style type comment on function definition
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    kind: comment
+    regex: '#\s*type:\s*\([^)]*\)\s*->'

@@ -1,0 +1,11 @@
+id: super-init-subclass-call
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Call to super().__init_subclass__(**kwargs) in the hook
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: call
+  pattern: super().__init_subclass__($$$)

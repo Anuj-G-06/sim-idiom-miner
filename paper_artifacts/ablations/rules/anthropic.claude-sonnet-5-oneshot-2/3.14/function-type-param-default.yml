@@ -1,0 +1,11 @@
+id: function-type-param-default
+language: python
+metadata:
+  idiom_id: type-param-defaults
+  pep: "696"
+  description: def foo[T = Default](...) built-in generic syntax with a type parameter default
+  modern_from: "3.13"
+  derived_from: [type-param-defaults/pep-0696.rst]
+rule:
+  kind: function_definition
+  regex: ^(async\s+)?def\s+\w+\[[^\]]*=

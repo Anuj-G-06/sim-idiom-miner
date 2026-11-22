@@ -1,0 +1,17 @@
+id: fstring-backslash-in-expression
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string whose expression part contains a backslash/escape sequence (e.g. inside a nested string literal)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  kind: string
+  has:
+    kind: interpolation
+    has:
+      field: expression
+      has:
+        kind: escape_sequence
+        stopBy: end

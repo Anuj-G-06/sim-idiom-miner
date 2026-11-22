@@ -1,0 +1,13 @@
+id: deferred-annotations-modern
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Annotation on a function, class, or module parameter or return value
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: default_parameter
+  has:
+    field: value
+    regex: ":"

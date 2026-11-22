@@ -1,0 +1,14 @@
+id: final-class-decorator
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "@final decorator on a class declaration"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: decorator
+  pattern: "@final"
+  inside:
+    kind: class_definition
+    stopBy: end

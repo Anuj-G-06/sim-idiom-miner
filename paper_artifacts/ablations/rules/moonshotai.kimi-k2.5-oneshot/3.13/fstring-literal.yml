@@ -1,0 +1,11 @@
+id: fstring-literal
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: f-string literals, prefixed with 'f' or 'F'
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  pattern: f"..."
+  kind: string

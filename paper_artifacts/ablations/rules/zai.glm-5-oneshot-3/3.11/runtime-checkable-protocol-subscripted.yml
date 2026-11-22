@@ -1,0 +1,11 @@
+id: runtime-checkable-protocol-subscripted
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: A generic protocol class decorated with @runtime_checkable
+  modern_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: decorated_definition
+  pattern: "@runtime_checkable\nclass $NAME(Protocol[$$$TYPE_PARAMS])$$$BODY:"

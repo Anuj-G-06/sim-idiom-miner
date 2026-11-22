@@ -1,0 +1,19 @@
+id: exception-group-subgroup
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Call to subgroup() method on exception group
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    any:
+      - pattern: $EG.subgroup
+      - pattern: $EG.subgroup($$$)
+  all:
+    - inside:
+        stopBy: end
+        pattern: $EG.subgroup($$$)

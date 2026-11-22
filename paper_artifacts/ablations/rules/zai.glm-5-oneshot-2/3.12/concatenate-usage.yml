@@ -1,0 +1,11 @@
+id: concatenate-usage
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate in Callable type annotation
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst, param-spec/modern_02.py, param-spec/modern_07.py]
+rule:
+  kind: call
+  pattern: Concatenate[$$$PARAMS, $P]

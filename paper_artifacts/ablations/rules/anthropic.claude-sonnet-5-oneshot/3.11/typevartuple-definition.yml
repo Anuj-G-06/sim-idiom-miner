@@ -1,0 +1,10 @@
+id: typevartuple-definition
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: TypeVarTuple('Name') used to create a variadic type variable (a stand-in for a tuple of types)
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  pattern: TypeVarTuple($$$ARGS)

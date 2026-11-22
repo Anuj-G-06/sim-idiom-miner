@@ -1,0 +1,21 @@
+id: final-annotation-bare-instance-attr
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Final bare type annotation on self attribute in __init__"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: identifier
+  inside:
+    kind: type
+    inside:
+      kind: attribute
+      inside:
+        kind: function_definition
+        pattern:
+          context: |
+            def __init__($$$):
+          selector: identifier
+  regex: ^Final$

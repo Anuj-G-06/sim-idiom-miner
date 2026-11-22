@@ -1,0 +1,15 @@
+id: typing-namedtuple
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Use of NamedTuple from typing
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: assignment
+  has:
+    kind: call
+    has:
+      kind: identifier
+      regex: ^NamedTuple$

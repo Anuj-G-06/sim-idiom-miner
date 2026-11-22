@@ -1,0 +1,17 @@
+id: builtin-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Standard collection subscripted as generic (e.g., list[int], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: list[$_]
+    - pattern: tuple[$_]
+    - pattern: dict[$_]
+    - pattern: set[$_]
+    - pattern: frozenset[$_]
+    - pattern: type[$_]

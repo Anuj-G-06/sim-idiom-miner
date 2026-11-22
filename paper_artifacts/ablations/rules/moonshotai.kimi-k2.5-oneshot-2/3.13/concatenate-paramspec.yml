@@ -1,0 +1,11 @@
+id: concatenate-paramspec
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: Concatenate[T, P] or Concatenate[T1, T2, P] prepending types to ParamSpec
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: generic_type
+  regex: ^Concatenate

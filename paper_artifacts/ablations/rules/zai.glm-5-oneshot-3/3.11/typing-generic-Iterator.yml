@@ -1,0 +1,11 @@
+id: typing-generic-Iterator
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Iterator[X] legacy form replaced by collections.abc.Iterator[X]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: Iterator[$X]

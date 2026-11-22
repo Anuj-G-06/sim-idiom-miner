@@ -1,0 +1,16 @@
+id: literal-bare
+language: python
+metadata:
+  idiom_id: literal-types
+  pep: "586"
+  description: Bare Literal annotation (invalid but accepted at runtime)
+  modern_from: "3.8"
+  derived_from: [literal-types/pep-0586.rst]
+rule:
+  kind: identifier
+  regex: ^Literal$
+  pattern: $NAME
+  inside:
+    kind: type
+    inside:
+      kind: type

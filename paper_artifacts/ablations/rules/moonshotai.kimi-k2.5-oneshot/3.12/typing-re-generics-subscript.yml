@@ -1,0 +1,14 @@
+id: typing-re-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.re module generic type (e.g., typing.re.Pattern[str])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  any:
+    - pattern: typing.re.Pattern[$A]
+    - pattern: typing.re.Match[$A]

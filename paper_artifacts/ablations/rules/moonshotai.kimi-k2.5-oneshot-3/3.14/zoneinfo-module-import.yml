@@ -1,0 +1,18 @@
+id: zoneinfo-module-import
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: zoneinfo.ZoneInfo usage after import zoneinfo
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: call
+  has:
+    field: function
+    kind: attribute
+    has:
+      field: object
+      kind: identifier
+      regex: ^zoneinfo$
+    regex: ^ZoneInfo\b

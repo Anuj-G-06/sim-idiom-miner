@@ -1,0 +1,30 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: >
+    Implicit type alias: a bare, unannotated `NAME = Expression` assignment
+    whose right-hand side is a type-like expression (name, attribute,
+    subscript, call, or forward-reference string) rather than an ordinary
+    literal value. This was the only way to declare a type alias before
+    PEP 613 introduced the explicit `TypeAlias` annotation.
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst]
+rule:
+  kind: assignment
+  pattern: $NAME = $VALUE
+constraints:
+  VALUE:
+    not:
+      any:
+        - kind: integer
+        - kind: float
+        - kind: "true"
+        - kind: "false"
+        - kind: none
+        - kind: list
+        - kind: dictionary
+        - kind: set
+        - kind: tuple

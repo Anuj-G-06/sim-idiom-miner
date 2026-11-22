@@ -1,0 +1,12 @@
+id: fstring-triple-single
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: triple-quoted f-string using single quotes
+  modern_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+  examples: [fstring/modern_09.py, fstring/modern_12.py]
+rule:
+  kind: string
+  regex: "^'''f"

@@ -1,0 +1,14 @@
+id: startswith-slice-removal
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Conditional prefix removal using startswith and slicing
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/legacy_01.py, str-affix-removal/legacy_02.py, str-affix-removal/legacy_03.py]
+rule:
+  kind: if_statement
+  has:
+    pattern: $S.startswith($PREFIX)
+    stopAt: condition

@@ -1,0 +1,21 @@
+id: walrus-in-await-expression
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: Walrus operator with await expression
+  modern_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: await
+  has:
+    kind: named_expression
+    stopBy: end
+  # Or walrus inside the awaited expression
+  any:
+    - has:
+        kind: named_expression
+        stopBy: end
+    - inside:
+        kind: named_expression
+        stopBy: end

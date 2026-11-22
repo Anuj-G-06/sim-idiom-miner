@@ -1,0 +1,11 @@
+id: chainmap-merge
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: ChainMap(d2, d1) used to merge mappings with last-seen-wins reversed order, legacy equivalent of d1 | d2
+  modern_from: "3.3"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: ChainMap($X, $Y)

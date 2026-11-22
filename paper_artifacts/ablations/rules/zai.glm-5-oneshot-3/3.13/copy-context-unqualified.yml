@@ -1,0 +1,10 @@
+id: copy-context-unqualified
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: copy_context() function call unqualified
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: copy_context()

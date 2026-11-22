@@ -1,0 +1,15 @@
+id: typing-no-type-check
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Function or class decorated with @no_type_check
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    has:
+      kind: identifier
+      regex: ^no_type_check$

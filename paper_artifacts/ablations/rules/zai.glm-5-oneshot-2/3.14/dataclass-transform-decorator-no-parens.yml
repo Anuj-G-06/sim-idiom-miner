@@ -1,0 +1,11 @@
+id: dataclass-transform-decorator-no-parens
+language: python
+metadata:
+  idiom_id: dataclass-transform
+  pep: "681"
+  description: "@typing.dataclass_transform decorator without parentheses"
+  modern_from: "3.11"
+  derived_from: [dataclass-transform/pep-0681.rst]
+rule:
+  kind: decorator
+  pattern: "@typing.dataclass_transform"

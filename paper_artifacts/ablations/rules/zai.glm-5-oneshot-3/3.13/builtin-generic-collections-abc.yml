@@ -1,0 +1,11 @@
+id: builtin-generic-collections-abc
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Using collections.abc types as generics (e.g., collections.abc.Iterable[int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^collections\.abc\.(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|Set|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView)$

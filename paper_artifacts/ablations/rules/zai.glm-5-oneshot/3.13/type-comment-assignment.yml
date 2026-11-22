@@ -1,0 +1,13 @@
+id: type-comment-assignment
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: A type comment on an assignment statement
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/legacy_01.py, variable-annotations/legacy_02.py, variable-annotations/legacy_03.py]
+rule:
+  kind: assignment
+  has:
+    kind: type

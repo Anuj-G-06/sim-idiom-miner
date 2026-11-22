@@ -1,0 +1,18 @@
+id: set-name-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ hook defined on a descriptor to learn its attribute name
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: function_definition
+  inside:
+    kind: block
+    inside:
+      kind: class_definition
+  has:
+    kind: identifier
+    field: name
+    regex: ^__set_name__$

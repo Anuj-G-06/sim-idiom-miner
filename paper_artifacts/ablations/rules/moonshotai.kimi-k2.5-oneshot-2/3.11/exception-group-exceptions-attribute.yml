@@ -1,0 +1,19 @@
+id: exception-group-exceptions-attribute
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Accessing the exceptions attribute of an exception group
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: |
+    $EG.exceptions
+constraints:
+  EG:
+    any:
+      - pattern: ExceptionGroup
+      - pattern: BaseExceptionGroup
+      - regex: ^eg$
+      - regex: ^e\d?$  # e, e1, e2, etc.
+      - kind: identifier

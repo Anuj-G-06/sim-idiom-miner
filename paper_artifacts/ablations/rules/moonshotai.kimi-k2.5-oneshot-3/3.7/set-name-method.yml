@@ -1,0 +1,20 @@
+id: set-name-method
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __set_name__ hook method on a descriptor class
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: function_definition
+  any:
+    - pattern: |
+        def __set_name__(self, owner, name):
+          ...
+    - pattern: |
+        def __set_name__(self, owner, ...):
+          ...
+    - pattern: |
+        def __set_name__(self, ...):
+          ...

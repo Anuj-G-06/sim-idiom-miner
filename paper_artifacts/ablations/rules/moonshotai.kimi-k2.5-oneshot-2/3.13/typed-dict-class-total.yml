@@ -1,0 +1,13 @@
+id: typed-dict-class-total
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Class-based TypedDict with total parameter
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $NAME(TypedDict, total=$TOTAL):
+      $$BODY

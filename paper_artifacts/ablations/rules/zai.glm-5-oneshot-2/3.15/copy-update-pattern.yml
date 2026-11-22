@@ -1,0 +1,18 @@
+id: copy-update-pattern
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: Dict merge via copy() then update() method calls
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  pattern: $D.update($OTHER)
+  precedes:
+    kind: expression_statement
+    pattern: $TMP.update($OTHER2)
+constraints:
+  D:
+    regex: \.copy\(\)$

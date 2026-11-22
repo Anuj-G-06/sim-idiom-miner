@@ -1,0 +1,23 @@
+id: context-run-call
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Context.run() method call
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        kind: attribute
+        has:
+          kind: identifier
+          regex: ^run$
+        inside:
+          kind: attribute
+          pattern: $CTX.run
+    - has:
+        kind: argument_list
+        has:
+          kind: identifier

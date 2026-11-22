@@ -1,0 +1,16 @@
+id: typing-any-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Use of the Any type from typing module
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  any:
+    - kind: type
+      regex: "^Any$"
+    - pattern: List[Any]
+    - pattern: Dict[$ANY, Any]
+    - pattern: Set[Any]
+    - pattern: Tuple[Any, $.]

@@ -1,0 +1,18 @@
+id: abc-register-call
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: Explicit registration of a class with an ABC using .register()
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    has:
+      kind: attribute
+      has:
+        kind: identifier
+        regex: register$

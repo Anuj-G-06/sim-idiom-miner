@@ -1,0 +1,29 @@
+id: str-format-map-locals-call
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: string literal .format_map(locals()) idiom for implicit-variable interpolation
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  all:
+    - kind: call
+    - has:
+        field: function
+        all:
+          - kind: attribute
+          - has:
+              field: attribute
+              regex: ^format_map$
+          - has:
+              field: object
+              kind: string
+    - has:
+        field: arguments
+        has:
+          kind: call
+          has:
+            field: function
+            regex: ^locals$

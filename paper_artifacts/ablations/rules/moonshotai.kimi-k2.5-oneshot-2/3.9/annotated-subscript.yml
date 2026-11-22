@@ -1,0 +1,16 @@
+id: annotated-subscript
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated[T, ...] type annotation
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  kind: subscript
+  pattern:
+    context: Annotated[$TYPE, $META]
+  has:
+    kind: identifier
+    field: value
+    regex: ^Annotated$

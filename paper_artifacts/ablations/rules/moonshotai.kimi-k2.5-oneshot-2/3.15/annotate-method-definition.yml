@@ -1,0 +1,13 @@
+id: annotate-method-definition
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Defining __annotate__ method for custom deferred annotation handling
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst, deferred-annotations/modern_02.py, deferred-annotations/modern_03.py]
+rule:
+  kind: function_definition
+  has:
+    field: name
+    regex: ^__annotate__$

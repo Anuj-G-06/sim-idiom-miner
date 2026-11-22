@@ -1,0 +1,20 @@
+id: notrequired-qualifier
+language: python
+metadata:
+  idiom_id: required-notrequired
+  pep: "655"
+  description: NotRequired[X] type qualifier in TypedDict annotation
+  modern_from: "3.11"
+  derived_from: [required-notrequired/pep-0655.rst]
+rule:
+  kind: generic_type
+  regex: ^NotRequired$
+  inside:
+    kind: typed_parameter
+    inside:
+      kind: class_definition
+      has:
+        kind: argument_list
+        has:
+          kind: identifier
+          regex: ^TypedDict$

@@ -1,0 +1,11 @@
+id: dunder-release-buffer-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Definition of __release_buffer__ special method
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  regex: ^def __release_buffer__

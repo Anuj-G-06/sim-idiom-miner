@@ -1,0 +1,14 @@
+id: typing-re-generics-legacy
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module re generics (deprecated alternative import form)
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: typing.re.Pattern[$_]
+    - pattern: typing.re.Match[$_]

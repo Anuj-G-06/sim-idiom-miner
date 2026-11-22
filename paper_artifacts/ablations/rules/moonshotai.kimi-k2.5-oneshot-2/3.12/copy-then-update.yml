@@ -1,0 +1,19 @@
+id: copy-then-update
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: dict.copy().update() pattern for merging dicts
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: expression_statement
+  has:
+    kind: call
+    has:
+      kind: attribute
+      has:
+        kind: identifier
+        regex: ^update$
+    pattern: $X.copy().update($Y)

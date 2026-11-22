@@ -1,0 +1,10 @@
+id: zoneinfo-clear-cache
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: ZoneInfo.clear_cache() to invalidate the time zone cache
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  pattern: ZoneInfo.clear_cache

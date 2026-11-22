@@ -1,0 +1,15 @@
+id: annotated-subscript-error
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Invalid single-argument Annotated (requires at least type and one metadata)
+  modern_from: "3.9"
+  derived_from: [annotated/pep-0593.rst]
+rule:
+  pattern: Annotated[$TYPE]
+constraints:
+  TYPE:
+    kind: subscript
+    not:
+      regex: '^\s*,'

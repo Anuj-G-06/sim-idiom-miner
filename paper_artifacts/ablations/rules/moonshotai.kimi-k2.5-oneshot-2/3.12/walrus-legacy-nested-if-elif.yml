@@ -1,0 +1,34 @@
+id: walrus-legacy-nested-if-elif
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: deeply nested if/else with repeated assignments
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  kind: if_statement
+  has:
+    kind: else_clause
+    has:
+      kind: block
+      has:
+        kind: assignment
+        pattern: '$VAR = $EXPR'
+        followedBy:
+          sibling: true
+          kind: if_statement
+          has:
+            kind: else_clause
+            has:
+              kind: block
+              has:
+                kind: assignment
+                pattern: $VAR
+constraints:
+  EXPR:
+    not:
+      kind: subscript
+  VAR:
+    kind: identifier

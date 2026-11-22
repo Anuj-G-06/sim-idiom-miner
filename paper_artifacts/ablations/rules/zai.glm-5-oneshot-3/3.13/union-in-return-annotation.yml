@@ -1,0 +1,13 @@
+id: union-in-return-annotation
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union type in function return annotation
+  modern_from: "3.10"
+  derived_from: [union-syntax/modern_03.py]
+rule:
+  kind: function_definition
+  has:
+    kind: binary_operator
+    operator: "|"

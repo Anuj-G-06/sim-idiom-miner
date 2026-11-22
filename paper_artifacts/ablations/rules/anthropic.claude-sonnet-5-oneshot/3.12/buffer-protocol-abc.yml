@@ -1,0 +1,14 @@
+id: buffer-protocol-abc
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Reference to collections.abc.Buffer (import or attribute access), used for isinstance/issubclass checks and type annotations
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: collections.abc.Buffer
+    - pattern: from collections.abc import $$$NAMES
+      has:
+        pattern: Buffer

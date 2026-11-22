@@ -1,0 +1,11 @@
+id: type-checking-constant
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: typing.TYPE_CHECKING constant reference
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  pattern: |
+    typing.TYPE_CHECKING

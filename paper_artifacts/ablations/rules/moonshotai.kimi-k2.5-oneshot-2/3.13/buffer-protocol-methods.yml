@@ -1,0 +1,18 @@
+id: buffer-protocol-methods
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: __buffer__ and __release_buffer__ magic methods
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - kind: identifier
+      pattern: __buffer__
+      inside:
+        kind: function_definition
+    - kind: identifier
+      pattern: __release_buffer__
+      inside:
+        kind: function_definition

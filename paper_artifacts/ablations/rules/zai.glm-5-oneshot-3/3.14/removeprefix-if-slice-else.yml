@@ -1,0 +1,19 @@
+id: removeprefix-if-slice-else
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: 'if startswith prefix: slice with literal length else assign original (legacy form of removeprefix)'
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst, str-affix-removal/legacy_01.py]
+rule:
+  kind: if_statement
+  pattern: |
+    if $VAR.startswith($PREFIX):
+      $VAR = $VAR[$LEN:]
+    else:
+      $VAR = $VAR
+constraints:
+  PREFIX:
+    kind: string

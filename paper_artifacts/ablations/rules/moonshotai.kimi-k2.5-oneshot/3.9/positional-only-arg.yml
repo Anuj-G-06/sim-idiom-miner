@@ -1,0 +1,13 @@
+id: positional-only-arg
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Double underscore prefix for positional-only arguments
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: ^__[^_]
+  inside:
+    kind: typed_parameter

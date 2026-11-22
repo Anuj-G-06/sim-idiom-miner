@@ -1,0 +1,10 @@
+id: exception-notes-attribute
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: Exception.__notes__ attribute holding list of notes
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  pattern: $ERR.__notes__

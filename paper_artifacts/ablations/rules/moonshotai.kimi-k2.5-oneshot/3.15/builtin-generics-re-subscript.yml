@@ -1,0 +1,13 @@
+id: builtin-generics-re-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: re module Pattern and Match subscripted as generics
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  any:
+    - pattern: re.Pattern[$_]
+    - pattern: re.Match[$_]

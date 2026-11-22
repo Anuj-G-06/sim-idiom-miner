@@ -1,0 +1,11 @@
+id: readonly-call
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly(X) in functional TypedDict syntax or at runtime
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  kind: call
+  regex: ^ReadOnly$

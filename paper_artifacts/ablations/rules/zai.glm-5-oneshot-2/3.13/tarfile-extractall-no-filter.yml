@@ -1,0 +1,18 @@
+id: tarfile-extractall-no-filter
+language: python
+metadata:
+  idiom_id: tarfile-filter
+  pep: "706"
+  description: tarfile extractall without filter argument (deprecated in 3.12)
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [tarfile-filter/pep-0706.rst]
+rule:
+  kind: call
+  pattern: $TAR.extractall($$$)
+  not:
+    has:
+      kind: keyword_argument
+      has:
+        kind: identifier
+        regex: ^filter$

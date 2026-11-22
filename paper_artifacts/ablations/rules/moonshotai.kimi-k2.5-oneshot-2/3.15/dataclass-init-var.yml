@@ -1,0 +1,24 @@
+id: dataclass-init-var
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: InitVar type annotation for init-only variables
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: type_parameter
+  has:
+    kind: subscript
+    has:
+      kind: identifier
+      regex: ^InitVar$
+  inside:
+    kind: class_definition
+    has:
+      kind: decorated_definition
+      has:
+        kind: decorator
+        has:
+          kind: identifier
+          regex: ^dataclass$

@@ -1,0 +1,11 @@
+id: collections-generic-chainmap
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.ChainMap as a generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: collections.ChainMap
+  kind: generic_type

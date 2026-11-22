@@ -1,0 +1,19 @@
+id: str-affix-startswith-literal-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Prefix removal with literal number in slice
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  any:
+    - pattern: |
+        if $STR.startswith($PREFIX):
+            $___ = $STR[$N:]
+        else:
+            $___ = $STR
+    - pattern: |
+        if $STR.startswith($PREFIX):
+            $___ = $STR[$N:]

@@ -1,0 +1,14 @@
+id: protocol-legacy-zope-interface-class
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: zope.interface style explicit Interface subclass used to declare a duck-typed interface, superseded by typing.Protocol
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    regex: Interface

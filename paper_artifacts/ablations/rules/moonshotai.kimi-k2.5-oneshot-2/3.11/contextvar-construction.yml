@@ -1,0 +1,14 @@
+id: contextvar-construction
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar(name, *, default=...) construction
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst, context-vars/modern_01.py, context-vars/modern_09.py, context-vars/modern_10.py]
+rule:
+  pattern: ContextVar($NAME, $$$ARGS)
+  has:
+    stopBy: end
+    kind: keyword_argument
+    pattern: default=$DEFAULT

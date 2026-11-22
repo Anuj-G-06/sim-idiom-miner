@@ -1,0 +1,10 @@
+id: builtin-generic-re-Match
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: re.Match[X] using standard library generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: re.Match[$X]

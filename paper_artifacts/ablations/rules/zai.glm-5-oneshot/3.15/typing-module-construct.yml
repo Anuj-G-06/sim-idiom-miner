@@ -1,0 +1,11 @@
+id: typing-module-construct
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Use of a typing module construct (List, Dict, Optional, Union, etc.)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: "^(List|Dict|Set|FrozenSet|Tuple|Optional|Union|Callable|Sequence|Mapping|MutableMapping|MutableSequence|Iterable|Iterator|Generator|Awaitable|Coroutine|AsyncIterable|AsyncIterator|Type|AnyStr|DefaultDict|OrderedDict|Counter|Deque|ChainMap|IO|BinaryIO|TextIO|Pattern|Match|AbstractSet|Collection|Container|ItemsView|KeysView|ValuesView|ByteString|Reversible|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound)$"

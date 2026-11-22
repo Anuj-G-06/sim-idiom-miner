@@ -1,0 +1,16 @@
+id: typing-generic-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic types using typing module with subscript notation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: subscript
+  has:
+    field: value
+    kind: identifier
+    regex: ^(Any|Union|Optional|Callable|Tuple|List|Dict|Set|FrozenSet|DefaultDict|Type|ClassVar|Generic|TypeVar|Mapping|Sequence|Iterable|Iterator|Generator|Coroutine|Match|Pattern|IO|TextIO|BinaryIO|ChainMap|Counter|OrderedDict|namedtuple|NewType|cast)$
+  inside:
+    kind: type

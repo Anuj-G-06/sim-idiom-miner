@@ -1,0 +1,13 @@
+id: dunder-release-buffer-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Defining __release_buffer__ method for buffer protocol
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: function_definition
+  pattern: |
+    def __release_buffer__(self, $VIEW) -> None:
+      $$$BODY

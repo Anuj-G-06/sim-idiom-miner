@@ -1,0 +1,13 @@
+id: deprecated-decorator-bare
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: '@deprecated decorator (should have message argument per PEP 702)'
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  pattern: deprecated
+  inside:
+    kind: decorator
+    stopBy: end

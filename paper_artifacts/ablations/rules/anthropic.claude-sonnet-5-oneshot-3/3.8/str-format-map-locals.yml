@@ -1,0 +1,30 @@
+id: str-format-map-locals
+language: python
+metadata:
+  idiom_id: fstring
+  pep: "498"
+  description: "str.format_map(locals()) used to interpolate local variables into a string literal"
+  modern_from: "3.2"
+  legacy_from: "3.6"
+  derived_from: [fstring/pep-0498.rst]
+rule:
+  kind: call
+  all:
+    - has:
+        field: function
+        kind: attribute
+        all:
+          - has:
+              field: object
+              kind: string
+          - has:
+              field: attribute
+              regex: ^format_map$
+    - has:
+        field: arguments
+        has:
+          kind: call
+          has:
+            field: function
+            kind: identifier
+            regex: ^locals$

@@ -1,0 +1,20 @@
+id: readonly-annotated-nested
+language: python
+metadata:
+  idiom_id: readonly-items
+  pep: "705"
+  description: ReadOnly nested with Required/NotRequired/Annotated in any order
+  modern_from: "3.13"
+  derived_from: [readonly-items/pep-0705.rst]
+rule:
+  any:
+    - pattern: ReadOnly[Required[$TYPE]]
+    - pattern: ReadOnly[NotRequired[$TYPE]]
+    - pattern: ReadOnly[Annotated[$TYPE, $ANNOT]]
+    - pattern: Required[ReadOnly[$TYPE]]
+    - pattern: NotRequired[ReadOnly[$TYPE]]
+    - pattern: Annotated[ReadOnly[$TYPE], $ANNOT]
+    - pattern: Annotated[NotRequired[ReadOnly[$TYPE]], $ANNOT]
+    - pattern: Annotated[Required[ReadOnly[$TYPE]], $ANNOT]
+    - pattern: ReadOnly[Annotated[Required[$TYPE], $ANNOT]]
+    - pattern: ReadOnly[Annotated[NotRequired[$TYPE], $ANNOT]]

@@ -1,0 +1,18 @@
+id: zoneinfo-construction
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: Constructing a time zone with zoneinfo.ZoneInfo (and its alternate constructors)
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  any:
+    - pattern: ZoneInfo($$$ARGS)
+    - pattern: ZoneInfo.no_cache($$$ARGS)
+    - pattern: ZoneInfo.from_file($$$ARGS)
+    - pattern: ZoneInfo.clear_cache($$$ARGS)
+    - pattern: zoneinfo.ZoneInfo($$$ARGS)
+    - pattern: zoneinfo.ZoneInfo.no_cache($$$ARGS)
+    - pattern: zoneinfo.ZoneInfo.from_file($$$ARGS)
+    - pattern: zoneinfo.ZoneInfo.clear_cache($$$ARGS)

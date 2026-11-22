@@ -1,0 +1,20 @@
+id: zoneinfo-tzinfo-kwarg
+language: python
+metadata:
+  idiom_id: zoneinfo
+  pep: "615"
+  description: tzinfo=zone keyword argument with ZoneInfo
+  modern_from: "3.9"
+  derived_from: [zoneinfo/pep-0615.rst]
+rule:
+  kind: keyword_argument
+  all:
+    - has:
+        kind: identifier
+        pattern: tzinfo
+        field: name
+    - has:
+        kind: call
+        has:
+          kind: identifier
+          pattern: ZoneInfo

@@ -1,0 +1,18 @@
+id: class-with-keyword-args
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: Class definition with keyword arguments (enabled by __init_subclass__)
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  pattern: |
+    class $NAME($$$BASES, $KEYWORD=$VALUE):
+      $$$BODY
+constraints:
+  KEYWORD:
+    kind: identifier
+    regex: ^[^_].*
+    not:
+      regex: ^metaclass$

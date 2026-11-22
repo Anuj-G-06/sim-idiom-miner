@@ -1,0 +1,16 @@
+id: dataclass-manual-init-assignment
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: "hand-written __init__ assigning each parameter to a same-named self attribute, as in manually written data container classes"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  pattern: self.$X = $X
+  inside:
+    kind: function_definition
+    has:
+      field: name
+      regex: ^__init__$

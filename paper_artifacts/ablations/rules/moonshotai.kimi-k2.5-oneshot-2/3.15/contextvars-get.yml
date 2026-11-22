@@ -1,0 +1,18 @@
+id: contextvars-get
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Get value from a ContextVar with .get() method
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $VAR.get($$$)
+  any:
+    - inside:
+        stopBy: end
+        kind: module
+    - inside:
+        stopBy: end
+        kind: decorator

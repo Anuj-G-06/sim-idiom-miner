@@ -1,0 +1,16 @@
+id: builtin-generics-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Built-in collection used as a generic with subscript (e.g., list[str], dict[str, int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst, builtin-generics/modern_02.py, builtin-generics/modern_06.py]
+rule:
+  kind: subscript
+  all:
+    - pattern: $COLLECTION[$...ARGS]
+    - regex: ^(list|dict|set|frozenset|tuple|type|collections\.deque|collections\.defaultdict|collections\.OrderedDict|collections\.Counter|collections\.ChainMap|collections\.abc\.\w+|contextlib\.AbstractContextManager|contextlib\.AbstractAsyncContextManager|re\.Pattern|re\.Match)$
+utils:
+  is-name:
+    kind: identifier

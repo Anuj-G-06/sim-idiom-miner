@@ -1,0 +1,17 @@
+id: literal-string-attribute-annotation
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: Class attribute annotated with LiteralString
+  modern_from: "3.11"
+  derived_from: [literal-string/modern_02.py]
+rule:
+  kind: attribute
+  inside:
+    kind: class_definition
+  has:
+    kind: type
+    has:
+      kind: generic_type
+      regex: ^LiteralString$

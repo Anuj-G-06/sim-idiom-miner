@@ -1,0 +1,15 @@
+id: builtin-tuple-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: tuple[X, ...] type hint using builtin generic
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - tuple subscript in annotation or expression
+  examples:
+    - builtin-generics/modern_02.py
+rule:
+  kind: generic_type
+  regex: ^tuple$

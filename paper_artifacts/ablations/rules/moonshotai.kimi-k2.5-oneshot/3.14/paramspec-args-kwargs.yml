@@ -1,0 +1,20 @@
+id: paramspec-args-kwargs
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: P.args and P.kwargs annotations for *args and **kwargs
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  kind: parameter
+  regex: ^\*\*?[\w_]+$
+  inside:
+    stopBy: end
+    follows:
+      kind: type
+      pattern: $P.$COMPONENT
+      constraints:
+        any:
+          - { regex: \.args$ }
+          - { regex: \.kwargs$ }

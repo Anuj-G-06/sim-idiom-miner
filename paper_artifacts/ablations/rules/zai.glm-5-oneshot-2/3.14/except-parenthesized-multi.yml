@@ -1,0 +1,14 @@
+id: except-parenthesized-multi
+language: python
+metadata:
+  idiom_id: except-without-parens
+  pep: "758"
+  description: Parenthesized multiple exception types in except clause
+  modern_from: "3.0"
+  legacy_from: "3.14"
+  derived_from: [except-without-parens/pep-0758.rst]
+rule:
+  kind: except_clause
+  has:
+    field: "type"
+    kind: tuple

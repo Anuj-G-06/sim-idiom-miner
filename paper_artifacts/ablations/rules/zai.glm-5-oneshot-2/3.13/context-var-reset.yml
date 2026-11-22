@@ -1,0 +1,10 @@
+id: context-var-reset
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Resetting a context variable with reset()
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: $VAR.reset($TOKEN)

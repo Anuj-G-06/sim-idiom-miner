@@ -1,0 +1,12 @@
+id: type-comment-classvar
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "484"
+  description: Type comment annotation for class variable with ClassVar in comment
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: assignment
+  regex: ".*#\\s*type\\s*:.*ClassVar"

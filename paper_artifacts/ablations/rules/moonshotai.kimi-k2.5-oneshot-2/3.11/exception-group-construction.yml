@@ -1,0 +1,14 @@
+id: exception-group-construction
+language: python
+metadata:
+  idiom_id: exception-groups
+  pep: "654"
+  description: Construction of ExceptionGroup or BaseExceptionGroup
+  modern_from: "3.11"
+  derived_from: [exception-groups/pep-0654.rst]
+rule:
+  pattern: |
+    $GROUP($MSG, $EXCS)
+constraints:
+  GROUP:
+    regex: ^(ExceptionGroup|BaseExceptionGroup)$

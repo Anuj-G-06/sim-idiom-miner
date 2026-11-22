@@ -1,0 +1,12 @@
+id: dict-union-update-call
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: d.update(e) updates a dict in place
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  kind: call
+  pattern: $D.update($ARG)

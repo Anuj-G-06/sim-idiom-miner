@@ -1,0 +1,17 @@
+id: buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Using collections.abc.Buffer or typing_extensions.Buffer in a type annotation
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^Buffer$
+  not:
+    inside:
+      # Exclude import statements like "from collections.abc import Buffer"
+      any:
+        - kind: import_statement
+        - kind: import_from_statement

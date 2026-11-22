@@ -1,0 +1,10 @@
+id: context-items
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: Getting all context variable items
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  pattern: $CTX.items()

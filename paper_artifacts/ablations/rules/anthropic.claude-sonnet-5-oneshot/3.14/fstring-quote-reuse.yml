@@ -1,0 +1,14 @@
+id: fstring-quote-reuse
+language: python
+metadata:
+  idiom_id: fstring-grammar
+  pep: "701"
+  description: f-string expression part reusing the same quote character as the enclosing f-string literal (including arbitrarily nested f-strings)
+  modern_from: "3.12"
+  derived_from: [fstring-grammar/pep-0701.rst]
+rule:
+  all:
+    - kind: string
+    - any:
+        - regex: "^[fF]\"[^\"]*\\{[^}]*\"[^}]*\\}"
+        - regex: "^[fF]'[^']*\\{[^}]*'[^}]*\\}"

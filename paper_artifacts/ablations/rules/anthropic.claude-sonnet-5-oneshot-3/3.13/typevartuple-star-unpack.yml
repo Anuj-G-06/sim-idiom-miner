@@ -1,0 +1,11 @@
+id: typevartuple-star-unpack
+language: python
+metadata:
+  idiom_id: variadic-generics
+  pep: "646"
+  description: Star-unpacking a TypeVarTuple or tuple type inside a subscript/index (Generic[*Ts], Tuple[*Ts], Array[*Shape], Callable[[*Ts], ...], arr[0, *idxs], etc.)
+  modern_from: "3.11"
+  derived_from: [variadic-generics/pep-0646.rst]
+rule:
+  kind: subscript
+  regex: (\[|,)\s*\*[A-Za-z_]

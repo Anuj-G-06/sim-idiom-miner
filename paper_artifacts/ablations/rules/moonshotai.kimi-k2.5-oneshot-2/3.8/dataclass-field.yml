@@ -1,0 +1,22 @@
+id: dataclass-field
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: field() function call in a dataclass field definition
+  modern_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: call
+  pattern: field($$$ARGS)
+  inside:
+    kind: assignment
+    inside:
+      kind: block
+      inside:
+        kind: class_definition
+        has:
+          kind: decorator
+          has:
+            kind: identifier
+            regex: ^dataclass$

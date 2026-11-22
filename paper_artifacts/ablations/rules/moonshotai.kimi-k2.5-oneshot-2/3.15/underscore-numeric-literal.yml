@@ -1,0 +1,16 @@
+id: underscore-numeric-literal
+language: python
+metadata:
+  idiom_id: numeric-underscores
+  pep: "515"
+  description: numeric literals with underscores as digit separators
+  modern_from: "3.6"
+  derived_from: [numeric-underscores/pep-0515.rst]
+rule:
+  kind: identifier
+  any:
+    - regex: ^\d+_[\d_]*\d$
+    - regex: ^0[bBoOxX][\d_a-fA-F]+$
+  inside:
+    kind: integer
+    stopBy: end

@@ -1,0 +1,15 @@
+id: init-subclass-hook
+language: python
+metadata:
+  idiom_id: class-creation-hooks
+  pep: "487"
+  description: __init_subclass__ hook in a class body
+  modern_from: "3.6"
+  derived_from: [class-creation-hooks/pep-0487.rst]
+rule:
+  kind: class_definition
+  pattern: |
+    class $CLASS:
+      $$$BODY
+      def __init_subclass__($$$ARGS):
+        $$$FUNC_BODY

@@ -1,0 +1,14 @@
+id: union-syntax-union
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: Union[X, Y] using Union from typing
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [union-syntax/pep-0604.rst]
+rule:
+  kind: generic_type
+  pattern:
+    context: Union[$X, $Y]
+    strictness: ast

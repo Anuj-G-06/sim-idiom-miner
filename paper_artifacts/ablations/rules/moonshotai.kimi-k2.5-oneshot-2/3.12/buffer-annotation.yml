@@ -1,0 +1,21 @@
+id: buffer-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: collections.abc.Buffer used in type annotation
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  kind: identifier
+  regex: ^Buffer$
+  inside:
+    kind: type
+    inside:
+      kind: function_definition
+      has:
+        kind: parameters
+        has:
+          kind: typed_parameter
+          has:
+            kind: type

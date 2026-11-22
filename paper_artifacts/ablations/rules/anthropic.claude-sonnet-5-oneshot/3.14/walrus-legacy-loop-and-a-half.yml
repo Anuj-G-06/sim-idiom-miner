@@ -1,0 +1,16 @@
+id: walrus-legacy-loop-and-a-half
+language: python
+metadata:
+  idiom_id: walrus
+  pep: "572"
+  description: "'loop and a half': a while True loop whose first statement assigns a name and whose second statement conditionally breaks out of the loop"
+  modern_from: "3.0"
+  legacy_from: "3.8"
+  derived_from: [walrus/pep-0572.rst]
+rule:
+  pattern: |
+    while True:
+        $VAR = $EXPR
+        if $COND:
+            break
+        $$$BODY

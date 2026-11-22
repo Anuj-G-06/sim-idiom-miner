@@ -1,0 +1,17 @@
+id: type-comment-conditional
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: Type comment in conditional branch assignment
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: comment
+  regex: '#\s*type:\s*'
+  inside:
+    follows:
+      kind: expression_statement
+      inside:
+        kind: if_statement

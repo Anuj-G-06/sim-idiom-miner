@@ -1,0 +1,14 @@
+id: typing-coroutine-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.Coroutine[X, Y, Z] type hint (legacy form of collections.abc.Coroutine[X, Y, Z])
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+  matches:
+    - typing.Coroutine
+rule:
+  kind: generic_type
+  regex: ^Coroutine$

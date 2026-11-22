@@ -1,0 +1,22 @@
+id: type-hint-star-args-annotation
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type annotations on *args and **kwargs
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: function_definition
+  has:
+    field: parameters
+    has:
+      any:
+        - kind: typed_default_parameter
+          has:
+            kind: identifier
+            pattern: 'args'
+        - kind: typed_default_parameter
+          has:
+            kind: identifier
+            pattern: 'kwargs'

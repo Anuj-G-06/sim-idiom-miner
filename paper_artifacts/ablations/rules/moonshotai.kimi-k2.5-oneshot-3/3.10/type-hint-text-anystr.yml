@@ -1,0 +1,13 @@
+id: type-hint-text-anystr
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Text and AnyStr convenience types
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: identifier
+  regex: ^(Text|AnyStr)$
+  inside:
+    kind: type

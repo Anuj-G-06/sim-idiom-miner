@@ -1,0 +1,13 @@
+id: annotated-attribute
+language: python
+metadata:
+  idiom_id: annotated
+  pep: "593"
+  description: Annotated[T, x] used as an attribute annotation
+  modern_from: "3.9"
+  derived_from: [annotated/modern_01.py, annotated/modern_09.py]
+rule:
+  kind: type
+  pattern: Annotated[$TYPE, $META]
+  inside:
+    kind: assignment

@@ -1,0 +1,13 @@
+id: self-type-typevar-param-correlation
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: self and one other parameter both annotated with the same bound TypeVar, used to tie parameter types to the instance's type
+  modern_from: "3.5"
+  legacy_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  pattern: |
+    def $NAME(self: $T, $OTHER: $T) -> $RET:
+        $$$BODY

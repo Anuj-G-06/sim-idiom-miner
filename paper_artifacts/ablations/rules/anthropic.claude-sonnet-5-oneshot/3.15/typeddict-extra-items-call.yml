@@ -1,0 +1,23 @@
+id: typeddict-extra-items-call
+language: python
+metadata:
+  idiom_id: typeddict-extra-items
+  pep: "728"
+  description: Functional TypedDict() call with extra_items= or closed= keyword argument
+  modern_from: "3.15"
+  derived_from: [typeddict-extra-items/pep-0728.rst]
+rule:
+  all:
+    - kind: call
+      has:
+        field: function
+        kind: identifier
+        regex: ^TypedDict$
+    - has:
+        field: arguments
+        kind: argument_list
+        has:
+          kind: keyword_argument
+          has:
+            field: name
+            regex: ^(extra_items|closed)$

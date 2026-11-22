@@ -1,0 +1,12 @@
+id: buffer-dunder-method
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Defining __buffer__ to make a Python class implement the buffer protocol
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  pattern: |
+    def __buffer__($SELF, $FLAGS):
+        $$$BODY

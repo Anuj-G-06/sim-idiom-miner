@@ -1,0 +1,18 @@
+id: submodule-import-for-forward-ref
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Module-only imports for forward reference resolution
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: import_statement
+  pattern: import $MODULE.$SUBMODULE
+  inside:
+    kind: module
+    has:
+      kind: string
+      pattern: "'$MODULE.$SUBCLASS'"
+      inside:
+        kind: type

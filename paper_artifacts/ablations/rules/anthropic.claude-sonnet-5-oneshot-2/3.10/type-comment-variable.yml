@@ -1,0 +1,12 @@
+id: type-comment-variable
+language: python
+metadata:
+  idiom_id: variable-annotations
+  pep: "526"
+  description: "var = value  # type: Type -- type comment used to annotate a variable"
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [variable-annotations/pep-0526.rst]
+rule:
+  kind: comment
+  regex: "^#\\s*type:"

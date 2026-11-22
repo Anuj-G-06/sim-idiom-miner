@@ -1,0 +1,14 @@
+id: final-annotation-bare
+language: python
+metadata:
+  idiom_id: final-qualifier
+  pep: "591"
+  description: "Bare Final annotation (type inferred) for final variables"
+  modern_from: "3.8"
+  derived_from: [final-qualifier/pep-0591.rst]
+rule:
+  kind: identifier
+  regex: ^Final$
+  inside:
+    kind: type
+    stopBy: end

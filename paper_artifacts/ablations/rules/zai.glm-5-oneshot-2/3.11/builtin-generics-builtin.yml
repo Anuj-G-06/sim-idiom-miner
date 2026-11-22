@@ -1,0 +1,11 @@
+id: builtin-generics-builtin
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: builtin collections as generics (list[str], dict[str, int], etc.)
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  regex: ^(list|dict|set|frozenset|tuple|type)$

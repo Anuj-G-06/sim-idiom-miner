@@ -1,0 +1,10 @@
+id: class-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: class pattern matching an instance and its positional/keyword attributes, e.g. case Point(x=0, y=0)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: class_pattern

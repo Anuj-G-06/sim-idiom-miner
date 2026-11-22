@@ -1,0 +1,14 @@
+id: typeis-argument
+language: python
+metadata:
+  idiom_id: type-is
+  pep: "742"
+  description: TypeIs used as callable argument (e.g., in Callable[..., TypeIs[int]])
+  modern_from: "3.13"
+  derived_from: [type-is/pep-0742.rst]
+rule:
+  kind: generic_type
+  inside:
+    kind: subscript
+    regex: ^Callable$
+  regex: ^TypeIs$

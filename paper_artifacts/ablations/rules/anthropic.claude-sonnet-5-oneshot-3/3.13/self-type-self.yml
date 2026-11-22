@@ -1,0 +1,15 @@
+id: self-type-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: Self used directly as a type annotation (return type, parameter type, or attribute annotation)
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  kind: identifier
+  regex: ^Self$
+  not:
+    inside:
+      kind: import_from_statement
+      stopBy: end

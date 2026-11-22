@@ -1,0 +1,14 @@
+id: type-hint-type-comment-function
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Type comments on function definitions for Python 2.7 compatibility
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: comment
+  regex: ^#\s*type:\s*\(.*\)\s*->
+  inside:
+    kind: function_definition
+    stopBy: end

@@ -1,0 +1,20 @@
+id: type-generator-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generator[yield_type, send_type, return_type] annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  all:
+    - has:
+        kind: identifier
+        pattern: Generator
+    - has:
+        kind: type_parameter
+        has:
+          kind: tuple
+          has:
+            pattern: '$YIELD, $SEND, $RETURN'

@@ -1,0 +1,14 @@
+id: star-pattern-case
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: variable-length sequence pattern using a starred capture, e.g. `case ["drop", *objects]:`
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: list_splat_pattern
+  inside:
+    any:
+      - kind: list_pattern
+      - kind: tuple_pattern

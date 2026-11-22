@@ -1,0 +1,21 @@
+id: literalstring-typevar-bound
+language: python
+metadata:
+  idiom_id: literal-string
+  pep: "675"
+  description: LiteralString used as a bound for TypeVar
+  modern_from: "3.11"
+  derived_from: [literal-string/pep-0675.rst]
+rule:
+  kind: identifier
+  regex: ^LiteralString$
+  inside:
+    kind: keyword_argument
+    has:
+      field: name
+      regex: ^bound$
+    inside:
+      kind: call
+      has:
+        field: function
+        regex: ^TypeVar$

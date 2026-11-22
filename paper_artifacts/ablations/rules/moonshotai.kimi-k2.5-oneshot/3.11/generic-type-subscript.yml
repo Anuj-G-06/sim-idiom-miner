@@ -1,0 +1,10 @@
+id: generic-type-subscript
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type subscript notation like List[int], Dict[str, int]
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type

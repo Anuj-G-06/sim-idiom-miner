@@ -1,0 +1,11 @@
+id: case-class-pattern
+language: python
+metadata:
+  idiom_id: pattern-matching
+  pep: "634"
+  description: case clause matching a class pattern (positional and/or keyword sub-patterns)
+  modern_from: "3.10"
+  derived_from: [pattern-matching/pep-0634.rst, pattern-matching/pep-0636.rst]
+rule:
+  kind: case_clause
+  regex: ^case\s+[A-Za-z_][A-Za-z0-9_.]*\(

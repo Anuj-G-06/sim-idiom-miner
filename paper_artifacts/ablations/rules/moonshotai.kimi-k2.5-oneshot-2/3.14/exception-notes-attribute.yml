@@ -1,0 +1,17 @@
+id: exception-notes-attribute
+language: python
+metadata:
+  idiom_id: exception-notes
+  pep: "678"
+  description: __notes__ attribute on exception objects
+  modern_from: "3.11"
+  derived_from: [exception-notes/pep-0678.rst]
+rule:
+  pattern: $OBJ.__notes__
+constraints:
+  OBJ:
+    any:
+      - pattern: e
+      - pattern: err
+      - pattern: exc
+      - kind: identifier

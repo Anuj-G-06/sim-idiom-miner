@@ -1,0 +1,14 @@
+id: removesuffix-slice-endswith
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: Conditional suffix removal using endswith check and slicing
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  kind: if_statement
+  pattern: |
+    if $VAR.endswith($SUFFIX):
+      $VAR[$START:$END]

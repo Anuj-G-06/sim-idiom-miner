@@ -1,0 +1,11 @@
+id: annotate-attribute-access
+language: python
+metadata:
+  idiom_id: deferred-annotations
+  pep: "649"
+  description: Accessing __annotate__ attribute
+  modern_from: "3.14"
+  derived_from: [deferred-annotations/pep-0649.rst]
+rule:
+  kind: attribute
+  regex: ^__annotate__$

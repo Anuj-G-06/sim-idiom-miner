@@ -1,0 +1,11 @@
+id: collections-abc-mutablesequence
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: collections.abc.MutableSequence subscripted as a generic type
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: generic_type
+  pattern: collections.abc.MutableSequence[$ARGS]

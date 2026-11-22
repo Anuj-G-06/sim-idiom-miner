@@ -1,0 +1,11 @@
+id: bytearray-removesuffix-method
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: bytearray.removesuffix() method
+  modern_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $BA.removesuffix($SUFFIX)
+  kind: call

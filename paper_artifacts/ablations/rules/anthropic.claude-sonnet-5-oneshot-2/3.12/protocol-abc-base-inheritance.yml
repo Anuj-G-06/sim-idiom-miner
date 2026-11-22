@@ -1,0 +1,36 @@
+id: protocol-abc-base-inheritance
+language: python
+metadata:
+  idiom_id: protocol
+  pep: "544"
+  description: explicitly inheriting from typing/collections.abc ABCs (Sized, Iterable[...], etc.) to nominally declare conformance to an interface, without using Protocol
+  modern_from: "3.5"
+  legacy_from: "3.8"
+  derived_from: [protocol/pep-0544.rst]
+rule:
+  kind: class_definition
+  has:
+    field: superclasses
+    kind: argument_list
+    has:
+      any:
+        - kind: identifier
+          regex: ^(Sized|Iterable|Iterator|AsyncIterable|AsyncIterator|Hashable|Container|Collection|Reversible|ContextManager|AsyncContextManager|Callable|Awaitable)$
+        - kind: subscript
+          has:
+            field: value
+            kind: identifier
+            regex: ^(Iterable|Iterator|AsyncIterable|AsyncIterator|Container|Collection|Reversible|ContextManager|AsyncContextManager|Callable|Awaitable)$
+  not:
+    has:
+      field: superclasses
+      kind: argument_list
+      has:
+        any:
+          - kind: identifier
+            regex: ^Protocol$
+          - kind: subscript
+            has:
+              field: value
+              kind: identifier
+              regex: ^Protocol$

@@ -1,0 +1,20 @@
+id: self-type-return-self
+language: python
+metadata:
+  idiom_id: self-type
+  pep: "673"
+  description: method or classmethod whose return type is annotated with the special form Self
+  modern_from: "3.11"
+  derived_from: [self-type/pep-0673.rst]
+rule:
+  all:
+    - any:
+        - pattern: |
+            def $NAME(self, $$$PARAMS) -> Self:
+                $$$BODY
+        - pattern: |
+            def $NAME(self: Self, $$$PARAMS) -> Self:
+                $$$BODY
+    - inside:
+        kind: class_definition
+        stopBy: end

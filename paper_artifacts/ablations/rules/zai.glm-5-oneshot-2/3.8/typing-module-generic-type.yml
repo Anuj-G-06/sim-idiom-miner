@@ -1,0 +1,11 @@
+id: typing-module-generic-type
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Generic type from the typing module (List, Dict, Optional, etc.)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: "^(List|Dict|Set|FrozenSet|Tuple|Callable|Union|Optional|Sequence|Mapping|MutableMapping|MutableSequence|Iterable|Iterator|Generator|Coroutine|AsyncIterable|AsyncIterator|Awaitable|Type|DefaultDict|OrderedDict|Counter|Deque|AbstractSet|ByteString|Collection|Container|ContextManager|ItemsView|KeysView|ValuesView|Reversible|SupportsAbs|SupportsBytes|SupportsComplex|SupportsFloat|SupportsInt|SupportsRound|IO|BinaryIO|TextIO|Match|Pattern)$"

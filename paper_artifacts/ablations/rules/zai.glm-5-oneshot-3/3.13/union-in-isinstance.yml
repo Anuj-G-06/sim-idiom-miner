@@ -1,0 +1,11 @@
+id: union-in-isinstance
+language: python
+metadata:
+  idiom_id: union-syntax
+  pep: "604"
+  description: isinstance() with union operator
+  modern_from: "3.10"
+  derived_from: [union-syntax/modern_01.py, union-syntax/modern_02.py]
+rule:
+  kind: call
+  regex: "^isinstance\\s*\\("

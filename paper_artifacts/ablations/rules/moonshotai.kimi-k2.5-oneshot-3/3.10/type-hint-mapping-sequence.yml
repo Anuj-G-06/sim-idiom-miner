@@ -1,0 +1,13 @@
+id: type-hint-mapping-sequence
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Abstract generic types like Mapping, Sequence, Iterable
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: generic_type
+  regex: ^(Mapping|Sequence|Iterable|Iterator|Collection|Container|AbstractSet|MutableMapping|MutableSequence|MutableSet|Reversible|KeysView|ValuesView|ItemsView)$
+  has:
+    kind: type_parameter

@@ -1,0 +1,19 @@
+id: legacy-attrs-class
+language: python
+metadata:
+  idiom_id: dataclasses
+  pep: "557"
+  description: attrs library as legacy alternative to @dataclass"
+  modern_from: "3.0"
+  legacy_from: "3.7"
+  derived_from: [dataclasses/pep-0557.rst]
+rule:
+  kind: decorated_definition
+  has:
+    kind: decorator
+    pattern: $ATTR
+  inside:
+    kind: class_definition
+constraints:
+  ATTR:
+    regex: ^(@attr\.s|@attr\.dataclass|@attr\.frozen|@attr\.auto_attribs|@attr\.define)$

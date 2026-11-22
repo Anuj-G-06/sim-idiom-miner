@@ -1,0 +1,23 @@
+id: type-alias-assignment
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Simple module-level assignment used to define a reusable type alias (e.g. `Url = str`)
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  all:
+    - kind: assignment
+    - inside:
+        kind: module
+    - has:
+        field: left
+        kind: identifier
+        regex: ^[A-Z]
+    - has:
+        field: right
+        any:
+          - kind: identifier
+          - kind: attribute
+          - kind: subscript

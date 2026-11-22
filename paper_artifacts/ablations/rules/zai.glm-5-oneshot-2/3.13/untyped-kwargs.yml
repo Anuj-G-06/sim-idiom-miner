@@ -1,0 +1,12 @@
+id: untyped-kwargs
+language: python
+metadata:
+  idiom_id: typed-kwargs
+  pep: "692"
+  description: "**kwargs without a type annotation"
+  modern_from: "3.0"
+  legacy_from: "3.12"
+  derived_from: [typed-kwargs/pep-0692.rst]
+rule:
+  kind: parameter
+  pattern: "**kwargs"

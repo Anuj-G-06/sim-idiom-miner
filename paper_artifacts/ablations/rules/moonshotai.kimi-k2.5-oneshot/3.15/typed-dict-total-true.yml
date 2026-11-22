@@ -1,0 +1,12 @@
+id: typed-dict-total-true
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: TypedDict with total=True class parameter
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst]
+rule:
+  pattern: |
+    class $NAME(TypedDict, total=True):
+      $$$BODY

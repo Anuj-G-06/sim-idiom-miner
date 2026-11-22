@@ -1,0 +1,16 @@
+id: str-affix-removal-endswith-slice
+language: python
+metadata:
+  idiom_id: str-affix-removal
+  pep: "616"
+  description: slicing off a known-length suffix after an endswith() check
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [str-affix-removal/pep-0616.rst]
+rule:
+  pattern: $X[:-$N]
+  inside:
+    kind: if_statement
+    stopBy: end
+    has:
+      pattern: $X.endswith($Y)

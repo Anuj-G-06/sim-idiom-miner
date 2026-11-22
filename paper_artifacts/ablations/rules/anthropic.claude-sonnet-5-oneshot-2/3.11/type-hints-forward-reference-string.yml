@@ -1,0 +1,15 @@
+id: type-hints-forward-reference-string
+language: python
+metadata:
+  idiom_id: type-hints
+  pep: "484"
+  description: Forward reference to a not-yet-defined name spelled as a quoted string literal inside an annotation
+  modern_from: "3.5"
+  derived_from: [type-hints/pep-0484.rst]
+rule:
+  kind: string
+  inside:
+    any:
+      - kind: typed_parameter
+      - kind: typed_default_parameter
+      - kind: function_definition

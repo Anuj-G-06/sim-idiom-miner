@@ -1,0 +1,14 @@
+id: contextlib-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: contextlib module class used as a generic (e.g., contextlib.AbstractContextManager[int])
+  modern_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  kind: subscript
+  pattern: contextlib.$NAME[$ARGS]
+constraints:
+  NAME:
+    regex: ^(AbstractContextManager|AbstractAsyncContextManager)$

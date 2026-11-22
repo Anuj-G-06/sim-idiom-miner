@@ -1,0 +1,11 @@
+id: buffer-type-annotation
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: Use of Buffer in a type annotation
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/modern_01.py]
+rule:
+  kind: type
+  regex: "^Buffer$"

@@ -1,0 +1,11 @@
+id: contextvard-var-get
+language: python
+metadata:
+  idiom_id: context-vars
+  pep: "567"
+  description: ContextVar.get() to retrieve value
+  modern_from: "3.7"
+  derived_from: [context-vars/pep-0567.rst]
+rule:
+  kind: call
+  pattern: $VAR.get()

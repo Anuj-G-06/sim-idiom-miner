@@ -1,0 +1,12 @@
+id: buffer-protocol-abc
+language: python
+metadata:
+  idiom_id: buffer-protocol
+  pep: "688"
+  description: collections.abc.Buffer used as a type annotation / in isinstance-issubclass checks
+  modern_from: "3.12"
+  derived_from: [buffer-protocol/pep-0688.rst]
+rule:
+  any:
+    - pattern: from collections.abc import Buffer
+    - pattern: collections.abc.Buffer

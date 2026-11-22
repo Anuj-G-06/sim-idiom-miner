@@ -1,0 +1,12 @@
+id: deprecated-decorator
+language: python
+metadata:
+  idiom_id: deprecated-decorator
+  pep: "702"
+  description: "@deprecated(...) decorator from warnings module marking a class, function, or overload as deprecated"
+  modern_from: "3.13"
+  derived_from: [deprecated-decorator/pep-0702.rst]
+rule:
+  any:
+    - pattern: "@deprecated($$$)"
+    - pattern: "@warnings.deprecated($$$)"

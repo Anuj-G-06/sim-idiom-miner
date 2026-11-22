@@ -1,0 +1,11 @@
+id: typing-generic-MutableMapping
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: typing.MutableMapping[K, V] legacy form replaced by collections.abc.MutableMapping[K, V]
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  pattern: MutableMapping[$K, $V]

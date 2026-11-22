@@ -1,0 +1,11 @@
+id: dict-union-constructor-splat
+language: python
+metadata:
+  idiom_id: dict-union
+  pep: "584"
+  description: "dict(d1, **d2) -- merge two mappings via dict() constructor and keyword unpacking"
+  modern_from: "3.0"
+  legacy_from: "3.9"
+  derived_from: [dict-union/pep-0584.rst]
+rule:
+  pattern: "dict($A, **$B)"

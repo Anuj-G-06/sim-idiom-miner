@@ -1,0 +1,26 @@
+id: typing-generic-subscript
+language: python
+metadata:
+  idiom_id: builtin-generics
+  pep: "585"
+  description: Typing module generic types deprecated in favor of standard collections
+  modern_from: "3.5"
+  legacy_from: "3.9"
+  derived_from: [builtin-generics/pep-0585.rst]
+rule:
+  any:
+    - kind: subscript
+      pattern: $BASE
+      regex: ^(typing\.)?(Tuple|List|Dict|Set|FrozenSet|Type)$
+    - pattern: $BASE
+      kind: identifier
+      regex: ^(Tuple|List|Dict|Set|FrozenSet|Type)$
+      inside:
+        kind: import_from_statement
+        has:
+          kind: dotted_name
+          field: module_name
+          regex: ^typing$
+    - kind: subscript
+      pattern: $BASE
+      regex: ^(typing\.)?(Awaitable|Coroutine|AsyncIterable|AsyncIterator|AsyncGenerator|Iterable|Iterator|Generator|Reversible|Container|Collection|Callable|AbstractSet|MutableSet|Mapping|MutableMapping|Sequence|MutableSequence|ByteString|MappingView|KeysView|ItemsView|ValuesView|Counter|Deque|DefaultDict|OrderedDict|ChainMap|ContextManager|AsyncContextManager|Pattern|Match)$

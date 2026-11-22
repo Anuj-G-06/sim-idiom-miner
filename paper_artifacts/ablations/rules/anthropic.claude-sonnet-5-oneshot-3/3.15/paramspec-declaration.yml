@@ -1,0 +1,10 @@
+id: paramspec-declaration
+language: python
+metadata:
+  idiom_id: param-spec
+  pep: "612"
+  description: ParamSpec variable declaration, e.g. P = ParamSpec("P")
+  modern_from: "3.10"
+  derived_from: [param-spec/pep-0612.rst]
+rule:
+  pattern: $P = ParamSpec($$$ARGS)

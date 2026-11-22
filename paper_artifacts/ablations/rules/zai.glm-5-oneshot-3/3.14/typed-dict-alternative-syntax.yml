@@ -1,0 +1,11 @@
+id: typed-dict-alternative-syntax
+language: python
+metadata:
+  idiom_id: typed-dict
+  pep: "589"
+  description: Alternative assignment-based TypedDict syntax for backwards compatibility
+  modern_from: "3.8"
+  derived_from: [typed-dict/pep-0589.rst, typed-dict/modern_09.py, typed-dict/modern_10.py]
+rule:
+  kind: assignment
+  regex: TypedDict\s*\(

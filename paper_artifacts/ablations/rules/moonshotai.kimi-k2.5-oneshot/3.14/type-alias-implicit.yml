@@ -1,0 +1,24 @@
+id: type-alias-implicit
+language: python
+metadata:
+  idiom_id: type-alias
+  pep: "613"
+  description: Implicit type alias (unannotated assignment of type expression)
+  modern_from: "3.5"
+  legacy_from: "3.10"
+  derived_from: [type-alias/pep-0613.rst, type-alias/legacy_01.py, type-alias/legacy_02.py, type-alias/legacy_03.py, type-alias/legacy_04.py]
+rule:
+  kind: assignment
+  pattern: $NAME = $VALUE
+  inside:
+    kind: module
+constraints:
+  NAME:
+    regex: ^[A-Za-z_][A-Za-z0-9_]*$
+  VALUE:
+    any:
+      - kind: identifier
+      - kind: subscript
+      - kind: attribute
+      - kind: call
+      - kind: string

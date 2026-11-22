@@ -1,0 +1,24 @@
+id: async-iterator-class
+language: python
+metadata:
+  idiom_id: async-generators
+  pep: "525"
+  description: Manually written class implementing __aiter__ returning self and an async __anext__ raising StopAsyncIteration, replaced by async generator functions
+  modern_from: "3.5"
+  legacy_from: "3.6"
+  derived_from: [async-generators/pep-0525.rst]
+rule:
+  all:
+    - kind: class_definition
+    - has:
+        kind: function_definition
+        pattern: |
+          def __aiter__($$$PARAMS):
+              $$$BODY
+        stopBy: end
+    - has:
+        kind: function_definition
+        pattern: |
+          async def __anext__($$$PARAMS):
+              $$$BODY
+        stopBy: end
