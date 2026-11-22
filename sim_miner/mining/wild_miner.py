@@ -70,10 +70,16 @@ def imports(root: SgNode) -> list[dict]:
 
 
 def aliases(root: SgNode, facts: list[dict]) -> list[dict]:
-    """Every use of an alias, with the name it stands for and that name's module."""
-    module = {f["alias"]: f["module"] for f in facts if f["alias"]}
-    return [{"alias": n.text(), "name": _text(n, "ORIG"), "module": module.get(n.text()), "line": _line(n)}
-            for n in root.find_all({"rule": ALIAS_TRACKING})]
+    """Every use of an alias, with the name it stands for and that name's module, read from the import
+    that binds it (the first, when two imports bind the same alias)."""
+    bound: dict[str, dict] = {}
+    for f in facts:
+        if f["alias"]:
+            bound.setdefault(f["alias"], f)
+    if not bound:
+        return []
+    return [{"alias": n.text(), "name": bound[n.text()]["name"], "module": bound[n.text()]["module"],
+             "line": _line(n)} for n in root.find_all({"rule": ALIAS_TRACKING}) if n.text() in bound]
 
 
 def matches(root: SgNode, rules: list[dict]) -> list[dict]:
