@@ -9,9 +9,9 @@ Reads results/:
     metalint_score_S8.json            metalint_reproduce.sh: MetaLint's scorer, 8 PEPs
 
 IdiomBench (report.py): per file, an example is flagged if a detector for its idiom fires
-anywhere in it. vermin's own test suite is left out (vermin cannot be scored on it), and
-pyupgrade, whose tests are the legacy labels, is not scored at all. typing and CPython tests
-have no negatives, so precision is undefined there. MetaLint: detection is file-level,
+anywhere in it. A tool is not scored on the suite its labels come from, so vermin has no
+score on the vermin suite and pyupgrade, whose tests are the legacy labels, is not scored at
+all. typing and CPython tests have no negatives, so precision is undefined there. MetaLint: detection is file-level,
 localization is the overlap of flagged and gold lines, both macro over the 8 PEPs with a
 legacy rule. Our rows are the mean over a model's runs, with the standard deviation in small print below.
 Bold: the best value per column (the human annotator aside).
@@ -29,7 +29,8 @@ from metalint_tables import HUMAN, LLMS, MODELS, runs
 RES = Path(__file__).parent / "results"
 # report grid column, header
 SUITES = [("ruff_tests (modern)", "ruff"), ("typing_tests (modern)", "typing"),
-          ("cpython_tests (modern)", "CPython"), ("pyupgrade_tests (legacy)", "pyupgrade")]
+          ("cpython_tests (modern)", "CPython"), ("vermin_tests (modern)", "vermin"),
+          ("pyupgrade_tests (legacy)", "pyupgrade")]
 TOOLS = [("vermin", "vermin"), ("ruff", "ruff")]
 
 
@@ -102,7 +103,8 @@ def idiombench_table(report: dict) -> str:
         "  \\caption{Rule quality on IdiomBench val (Python 3.15, revision 4c08510), per test suite: modern "
         "forms on the ruff, typing and CPython suites, legacy forms on pyupgrade's. Per file: an example counts "
         "as flagged if a detector for its idiom fires anywhere in it. Precision only where a suite has "
-        "negatives. vermin detects only modern forms, ruff only legacy ones (--). \\sysname{} rules per "
+        "negatives. vermin detects only modern forms, ruff only legacy ones, and a tool is not scored "
+        "on its own suite (--). \\sysname{} rules per "
         "model: mean over runs, $\\pm$ standard deviation below. Bold: best per column.}\n"
         "  \\label{tab:rq1-idiombench}\n  \\footnotesize\n  \\setlength{\\tabcolsep}{3pt}\n"
         "  \\begin{adjustbox}{max width=\\columnwidth}\n"

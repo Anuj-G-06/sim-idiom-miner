@@ -1,0 +1,92 @@
+% SIM overview: build IdiomBench, write detectors at each release, measure idioms in the wild.
+%
+% In the paper (full width):
+%   \usepackage{tikz}
+%   \usetikzlibrary{arrows.meta,calc,positioning}
+%   \begin{figure*}[t]\centering\input{figures/sim_overview.tikz}
+%     \caption{...}\label{fig:sim}\end{figure*}
+%
+% Drawn at 17.4 cm wide (fits a 7 in text width); it takes the paper's fonts.
+\definecolor{simgray}{HTML}{666666}%
+\definecolor{simink}{HTML}{191919}%
+\definecolor{simblue}{HTML}{257DE0}%
+\definecolor{simorange}{HTML}{F47230}%
+\definecolor{simgreen}{HTML}{008A17}%
+\begin{tikzpicture}[
+    font=\footnotesize, text=simink,
+    >={Stealth[length=2mm]},
+    every node/.style={align=center, inner sep=2.5pt},
+    stage/.style={rounded corners=4pt, draw=#1!35, fill=#1!4, line width=0.5pt},
+    head/.style={font=\footnotesize\bfseries, anchor=north west, text=#1},
+    box/.style={rounded corners=2pt, line width=0.6pt, draw=#1, fill=white, minimum height=0.95cm},
+    rules/.style={rounded corners=2pt, line width=0.7pt, draw=simorange, fill=simorange!10, minimum height=0.95cm},
+    flow/.style={->, line width=0.6pt, simgray},
+    lbl/.style={font=\scriptsize, text=simgray, inner sep=1.5pt},
+    d/.style={font=\scriptsize, text=simgray},
+  ]
+
+  % ================================================================ stages
+  \draw[stage=simgray]  (0,0.85)   rectangle (4.45,7.15);
+  \draw[stage=simblue]  (4.75,0.85) rectangle (11.85,7.15);
+  \draw[stage=simgreen] (12.15,0.85) rectangle (17.4,7.15);
+  \node[head=simink]   at (0.1,7.1)   {1\enspace Build IdiomBench};
+  \node[head=simblue]  at (4.85,7.1)  {2\enspace Write detectors at each release};
+  \node[head=simgreen] at (12.25,7.1) {3\enspace Measure in the wild};
+
+  % ================================================================ 1: IdiomBench
+  % every line break is explicit: no automatic wrapping, so nothing is hyphenated
+  \node[d, anchor=north west] at (0.1,6.62) {53 idioms, Python 3.6--3.15};
+  \node[box=simgray, minimum width=1.95cm] (src1) at (1.1,4.3)
+    {\textbf{PEPs and}\\[-1pt]\textbf{Python docs}\\[-1pt]{\scriptsize\color{simgray}at each release}};
+  \node[box=simgray, minimum width=1.95cm] (src2) at (1.1,1.85)
+    {\textbf{Test suites}\\[-1pt]{\scriptsize\color{simgray}pyupgrade, Ruff,}\\[-2pt]{\scriptsize\color{simgray}typing, CPython,}\\[-2pt]{\scriptsize\color{simgray}vermin}};
+  \node[box=simink, minimum width=1.45cm] (train) at (3.42,4.3)
+    {\textbf{train}\\[-1pt]{\scriptsize\color{simgray}PEP examples,}\\[-2pt]{\scriptsize\color{simgray}PEPs, docs}};
+  \node[box=simink, minimum width=1.45cm] (val) at (3.42,1.85)
+    {\textbf{val}\\[-1pt]{\scriptsize\color{simgray}independent}\\[-2pt]{\scriptsize\color{simgray}test cases}};
+  \draw[simink!70, line width=0.5pt, dash pattern=on 2pt off 1.5pt, rounded corners=3pt]
+    ($(val.south west)+(-0.12,-0.12)$) rectangle ($(train.north east)+(0.12,0.42)$);
+  \node[font=\scriptsize\bfseries, anchor=north] at ($(train.north)+(0,0.4)$) {IdiomBench};
+  \draw[flow] (src1) -- (train);
+  \draw[flow] (src2) -- (val);
+
+  % ================================================================ 2: detectors
+  % the agent, in its isolated boundary
+  \draw[simblue, line width=0.6pt, dash pattern=on 3pt off 2pt, rounded corners=4pt] (6.8,2.95) rectangle (9.4,5.6);
+  \node[d, anchor=south] at (8.1,2.98) {isolated: sees release $v$ only};
+  \node[rounded corners=3pt, line width=0.9pt, draw=simblue, fill=simblue!10, minimum width=2.3cm, minimum height=1.75cm] (agent) at (8.1,4.35)
+    {\textbf{LLM agent}\\[1pt]{\scriptsize reads, probes, changes}\\[-2pt]{\scriptsize and checks its rules}\\[3pt]
+     {\scriptsize\color{simgray}add $\cdot$ extend $\cdot$ repair}\\[-2pt]{\scriptsize\color{simgray}supersede $\cdot$ delete}};
+
+  \node[rules, minimum width=1.75cm] (prev) at (5.8,5.75) {\textbf{Rules $R_{v-1}$}\\[-1pt]{\scriptsize\color{simgray}from release $v{-}1$}};
+  \node[rules, minimum width=1.75cm] (rv) at (10.8,4.35)
+    {\textbf{Rules $R_v$}\\[-1pt]{\scriptsize\color{simgray}a rule per form,}\\[-2pt]{\scriptsize\color{simgray}e.g.\ }{\scriptsize\ttfamily Optional[X]}{\scriptsize\color{simgray}:}\\[-2pt]{\scriptsize\color{simgray}modern from 3.5,}\\[-2pt]{\scriptsize\color{simgray}legacy from 3.10}};
+
+  \draw[flow] (train.east) -- node[lbl, above, pos=0.6] {train, release $v$} (agent.west |- train.east);
+  \draw[flow, simorange, line width=0.7pt] (prev.east) -| ($(agent.north west)+(0.4,0)$);
+  \draw[flow] (agent.east) -- (rv.west);
+
+  % checked on val, never shown to the agent
+  \draw[flow] (val.east) -- (10.8,0 |- val.east) -- node[lbl, right, pos=0.5] {checked} (rv.south);
+  \node[lbl, fill=simblue!4] at (8.1,1.85) {val is never shown to the agent};
+
+  % the next release starts from these rules
+  \draw[->, line width=0.8pt, simorange, dash pattern=on 3pt off 2pt]
+    (rv.north) |- (5.8,6.45) -- (prev.north);
+  \node[lbl, anchor=south, text=simorange!80!black] at (8.26,6.47) {next release: $R_v$ becomes $R_{v-1}$, 3.6 $\rightarrow\cdots\rightarrow$ 3.15};
+
+  % ================================================================ 3: wild
+  \tikzset{wild/.style={box=simgreen, minimum width=4.6cm, minimum height=1.05cm}}
+  \node[wild] (corpus) at (14.78,5.65)
+    {\textbf{Corpus}\\[-1pt]{\scriptsize\color{simgray}2,000 repositories with their full history:}\\[-2pt]{\scriptsize\color{simgray}1.7\,M commits, each with its Python version}};
+  \node[wild] (scan) at (14.78,4.3)
+    {\textbf{Scan}\\[-1pt]{\scriptsize\color{simgray}every rule set on every file version:}\\[-2pt]{\scriptsize\color{simgray}each match, with its file and commit}};
+  \node[wild] (verdict) at (14.78,2.95)
+    {\textbf{Verdict}\\[-1pt]{\scriptsize\color{simgray}at the project's Python version then:}\\[-2pt]{\scriptsize\color{simgray}could it use the idiom? modern or legacy?}};
+  \node[wild, line width=0.9pt] (adopt) at (14.78,1.6)
+    {\textbf{Adoption}\\[-1pt]{\scriptsize\color{simgray}modern vs.\ legacy over time, by project,}\\[-2pt]{\scriptsize\color{simgray}in human- and AI-written code}};
+  \draw[flow, simorange, line width=0.7pt] (rv.east) -- (scan.west);
+  \draw[flow] (corpus) -- (scan);
+  \draw[flow] (scan) -- (verdict);
+  \draw[flow] (verdict) -- (adopt);
+\end{tikzpicture}
